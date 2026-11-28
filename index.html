@@ -3232,12 +3232,12 @@
 
       const width = 920;
       const headerHeight = 166;
-      const tableHeaderHeight = 44;
-      const rowHeight = 54;
+      const tableHeaderHeight = 40;
+      const rowHeight = 48;
       const bottomPadding = 28;
       const padX = 24;
       const tableWidth = width - padX * 2;
-      const colWidths = [242, 198, 178, 144, 110];
+      const colWidths = [256, 214, 190, 124, 88];
       const pages = [];
       const paidTotal = rows.filter((r) => r.isPaid).length;
       const pendingTotal = rows.length - paidTotal;
@@ -3461,12 +3461,12 @@
 
         const headers = ["TEAM TITLE", "TEAM NAME", "TEAM CAPTAIN", "MOBILE NO", "PAYMENT"];
         ctx.fillStyle = "#090d16";
-        ctx.font = "800 15.5px Inter, Arial, sans-serif";
+        ctx.font = "800 13.5px Inter, Arial, sans-serif";
         let colX = padX;
         headers.forEach((heading, idx) => {
-          const textX = idx === 4 ? colX + colWidths[idx] / 2 : colX + (idx === 0 ? 12 : 10);
+          const textX = idx === 4 ? colX + colWidths[idx] / 2 : colX + 8;
           ctx.textAlign = idx === 4 ? "center" : "left";
-          ctx.fillText(heading, textX, tableY + 27);
+          ctx.fillText(heading, textX, tableY + 25);
           colX += colWidths[idx];
         });
         ctx.textAlign = "left";
@@ -3487,8 +3487,8 @@
           let x = padX;
 
           // Team Title: Team Logo + Team Title
-          const logoSize = 34;
-          const logoBoxX = x + 10;
+          const logoSize = 32;
+          const logoBoxX = x + 8;
           const logoBoxY = y + (rowHeight - logoSize) / 2;
           drawRoundedRectPath(ctx, logoBoxX, logoBoxY, logoSize, logoSize, 7);
           ctx.fillStyle = "#020617";
@@ -3509,51 +3509,44 @@
             ctx.restore();
           } else {
             ctx.fillStyle = "#fbbf24";
-            ctx.font = "bold 15px Inter, Arial, sans-serif";
+            ctx.font = "bold 13px Inter, Arial, sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText(row.teamTitle.slice(0, 2).toUpperCase(), logoBoxX + logoSize / 2, logoBoxY + 22);
+            ctx.fillText(row.teamTitle.slice(0, 2).toUpperCase(), logoBoxX + logoSize / 2, logoBoxY + 21);
             ctx.textAlign = "left";
           }
 
           ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 16.5px Inter, Arial, sans-serif";
-          ctx.fillText(truncateCanvasText(ctx, row.teamTitle, colWidths[0] - 60), logoBoxX + logoSize + 9, y + 33);
+          ctx.font = "bold 14.5px Inter, Arial, sans-serif";
+          ctx.fillText(truncateCanvasText(ctx, row.teamTitle, colWidths[0] - 54), logoBoxX + logoSize + 8, y + 29);
           x += colWidths[0];
 
           // Team Name
           ctx.fillStyle = "#e2e8f0";
-          ctx.font = "600 16px Inter, Arial, sans-serif";
-          ctx.fillText(truncateCanvasText(ctx, row.teamName, colWidths[1] - 18), x + 10, y + 33);
+          ctx.font = "600 14px Inter, Arial, sans-serif";
+          ctx.fillText(truncateCanvasText(ctx, row.teamName, colWidths[1] - 14), x + 8, y + 29);
           x += colWidths[1];
 
           // Team Captain
           ctx.fillStyle = "#cbd5e1";
-          ctx.font = "500 16px Inter, Arial, sans-serif";
-          ctx.fillText(truncateCanvasText(ctx, row.teamCaptain, colWidths[2] - 18), x + 10, y + 33);
+          ctx.font = "500 14px Inter, Arial, sans-serif";
+          ctx.fillText(truncateCanvasText(ctx, row.teamCaptain, colWidths[2] - 14), x + 8, y + 29);
           x += colWidths[2];
 
           // Mobile No
           ctx.fillStyle = "#fcd34d";
-          ctx.font = "bold 16.5px monospace";
-          ctx.fillText(truncateCanvasText(ctx, row.mobileNo, colWidths[3] - 18), x + 10, y + 33);
+          ctx.font = "bold 14.5px monospace";
+          ctx.fillText(truncateCanvasText(ctx, row.mobileNo, colWidths[3] - 14), x + 8, y + 29);
           x += colWidths[3];
 
-          // Payment (Paid or Pending)
-          const pillW = 94;
-          const pillH = 28;
-          const pillX = x + (colWidths[4] - pillW) / 2;
-          const pillY = y + (rowHeight - pillH) / 2;
-          drawRoundedRectPath(ctx, pillX, pillY, pillW, pillH, 8);
-          ctx.fillStyle = row.isPaid ? "rgba(16, 185, 129, 0.22)" : "rgba(245, 158, 11, 0.2)";
-          ctx.fill();
-          ctx.strokeStyle = row.isPaid ? "#34d399" : "#fbbf24";
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-
-          ctx.fillStyle = row.isPaid ? "#6ee7b7" : "#fcd34d";
-          ctx.font = "bold 14.5px Inter, Arial, sans-serif";
+          // Payment (Clean green for Paid, orange for Pending without box/padding)
+          ctx.save();
+          ctx.fillStyle = row.isPaid ? "#22c55e" : "#f97316";
+          ctx.shadowColor = row.isPaid ? "rgba(34, 197, 94, 0.45)" : "rgba(249, 115, 22, 0.45)";
+          ctx.shadowBlur = 6;
+          ctx.font = "800 12.5px Inter, Arial, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText(row.paymentLabel.toUpperCase(), pillX + pillW / 2, pillY + 19);
+          ctx.fillText(row.paymentLabel.toUpperCase(), x + colWidths[4] / 2, y + 29);
+          ctx.restore();
           ctx.textAlign = "left";
         });
 
@@ -3674,7 +3667,7 @@
         const pdfFilename = "RCL-2027-Teams-Details.pdf";
         const pdfFile = new File([pdfBlob], pdfFilename, { type: "application/pdf" });
 
-        const shareMessage = "Please check the attached file...";
+        const shareMessage = "So far, registered team details...";
         if (isMobileShareDevice() && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
           try {
             const shareData = navigator.canShare({ files: [pdfFile], text: shareMessage })
