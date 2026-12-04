@@ -1592,10 +1592,10 @@
         card.append(brandName);
 
         const captainName = document.createElement("p");
-        captainName.className = "w-full min-w-0 truncate text-[9.5px] min-[400px]:text-[10px] sm:text-[11.5px] leading-snug tracking-tight text-slate-400";
+        captainName.className = `w-full min-w-0 truncate text-[9.5px] min-[400px]:text-[10px] sm:text-[11.5px] leading-snug tracking-tight ${isBooked ? "text-white" : "text-slate-300"}`;
         captainName.title = isBooked ? (slot.captainName || "") : "";
         const captainNameLabel = document.createElement("span");
-        captainNameLabel.className = "font-semibold";
+        captainNameLabel.className = "font-bold";
         captainNameLabel.textContent = "Captain: ";
         const captainNameValue = document.createElement("span");
         captainNameValue.className = "text-[7px] min-[400px]:text-[7.5px] sm:text-[9px]";
@@ -3253,14 +3253,14 @@
         rows.map((row) => getCachedCanvasLogo(row.logoUrl))
       );
 
-      const width = 920;
+      const width = 960;
       const headerHeight = 166;
       const tableHeaderHeight = 40;
       const rowHeight = 48;
       const bottomPadding = 28;
       const padX = 24;
       const tableWidth = width - padX * 2;
-      const colWidths = [256, 214, 190, 124, 88];
+      const colWidths = [76, 246, 204, 180, 118, 88];
       const pages = [];
       const paidTotal = rows.filter((r) => r.isPaid).length;
       const pendingTotal = rows.length - paidTotal;
@@ -3277,22 +3277,23 @@
         canvas.height = height;
         const ctx = canvas.getContext("2d");
 
+        // Website dark stadium background gradient
         const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-        bgGrad.addColorStop(0, "#070b14");
+        bgGrad.addColorStop(0, "#05060a");
         bgGrad.addColorStop(0.45, "#0f172a");
-        bgGrad.addColorStop(1, "#1b1630");
+        bgGrad.addColorStop(1, "#1a1118");
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
 
-        // Stadium spotlight glow centered behind header
-        const spotlight = ctx.createRadialGradient(width / 2, 66, 12, width / 2, 66, 430);
-        spotlight.addColorStop(0, "rgba(245, 158, 11, 0.28)");
+        // Website warm gold & crimson stadium spotlight glow centered behind header
+        const spotlight = ctx.createRadialGradient(width / 2, 66, 12, width / 2, 66, 440);
+        spotlight.addColorStop(0, "rgba(245, 158, 11, 0.25)");
         spotlight.addColorStop(0.5, "rgba(239, 68, 68, 0.10)");
         spotlight.addColorStop(1, "rgba(15, 23, 42, 0)");
         ctx.fillStyle = spotlight;
         ctx.fillRect(0, 0, width, headerHeight + 20);
 
-        // Top championship gold bar
+        // Top championship gold bar (website theme)
         const goldGrad = ctx.createLinearGradient(0, 0, width, 0);
         goldGrad.addColorStop(0, "#d97706");
         goldGrad.addColorStop(0.3, "#fde047");
@@ -3302,9 +3303,9 @@
         ctx.fillStyle = goldGrad;
         ctx.fillRect(0, 0, width, 7);
 
-        // Diagonal subtle speed accents in header corners
+        // Diagonal subtle gold speed accents in header corners
         ctx.save();
-        ctx.strokeStyle = "rgba(251, 191, 36, 0.12)";
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.14)";
         ctx.lineWidth = 2;
         for (let i = 0; i < 4; i += 1) {
           const offset = i * 16;
@@ -3366,11 +3367,12 @@
           ctx.fill();
         });
 
-        ctx.fillStyle = "#fde047";
+        // Light skyblue highlighted eyebrow font text
+        ctx.fillStyle = "#bae6fd";
         ctx.textAlign = "center";
         ctx.fillText(eyebrowText, centerX, eyebrowY + 15);
 
-        // Crazy Centered Header Banner Box
+        // Centered Header Banner Box (Website Theme)
         const bannerX = padX;
         const bannerY = 50;
         const bannerW = tableWidth;
@@ -3393,7 +3395,7 @@
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Auto-fit main header text so it always stays centered inside banner
+        // Auto-fit main header text highlighted in luminous light skyblue
         let headerFontSize = 23;
         while (headerFontSize > 15) {
           ctx.font = `900 ${headerFontSize}px Inter, Arial, sans-serif`;
@@ -3401,15 +3403,15 @@
           headerFontSize -= 1;
         }
         ctx.save();
-        ctx.shadowColor = "rgba(245, 158, 11, 0.5)";
-        ctx.shadowBlur = 12;
+        ctx.shadowColor = "rgba(56, 189, 248, 0.62)";
+        ctx.shadowBlur = 14;
         ctx.shadowOffsetY = 2;
         const textGrad = ctx.createLinearGradient(centerX - 360, bannerY, centerX + 360, bannerY + bannerH);
-        textGrad.addColorStop(0, "#fbbf24");
-        textGrad.addColorStop(0.35, "#ffffff");
-        textGrad.addColorStop(0.5, "#fef08a");
-        textGrad.addColorStop(0.65, "#ffffff");
-        textGrad.addColorStop(1, "#f59e0b");
+        textGrad.addColorStop(0, "#7dd3fc");
+        textGrad.addColorStop(0.32, "#e0f2fe");
+        textGrad.addColorStop(0.5, "#ffffff");
+        textGrad.addColorStop(0.68, "#bae6fd");
+        textGrad.addColorStop(1, "#38bdf8");
         ctx.fillStyle = textGrad;
         ctx.textAlign = "center";
         ctx.fillText(mainHeaderText, centerX, bannerY + 35);
@@ -3423,27 +3425,27 @@
             label: `Paid : ${paidTotal}`,
             bg: "rgba(16, 185, 129, 0.16)",
             border: "rgba(52, 211, 153, 0.55)",
-            color: "#6ee7b7"
+            color: "#bae6fd"
           },
           {
             label: `Pending : ${pendingTotal}`,
             bg: "rgba(245, 158, 11, 0.16)",
             border: "rgba(251, 191, 36, 0.55)",
-            color: "#fcd34d"
+            color: "#bae6fd"
           },
           {
             label: `Exported On : ${exportedOn}`,
-            bg: "rgba(56, 189, 248, 0.14)",
-            border: "rgba(125, 211, 252, 0.45)",
-            color: "#e2e8f0"
+            bg: "rgba(15, 23, 42, 0.72)",
+            border: "rgba(251, 191, 36, 0.45)",
+            color: "#e0f2fe"
           }
         ];
         if (totalPages > 1) {
           statBadges.push({
             label: `Page ${pageNumber}/${totalPages}`,
-            bg: "rgba(148, 163, 184, 0.16)",
-            border: "rgba(148, 163, 184, 0.4)",
-            color: "#cbd5e1"
+            bg: "rgba(15, 23, 42, 0.72)",
+            border: "rgba(148, 163, 184, 0.45)",
+            color: "#bae6fd"
           });
         }
 
@@ -3472,7 +3474,7 @@
         });
         ctx.textAlign = "left";
 
-        // Table Header
+        // Table Header (Website gold bar)
         const tableY = headerHeight;
         drawRoundedRectPath(ctx, padX, tableY, tableWidth, tableHeaderHeight, 10);
         const tblHeadGrad = ctx.createLinearGradient(padX, tableY, padX + tableWidth, tableY);
@@ -3482,19 +3484,20 @@
         ctx.fillStyle = tblHeadGrad;
         ctx.fill();
 
-        const headers = ["TEAM TITLE", "TEAM NAME", "TEAM CAPTAIN", "MOBILE NO", "PAYMENT"];
+        const headers = ["SLOT NO", "TEAM TITLE", "TEAM NAME", "TEAM CAPTAIN", "MOBILE NO", "PAYMENT"];
         ctx.fillStyle = "#090d16";
-        ctx.font = "800 13.5px Inter, Arial, sans-serif";
+        ctx.font = "800 13px Inter, Arial, sans-serif";
         let colX = padX;
         headers.forEach((heading, idx) => {
-          const textX = idx === 4 ? colX + colWidths[idx] / 2 : colX + 8;
-          ctx.textAlign = idx === 4 ? "center" : "left";
+          const isCentered = idx === 0 || idx === 5;
+          const textX = isCentered ? colX + colWidths[idx] / 2 : colX + 8;
+          ctx.textAlign = isCentered ? "center" : "left";
           ctx.fillText(heading, textX, tableY + 25);
           colX += colWidths[idx];
         });
         ctx.textAlign = "left";
 
-        // Table Rows (Compact for mobile screens)
+        // Table Rows (Website dark slate background with luminous light skyblue text)
         chunk.forEach((row, idx) => {
           const y = tableY + tableHeaderHeight + idx * rowHeight;
           ctx.fillStyle = idx % 2 === 0 ? "rgba(15, 23, 42, 0.92)" : "rgba(30, 41, 59, 0.72)";
@@ -3508,6 +3511,18 @@
           ctx.stroke();
 
           let x = padX;
+
+          // Slot No (#01 .. #24) in glowing light skyblue
+          ctx.save();
+          ctx.fillStyle = "#7dd3fc";
+          ctx.shadowColor = "rgba(56, 189, 248, 0.45)";
+          ctx.shadowBlur = 6;
+          ctx.font = "800 14px Inter, Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(`#${String(row.slotNumber).padStart(2, "0")}`, x + colWidths[0] / 2, y + 29);
+          ctx.restore();
+          ctx.textAlign = "left";
+          x += colWidths[0];
 
           // Team Title: Team Logo + Team Title
           const logoSize = 32;
@@ -3531,44 +3546,60 @@
             ctx.drawImage(img, logoBoxX + (logoSize - drawW) / 2, logoBoxY + (logoSize - drawH) / 2, drawW, drawH);
             ctx.restore();
           } else {
-            ctx.fillStyle = "#fbbf24";
+            ctx.fillStyle = "#7dd3fc";
             ctx.font = "bold 13px Inter, Arial, sans-serif";
             ctx.textAlign = "center";
             ctx.fillText(row.teamTitle.slice(0, 2).toUpperCase(), logoBoxX + logoSize / 2, logoBoxY + 21);
             ctx.textAlign = "left";
           }
 
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 14.5px Inter, Arial, sans-serif";
-          ctx.fillText(truncateCanvasText(ctx, row.teamTitle, colWidths[0] - 54), logoBoxX + logoSize + 8, y + 29);
-          x += colWidths[0];
-
-          // Team Name
-          ctx.fillStyle = "#e2e8f0";
-          ctx.font = "600 14px Inter, Arial, sans-serif";
-          ctx.fillText(truncateCanvasText(ctx, row.teamName, colWidths[1] - 14), x + 8, y + 29);
+          ctx.save();
+          ctx.fillStyle = "#e0f2fe";
+          ctx.shadowColor = "rgba(125, 211, 252, 0.35)";
+          ctx.shadowBlur = 5;
+          ctx.font = "700 14.5px Inter, Arial, sans-serif";
+          ctx.fillText(truncateCanvasText(ctx, row.teamTitle, colWidths[1] - 54), logoBoxX + logoSize + 8, y + 29);
+          ctx.restore();
           x += colWidths[1];
 
-          // Team Captain
-          ctx.fillStyle = "#cbd5e1";
-          ctx.font = "500 14px Inter, Arial, sans-serif";
-          ctx.fillText(truncateCanvasText(ctx, row.teamCaptain, colWidths[2] - 14), x + 8, y + 29);
+          // Team Name (light skyblue, aligned style with Team Captain)
+          ctx.save();
+          ctx.fillStyle = "#bae6fd";
+          ctx.shadowColor = "rgba(56, 189, 248, 0.28)";
+          ctx.shadowBlur = 4;
+          ctx.font = "600 14px Inter, Arial, sans-serif";
+          ctx.fillText(truncateCanvasText(ctx, row.teamName, colWidths[2] - 14), x + 8, y + 29);
+          ctx.restore();
           x += colWidths[2];
 
-          // Mobile No
-          ctx.fillStyle = "#fcd34d";
-          ctx.font = "bold 14.5px monospace";
-          ctx.fillText(truncateCanvasText(ctx, row.mobileNo, colWidths[3] - 14), x + 8, y + 29);
+          // Team Captain (light skyblue, aligned style with Team Name)
+          ctx.save();
+          ctx.fillStyle = "#bae6fd";
+          ctx.shadowColor = "rgba(56, 189, 248, 0.28)";
+          ctx.shadowBlur = 4;
+          ctx.font = "600 14px Inter, Arial, sans-serif";
+          ctx.fillText(truncateCanvasText(ctx, row.teamCaptain, colWidths[3] - 14), x + 8, y + 29);
+          ctx.restore();
           x += colWidths[3];
+
+          // Mobile No in bright light skyblue
+          ctx.save();
+          ctx.fillStyle = "#7dd3fc";
+          ctx.shadowColor = "rgba(56, 189, 248, 0.32)";
+          ctx.shadowBlur = 4;
+          ctx.font = "bold 14.5px monospace";
+          ctx.fillText(truncateCanvasText(ctx, row.mobileNo, colWidths[4] - 14), x + 8, y + 29);
+          ctx.restore();
+          x += colWidths[4];
 
           // Payment (Clean green for Paid, orange for Pending without box/padding)
           ctx.save();
-          ctx.fillStyle = row.isPaid ? "#22c55e" : "#f97316";
-          ctx.shadowColor = row.isPaid ? "rgba(34, 197, 94, 0.45)" : "rgba(249, 115, 22, 0.45)";
+          ctx.fillStyle = row.isPaid ? "#4ade80" : "#fb923c";
+          ctx.shadowColor = row.isPaid ? "rgba(74, 222, 128, 0.45)" : "rgba(251, 146, 60, 0.45)";
           ctx.shadowBlur = 6;
           ctx.font = "800 12.5px Inter, Arial, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText(row.paymentLabel.toUpperCase(), x + colWidths[4] / 2, y + 29);
+          ctx.fillText(row.paymentLabel.toUpperCase(), x + colWidths[5] / 2, y + 29);
           ctx.restore();
           ctx.textAlign = "left";
         });
