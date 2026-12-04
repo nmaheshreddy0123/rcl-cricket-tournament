@@ -31,6 +31,7 @@
     }
     #team-registration-dialog input,
     #payment-confirmation-dialog input,
+    #admin-payment-dialog select,
     #team-search {
       background-color: #0f172a;
       color: #ffffff;
@@ -76,16 +77,16 @@
     }
     @keyframes phonepeBlink {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.75), 0 0 10px rgba(168, 85, 247, 0.5);
+        box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.22), 0 0 8px rgba(168, 85, 247, 0.25);
         filter: brightness(1);
       }
       50% {
-        box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.7), 0 0 18px rgba(168, 85, 247, 0.95);
-        filter: brightness(1.18);
+        box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.28), 0 0 13px rgba(168, 85, 247, 0.45);
+        filter: brightness(1.06);
       }
     }
     .phonepe-blink {
-      animation: phonepeBlink 1.2s ease-in-out infinite;
+      animation: phonepeBlink 2.6s ease-in-out infinite;
     }
     @keyframes actionButtonBlink {
       0%, 100% {
@@ -99,6 +100,19 @@
     }
     .action-blink {
       animation: actionButtonBlink 1.2s ease-in-out infinite;
+    }
+    @keyframes readyPlayGreenSignal {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.22), 0 0 8px rgba(16, 185, 129, 0.25);
+        filter: brightness(1);
+      }
+      50% {
+        box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.28), 0 0 13px rgba(16, 185, 129, 0.45);
+        filter: brightness(1.06);
+      }
+    }
+    .ready-play-signal {
+      animation: readyPlayGreenSignal 2.6s ease-in-out infinite;
     }
     @keyframes progressFireFlicker {
       0%, 100% {
@@ -184,7 +198,9 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-3d-banner,
-      .hero-3d-sheen {
+      .hero-3d-sheen,
+      .phonepe-blink,
+      .ready-play-signal {
         animation: none;
       }
     }
@@ -1049,7 +1065,10 @@
 
   <dialog id="payment-confirmation-dialog" class="w-[min(100%-2rem,34rem)] max-h-[90dvh] overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 p-0 text-white shadow-2xl backdrop:bg-black/80">
     <div class="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3.5 sm:px-6">
-      <h2 class="font-display text-base tracking-wide text-white sm:text-lg">PAY ENTRY FEE : ₹22,222</h2>
+      <div class="min-w-0">
+        <h2 class="font-display text-base tracking-wide text-white sm:text-lg">PAY ENTRY FEE : ₹22,222</h2>
+        <p id="payment-dialog-team-subtitle" class="mt-0.5 truncate text-xs font-semibold text-amber-300"></p>
+      </div>
       <button type="button" id="close-payment-dialog" class="shrink-0 rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-slate-700" aria-label="Close payment instructions">✕</button>
     </div>
 
@@ -1086,25 +1105,70 @@
           <input id="payment-screenshot-input" type="file" accept="image/jpeg,image/png,image/webp" required
                  class="mt-1.5 block w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-300 focus:border-amber-400 focus:outline-none file:mr-2 file:rounded-md file:border-0 file:bg-emerald-500 file:px-2.5 file:py-1 file:font-bold file:text-slate-950" />
         </label>
-        <p id="payment-screenshot-required-note" class="text-[11px] font-medium text-amber-300">
-          Please attach your payment screenshot image to update payment status.
-        </p>
-        <div id="payment-screenshot-preview-wrap" class="hidden items-center gap-2.5 rounded-lg border border-amber-400/50 bg-amber-500/10 p-2.5 shadow-[0_0_14px_rgba(251,191,36,0.18)]">
-          <img id="payment-screenshot-preview" alt="Attached payment screenshot preview" class="h-12 w-12 shrink-0 rounded-md border border-slate-700 object-cover" />
-          <p class="min-w-0 flex-1 rounded-md border border-amber-300/40 bg-amber-400/15 px-2.5 py-1.5 text-[11px] font-bold leading-snug text-amber-200">
-            Screenshot attached. Click below button to confirm your payment.
-          </p>
+        <div id="payment-screenshot-preview-wrap" class="hidden items-center gap-3">
+          <img id="payment-screenshot-preview" alt="Attached payment screenshot preview" class="h-14 w-14 shrink-0 rounded-lg border border-slate-700 object-cover" />
+          <button type="button" id="remove-payment-screenshot-btn"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-950/40 px-2.5 py-1.5 text-[11px] font-bold text-red-300 transition hover:border-red-400 hover:bg-red-900/50 hover:text-red-200"
+                  aria-label="Delete attached payment screenshot">
+            <span aria-hidden="true">✕</span>
+            <span>Delete</span>
+          </button>
         </div>
 
         <div class="space-y-2 pt-1">
           <button type="button" id="done-payment-dialog" disabled
-                  class="inline-flex w-full cursor-not-allowed items-center justify-center whitespace-nowrap rounded-lg bg-emerald-500/40 px-3 py-2.5 text-center text-xs font-extrabold text-slate-950/70 opacity-60 transition disabled:cursor-not-allowed">
-            Update Payment as Paid
+                  class="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-emerald-500/40 px-3 py-2.5 text-center text-xs font-extrabold leading-snug text-slate-950/70 opacity-60 transition disabled:cursor-not-allowed sm:whitespace-nowrap">
+            <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+            <span>Notify RCL Organisers Group</span>
           </button>
           <p id="payment-action-status" class="min-h-4 text-center text-[11px] text-amber-300" role="status" aria-live="polite"></p>
         </div>
       </div>
     </div>
+  </dialog>
+
+  <dialog id="admin-payment-dialog" class="w-[min(100%-2rem,28rem)] max-h-[90dvh] overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 p-0 text-white shadow-2xl backdrop:bg-black/80">
+    <form id="admin-payment-form" class="space-y-4">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3.5 sm:px-6">
+        <div class="min-w-0">
+          <h2 class="font-display text-base tracking-wide text-white sm:text-lg">EDIT PAYMENT STATUS</h2>
+          <p id="admin-payment-team-subtitle" class="mt-0.5 truncate text-xs font-semibold text-amber-300"></p>
+        </div>
+        <button type="button" id="close-admin-payment-dialog" class="shrink-0 rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-slate-700" aria-label="Close edit payment dialog">✕</button>
+      </div>
+
+      <div class="space-y-4 px-4 pb-5 sm:px-6">
+        <div class="space-y-1 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-300">
+          <p><span class="font-semibold text-slate-400">Captain:</span> <span id="admin-payment-captain" class="font-bold text-white">—</span></p>
+          <p><span class="font-semibold text-slate-400">Mobile:</span> <span id="admin-payment-phone" class="font-mono font-bold text-white">—</span></p>
+          <p><span class="font-semibold text-slate-400">Entry Fee:</span> <span class="font-bold text-emerald-300">₹22,222</span></p>
+        </div>
+
+        <label class="block text-xs font-semibold text-slate-200">
+          Payment Status:
+          <select id="admin-payment-status-select" name="paymentStatus"
+                  class="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm font-semibold text-white focus:border-amber-400 focus:outline-none">
+            <option value="pending">Pending</option>
+            <option value="paid">Done via UPI (Paid)</option>
+          </select>
+        </label>
+
+        <p class="text-[11px] leading-relaxed text-slate-400">
+          Verify the payment screenshot in the RCL Organisers WhatsApp group before marking status as <span class="font-semibold text-emerald-300">Done via UPI (Paid)</span>.
+        </p>
+
+        <p id="admin-payment-form-status" class="min-h-4 text-center text-xs text-red-400" role="status" aria-live="polite"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" id="cancel-admin-payment-dialog" class="rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+            Cancel
+          </button>
+          <button type="submit" id="save-admin-payment-btn" class="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60">
+            Update Payment
+          </button>
+        </div>
+      </div>
+    </form>
   </dialog>
 
   <dialog id="slot-order-alert-dialog" role="alertdialog" aria-labelledby="slot-order-alert-title" aria-describedby="slot-order-alert-message"
@@ -1430,35 +1494,44 @@
           : "rounded bg-slate-800 px-1.5 py-px text-[10px] font-bold leading-tight tracking-wide text-slate-400";
         slotNumber.textContent = `SLOT#${String(slot.slotNumber).padStart(2, "0")}`;
         if (isBooked) {
-          const isPaid = slot.paymentStatus === "paid";
           const slotDigits = String(slot.slotNumber).padStart(2, "0");
-          const paymentStatusText = isPaid ? "Done" : "Pending";
-          const whatsappMessage = [
-            "Hello RCL-2027 UPI Owner,",
-            "Entry Fee Payment Details:",
-            "",
-            `• Slot: ${slotDigits}`,
-            `• Team Name: ${slot.teamName || slot.name || ""}`,
-            `• Team Title: ${slot.brandName || "—"}`,
-            `• Captain Name: ${slot.captainName || ""}`,
-            `• Captain Mobile No: ${displayPhone}`,
-            `• Fee Amount: ₹22,222 (PhonePe / UPI: ${PAYMENT_UPI_ID})`,
-            `• Payment status: ${paymentStatusText}`,
-            "",
-            "Thank you RCL organisers"
-          ].join("\n");
-          const whatsappLink = document.createElement("a");
-          whatsappLink.href = `https://wa.me/${UPI_OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
-          whatsappLink.target = "_blank";
-          whatsappLink.rel = "noopener noreferrer";
-          whatsappLink.className = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-slate-950 shadow-sm transition hover:scale-110 hover:bg-[#2ee572] focus:outline-none focus:ring-2 focus:ring-emerald-400";
-          whatsappLink.title = `Notify UPI Owner on WhatsApp (Payment ${paymentStatusText})`;
-          whatsappLink.setAttribute("aria-label", `Notify UPI Owner on WhatsApp for Slot ${slotDigits} (Payment ${paymentStatusText})`);
-          whatsappLink.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>`;
-          whatsappLink.addEventListener("click", (event) => {
-            event.stopPropagation();
-          });
-          header.append(slotNumber, whatsappLink);
+          const rawCaptainDigits = String(slot.captainPhone || ownedPhone || "").replace(/\D/g, "");
+          const captainWhatsAppNumber = rawCaptainDigits.length === 10
+            ? `91${rawCaptainDigits}`
+            : rawCaptainDigits.length > 10
+              ? rawCaptainDigits
+              : "";
+          if (captainWhatsAppNumber) {
+            const isPaid = slot.paymentStatus === "paid";
+            const captainLabel = slot.captainName ? `Captain ${slot.captainName}` : "Captain";
+            const captainMessage = [
+              "Hello Captain,",
+              "",
+              "This is a message from RCL-2027 Organisers,",
+              "",
+              `Team Slot: #${slotDigits}`,
+              `Team Name: ${slot.teamName || slot.name || "—"}`,
+              `Captain Name: ${slot.captainName || "—"}`,
+              `Entry Fee: ₹${PAYMENT_AMOUNT.toLocaleString("en-IN")}`,
+              `Payment Status: ${isPaid ? "Paid" : "Pending"}`,
+              "",
+              "Thank you"
+            ].join("\n");
+            const whatsappLink = document.createElement("a");
+            whatsappLink.href = `https://wa.me/${captainWhatsAppNumber}?text=${encodeURIComponent(captainMessage)}`;
+            whatsappLink.target = "_blank";
+            whatsappLink.rel = "noopener noreferrer";
+            whatsappLink.className = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-slate-950 shadow-sm transition hover:scale-110 hover:bg-[#2ee572] focus:outline-none focus:ring-2 focus:ring-emerald-400";
+            whatsappLink.title = `Message ${captainLabel} on WhatsApp`;
+            whatsappLink.setAttribute("aria-label", `Message ${captainLabel} on WhatsApp for Slot ${slotDigits}`);
+            whatsappLink.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>`;
+            whatsappLink.addEventListener("click", (event) => {
+              event.stopPropagation();
+            });
+            header.append(slotNumber, whatsappLink);
+          } else {
+            header.append(slotNumber);
+          }
         } else {
           const indicator = document.createElement("span");
           indicator.className = "h-2 w-2 animate-pulse rounded-full bg-red-500";
@@ -1570,18 +1643,14 @@
           statusBadges.append(registeredBadge, paymentBadge);
           statusRow.append(statusBadges);
 
-          if (isPaid && slot.paymentScreenshotUrl && (/^https:\/\/.+/i.test(slot.paymentScreenshotUrl) || /^data:image\/(jpeg|png|webp);base64,/i.test(slot.paymentScreenshotUrl))) {
-            const screenshot = document.createElement("img");
-            screenshot.src = slot.paymentScreenshotUrl;
-            screenshot.alt = `${slot.teamName || slot.name} payment screenshot`;
-            screenshot.title = "Tap to view payment screenshot";
-            screenshot.className = "h-12 w-12 shrink-0 cursor-pointer rounded-lg bg-slate-950 object-cover shadow transition hover:scale-105";
-            screenshot.addEventListener("click", (event) => {
-              event.stopPropagation();
-              openImageInLightbox(slot.paymentScreenshotUrl, `${slot.teamName || slot.name} — Payment Screenshot`);
-            });
-            statusRow.append(screenshot);
-          } else if (!isPaid && !isOrganiserAdmin) {
+          if (isPaid) {
+            const readyPlayBadge = document.createElement("div");
+            readyPlayBadge.className = "ready-play-signal flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border border-emerald-400/65 bg-gradient-to-b from-emerald-500/30 via-emerald-800/80 to-slate-950 text-emerald-200 shadow-sm";
+            readyPlayBadge.title = "Entry Fee Paid • Ready to Play Cricket!";
+            readyPlayBadge.setAttribute("aria-label", "Entry Fee Paid — Ready to Play Cricket");
+            readyPlayBadge.innerHTML = `<svg viewBox="0 0 32 32" class="h-5 w-5 shrink-0" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M5 27H27" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/><path d="M9.5 26.5V11M13 26.5V11M16.5 26.5V11" stroke="#ecfdf5" stroke-width="1.7" stroke-linecap="round"/><path d="M9 10.5H12.5M13.5 10.5H17" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/><path d="M24.5 7L15.5 21.5" stroke="#fef3c7" stroke-width="3.4" stroke-linecap="round"/><path d="M24.5 7L27 3.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"/><circle cx="23.5" cy="22" r="3.6" fill="#dc2626" stroke="#fde68a" stroke-width="1"/><path d="M21.6 20.5C22.8 21.6 24.2 22.4 25.4 23.5" stroke="#fef3c7" stroke-width="0.9" stroke-linecap="round"/></svg><span class="text-[6.5px] font-extrabold leading-none tracking-[0.14em] uppercase text-emerald-300">READY</span>`;
+            statusRow.append(readyPlayBadge);
+          } else if (!isOrganiserAdmin) {
             const payNowBtn = document.createElement("button");
             payNowBtn.type = "button";
             payNowBtn.className = "phonepe-blink flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border border-purple-300/70 bg-[#5F259F] text-white shadow transition hover:scale-105 hover:bg-[#7030B8] focus:outline-none focus:ring-2 focus:ring-purple-300";
@@ -1606,29 +1675,15 @@
             const adminActions = document.createElement("div");
             adminActions.className = "mt-1.5 flex items-center gap-1";
 
-            const adminToggleBtn = document.createElement("button");
-            adminToggleBtn.type = "button";
-            adminToggleBtn.className = isPaid
-              ? "inline-flex min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 text-[9.5px] font-bold text-slate-300 transition hover:border-amber-400 hover:text-amber-300"
+            const adminPaymentBtn = document.createElement("button");
+            adminPaymentBtn.type = "button";
+            adminPaymentBtn.className = isPaid
+              ? "inline-flex min-w-0 flex-1 items-center justify-center gap-0.5 whitespace-nowrap rounded border border-emerald-500/40 bg-emerald-500/15 px-1.5 py-0.5 text-[9.5px] font-bold text-emerald-300 transition hover:border-amber-400 hover:text-amber-300"
               : "inline-flex min-w-0 flex-1 items-center justify-center gap-0.5 whitespace-nowrap rounded bg-emerald-500 px-1.5 py-0.5 text-[9.5px] font-extrabold text-slate-950 transition hover:bg-emerald-400";
-            if (isPaid) {
-              adminToggleBtn.textContent = "Mark Pending";
-            } else {
-              adminToggleBtn.innerHTML = `<svg viewBox="0 0 20 20" class="h-2.5 w-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5a2.121 2.121 0 0 1 3 3L6.5 16.5l-4 1 1-4 10-10z"/></svg><span>Payment</span>`;
-            }
-            adminToggleBtn.addEventListener("click", (event) => {
+            adminPaymentBtn.innerHTML = `<svg viewBox="0 0 20 20" class="h-2.5 w-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5a2.121 2.121 0 0 1 3 3L6.5 16.5l-4 1 1-4 10-10z"/></svg><span>Payment</span>`;
+            adminPaymentBtn.addEventListener("click", (event) => {
               event.stopPropagation();
-              if (isPaid) {
-                toggleTeamPaymentStatus(slot.slotNumber, "pending", adminToggleBtn);
-              } else {
-                openPaymentConfirmationModal({
-                  slotNumber: slot.slotNumber,
-                  teamName: slot.teamName || slot.name,
-                  brandName: slot.brandName || "",
-                  captainName: slot.captainName || "",
-                  captainPhone: slot.captainPhone || ownedPhone || ""
-                });
-              }
+              openAdminPaymentModal(slot.slotNumber);
             });
 
             const adminEditBtn = document.createElement("button");
@@ -1640,7 +1695,7 @@
               openTeamEdit(slot.slotNumber);
             });
 
-            adminActions.append(adminToggleBtn, adminEditBtn);
+            adminActions.append(adminPaymentBtn, adminEditBtn);
             card.append(adminActions);
           }
         }
@@ -2144,51 +2199,135 @@
       }
     }
 
-    async function toggleTeamPaymentStatus(slotNumber, nextStatus, buttonEl) {
+    let adminEditingPaymentSlotNumber = null;
+
+    function openAdminPaymentModal(slotNumber) {
       if (!firebaseDb || !isOrganiserAdmin || !isVerifiedWebsiteOwner(firebaseAuth?.currentUser)) return;
+      const slot = rclTeamSlots[slotNumber - 1];
+      if (!slot || slot.status !== "booked") return;
+
+      adminEditingPaymentSlotNumber = slotNumber;
+      const slotLabel = `Slot #${String(slotNumber).padStart(2, "0")}`;
+      const subtitleEl = document.getElementById("admin-payment-team-subtitle");
+      const captainEl = document.getElementById("admin-payment-captain");
+      const phoneEl = document.getElementById("admin-payment-phone");
+      const selectEl = document.getElementById("admin-payment-status-select");
+      const statusEl = document.getElementById("admin-payment-form-status");
+      const saveBtn = document.getElementById("save-admin-payment-btn");
+
+      if (subtitleEl) {
+        subtitleEl.textContent = slot.teamName ? `${slotLabel} • ${slot.teamName}` : slotLabel;
+      }
+      if (captainEl) captainEl.textContent = slot.captainName || "—";
+      if (phoneEl) phoneEl.textContent = slot.captainPhone || ownedCaptainPhones.get(`slot-${slotNumber}`) || "—";
+      if (selectEl) selectEl.value = slot.paymentStatus === "paid" ? "paid" : "pending";
+      if (statusEl) statusEl.textContent = "";
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Update Payment";
+      }
+
+      document.getElementById("admin-payment-dialog")?.showModal();
+    }
+
+    async function submitAdminPaymentStatus(event) {
+      event.preventDefault();
+      if (!firebaseDb || !isOrganiserAdmin || !isVerifiedWebsiteOwner(firebaseAuth?.currentUser)) return;
+      if (adminEditingPaymentSlotNumber === null) return;
+
+      const slotNumber = adminEditingPaymentSlotNumber;
       const slotId = `slot-${slotNumber}`;
-      const originalText = buttonEl.textContent;
-      buttonEl.disabled = true;
-      buttonEl.textContent = "Updating...";
+      const selectEl = document.getElementById("admin-payment-status-select");
+      const statusEl = document.getElementById("admin-payment-form-status");
+      const saveBtn = document.getElementById("save-admin-payment-btn");
+      const nextStatus = selectEl?.value === "paid" ? "paid" : "pending";
+
+      if (statusEl) statusEl.textContent = "";
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Updating...";
+      }
+
       try {
         await updateDoc(doc(firebaseDb, "teams", slotId), {
           paymentStatus: nextStatus,
           updatedAt: serverTimestamp()
         });
-        setTeamSyncStatus(
-          `Slot #${String(slotNumber).padStart(2, "0")} updated to ${nextStatus === "paid" ? "Fee Paid" : "Payment Pending"}.`,
-          false
-        );
+        const slot = rclTeamSlots[slotNumber - 1];
+        if (slot?.status === "booked") {
+          rclTeamSlots[slotNumber - 1] = {
+            ...slot,
+            paymentStatus: nextStatus
+          };
+          window.applyTeamFilters();
+        }
+        setTeamSyncStatus("");
+        document.getElementById("admin-payment-dialog")?.close();
       } catch (error) {
-        buttonEl.disabled = false;
-        buttonEl.textContent = originalText;
         if (error?.code === "permission-denied" || (error?.message && error.message.includes("Missing or insufficient permissions"))) {
-          setTeamSyncStatus(`Permission denied updating Slot #${String(slotNumber).padStart(2, "0")}. Sign in with the authorised organiser account.`, true);
+          if (statusEl) {
+            statusEl.textContent = `Permission denied updating Slot #${String(slotNumber).padStart(2, "0")}. Sign in with the authorised organiser account.`;
+          }
           try {
             handleFirestoreError(error, OperationType.UPDATE, `teams/${slotId}`);
           } catch (_) {
             // Structured error logged
           }
-        } else {
-          setTeamSyncStatus(`Could not update payment status: ${error.message}`, true);
+        } else if (statusEl) {
+          statusEl.textContent = `Could not update payment status: ${error?.message || String(error)}`;
+        }
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Update Payment";
         }
       }
     }
 
     let paymentScreenshotPreviewUrl = null;
 
-    async function openPaymentConfirmationModal(details) {
-      pendingPaymentDetails = details;
-      paymentSubmissionInProgress = false;
+    const PAYMENT_NOTIFY_BUTTON_HTML = `<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg><span>Notify RCL Organisers Group</span>`;
 
-      const copyUpiBtn = document.getElementById("copy-upi-id-btn");
-      if (copyUpiBtn) copyUpiBtn.textContent = "Copy UPI ID";
+    function buildPaymentWhatsAppMessage(details) {
+      const slotDigits = String(details.slotNumber).padStart(2, "0");
+      return [
+        "Hello RCL Organisers,",
+        "",
+        `Team Slot # ${slotDigits},`,
+        `Name: ${details.teamName || "—"}`,
+        `Title: ${details.brandName || "—"}`,
+        `Captain: ${details.captainName || "—"}`,
+        `Mobile No: ${details.captainPhone || "—"}`,
+        "Payment: Paid",
+        "",
+        "please find the attached payment screenshot.",
+        "",
+        "Thank you for your support"
+      ].join("\n");
+    }
 
+    function openWhatsAppUrlDirectly(whatsappUrl) {
+      const link = document.createElement("a");
+      link.href = whatsappUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.style.display = "none";
+      document.body.append(link);
+      link.click();
+      link.remove();
+    }
+
+    function startWhatsAppPaymentNotification(details) {
+      const whatsappMessage = buildPaymentWhatsAppMessage(details);
+      const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`;
+      openWhatsAppUrlDirectly(whatsappUrl);
+      return whatsappUrl;
+    }
+
+    function clearPaymentScreenshotAttachment() {
       const screenshotInput = document.getElementById("payment-screenshot-input");
       const screenshotWrap = document.getElementById("payment-screenshot-preview-wrap");
       const screenshotPreview = document.getElementById("payment-screenshot-preview");
-      const actionStatus = document.getElementById("payment-action-status");
-      const doneButton = document.getElementById("done-payment-dialog");
       if (paymentScreenshotPreviewUrl) {
         URL.revokeObjectURL(paymentScreenshotPreviewUrl);
         paymentScreenshotPreviewUrl = null;
@@ -2199,20 +2338,36 @@
         screenshotWrap.classList.add("hidden");
         screenshotWrap.classList.remove("flex");
       }
-      if (actionStatus) actionStatus.textContent = "";
-      if (doneButton) {
-        doneButton.disabled = true;
-        doneButton.textContent = "Update Payment as Paid";
-        doneButton.className = "inline-flex w-full cursor-not-allowed items-center justify-center whitespace-nowrap rounded-lg bg-emerald-500/40 px-3 py-2.5 text-center text-xs font-extrabold text-slate-950/70 opacity-60 transition disabled:cursor-not-allowed";
+      setPaymentActionStatus("");
+      updatePaymentDoneButtonState();
+    }
+
+    async function openPaymentConfirmationModal(details) {
+      pendingPaymentDetails = details;
+      paymentSubmissionInProgress = false;
+
+      const teamSubtitle = document.getElementById("payment-dialog-team-subtitle");
+      if (teamSubtitle) {
+        const slotLabel = `Slot #${String(details.slotNumber).padStart(2, "0")}`;
+        teamSubtitle.textContent = details.teamName ? `${slotLabel} • ${details.teamName}` : slotLabel;
       }
 
-      updatePaymentDoneButtonState();
+      const copyUpiBtn = document.getElementById("copy-upi-id-btn");
+      if (copyUpiBtn) copyUpiBtn.textContent = "Copy UPI ID";
+
+      const doneButton = document.getElementById("done-payment-dialog");
+      if (doneButton) {
+        doneButton.disabled = true;
+        doneButton.innerHTML = PAYMENT_NOTIFY_BUTTON_HTML;
+        doneButton.className = "inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-emerald-500/40 px-3 py-2.5 text-center text-xs font-extrabold leading-snug text-slate-950/70 opacity-60 transition disabled:cursor-not-allowed sm:whitespace-nowrap";
+      }
+
+      clearPaymentScreenshotAttachment();
 
       document.getElementById("payment-confirmation-dialog").showModal();
     }
 
     function updatePaymentDoneButtonState() {
-      const requiredNote = document.getElementById("payment-screenshot-required-note");
       const doneButton = document.getElementById("done-payment-dialog");
       const file = document.getElementById("payment-screenshot-input")?.files?.[0];
       const hasValidImage = Boolean(
@@ -2222,23 +2377,14 @@
       );
 
       if (hasValidImage) {
-        requiredNote?.classList.add("hidden");
         if (doneButton) {
           doneButton.disabled = false;
-          doneButton.className = "action-blink inline-flex w-full items-center justify-center whitespace-nowrap rounded-lg border border-amber-300/70 bg-emerald-500 px-3 py-2.5 text-center text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed";
+          doneButton.className = "action-blink inline-flex w-full items-center justify-center gap-2 rounded-lg border border-amber-300/70 bg-emerald-500 px-3 py-2.5 text-center text-xs font-extrabold leading-snug text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed sm:whitespace-nowrap";
         }
       } else {
-        if (requiredNote) {
-          requiredNote.classList.remove("hidden");
-          requiredNote.textContent = file
-            ? (file.size > PAYMENT_SCREENSHOT_MAX_BYTES
-              ? "Choose a JPG, PNG, or WebP screenshot smaller than 5 MB."
-              : "Choose a JPG, PNG, or WebP payment screenshot.")
-            : "Please attach your payment screenshot image to update payment status.";
-        }
         if (doneButton) {
           doneButton.disabled = true;
-          doneButton.className = "inline-flex w-full cursor-not-allowed items-center justify-center whitespace-nowrap rounded-lg bg-emerald-500/40 px-3 py-2.5 text-center text-xs font-extrabold text-slate-950/70 opacity-60 transition disabled:cursor-not-allowed";
+          doneButton.className = "inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-emerald-500/40 px-3 py-2.5 text-center text-xs font-extrabold leading-snug text-slate-950/70 opacity-60 transition disabled:cursor-not-allowed sm:whitespace-nowrap";
         }
       }
     }
@@ -2250,79 +2396,10 @@
       status.className = `min-h-4 text-center text-[11px] ${isError ? "font-medium text-red-400" : "text-amber-300"}`;
     }
 
-    function compressScreenshotToDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const objectUrl = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-          URL.revokeObjectURL(objectUrl);
-          const attempts = [
-            { maxSize: 640, quality: 0.72 },
-            { maxSize: 520, quality: 0.62 },
-            { maxSize: 420, quality: 0.52 },
-            { maxSize: 320, quality: 0.42 }
-          ];
-          for (const { maxSize, quality } of attempts) {
-            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-            const width = Math.max(1, Math.round(img.width * scale));
-            const height = Math.max(1, Math.round(img.height * scale));
-            const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            if (dataUrl.length <= 65000) {
-              resolve(dataUrl);
-              return;
-            }
-          }
-          reject(new Error("Payment screenshot is too complex to compress. Please choose a smaller image."));
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(objectUrl);
-          reject(new Error("Could not read the selected payment screenshot."));
-        };
-        img.src = objectUrl;
-      });
-    }
-
-    async function uploadPaymentScreenshotWithFallback(file, slotId, uid) {
-      if (firebaseStorage._bucketMissing) {
-        const compressedUrl = await compressScreenshotToDataUrl(file);
-        return { screenshotUrl: compressedUrl, uploadedToStorage: false };
-      }
-      const extensionByType = {
-        "image/jpeg": "jpg",
-        "image/png": "png",
-        "image/webp": "webp"
-      };
-      const fileName = `${Date.now()}-${crypto.randomUUID()}.${extensionByType[file.type]}`;
-      const screenshotRef = ref(firebaseStorage, `payment-screenshots/${slotId}/${uid}/${fileName}`);
-      try {
-        const uploadTask = uploadBytes(screenshotRef, file, {
-          contentType: file.type
-        });
-        const timeoutPromise = new Promise((_, reject) => {
-          setTimeout(() => reject(new Error("Storage upload timed out")), 4000);
-        });
-        await Promise.race([uploadTask, timeoutPromise]);
-        const downloadUrl = await getDownloadURL(screenshotRef);
-        return { screenshotUrl: downloadUrl, uploadedToStorage: true };
-      } catch (_storageError) {
-        const compressedUrl = await compressScreenshotToDataUrl(file);
-        return { screenshotUrl: compressedUrl, uploadedToStorage: false };
-      }
-    }
-
-    async function savePaymentScreenshot() {
+    function notifyOrganisersOnWhatsApp() {
       const doneButton = document.getElementById("done-payment-dialog");
       const file = document.getElementById("payment-screenshot-input")?.files?.[0];
       if (!pendingPaymentDetails || paymentSubmissionInProgress || !doneButton || !file) return;
-      if (!firebaseDb || !firebaseStorage) {
-        setPaymentActionStatus("Firebase is not ready. Please try again in a moment.", true);
-        return;
-      }
       if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > PAYMENT_SCREENSHOT_MAX_BYTES) {
         setPaymentActionStatus("Choose a JPG, PNG, or WebP screenshot smaller than 5 MB.", true);
         updatePaymentDoneButtonState();
@@ -2331,85 +2408,22 @@
 
       const slotNumber = Number(pendingPaymentDetails.slotNumber);
       const slotId = `slot-${slotNumber}`;
+      const existingSlot = rclTeamSlots[slotNumber - 1];
+      const paymentDetailsSnapshot = {
+        ...pendingPaymentDetails,
+        slotNumber,
+        teamName: pendingPaymentDetails.teamName || existingSlot?.teamName || existingSlot?.name || "",
+        brandName: pendingPaymentDetails.brandName || existingSlot?.brandName || "",
+        captainName: pendingPaymentDetails.captainName || existingSlot?.captainName || "",
+        captainPhone: pendingPaymentDetails.captainPhone || existingSlot?.captainPhone || ownedCaptainPhones.get(slotId) || ""
+      };
 
       paymentSubmissionInProgress = true;
-      doneButton.disabled = true;
-      doneButton.textContent = "Saving payment...";
-      doneButton.className = "inline-flex w-full cursor-wait items-center justify-center whitespace-nowrap rounded-lg bg-emerald-500/60 px-3 py-2.5 text-center text-xs font-extrabold text-slate-950/70 opacity-70";
-      setPaymentActionStatus("Uploading screenshot and updating team payment...");
-
-      let screenshotUploaded = false;
-      let saveStage = "checking team status";
       try {
-        const user = await ensureAuthenticatedUser();
-        if (!user) throw new Error("Could not verify the current account. Refresh and try again.");
-
-        let teamSnapshot;
-        try {
-          teamSnapshot = await getDoc(doc(firebaseDb, "teams", slotId));
-        } catch (err) {
-          if (err?.code === "permission-denied" || (err?.message && err.message.includes("Missing or insufficient permissions"))) {
-            handleFirestoreError(err, OperationType.GET, `teams/${slotId}`);
-          }
-          throw err;
-        }
-        if (!teamSnapshot.exists()) throw new Error("Could not find this team in the tournament database.");
-        if (teamSnapshot.data().paymentStatus === "paid") {
-          throw new Error("This team is already marked as paid.");
-        }
-
-        saveStage = "preparing payment screenshot";
-        const { screenshotUrl, uploadedToStorage } = await uploadPaymentScreenshotWithFallback(file, slotId, user.uid);
-        screenshotUploaded = uploadedToStorage;
-
-        saveStage = "updating payment status in Firestore";
-        try {
-          await updateDoc(doc(firebaseDb, "teams", slotId), {
-            paymentStatus: "paid",
-            paymentScreenshotUrl: screenshotUrl,
-            updatedAt: serverTimestamp()
-          });
-        } catch (err) {
-          if (err?.code === "permission-denied" || (err?.message && err.message.includes("Missing or insufficient permissions"))) {
-            handleFirestoreError(err, OperationType.UPDATE, `teams/${slotId}`);
-          }
-          throw err;
-        }
-
-        const slot = rclTeamSlots[slotNumber - 1];
-        if (slot?.status === "booked") {
-          rclTeamSlots[slotNumber - 1] = {
-            ...slot,
-            paymentStatus: "paid",
-            paymentScreenshotUrl: screenshotUrl
-          };
-          window.applyTeamFilters();
-        }
-        setTeamSyncStatus(`Slot #${String(slotNumber).padStart(2, "0")} payment submitted and marked done.`, false);
+        setPaymentActionStatus("");
+        startWhatsAppPaymentNotification(paymentDetailsSnapshot);
         document.getElementById("payment-confirmation-dialog")?.close();
-      } catch (error) {
-        console.error("Could not save payment screenshot:", error);
-        let detail = error?.message || String(error);
-        try {
-          const parsed = JSON.parse(detail);
-          if (parsed && parsed.error) detail = parsed.error;
-        } catch (_) {
-          // Plain error message
-        }
-        const permissionDenied = error?.code === "permission-denied"
-          || error?.code === "storage/unauthorized"
-          || detail.includes("Missing or insufficient permissions")
-          || detail.includes("does not have permission");
-        const rulesHint = permissionDenied && saveStage.includes("Firestore")
-          ? " Updated Firestore rules must be deployed."
-          : "";
-        const uploadNotice = screenshotUploaded
-          ? " The screenshot uploaded, but the team record was not updated. Contact the organiser before retrying."
-          : "";
-        setPaymentActionStatus(`Could not save payment while ${saveStage}: ${detail}${detail.endsWith(".") ? "" : "."}${rulesHint}${uploadNotice}`, true);
-        doneButton.disabled = false;
-        doneButton.textContent = "Update Payment as Paid";
-        doneButton.className = "inline-flex w-full items-center justify-center whitespace-nowrap rounded-lg bg-emerald-500 px-3 py-2.5 text-center text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed";
+        setTeamSyncStatus("");
       } finally {
         paymentSubmissionInProgress = false;
       }
@@ -2697,7 +2711,7 @@
           if (teamLogoPreviewUrl) URL.revokeObjectURL(teamLogoPreviewUrl);
           teamLogoPreviewUrl = null;
           document.getElementById("registration-logo-preview").classList.add("hidden");
-          setTeamSyncStatus(`Slot #${String(slotNumber).padStart(2, "0")} details updated successfully.`, false);
+          setTeamSyncStatus("");
           return;
         }
 
@@ -2782,10 +2796,7 @@
         if (teamLogoPreviewUrl) URL.revokeObjectURL(teamLogoPreviewUrl);
         teamLogoPreviewUrl = null;
         document.getElementById("registration-logo-preview").classList.add("hidden");
-        setTeamSyncStatus(
-          `Slot #${String(slotNumber).padStart(2, "0")} registered! Tap the blinking PhonePe button on your team card to pay ₹22,222 and upload your payment screenshot.`,
-          false
-        );
+        setTeamSyncStatus("");
         setTimeout(() => {
           document.getElementById(`team-card-${slotId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
         }, 150);
@@ -2848,7 +2859,17 @@
     document.getElementById("close-payment-dialog")?.addEventListener("click", () => {
       document.getElementById("payment-confirmation-dialog")?.close();
     });
-    document.getElementById("done-payment-dialog")?.addEventListener("click", savePaymentScreenshot);
+    document.getElementById("admin-payment-form")?.addEventListener("submit", submitAdminPaymentStatus);
+    document.getElementById("admin-payment-dialog")?.addEventListener("close", () => {
+      adminEditingPaymentSlotNumber = null;
+    });
+    document.getElementById("close-admin-payment-dialog")?.addEventListener("click", () => {
+      document.getElementById("admin-payment-dialog")?.close();
+    });
+    document.getElementById("cancel-admin-payment-dialog")?.addEventListener("click", () => {
+      document.getElementById("admin-payment-dialog")?.close();
+    });
+    document.getElementById("done-payment-dialog")?.addEventListener("click", notifyOrganisersOnWhatsApp);
     let copyUpiTimeoutId = null;
     document.getElementById("copy-upi-id-btn")?.addEventListener("click", async () => {
       const btn = document.getElementById("copy-upi-id-btn");
@@ -2877,6 +2898,7 @@
         if (btn) btn.textContent = "Copy failed";
       }
     });
+    document.getElementById("remove-payment-screenshot-btn")?.addEventListener("click", clearPaymentScreenshotAttachment);
     document.getElementById("payment-screenshot-input")?.addEventListener("change", (event) => {
       const file = event.currentTarget.files?.[0];
       const wrap = document.getElementById("payment-screenshot-preview-wrap");
@@ -2895,6 +2917,7 @@
             true
           );
         }
+        if (preview) preview.removeAttribute("src");
         if (wrap) {
           wrap.classList.add("hidden");
           wrap.classList.remove("flex");

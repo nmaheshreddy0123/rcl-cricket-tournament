@@ -216,6 +216,10 @@ service cloud.firestore {
                 && incoming().paymentStatus in ['pending', 'paid']
               )
               || (
+                incoming().diff(existing()).affectedKeys().hasOnly(['paymentScreenshotUrl', 'updatedAt'])
+                && !('paymentScreenshotUrl' in incoming())
+              )
+              || (
                 incoming().diff(existing()).affectedKeys().hasOnly([
                   'teamName', 'teamNameKey', 'brandName', 'brandNameKey', 'logoUrl', 'captainName', 'captainPhone', 'updatedAt', 'paymentStatus'
                 ])
@@ -257,7 +261,7 @@ service cloud.firestore {
           )
           || (
             ( !('paymentStatus' in existing()) || existing().paymentStatus == 'pending' )
-            && incoming().paymentStatus == 'paid'
+            && incoming().paymentStatus == 'pending'
             && 'paymentScreenshotUrl' in incoming()
             && (
               !('paymentScreenshotUrl' in existing())
