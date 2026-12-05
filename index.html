@@ -213,6 +213,11 @@
     .hero-3d-sheen {
       animation: heroSheenSlide 4.5s ease-in-out infinite;
     }
+    .team-filter-btn[data-active="true"],
+    .media-filter-btn[data-active="true"] {
+      background-color: #f59e0b !important;
+      color: #020617 !important;
+    }
     @media (prefers-reduced-motion: reduce) {
       .hero-3d-banner,
       .hero-3d-sheen,
@@ -534,10 +539,10 @@
                  placeholder="🔍 Search your team"
                  class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none sm:px-4 sm:text-sm" />
         </div>
-        <div class="flex w-full flex-nowrap items-center gap-2 sm:w-auto">
-          <button onclick="setTeamTab('all', this)" class="team-filter-btn flex-1 whitespace-nowrap rounded-lg bg-amber-500 px-3 py-2 text-xs font-bold text-slate-950 transition sm:flex-none sm:px-4">All (24)</button>
-          <button onclick="setTeamTab('booked', this)" class="team-filter-btn flex-1 whitespace-nowrap rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700 sm:flex-none sm:px-4">Registered(<span id="filter-booked-count">0</span>)</button>
-          <button onclick="setTeamTab('open', this)" class="team-filter-btn flex-1 whitespace-nowrap rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700 sm:flex-none sm:px-4">Remaining (<span id="filter-open-count">24</span>)</button>
+        <div class="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto">
+          <button type="button" data-filter-type="all" data-active="true" aria-pressed="true" onclick="setTeamTab('all', this)" class="team-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:flex-none sm:px-4 sm:text-xs">All (24)</button>
+          <button type="button" data-filter-type="booked" data-active="false" aria-pressed="false" onclick="setTeamTab('booked', this)" class="team-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:flex-none sm:px-4 sm:text-xs">Registered (<span id="filter-booked-count">0</span>)</button>
+          <button type="button" data-filter-type="open" data-active="false" aria-pressed="false" onclick="setTeamTab('open', this)" class="team-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:flex-none sm:px-4 sm:text-xs">Remaining (<span id="filter-open-count">24</span>)</button>
         </div>
       </div>
     </div>
@@ -640,10 +645,10 @@
         <h2 class="font-display mt-1 whitespace-nowrap text-[clamp(0.92rem,4.1vw,2.75rem)] leading-tight text-white">RCL 2027 GALLERY &amp; GROUND LOCATION</h2>
       </div>
 
-      <div class="flex w-full flex-nowrap items-center gap-2 sm:w-auto">
-        <button onclick="filterMedia('all', this)" class="media-filter-btn whitespace-nowrap rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition sm:px-4">All Media</button>
-        <button onclick="filterMedia('image', this)" class="media-filter-btn whitespace-nowrap rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700 sm:px-4">📸 Posters</button>
-        <button onclick="filterMedia('video', this)" class="media-filter-btn whitespace-nowrap rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700 sm:px-4">🎬 Videos</button>
+      <div class="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto">
+        <button type="button" data-media-type="all" data-active="true" aria-pressed="true" onclick="filterMedia('all', this)" class="media-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:px-4 sm:text-xs">All Media</button>
+        <button type="button" data-media-type="image" data-active="false" aria-pressed="false" onclick="filterMedia('image', this)" class="media-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:px-4 sm:text-xs">📸 Posters</button>
+        <button type="button" data-media-type="video" data-active="false" aria-pressed="false" onclick="filterMedia('video', this)" class="media-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:px-4 sm:text-xs">🎬 Videos</button>
       </div>
     </div>
 
@@ -1224,7 +1229,6 @@
     <div class="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3.5 sm:px-5">
       <div class="min-w-0">
         <h2 id="share-website-dialog-title" class="font-display text-lg tracking-wide text-amber-400 sm:text-xl">SHARE WEBSITE URL</h2>
-        <p class="mt-0.5 truncate text-xs text-slate-400">Share RCL-2027 directly on WhatsApp</p>
       </div>
       <button type="button" id="close-share-website-dialog"
               class="shrink-0 rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-slate-700"
@@ -1248,7 +1252,7 @@
       </div>
 
       <!-- Direct WhatsApp Share CTA -->
-      <div class="space-y-2.5 pt-1">
+      <div class="pt-1">
         <a id="share-website-whatsapp-btn"
            href="https://wa.me/?text=Reddy's%20Association%20%7C%20RCL-2027%0Ahttps%3A%2F%2Frcl-cricket-tournament.ai.studio%2F"
            target="_blank"
@@ -1259,14 +1263,7 @@
           </svg>
           <span>Share URL on WhatsApp</span>
         </a>
-
-        <button type="button" id="share-website-with-logo-btn"
-                class="hidden w-full items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-slate-900 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:border-amber-400 hover:bg-slate-800">
-          <span>🖼️ Share with RCL Logo Attachment</span>
-        </button>
       </div>
-
-      <p id="share-website-status" class="min-h-4 text-center text-xs font-medium text-emerald-400" role="status" aria-live="polite"></p>
     </div>
   </dialog>
 
@@ -1483,7 +1480,7 @@
       document.querySelectorAll(".team-filter-btn").forEach((button) => {
         const countSpan = button.querySelector("#filter-booked-count, #filter-open-count");
         if (countSpan) {
-          button.firstChild.textContent = button.dataset.filterType === "booked" ? "Registered(" : "Remaining (";
+          button.firstChild.textContent = button.dataset.filterType === "booked" ? "Registered (" : "Remaining (";
         }
       });
 
@@ -1522,10 +1519,16 @@
 
     window.setTeamTab = function setTeamTab(tab, activeBtn) {
       currentTeamTab = tab;
+      const targetBtn = activeBtn?.closest?.(".team-filter-btn")
+        || document.querySelector(`.team-filter-btn[data-filter-type="${tab}"]`);
       document.querySelectorAll(".team-filter-btn").forEach((btn) => {
-        btn.className = "team-filter-btn flex-1 whitespace-nowrap rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700 sm:flex-none sm:px-4";
+        const isActive = btn === targetBtn || btn.dataset.filterType === tab;
+        btn.dataset.active = isActive ? "true" : "false";
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        btn.className = isActive
+          ? "team-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:flex-none sm:px-4 sm:text-xs"
+          : "team-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:flex-none sm:px-4 sm:text-xs";
       });
-      activeBtn.className = "team-filter-btn flex-1 whitespace-nowrap rounded-lg bg-amber-500 px-3 py-2 text-xs font-bold text-slate-950 transition sm:flex-none sm:px-4";
       window.applyTeamFilters();
     };
 
@@ -1552,11 +1555,13 @@
         const slotId = `slot-${slot.slotNumber}`;
         const ownedPhone = ownedCaptainPhones.get(slotId);
         const displayPhone = slot.captainPhone || ownedPhone || "—";
-        const isOwnedBooked = isBooked && Boolean(ownedPhone);
+        const isPaidCard = isBooked && slot.paymentStatus === "paid";
         const card = document.createElement(!isBooked ? "button" : "article");
         card.id = `team-card-${slotId}`;
         card.className = isBooked
-          ? `flex min-h-60 min-w-0 w-full flex-col overflow-hidden rounded-xl border ${isOwnedBooked ? "border-emerald-500/60" : "border-amber-500/50"} bg-gradient-to-b from-amber-500/10 to-slate-900 p-2 sm:p-3.5 text-left shadow-md transition`
+          ? isPaidCard
+            ? "flex min-h-60 min-w-0 w-full flex-col overflow-hidden rounded-xl border border-green-500/80 bg-gradient-to-b from-emerald-500/15 to-slate-900 p-2 sm:p-3.5 text-left shadow-[0_0_12px_rgba(34,197,94,0.2)] transition"
+            : "flex min-h-60 min-w-0 w-full flex-col overflow-hidden rounded-xl border border-orange-500/60 bg-gradient-to-b from-red-600/20 via-orange-500/12 to-slate-900 p-2 sm:p-3.5 text-left shadow-[0_0_12px_rgba(239,68,68,0.18)] transition"
           : "flex min-h-60 min-w-0 w-full flex-col overflow-hidden rounded-xl border border-dashed border-slate-700 bg-slate-950/70 p-2 sm:p-3.5 text-left shadow-md transition hover:border-amber-400 hover:bg-slate-900";
         if (!isBooked) {
           card.type = "button";
@@ -1568,7 +1573,9 @@
         header.className = "mb-1.5 flex items-center justify-between gap-1";
         const slotNumber = document.createElement("span");
         slotNumber.className = isBooked
-          ? "rounded bg-amber-500 px-1.5 py-px text-[10px] font-extrabold leading-tight tracking-wide text-slate-950"
+          ? isPaidCard
+            ? "rounded bg-green-500 px-1.5 py-px text-[10px] font-extrabold leading-tight tracking-wide text-slate-950"
+            : "rounded bg-gradient-to-r from-red-500 to-orange-500 px-1.5 py-px text-[10px] font-extrabold leading-tight tracking-wide text-white"
           : "rounded bg-slate-800 px-1.5 py-px text-[10px] font-bold leading-tight tracking-wide text-slate-400";
         slotNumber.textContent = `SLOT#${String(slot.slotNumber).padStart(2, "0")}`;
         if (isBooked) {
@@ -1582,19 +1589,42 @@
           if (captainWhatsAppNumber) {
             const isPaid = slot.paymentStatus === "paid";
             const captainLabel = slot.captainName ? `Captain ${slot.captainName}` : "Captain";
-            const captainMessage = [
-              "Hello Captain,",
-              "",
-              "This is a message from RCL-2027 Organisers,",
-              "",
-              `Team Slot: #${slotDigits}`,
-              `Team Name: ${slot.teamName || slot.name || "—"}`,
-              `Captain Name: ${slot.captainName || "—"}`,
-              `Entry Fee: ₹${PAYMENT_AMOUNT.toLocaleString("en-IN")}`,
-              `Payment Status: ${isPaid ? "Paid" : "Pending"}`,
-              "",
-              "Thank you"
-            ].join("\n");
+            const captainMessage = (
+              isPaid
+                ? [
+                    "Hello Captain,",
+                    "",
+                    "This is a message from RCL-2027 Organisers,",
+                    "",
+                    `Team Slot: #${slotDigits}`,
+                    `Team Name: ${slot.teamName || slot.name || "—"}`,
+                    `Captain Name: ${slot.captainName || "—"}`,
+                    `Entry Fee: ₹${PAYMENT_AMOUNT.toLocaleString("en-IN")}`,
+                    "Payment Status: Paid",
+                    "",
+                    "Get ready to play ! All the best 👍",
+                    "",
+                    "Thank you for your support."
+                  ]
+                : [
+                    "Hello Captain,",
+                    "",
+                    "This is a message from RCL-2027 Organisers,",
+                    "",
+                    `Team Slot: #${slotDigits}`,
+                    `Team Name: ${slot.teamName || slot.name || "—"}`,
+                    `Captain Name: ${slot.captainName || "—"}`,
+                    `Entry Fee: ₹${PAYMENT_AMOUNT.toLocaleString("en-IN")}`,
+                    "Payment Status: Pending",
+                    "",
+                    "Please pay the entry fee to the below UPI and take screenshot and share in RCL Organisers group.",
+                    "",
+                    `UPI ID: ${PAYMENT_UPI_ID}`,
+                    "Banking Name: C NARESH",
+                    "",
+                    "Thank you for your support."
+                  ]
+            ).join("\n");
             const whatsappLink = document.createElement("a");
             whatsappLink.href = `https://wa.me/${captainWhatsAppNumber}?text=${encodeURIComponent(captainMessage)}`;
             whatsappLink.target = "_blank";
@@ -1619,7 +1649,11 @@
         card.append(header);
 
         const logoContainer = document.createElement("div");
-        logoContainer.className = "mb-2 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-700 bg-slate-950";
+        logoContainer.className = isBooked
+          ? isPaidCard
+            ? "mb-2 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-green-500/50 bg-slate-950"
+            : "mb-2 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-orange-500/45 bg-slate-950"
+          : "mb-2 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-700 bg-slate-950";
         if (isBooked && slot.logoUrl && (/^https:\/\/.+/i.test(slot.logoUrl) || /^data:image\/(jpeg|png|webp);base64,/i.test(slot.logoUrl))) {
           const logo = document.createElement("img");
           logo.src = slot.logoUrl;
@@ -1641,54 +1675,62 @@
         card.append(logoContainer);
 
         const teamHeading = document.createElement("p");
-        teamHeading.className = "w-full text-[10px] font-extrabold uppercase tracking-wider text-amber-400";
+        teamHeading.className = isBooked
+          ? isPaidCard
+            ? "w-full text-[10px] font-extrabold uppercase tracking-wider text-green-400"
+            : "w-full text-[10px] font-extrabold uppercase tracking-wider text-orange-400"
+          : "w-full text-[10px] font-extrabold uppercase tracking-wider text-amber-400";
         teamHeading.textContent = "TEAM CARD:";
         card.append(teamHeading);
 
+        const detailRowClass = `w-full min-w-0 truncate text-[9.5px] min-[400px]:text-[10px] sm:text-[11.5px] leading-snug tracking-tight ${isBooked ? "text-slate-100" : "text-slate-300"}`;
+        const detailLabelClass = "font-semibold";
+        const detailValueClass = "font-normal text-[7.5px] min-[400px]:text-[8px] sm:text-[9.5px]";
+
         const teamName = document.createElement("p");
-        teamName.className = `w-full min-w-0 truncate text-[9.5px] min-[400px]:text-[10px] sm:text-[11.5px] leading-snug tracking-tight ${isBooked ? "text-white" : "text-slate-300"}`;
+        teamName.className = detailRowClass;
         teamName.title = isBooked ? (slot.teamName || slot.name) : slot.name;
         const teamNameLabel = document.createElement("span");
-        teamNameLabel.className = "font-bold";
+        teamNameLabel.className = detailLabelClass;
         teamNameLabel.textContent = "Name: ";
         const teamNameValue = document.createElement("span");
-        teamNameValue.className = "text-[7px] min-[400px]:text-[7.5px] sm:text-[9px]";
+        teamNameValue.className = detailValueClass;
         teamNameValue.textContent = isBooked ? (slot.teamName || slot.name) : slot.name;
         teamName.append(teamNameLabel, teamNameValue);
         card.append(teamName);
 
         const brandName = document.createElement("p");
-        brandName.className = "w-full min-w-0 truncate text-[9.5px] min-[400px]:text-[10px] sm:text-[11.5px] leading-snug tracking-tight text-slate-300";
+        brandName.className = detailRowClass;
         brandName.title = isBooked ? (slot.brandName || "") : "";
         const brandNameLabel = document.createElement("span");
-        brandNameLabel.className = "font-semibold";
+        brandNameLabel.className = detailLabelClass;
         brandNameLabel.textContent = "Title: ";
         const brandNameValue = document.createElement("span");
-        brandNameValue.className = "text-[7px] min-[400px]:text-[7.5px] sm:text-[9px]";
+        brandNameValue.className = detailValueClass;
         brandNameValue.textContent = isBooked ? (slot.brandName || "—") : "—";
         brandName.append(brandNameLabel, brandNameValue);
         card.append(brandName);
 
         const captainName = document.createElement("p");
-        captainName.className = `w-full min-w-0 truncate text-[9.5px] min-[400px]:text-[10px] sm:text-[11.5px] leading-snug tracking-tight ${isBooked ? "text-white" : "text-slate-300"}`;
+        captainName.className = detailRowClass;
         captainName.title = isBooked ? (slot.captainName || "") : "";
         const captainNameLabel = document.createElement("span");
-        captainNameLabel.className = "font-bold";
+        captainNameLabel.className = detailLabelClass;
         captainNameLabel.textContent = "Captain: ";
         const captainNameValue = document.createElement("span");
-        captainNameValue.className = "text-[7px] min-[400px]:text-[7.5px] sm:text-[9px]";
+        captainNameValue.className = detailValueClass;
         captainNameValue.textContent = isBooked ? (slot.captainName || "") : "—";
         captainName.append(captainNameLabel, captainNameValue);
         card.append(captainName);
 
         const captainPhone = document.createElement("p");
-        captainPhone.className = "w-full min-w-0 truncate text-[9.5px] min-[400px]:text-[10px] sm:text-[11.5px] leading-snug tracking-tight text-slate-400";
+        captainPhone.className = detailRowClass;
         captainPhone.title = isBooked ? displayPhone : "";
         const captainPhoneLabel = document.createElement("span");
-        captainPhoneLabel.className = "font-semibold";
+        captainPhoneLabel.className = detailLabelClass;
         captainPhoneLabel.textContent = "Mobile: ";
         const captainPhoneValue = document.createElement("span");
-        captainPhoneValue.className = "text-[7px] min-[400px]:text-[7.5px] sm:text-[9px]";
+        captainPhoneValue.className = detailValueClass;
         captainPhoneValue.textContent = isBooked ? displayPhone : "—";
         captainPhone.append(captainPhoneLabel, captainPhoneValue);
         card.append(captainPhone);
@@ -1715,7 +1757,7 @@
           const paymentBadge = document.createElement("span");
           paymentBadge.className = isPaid
             ? "inline-flex w-full items-center gap-0.5 whitespace-nowrap rounded border border-emerald-500/40 bg-emerald-500/15 px-1 py-px text-[9px] font-bold leading-tight text-emerald-300"
-            : "inline-flex w-full items-center gap-0.5 whitespace-nowrap rounded border border-amber-500/40 bg-amber-500/15 px-1 py-px text-[9px] font-bold leading-tight text-amber-300";
+            : "inline-flex w-full items-center gap-0.5 whitespace-nowrap rounded border border-red-500/50 bg-gradient-to-r from-red-500/20 to-orange-500/20 px-1 py-px text-[9px] font-bold leading-tight text-orange-300";
           paymentBadge.textContent = isPaid ? "✓ Paid" : "💰 Pending";
 
           statusBadges.append(registeredBadge, paymentBadge);
@@ -3110,10 +3152,16 @@
     setInterval(updateCountdown, 1000);
 
     window.filterMedia = function filterMedia(type, activeBtn) {
+      const targetBtn = activeBtn?.closest?.(".media-filter-btn")
+        || document.querySelector(`.media-filter-btn[data-media-type="${type}"]`);
       document.querySelectorAll(".media-filter-btn").forEach((btn) => {
-        btn.className = "media-filter-btn whitespace-nowrap rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700 sm:px-4";
+        const isActive = btn === targetBtn || btn.dataset.mediaType === type;
+        btn.dataset.active = isActive ? "true" : "false";
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        btn.className = isActive
+          ? "media-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:px-4 sm:text-xs"
+          : "media-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:px-4 sm:text-xs";
       });
-      activeBtn.className = "media-filter-btn whitespace-nowrap rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition sm:px-4";
 
       document.querySelectorAll(".media-card").forEach((card) => {
         card.style.display = type === "all" || card.getAttribute("data-type") === type ? "block" : "none";
@@ -3326,361 +3374,663 @@
     }
 
     async function renderRosterPdfPages(rows) {
-      const maxRowsPerPage = 24;
-      const loadedLogos = await Promise.all(
-        rows.map((row) => getCachedCanvasLogo(row.logoUrl))
-      );
+      if (document.fonts && document.fonts.ready) {
+        await Promise.race([
+          document.fonts.ready,
+          new Promise((resolve) => setTimeout(resolve, 600))
+        ]);
+      }
 
-      const width = 960;
-      const headerHeight = 166;
-      const tableHeaderHeight = 40;
-      const rowHeight = 48;
-      const bottomPadding = 28;
-      const padX = 24;
-      const tableWidth = width - padX * 2;
-      const colWidths = [76, 246, 204, 180, 118, 88];
+      const maxRowsPerPage = 24;
+      const [raCrestImg, rclCrestImg, ...loadedLogos] = await Promise.all([
+        loadCanvasSafeImage("./images/RA_Logo.jpeg"),
+        loadCanvasSafeImage("./images/RCL_Logo_share.jpg"),
+        ...rows.map((row) => getCachedCanvasLogo(row.logoUrl))
+      ]);
+
+      const width = 1280;
+      const padX = 34;
+      const innerW = width - padX * 2;
+      const cols = 2;
+      const gapX = 24;
+      const gapY = 18;
+      const cardW = (innerW - gapX) / cols;
+      const cardH = 162;
+      const headerHeight = 254;
+      const footerHeight = 68;
+      const bottomPad = 24;
+
       const pages = [];
+      const totalSlots = 24;
       const paidTotal = rows.filter((r) => r.isPaid).length;
       const pendingTotal = rows.length - paidTotal;
+      const openTotal = Math.max(0, totalSlots - rows.length);
       const exportedOn = getExportDateStamp();
-      const mainHeaderText = "Reddy's Association | Reddy's Cricket League (RCL-2027) - Roster";
+      const totalPages = Math.max(1, Math.ceil(rows.length / maxRowsPerPage));
+
+      const drawCircularCrest = (ctx, img, cx, cy, radius, ringColors, fallbackText) => {
+        ctx.save();
+        const halo = ctx.createRadialGradient(cx, cy, radius * 0.4, cx, cy, radius * 1.45);
+        halo.addColorStop(0, "rgba(251, 191, 36, 0.38)");
+        halo.addColorStop(0.6, "rgba(239, 68, 68, 0.14)");
+        halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        const outerGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+        outerGrad.addColorStop(0, ringColors[0]);
+        outerGrad.addColorStop(0.5, ringColors[1]);
+        outerGrad.addColorStop(1, ringColors[2]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius + 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = outerGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#05070e";
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius - 1.5, 0, Math.PI * 2);
+        ctx.clip();
+        if (img) {
+          const scale = Math.max((radius * 2) / img.width, (radius * 2) / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+        } else {
+          ctx.fillStyle = "#fde047";
+          ctx.font = '800 28px "Cinzel", Georgia, serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(fallbackText, cx, cy + 2);
+        }
+        ctx.restore();
+        ctx.restore();
+      };
+
+      const drawChamferedBadge = (ctx, x, y, w, h, cut = 9) => {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + w, y);
+        ctx.lineTo(x + w - cut, y + h);
+        ctx.lineTo(x, y + h);
+        ctx.closePath();
+      };
 
       for (let start = 0; start < rows.length; start += maxRowsPerPage) {
         const chunk = rows.slice(start, start + maxRowsPerPage);
         const chunkLogos = loadedLogos.slice(start, start + maxRowsPerPage);
-        const height = headerHeight + tableHeaderHeight + chunk.length * rowHeight + bottomPadding;
+        const pageNumber = Math.floor(start / maxRowsPerPage) + 1;
+        const showPromoCard = chunk.length % 2 === 1 && openTotal > 0;
+        const totalCards = chunk.length + (showPromoCard ? 1 : 0);
+        const gridRows = Math.ceil(totalCards / cols);
+        const gridHeight = gridRows * cardH + Math.max(0, gridRows - 1) * gapY;
+        const height = headerHeight + gridHeight + footerHeight + bottomPad;
 
         const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
         const ctx = canvas.getContext("2d");
+        const centerX = width / 2;
 
-        // Website dark stadium background gradient
+        // 1. Deep Obsidian Night-Stadium Arena Canvas
         const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-        bgGrad.addColorStop(0, "#05060a");
-        bgGrad.addColorStop(0.45, "#0f172a");
-        bgGrad.addColorStop(1, "#1a1118");
+        bgGrad.addColorStop(0, "#04060d");
+        bgGrad.addColorStop(0.32, "#091124");
+        bgGrad.addColorStop(0.68, "#120a18");
+        bgGrad.addColorStop(1, "#05060b");
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
 
-        // Website warm gold & crimson stadium spotlight glow centered behind header
-        const spotlight = ctx.createRadialGradient(width / 2, 66, 12, width / 2, 66, 440);
-        spotlight.addColorStop(0, "rgba(245, 158, 11, 0.25)");
-        spotlight.addColorStop(0.5, "rgba(239, 68, 68, 0.10)");
-        spotlight.addColorStop(1, "rgba(15, 23, 42, 0)");
-        ctx.fillStyle = spotlight;
-        ctx.fillRect(0, 0, width, headerHeight + 20);
+        // Fire & Ice Volumetric Stadium Floodlight Beams
+        ctx.save();
+        const iceBeam = ctx.createRadialGradient(140, 40, 10, 180, 90, 560);
+        iceBeam.addColorStop(0, "rgba(56, 189, 248, 0.24)");
+        iceBeam.addColorStop(0.45, "rgba(14, 165, 233, 0.08)");
+        iceBeam.addColorStop(1, "rgba(4, 6, 13, 0)");
+        ctx.fillStyle = iceBeam;
+        ctx.fillRect(0, 0, width, Math.min(height, 640));
 
-        // Top championship gold bar (website theme)
-        const goldGrad = ctx.createLinearGradient(0, 0, width, 0);
-        goldGrad.addColorStop(0, "#d97706");
-        goldGrad.addColorStop(0.3, "#fde047");
-        goldGrad.addColorStop(0.5, "#ffffff");
-        goldGrad.addColorStop(0.7, "#fde047");
-        goldGrad.addColorStop(1, "#d97706");
-        ctx.fillStyle = goldGrad;
+        const fireBeam = ctx.createRadialGradient(width - 140, 40, 10, width - 180, 90, 560);
+        fireBeam.addColorStop(0, "rgba(239, 68, 68, 0.25)");
+        fireBeam.addColorStop(0.45, "rgba(245, 158, 11, 0.11)");
+        fireBeam.addColorStop(1, "rgba(4, 6, 13, 0)");
+        ctx.fillStyle = fireBeam;
+        ctx.fillRect(0, 0, width, Math.min(height, 640));
+
+        const crownGlow = ctx.createRadialGradient(centerX, 92, 16, centerX, 92, 420);
+        crownGlow.addColorStop(0, "rgba(250, 204, 21, 0.22)");
+        crownGlow.addColorStop(0.55, "rgba(245, 158, 11, 0.06)");
+        crownGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = crownGlow;
+        ctx.fillRect(0, 0, width, 340);
+
+        // Subtle diagonal stadium architectural texture lines
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.032)";
+        ctx.lineWidth = 1;
+        for (let sx = -height; sx < width + height; sx += 44) {
+          ctx.beginPath();
+          ctx.moveTo(sx, 0);
+          ctx.lineTo(sx + height * 0.45, height);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Championship Outer Gold Frame + Corner Brackets
+        const outerBorderGrad = ctx.createLinearGradient(0, 0, width, height);
+        outerBorderGrad.addColorStop(0, "#38bdf8");
+        outerBorderGrad.addColorStop(0.22, "#fde047");
+        outerBorderGrad.addColorStop(0.5, "#f59e0b");
+        outerBorderGrad.addColorStop(0.78, "#ef4444");
+        outerBorderGrad.addColorStop(1, "#fde047");
+        ctx.strokeStyle = outerBorderGrad;
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(12, 12, width - 24, height - 24);
+
+        // Top Championship Metallic Gold & Crimson Power Bar
+        const topBarGrad = ctx.createLinearGradient(0, 0, width, 0);
+        topBarGrad.addColorStop(0, "#0284c7");
+        topBarGrad.addColorStop(0.18, "#f59e0b");
+        topBarGrad.addColorStop(0.5, "#fef08a");
+        topBarGrad.addColorStop(0.82, "#f59e0b");
+        topBarGrad.addColorStop(1, "#dc2626");
+        ctx.fillStyle = topBarGrad;
         ctx.fillRect(0, 0, width, 7);
 
-        // Diagonal subtle gold speed accents in header corners
+        // Corner golden chevron brackets
         ctx.save();
-        ctx.strokeStyle = "rgba(251, 191, 36, 0.14)";
-        ctx.lineWidth = 2;
-        for (let i = 0; i < 4; i += 1) {
-          const offset = i * 16;
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 3;
+        const brk = 22;
+        [
+          [12, 12, 1, 1],
+          [width - 12, 12, -1, 1],
+          [12, height - 12, 1, -1],
+          [width - 12, height - 12, -1, -1]
+        ].forEach(([bx, by, dx, dy]) => {
           ctx.beginPath();
-          ctx.moveTo(18 + offset, 12);
-          ctx.lineTo(4 + offset, 48);
+          ctx.moveTo(bx, by + dy * brk);
+          ctx.lineTo(bx, by);
+          ctx.lineTo(bx + dx * brk, by);
           ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(width - 18 - offset, 12);
-          ctx.lineTo(width - 4 - offset, 48);
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        // Centered Championship Eyebrow Pill with flanking gold streaks
-        const centerX = width / 2;
-        const eyebrowText = `OFFICIAL REGISTERED TEAMS (${rows.length} / 24)`;
-        ctx.font = "800 12px Inter, Arial, sans-serif";
-        const eyebrowW = Math.min(340, ctx.measureText(eyebrowText).width + 52);
-        const eyebrowY = 20;
-
-        const leftStreak = ctx.createLinearGradient(centerX - eyebrowW / 2 - 120, 0, centerX - eyebrowW / 2 - 10, 0);
-        leftStreak.addColorStop(0, "rgba(245, 158, 11, 0)");
-        leftStreak.addColorStop(1, "rgba(251, 191, 36, 0.85)");
-        ctx.strokeStyle = leftStreak;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(centerX - eyebrowW / 2 - 120, eyebrowY + 11);
-        ctx.lineTo(centerX - eyebrowW / 2 - 10, eyebrowY + 11);
-        ctx.stroke();
-
-        const rightStreak = ctx.createLinearGradient(centerX + eyebrowW / 2 + 10, 0, centerX + eyebrowW / 2 + 120, 0);
-        rightStreak.addColorStop(0, "rgba(251, 191, 36, 0.85)");
-        rightStreak.addColorStop(1, "rgba(245, 158, 11, 0)");
-        ctx.strokeStyle = rightStreak;
-        ctx.beginPath();
-        ctx.moveTo(centerX + eyebrowW / 2 + 10, eyebrowY + 11);
-        ctx.lineTo(centerX + eyebrowW / 2 + 120, eyebrowY + 11);
-        ctx.stroke();
-
-        drawRoundedRectPath(ctx, centerX - eyebrowW / 2, eyebrowY, eyebrowW, 22, 11);
-        ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
-        ctx.fill();
-        ctx.strokeStyle = "rgba(251, 191, 36, 0.65)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        // Draw crisp vector gold diamonds on both sides of the eyebrow text
-        [centerX - eyebrowW / 2 + 14, centerX + eyebrowW / 2 - 14].forEach((dx) => {
-          const dy = eyebrowY + 11;
-          ctx.beginPath();
-          ctx.moveTo(dx, dy - 4);
-          ctx.lineTo(dx + 4, dy);
-          ctx.lineTo(dx, dy + 4);
-          ctx.lineTo(dx - 4, dy);
-          ctx.closePath();
-          ctx.fillStyle = "#fbbf24";
-          ctx.fill();
         });
-
-        // Light skyblue highlighted eyebrow font text
-        ctx.fillStyle = "#bae6fd";
-        ctx.textAlign = "center";
-        ctx.fillText(eyebrowText, centerX, eyebrowY + 15);
-
-        // Centered Header Banner Box (Website Theme)
-        const bannerX = padX;
-        const bannerY = 50;
-        const bannerW = tableWidth;
-        const bannerH = 54;
-        drawRoundedRectPath(ctx, bannerX, bannerY, bannerW, bannerH, 14);
-        const bannerBg = ctx.createLinearGradient(bannerX, bannerY, bannerX + bannerW, bannerY + bannerH);
-        bannerBg.addColorStop(0, "rgba(15, 23, 42, 0.96)");
-        bannerBg.addColorStop(0.5, "rgba(30, 27, 75, 0.92)");
-        bannerBg.addColorStop(1, "rgba(15, 23, 42, 0.96)");
-        ctx.fillStyle = bannerBg;
-        ctx.fill();
-
-        const bannerBorder = ctx.createLinearGradient(bannerX, bannerY, bannerX + bannerW, bannerY);
-        bannerBorder.addColorStop(0, "rgba(245, 158, 11, 0.35)");
-        bannerBorder.addColorStop(0.25, "#fbbf24");
-        bannerBorder.addColorStop(0.5, "#fef08a");
-        bannerBorder.addColorStop(0.75, "#fbbf24");
-        bannerBorder.addColorStop(1, "rgba(245, 158, 11, 0.35)");
-        ctx.strokeStyle = bannerBorder;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // Auto-fit main header text highlighted in luminous light skyblue
-        let headerFontSize = 23;
-        while (headerFontSize > 15) {
-          ctx.font = `900 ${headerFontSize}px Inter, Arial, sans-serif`;
-          if (ctx.measureText(mainHeaderText).width <= bannerW - 32) break;
-          headerFontSize -= 1;
-        }
-        ctx.save();
-        ctx.shadowColor = "rgba(56, 189, 248, 0.62)";
-        ctx.shadowBlur = 14;
-        ctx.shadowOffsetY = 2;
-        const textGrad = ctx.createLinearGradient(centerX - 360, bannerY, centerX + 360, bannerY + bannerH);
-        textGrad.addColorStop(0, "#7dd3fc");
-        textGrad.addColorStop(0.32, "#e0f2fe");
-        textGrad.addColorStop(0.5, "#ffffff");
-        textGrad.addColorStop(0.68, "#bae6fd");
-        textGrad.addColorStop(1, "#38bdf8");
-        ctx.fillStyle = textGrad;
-        ctx.textAlign = "center";
-        ctx.fillText(mainHeaderText, centerX, bannerY + 35);
         ctx.restore();
 
-        // Centered Summary Pills: Paid : N, Pending : N, Exported On : Date
-        const pageNumber = Math.floor(start / maxRowsPerPage) + 1;
-        const totalPages = Math.ceil(rows.length / maxRowsPerPage);
-        const statBadges = [
-          {
-            label: `Paid : ${paidTotal}`,
-            bg: "rgba(16, 185, 129, 0.16)",
-            border: "rgba(52, 211, 153, 0.55)",
-            color: "#bae6fd"
-          },
-          {
-            label: `Pending : ${pendingTotal}`,
-            bg: "rgba(245, 158, 11, 0.16)",
-            border: "rgba(251, 191, 36, 0.55)",
-            color: "#bae6fd"
-          },
-          {
-            label: `Exported On : ${exportedOn}`,
-            bg: "rgba(15, 23, 42, 0.72)",
-            border: "rgba(251, 191, 36, 0.45)",
-            color: "#e0f2fe"
-          }
+        // 2. Championship Masthead Header with Flanking RA & RCL Crests
+        drawCircularCrest(ctx, raCrestImg, padX + 62, 79, 44, ["#fef08a", "#f59e0b", "#b45309"], "RA");
+        drawCircularCrest(ctx, rclCrestImg, width - padX - 62, 79, 44, ["#fef08a", "#ef4444", "#b45309"], "RCL");
+
+        // Top Eyebrow Kicker with Tapered Gold Spears
+        const kickerText = "REDDY'S ASSOCIATION PRESENTS";
+        ctx.font = '800 13.5px "Cinzel", Georgia, serif';
+        const kickerW = ctx.measureText(kickerText).width;
+        const spearY = 39;
+
+        const leftSpear = ctx.createLinearGradient(centerX - kickerW / 2 - 150, 0, centerX - kickerW / 2 - 16, 0);
+        leftSpear.addColorStop(0, "rgba(251, 191, 36, 0)");
+        leftSpear.addColorStop(1, "rgba(253, 224, 71, 0.92)");
+        ctx.strokeStyle = leftSpear;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(centerX - kickerW / 2 - 150, spearY);
+        ctx.lineTo(centerX - kickerW / 2 - 16, spearY);
+        ctx.stroke();
+
+        const rightSpear = ctx.createLinearGradient(centerX + kickerW / 2 + 16, 0, centerX + kickerW / 2 + 150, 0);
+        rightSpear.addColorStop(0, "rgba(253, 224, 71, 0.92)");
+        rightSpear.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.strokeStyle = rightSpear;
+        ctx.beginPath();
+        ctx.moveTo(centerX + kickerW / 2 + 16, spearY);
+        ctx.lineTo(centerX + kickerW / 2 + 150, spearY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde68a";
+        ctx.textAlign = "center";
+        ctx.fillText(kickerText, centerX, 44);
+
+        // Hero Broadcast Title
+        ctx.save();
+        ctx.font = '900 54px "Bebas Neue", "Impact", Arial Black, sans-serif';
+        const heroTitle = "RCL-2027 OFFICIAL TEAM ROSTER";
+        ctx.shadowColor = "rgba(245, 158, 11, 0.55)";
+        ctx.shadowBlur = 22;
+        ctx.shadowOffsetY = 3;
+        const heroTitleGrad = ctx.createLinearGradient(centerX - 360, 52, centerX + 360, 108);
+        heroTitleGrad.addColorStop(0, "#ffffff");
+        heroTitleGrad.addColorStop(0.28, "#fef08a");
+        heroTitleGrad.addColorStop(0.5, "#ffffff");
+        heroTitleGrad.addColorStop(0.72, "#fbbf24");
+        heroTitleGrad.addColorStop(1, "#f59e0b");
+        ctx.fillStyle = heroTitleGrad;
+        ctx.fillText(heroTitle, centerX, 100);
+        ctx.restore();
+
+        // Subtitle Line
+        ctx.font = '700 13.5px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillStyle = "#7dd3fc";
+        ctx.fillText(
+          "REDDY'S CRICKET LEAGUE   •   10 OVERS BATTLE   •   PRIZE POOL ₹2,22,222/-   •   24 TEAMS",
+          centerX,
+          126
+        );
+
+        // Broadcast Telemetry Scoreboard Strip
+        const stripY = 148;
+        const stripH = 66;
+        drawRoundedRectPath(ctx, padX, stripY, innerW, stripH, 14);
+        const stripBg = ctx.createLinearGradient(padX, stripY, padX + innerW, stripY + stripH);
+        stripBg.addColorStop(0, "rgba(7, 13, 28, 0.95)");
+        stripBg.addColorStop(0.5, "rgba(18, 24, 46, 0.94)");
+        stripBg.addColorStop(1, "rgba(24, 10, 18, 0.95)");
+        ctx.fillStyle = stripBg;
+        ctx.fill();
+
+        const stripStroke = ctx.createLinearGradient(padX, stripY, padX + innerW, stripY);
+        stripStroke.addColorStop(0, "rgba(56, 189, 248, 0.55)");
+        stripStroke.addColorStop(0.5, "rgba(253, 224, 71, 0.85)");
+        stripStroke.addColorStop(1, "rgba(239, 68, 68, 0.65)");
+        ctx.strokeStyle = stripStroke;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        const kpis = [
+          { label: "REGISTERED TEAMS", value: `${rows.length} / ${totalSlots}`, color: "#fde047" },
+          { label: "SLOTS REMAINING", value: `${openTotal}`, color: openTotal > 0 ? "#fb7185" : "#34d399" },
+          { label: "PAID • READY", value: `${paidTotal}`, color: "#34d399" },
+          { label: "PAYMENT PENDING", value: `${pendingTotal}`, color: "#fb923c" },
+          { label: "ROSTER UPDATED", value: exportedOn, color: "#e0f2fe" }
         ];
-        if (totalPages > 1) {
-          statBadges.push({
-            label: `Page ${pageNumber}/${totalPages}`,
-            bg: "rgba(15, 23, 42, 0.72)",
-            border: "rgba(148, 163, 184, 0.45)",
-            color: "#bae6fd"
-          });
-        }
+        const kpiW = innerW / kpis.length;
 
-        ctx.font = "700 13px Inter, Arial, sans-serif";
-        const badgeGap = 10;
-        const badgePadX = 16;
-        const badgeWidths = statBadges.map((b) => ctx.measureText(b.label).width + badgePadX * 2);
-        const totalBadgesWidth = badgeWidths.reduce((sum, w) => sum + w, 0) + badgeGap * (statBadges.length - 1);
-        let badgeX = centerX - totalBadgesWidth / 2;
-        const badgeY = 118;
-        const badgeH = 28;
-
-        statBadges.forEach((badge, i) => {
-          const bw = badgeWidths[i];
-          drawRoundedRectPath(ctx, badgeX, badgeY, bw, badgeH, 14);
-          ctx.fillStyle = badge.bg;
-          ctx.fill();
-          ctx.strokeStyle = badge.border;
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-
-          ctx.fillStyle = badge.color;
+        kpis.forEach((kpi, idx) => {
+          const kx = padX + idx * kpiW;
+          const kCenter = kx + kpiW / 2;
+          if (idx > 0) {
+            ctx.strokeStyle = "rgba(251, 191, 36, 0.2)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(kx, stripY + 12);
+            ctx.lineTo(kx, stripY + stripH - 12);
+            ctx.stroke();
+          }
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = '700 10.5px "Plus Jakarta Sans", Arial, sans-serif';
           ctx.textAlign = "center";
-          ctx.fillText(badge.label, badgeX + bw / 2, badgeY + 18.5);
-          badgeX += bw + badgeGap;
-        });
-        ctx.textAlign = "left";
+          ctx.fillText(kpi.label, kCenter, stripY + 23);
 
-        // Table Header (Website gold bar)
-        const tableY = headerHeight;
-        drawRoundedRectPath(ctx, padX, tableY, tableWidth, tableHeaderHeight, 10);
-        const tblHeadGrad = ctx.createLinearGradient(padX, tableY, padX + tableWidth, tableY);
-        tblHeadGrad.addColorStop(0, "#f59e0b");
-        tblHeadGrad.addColorStop(0.5, "#fbbf24");
-        tblHeadGrad.addColorStop(1, "#f59e0b");
-        ctx.fillStyle = tblHeadGrad;
+          ctx.save();
+          ctx.fillStyle = kpi.color;
+          ctx.shadowColor = kpi.color;
+          ctx.shadowBlur = 10;
+          ctx.font = idx === 4
+            ? '800 19px ui-monospace, SFMono-Regular, Menlo, monospace'
+            : '900 26px "Bebas Neue", Arial Black, sans-serif';
+          ctx.fillText(kpi.value, kCenter, stripY + 52);
+          ctx.restore();
+        });
+
+        // Molten Fire Slot Progress Bar
+        const progY = 226;
+        const progH = 8;
+        const fillRatio = Math.min(1, Math.max(0.02, rows.length / totalSlots));
+        drawRoundedRectPath(ctx, padX, progY, innerW, progH, 4);
+        ctx.fillStyle = "rgba(30, 41, 59, 0.9)";
         ctx.fill();
 
-        const headers = ["SLOT NO", "TEAM TITLE", "TEAM NAME", "TEAM CAPTAIN", "MOBILE NO", "PAYMENT"];
-        ctx.fillStyle = "#090d16";
-        ctx.font = "800 13px Inter, Arial, sans-serif";
-        let colX = padX;
-        headers.forEach((heading, idx) => {
-          const isCentered = idx === 0 || idx === 5;
-          const textX = isCentered ? colX + colWidths[idx] / 2 : colX + 8;
-          ctx.textAlign = isCentered ? "center" : "left";
-          ctx.fillText(heading, textX, tableY + 25);
-          colX += colWidths[idx];
-        });
+        const fillW = Math.max(16, innerW * fillRatio);
+        drawRoundedRectPath(ctx, padX, progY, fillW, progH, 4);
+        const progGrad = ctx.createLinearGradient(padX, progY, padX + fillW, progY);
+        progGrad.addColorStop(0, "#dc2626");
+        progGrad.addColorStop(0.55, "#f59e0b");
+        progGrad.addColorStop(1, "#fef08a");
+        ctx.fillStyle = progGrad;
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(padX + fillW, progY + progH / 2, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#fef9c3";
+        ctx.shadowColor = "#f97316";
+        ctx.shadowBlur = 14;
+        ctx.fill();
+        ctx.restore();
+
+        // 3. Collector-Edition Broadcast Team Cards Grid (2 Columns)
+        const gridStartY = headerHeight;
         ctx.textAlign = "left";
 
-        // Table Rows (Website dark slate background with luminous light skyblue text)
         chunk.forEach((row, idx) => {
-          const y = tableY + tableHeaderHeight + idx * rowHeight;
-          ctx.fillStyle = idx % 2 === 0 ? "rgba(15, 23, 42, 0.92)" : "rgba(30, 41, 59, 0.72)";
-          ctx.fillRect(padX, y, tableWidth, rowHeight);
+          const col = idx % cols;
+          const rIdx = Math.floor(idx / cols);
+          const cx = padX + col * (cardW + gapX);
+          const cy = gridStartY + rIdx * (cardH + gapY);
 
-          ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(padX, y + rowHeight);
-          ctx.lineTo(padX + tableWidth, y + rowHeight);
+          // Card Surface Plate (Emerald-Obsidian for Paid, Blazing Red-Orange-Obsidian for Pending)
+          ctx.save();
+          drawRoundedRectPath(ctx, cx, cy, cardW, cardH, 16);
+          const cardBg = ctx.createLinearGradient(cx, cy, cx + cardW, cy + cardH);
+          if (row.isPaid) {
+            cardBg.addColorStop(0, "#051b12");
+            cardBg.addColorStop(0.52, "#09261b");
+            cardBg.addColorStop(1, "#051710");
+          } else {
+            cardBg.addColorStop(0, "#1c090e");
+            cardBg.addColorStop(0.52, "#260f12");
+            cardBg.addColorStop(1, "#21110a");
+          }
+          ctx.fillStyle = cardBg;
+          ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+          ctx.shadowBlur = 16;
+          ctx.shadowOffsetY = 6;
+          ctx.fill();
+          ctx.restore();
+
+          // Clip interior subtle stadium accents
+          ctx.save();
+          drawRoundedRectPath(ctx, cx, cy, cardW, cardH, 16);
+          ctx.clip();
+
+          // Diagonal metallic racing stripes in bottom-right corner
+          ctx.strokeStyle = row.isPaid ? "rgba(52, 211, 153, 0.08)" : "rgba(249, 115, 22, 0.08)";
+          ctx.lineWidth = 6;
+          for (let s = 0; s < 3; s += 1) {
+            const sx = cx + cardW - 44 + s * 18;
+            ctx.beginPath();
+            ctx.moveTo(sx, cy + 40);
+            ctx.lineTo(sx - 34, cy + cardH + 6);
+            ctx.stroke();
+          }
+
+          // Top shimmer highlight bar across card roof
+          const roofGrad = ctx.createLinearGradient(cx, cy, cx + cardW, cy);
+          if (row.isPaid) {
+            roofGrad.addColorStop(0, "#16a34a");
+            roofGrad.addColorStop(0.5, "#4ade80");
+            roofGrad.addColorStop(1, "#22c55e");
+          } else {
+            roofGrad.addColorStop(0, "#dc2626");
+            roofGrad.addColorStop(0.5, "#f97316");
+            roofGrad.addColorStop(1, "#ef4444");
+          }
+          ctx.fillStyle = roofGrad;
+          ctx.fillRect(cx, cy, cardW, 3);
+
+          // Soft spotlight glow behind team logo crest
+          const logoHalo = ctx.createRadialGradient(cx + 64, cy + 98, 8, cx + 64, cy + 98, 78);
+          logoHalo.addColorStop(0, row.isPaid ? "rgba(34, 197, 94, 0.28)" : "rgba(239, 68, 68, 0.28)");
+          logoHalo.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = logoHalo;
+          ctx.fillRect(cx, cy + 34, 150, 128);
+          ctx.restore();
+
+          // Metallic Outer Card Border (Thin & crisp)
+          drawRoundedRectPath(ctx, cx, cy, cardW, cardH, 16);
+          const cardBorder = ctx.createLinearGradient(cx, cy, cx + cardW, cy + cardH);
+          if (row.isPaid) {
+            cardBorder.addColorStop(0, "#22c55e");
+            cardBorder.addColorStop(0.5, "#4ade80");
+            cardBorder.addColorStop(1, "#16a34a");
+          } else {
+            cardBorder.addColorStop(0, "#ef4444");
+            cardBorder.addColorStop(0.5, "#f97316");
+            cardBorder.addColorStop(1, "#dc2626");
+          }
+          ctx.strokeStyle = cardBorder;
+          ctx.lineWidth = 1.4;
           ctx.stroke();
 
-          let x = padX;
+          // Top Card Strip: Angled Championship Slot Plate + Registration & Payment Status
+          const slotPlateX = cx + 14;
+          const slotPlateY = cy + 10;
+          const slotPlateW = 100;
+          const slotPlateH = 23;
+          drawChamferedBadge(ctx, slotPlateX, slotPlateY, slotPlateW, slotPlateH, 9);
+          const slotPlateGrad = ctx.createLinearGradient(slotPlateX, slotPlateY, slotPlateX + slotPlateW, slotPlateY);
+          if (row.isPaid) {
+            slotPlateGrad.addColorStop(0, "#22c55e");
+            slotPlateGrad.addColorStop(1, "#4ade80");
+          } else {
+            slotPlateGrad.addColorStop(0, "#dc2626");
+            slotPlateGrad.addColorStop(1, "#f97316");
+          }
+          ctx.fillStyle = slotPlateGrad;
+          ctx.fill();
 
-          // Slot No (#01 .. #24) in glowing light skyblue
+          ctx.fillStyle = row.isPaid ? "#05070e" : "#ffffff";
+          ctx.font = '900 12.5px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.textAlign = "left";
+          ctx.fillText(`SLOT #${String(row.slotNumber).padStart(2, "0")}`, slotPlateX + 10, slotPlateY + 16);
+
+          // Card Status Indicator (Right-aligned in top strip)
           ctx.save();
-          ctx.fillStyle = "#7dd3fc";
-          ctx.shadowColor = "rgba(56, 189, 248, 0.45)";
-          ctx.shadowBlur = 6;
-          ctx.font = "800 14px Inter, Arial, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(`#${String(row.slotNumber).padStart(2, "0")}`, x + colWidths[0] / 2, y + 29);
+          ctx.textAlign = "right";
+          if (row.isPaid) {
+            ctx.fillStyle = "#34d399";
+            ctx.shadowColor = "rgba(52, 211, 153, 0.55)";
+            ctx.shadowBlur = 8;
+            ctx.font = '800 11.5px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText("✓ REGISTERED   •   ✓ PAID  •  READY TO PLAY", cx + cardW - 14, slotPlateY + 16);
+          } else {
+            ctx.font = '800 11.5px "Plus Jakarta Sans", Arial, sans-serif';
+            const payText = "PAYMENT PENDING";
+            const payW = ctx.measureText(payText).width;
+            ctx.fillStyle = "#fb923c";
+            ctx.shadowColor = "rgba(239, 68, 68, 0.5)";
+            ctx.shadowBlur = 7;
+            ctx.fillText(payText, cx + cardW - 14, slotPlateY + 16);
+
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = "#6ee7b7";
+            ctx.fillText("✓ REGISTERED   •   ", cx + cardW - 14 - payW, slotPlateY + 16);
+          }
           ctx.restore();
           ctx.textAlign = "left";
-          x += colWidths[0];
 
-          // Team Title: Team Logo + Team Title
-          const logoSize = 32;
-          const logoBoxX = x + 8;
-          const logoBoxY = y + (rowHeight - logoSize) / 2;
-          drawRoundedRectPath(ctx, logoBoxX, logoBoxY, logoSize, logoSize, 7);
-          ctx.fillStyle = "#020617";
+          // Subtle header separator hairline inside card
+          const sepGrad = ctx.createLinearGradient(cx + 14, 0, cx + cardW - 14, 0);
+          sepGrad.addColorStop(0, row.isPaid ? "rgba(52, 211, 153, 0.4)" : "rgba(249, 115, 22, 0.42)");
+          sepGrad.addColorStop(1, "rgba(148, 163, 184, 0.08)");
+          ctx.strokeStyle = sepGrad;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx + 14, cy + 40);
+          ctx.lineTo(cx + cardW - 14, cy + 40);
+          ctx.stroke();
+
+          // Left Emblem Showcase Box (100x100)
+          const logoBoxX = cx + 14;
+          const logoBoxY = cy + 49;
+          const logoBoxSize = 100;
+          drawRoundedRectPath(ctx, logoBoxX, logoBoxY, logoBoxSize, logoBoxSize, 14);
+          ctx.fillStyle = "#03060f";
           ctx.fill();
-          ctx.strokeStyle = "rgba(245, 158, 11, 0.55)";
-          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = row.isPaid ? "rgba(52, 211, 153, 0.72)" : "rgba(249, 115, 22, 0.72)";
+          ctx.lineWidth = 1.5;
           ctx.stroke();
 
           const img = chunkLogos[idx];
           if (img) {
             ctx.save();
-            drawRoundedRectPath(ctx, logoBoxX + 1.5, logoBoxY + 1.5, logoSize - 3, logoSize - 3, 6);
+            drawRoundedRectPath(ctx, logoBoxX + 3, logoBoxY + 3, logoBoxSize - 6, logoBoxSize - 6, 11);
             ctx.clip();
-            const scale = Math.min((logoSize - 4) / img.width, (logoSize - 4) / img.height);
+            const scale = Math.min((logoBoxSize - 8) / img.width, (logoBoxSize - 8) / img.height);
             const drawW = img.width * scale;
             const drawH = img.height * scale;
-            ctx.drawImage(img, logoBoxX + (logoSize - drawW) / 2, logoBoxY + (logoSize - drawH) / 2, drawW, drawH);
+            ctx.drawImage(
+              img,
+              logoBoxX + (logoBoxSize - drawW) / 2,
+              logoBoxY + (logoBoxSize - drawH) / 2,
+              drawW,
+              drawH
+            );
             ctx.restore();
           } else {
-            ctx.fillStyle = "#7dd3fc";
-            ctx.font = "bold 13px Inter, Arial, sans-serif";
+            ctx.save();
+            const monogram = row.teamTitle !== "—"
+              ? row.teamTitle.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase() || "RC"
+              : row.teamName.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase() || "RC";
+            ctx.fillStyle = row.isPaid ? "#4ade80" : "#fb923c";
+            ctx.font = '800 34px "Cinzel", Georgia, serif';
             ctx.textAlign = "center";
-            ctx.fillText(row.teamTitle.slice(0, 2).toUpperCase(), logoBoxX + logoSize / 2, logoBoxY + 21);
-            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText(monogram, logoBoxX + logoBoxSize / 2, logoBoxY + logoBoxSize / 2 + 2);
+            ctx.restore();
           }
 
-          ctx.save();
-          ctx.fillStyle = "#e0f2fe";
-          ctx.shadowColor = "rgba(125, 211, 252, 0.35)";
-          ctx.shadowBlur = 5;
-          ctx.font = "700 14.5px Inter, Arial, sans-serif";
-          ctx.fillText(truncateCanvasText(ctx, row.teamTitle, colWidths[1] - 54), logoBoxX + logoSize + 8, y + 29);
-          ctx.restore();
-          x += colWidths[1];
+          // Right Identity & Captain Telemetry Stage
+          const infoX = cx + 128;
+          const infoW = cardW - 142;
 
-          // Team Name (light skyblue, aligned style with Team Captain)
-          ctx.save();
-          ctx.fillStyle = "#bae6fd";
-          ctx.shadowColor = "rgba(56, 189, 248, 0.28)";
-          ctx.shadowBlur = 4;
-          ctx.font = "600 14px Inter, Arial, sans-serif";
-          ctx.fillText(truncateCanvasText(ctx, row.teamName, colWidths[2] - 14), x + 8, y + 29);
-          ctx.restore();
-          x += colWidths[2];
-
-          // Team Captain (light skyblue, aligned style with Team Name)
-          ctx.save();
-          ctx.fillStyle = "#bae6fd";
-          ctx.shadowColor = "rgba(56, 189, 248, 0.28)";
-          ctx.shadowBlur = 4;
-          ctx.font = "600 14px Inter, Arial, sans-serif";
-          ctx.fillText(truncateCanvasText(ctx, row.teamCaptain, colWidths[3] - 14), x + 8, y + 29);
-          ctx.restore();
-          x += colWidths[3];
-
-          // Mobile No in bright light skyblue
-          ctx.save();
-          ctx.fillStyle = "#7dd3fc";
-          ctx.shadowColor = "rgba(56, 189, 248, 0.32)";
-          ctx.shadowBlur = 4;
-          ctx.font = "bold 14.5px monospace";
-          ctx.fillText(truncateCanvasText(ctx, row.mobileNo, colWidths[4] - 14), x + 8, y + 29);
-          ctx.restore();
-          x += colWidths[4];
-
-          // Payment (Clean green for Paid, orange for Pending without box/padding)
-          ctx.save();
+          // Team Title (Franchise Brand Name)
           ctx.fillStyle = row.isPaid ? "#4ade80" : "#fb923c";
-          ctx.shadowColor = row.isPaid ? "rgba(74, 222, 128, 0.45)" : "rgba(251, 146, 60, 0.45)";
-          ctx.shadowBlur = 6;
-          ctx.font = "800 12.5px Inter, Arial, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(row.paymentLabel.toUpperCase(), x + colWidths[5] / 2, y + 29);
+          ctx.font = '800 9.5px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillText("TEAM TITLE", infoX, cy + 60);
+
+          let titleSize = 22;
+          while (titleSize > 15) {
+            ctx.font = `900 ${titleSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+            if (ctx.measureText(row.teamTitle).width <= infoW) break;
+            titleSize -= 1;
+          }
+          ctx.save();
+          const titleGrad = ctx.createLinearGradient(infoX, cy + 64, infoX + infoW, cy + 86);
+          if (row.isPaid) {
+            titleGrad.addColorStop(0, "#ffffff");
+            titleGrad.addColorStop(0.6, "#bbf7d0");
+            titleGrad.addColorStop(1, "#4ade80");
+            ctx.shadowColor = "rgba(34, 197, 94, 0.35)";
+          } else {
+            titleGrad.addColorStop(0, "#ffffff");
+            titleGrad.addColorStop(0.55, "#fed7aa");
+            titleGrad.addColorStop(1, "#fb923c");
+            ctx.shadowColor = "rgba(239, 68, 68, 0.38)";
+          }
+          ctx.fillStyle = titleGrad;
+          ctx.shadowBlur = 8;
+          ctx.fillText(truncateCanvasText(ctx, row.teamTitle, infoW), infoX, cy + 83);
           ctx.restore();
-          ctx.textAlign = "left";
+
+          // Team Name
+          ctx.font = '700 11px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillStyle = "#94a3b8";
+          const nameLabel = "TEAM NAME: ";
+          ctx.fillText(nameLabel, infoX, cy + 104);
+          const nameLabelW = ctx.measureText(nameLabel).width;
+
+          ctx.font = '700 14.5px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillText(truncateCanvasText(ctx, row.teamName, infoW - nameLabelW), infoX + nameLabelW, cy + 104);
+
+          // Recessed Captain & Mobile Bar
+          const metaY = cy + 114;
+          const metaH = 36;
+          drawRoundedRectPath(ctx, infoX, metaY, infoW, metaH, 9);
+          ctx.fillStyle = row.isPaid ? "rgba(3, 18, 12, 0.78)" : "rgba(20, 7, 10, 0.78)";
+          ctx.fill();
+          ctx.strokeStyle = row.isPaid ? "rgba(34, 197, 94, 0.3)" : "rgba(249, 115, 22, 0.3)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          const splitX = infoX + 250;
+          ctx.strokeStyle = row.isPaid ? "rgba(34, 197, 94, 0.3)" : "rgba(249, 115, 22, 0.3)";
+          ctx.beginPath();
+          ctx.moveTo(splitX, metaY + 6);
+          ctx.lineTo(splitX, metaY + metaH - 6);
+          ctx.stroke();
+
+          // Captain Field
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = '700 9px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillText("CAPTAIN", infoX + 10, metaY + 13);
+
+          ctx.fillStyle = "#e0f2fe";
+          ctx.font = '700 13.5px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillText(truncateCanvasText(ctx, row.teamCaptain, 232), infoX + 10, metaY + 29);
+
+          // Mobile Field
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = '700 9px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillText("MOBILE NO", splitX + 12, metaY + 13);
+
+          ctx.fillStyle = row.isPaid ? "#86efac" : "#fdba74";
+          ctx.font = '700 14px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillText(truncateCanvasText(ctx, row.mobileNo, infoW - 268), splitX + 12, metaY + 29);
         });
+
+        // If odd card count & slots remain open, balance the grid with an RCL Championship Callout Card
+        if (showPromoCard) {
+          const promoIdx = chunk.length;
+          const pCol = promoIdx % cols;
+          const pRow = Math.floor(promoIdx / cols);
+          const px = padX + pCol * (cardW + gapX);
+          const py = gridStartY + pRow * (cardH + gapY);
+
+          drawRoundedRectPath(ctx, px, py, cardW, cardH, 16);
+          const promoBg = ctx.createLinearGradient(px, py, px + cardW, py + cardH);
+          promoBg.addColorStop(0, "rgba(127, 29, 29, 0.42)");
+          promoBg.addColorStop(0.5, "rgba(15, 23, 42, 0.88)");
+          promoBg.addColorStop(1, "rgba(180, 83, 9, 0.34)");
+          ctx.fillStyle = promoBg;
+          ctx.fill();
+
+          ctx.save();
+          ctx.setLineDash([7, 5]);
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.65)";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+
+          const pCenter = px + cardW / 2;
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#fde047";
+          ctx.font = '800 11px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillText(`NEXT SLOT OPEN • ONLY ${openTotal} SLOT${openTotal === 1 ? "" : "S"} LEFT`, pCenter, py + 38);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = '900 32px "Bebas Neue", Arial Black, sans-serif';
+          ctx.fillText("PRIZE POOL ₹2,22,222/-  •  REGISTER NOW!", pCenter, py + 78);
+
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = '700 13px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillText("WINNER ₹1,11,111   •   RUNNER-UP ₹66,666   •   ENTRY FEE ₹22,222/-", pCenter, py + 106);
+
+          ctx.fillStyle = "#7dd3fc";
+          ctx.font = '700 13px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillText("Book your team slot at  https://rcl-cricket-tournament.ai.studio/", pCenter, py + 136);
+          ctx.textAlign = "left";
+        }
+
+        // 4. Official Broadcast Footer Bar
+        const footerY = gridStartY + gridHeight + 18;
+        drawRoundedRectPath(ctx, padX, footerY, innerW, 44, 10);
+        ctx.fillStyle = "rgba(7, 11, 22, 0.92)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.28)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.font = '700 12px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillStyle = "#94a3b8";
+        ctx.textAlign = "left";
+        ctx.fillText("REDDY'S ASSOCIATION  •  RCL-2027", padX + 16, footerY + 26);
+
+        ctx.fillStyle = "#fde047";
+        ctx.textAlign = "center";
+        ctx.fillText("https://rcl-cricket-tournament.ai.studio/", centerX, footerY + 26);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.textAlign = "right";
+        const rightFooterText = totalPages > 1
+          ? `LAST DATE: DEC 5TH  •  PAGE ${pageNumber}/${totalPages}`
+          : "ENTRY FEE ₹22,222/-  •  LAST DATE: DEC 5TH";
+        ctx.fillText(rightFooterText, padX + innerW - 16, footerY + 26);
+        ctx.textAlign = "left";
 
         pages.push(canvas);
       }
@@ -3835,38 +4185,16 @@
     const SHARE_WEBSITE_TITLE = "Reddy's Association | RCL-2027";
     const SHARE_WEBSITE_URL = "https://rcl-cricket-tournament.ai.studio/";
     const SHARE_WEBSITE_WHATSAPP_MESSAGE = `${SHARE_WEBSITE_TITLE}\n${SHARE_WEBSITE_URL}`;
-    const SHARE_WEBSITE_LOGO_PATH = "./images/RCL_Logo_share.jpg";
 
     const shareWebsiteDialog = document.getElementById("share-website-dialog");
     const shareWebsiteWhatsappBtn = document.getElementById("share-website-whatsapp-btn");
-    const shareWebsiteWithLogoBtn = document.getElementById("share-website-with-logo-btn");
-    const shareWebsiteStatus = document.getElementById("share-website-status");
 
     if (shareWebsiteWhatsappBtn) {
       shareWebsiteWhatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(SHARE_WEBSITE_WHATSAPP_MESSAGE)}`;
     }
 
-    function setShareWebsiteStatus(message, isError = false) {
-      if (!shareWebsiteStatus) return;
-      shareWebsiteStatus.textContent = message;
-      shareWebsiteStatus.className = `min-h-4 text-center text-xs font-medium ${isError ? "text-red-400" : "text-emerald-400"}`;
-    }
-
-    if (shareWebsiteWithLogoBtn && isMobileShareDevice() && typeof navigator.canShare === "function") {
-      try {
-        const probeFile = new File([new Uint8Array([1])], "RCL-2027-Logo.jpg", { type: "image/jpeg" });
-        if (navigator.canShare({ files: [probeFile] })) {
-          shareWebsiteWithLogoBtn.classList.remove("hidden");
-          shareWebsiteWithLogoBtn.classList.add("flex");
-        }
-      } catch (_) {
-        // Native file sharing unavailable
-      }
-    }
-
     document.getElementById("header-share-btn")?.addEventListener("click", () => {
       window.toggleMobileMenu(true);
-      setShareWebsiteStatus("");
       shareWebsiteDialog?.showModal();
     });
 
@@ -3877,27 +4205,6 @@
     shareWebsiteDialog?.addEventListener("click", (event) => {
       if (event.target === event.currentTarget) {
         event.currentTarget.close();
-      }
-    });
-
-    shareWebsiteWithLogoBtn?.addEventListener("click", async () => {
-      try {
-        shareWebsiteWithLogoBtn.disabled = true;
-        const response = await fetch(SHARE_WEBSITE_LOGO_PATH);
-        if (!response.ok) throw new Error("Failed to load RCL logo");
-        const blob = await response.blob();
-        const logoFile = new File([blob], "RCL-2027-Logo.jpg", { type: "image/jpeg" });
-        const shareData = navigator.canShare({ files: [logoFile], text: SHARE_WEBSITE_WHATSAPP_MESSAGE })
-          ? { files: [logoFile], title: SHARE_WEBSITE_TITLE, text: SHARE_WEBSITE_WHATSAPP_MESSAGE }
-          : { files: [logoFile], title: SHARE_WEBSITE_TITLE };
-        await navigator.share(shareData);
-        setShareWebsiteStatus("Shared with RCL logo!");
-      } catch (err) {
-        if (err?.name !== "AbortError") {
-          setShareWebsiteStatus("Could not attach logo. Use the WhatsApp share button above.", true);
-        }
-      } finally {
-        shareWebsiteWithLogoBtn.disabled = false;
       }
     });
   </script>

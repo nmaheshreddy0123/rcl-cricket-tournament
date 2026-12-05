@@ -1,5 +1,8 @@
 {
   "name": "RCL 2027 | Reddy's Cricket League",
   "description": "Official tournament portal and team slot registration for RCL 2027 (Reddy's Cricket League) by Reddys Association.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
