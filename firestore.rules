@@ -322,12 +322,21 @@ service cloud.firestore {
         && isValidId(nameKey)
         && isValidUniqueKeyReservation(incoming())
         && getAfter(/databases/$(database)/documents/teams/$(incoming().teamId)).data.teamNameKey == nameKey;
+      allow update: if isSignedIn()
+        && isValidId(nameKey)
+        && isValidUniqueKeyReservation(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['teamId'])
+        && isValidSlotId(existing().teamId)
+        && (
+          !exists(/databases/$(database)/documents/teams/$(existing().teamId))
+          || get(/databases/$(database)/documents/teams/$(existing().teamId)).data.teamNameKey != nameKey
+        )
+        && getAfter(/databases/$(database)/documents/teams/$(incoming().teamId)).data.teamNameKey == nameKey;
       allow delete: if isSignedIn()
         && isValidId(nameKey)
         && isValidSlotId(existing().teamId)
         && isAdmin()
         && getAfter(/databases/$(database)/documents/teams/$(existing().teamId)).data.teamNameKey != nameKey;
-      allow update: if false;
     }
 
     match /teamBrands/{brandKey} {
@@ -337,12 +346,21 @@ service cloud.firestore {
         && isValidId(brandKey)
         && isValidUniqueKeyReservation(incoming())
         && getAfter(/databases/$(database)/documents/teams/$(incoming().teamId)).data.brandNameKey == brandKey;
+      allow update: if isSignedIn()
+        && isValidId(brandKey)
+        && isValidUniqueKeyReservation(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['teamId'])
+        && isValidSlotId(existing().teamId)
+        && (
+          !exists(/databases/$(database)/documents/teams/$(existing().teamId))
+          || get(/databases/$(database)/documents/teams/$(existing().teamId)).data.brandNameKey != brandKey
+        )
+        && getAfter(/databases/$(database)/documents/teams/$(incoming().teamId)).data.brandNameKey == brandKey;
       allow delete: if isSignedIn()
         && isValidId(brandKey)
         && isValidSlotId(existing().teamId)
         && isAdmin()
         && getAfter(/databases/$(database)/documents/teams/$(existing().teamId)).data.brandNameKey != brandKey;
-      allow update: if false;
     }
 
     match /captainPhones/{phoneKey} {
@@ -353,13 +371,23 @@ service cloud.firestore {
         && phoneKey.matches('^[0-9]{10}$')
         && isValidUniqueKeyReservation(incoming())
         && getAfter(/databases/$(database)/documents/teams/$(incoming().teamId)).data.captainPhone == phoneKey;
+      allow update: if isSignedIn()
+        && isValidId(phoneKey)
+        && phoneKey.matches('^[0-9]{10}$')
+        && isValidUniqueKeyReservation(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['teamId'])
+        && isValidSlotId(existing().teamId)
+        && (
+          !exists(/databases/$(database)/documents/teams/$(existing().teamId))
+          || get(/databases/$(database)/documents/teams/$(existing().teamId)).data.captainPhone != phoneKey
+        )
+        && getAfter(/databases/$(database)/documents/teams/$(incoming().teamId)).data.captainPhone == phoneKey;
       allow delete: if isSignedIn()
         && isValidId(phoneKey)
         && phoneKey.matches('^[0-9]{10}$')
         && isValidSlotId(existing().teamId)
         && isAdmin()
         && getAfter(/databases/$(database)/documents/teams/$(existing().teamId)).data.captainPhone != phoneKey;
-      allow update: if false;
     }
 
     match /teamRegistrations/{teamId} {

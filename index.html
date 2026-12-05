@@ -2936,13 +2936,29 @@
                 phoneChanged && oldPhoneRef ? transaction.get(oldPhoneRef) : Promise.resolve(null)
               ]);
 
-              if (nameChanged && newTeamNameDoc && newTeamNameDoc.exists()) {
+              const isReservationActive = async (resDoc, fieldName, expectedKey) => {
+                if (!resDoc || !resDoc.exists()) return false;
+                const ownerTeamId = resDoc.data()?.teamId;
+                if (!ownerTeamId || ownerTeamId === slotId) return false;
+                if (!/^slot-([1-9]|1[0-9]|2[0-4])$/.test(ownerTeamId)) return false;
+                const ownerDoc = await transaction.get(doc(firebaseDb, "teams", ownerTeamId));
+                if (!ownerDoc.exists()) return false;
+                return ownerDoc.data()?.[fieldName] === expectedKey;
+              };
+
+              const [nameTaken, brandTaken, phoneTaken] = await Promise.all([
+                nameChanged ? isReservationActive(newTeamNameDoc, "teamNameKey", teamNameKey) : Promise.resolve(false),
+                brandChanged ? isReservationActive(newBrandDoc, "brandNameKey", brandNameKey) : Promise.resolve(false),
+                (phoneChanged || rawPhoneChanged) ? isReservationActive(newPhoneDoc, "captainPhone", captainPhone) : Promise.resolve(false)
+              ]);
+
+              if (nameTaken) {
                 throw new Error("That team name is already registered. Please choose another.");
               }
-              if (brandChanged && newBrandDoc && newBrandDoc.exists()) {
+              if (brandTaken) {
                 throw new Error("That Team Title is already registered. Please choose another.");
               }
-              if ((phoneChanged || rawPhoneChanged) && newPhoneDoc && newPhoneDoc.exists() && newPhoneDoc.data()?.teamId !== slotId) {
+              if (phoneTaken) {
                 throw new Error("That captain mobile number is already registered. Please choose another.");
               }
 
@@ -2962,7 +2978,7 @@
                 if (phoneChanged && oldPhoneDoc && oldPhoneDoc.exists() && oldPhoneDoc.data()?.teamId === slotId) {
                   transaction.delete(oldPhoneRef);
                 }
-                if (!newPhoneDoc || !newPhoneDoc.exists()) {
+                if (!newPhoneDoc || !newPhoneDoc.exists() || newPhoneDoc.data()?.teamId !== slotId) {
                   transaction.set(newPhoneRef, { teamId: slotId });
                 }
               }
@@ -3062,9 +3078,25 @@
                 `Slot #${String(slotNumber).padStart(2, "0")} was just registered by another team. Submit again to take the next open slot.`
               );
             }
-            if (teamNameDoc.exists()) throw new Error("That team name is already registered. Please choose another.");
-            if (brandNameDoc.exists()) throw new Error("That Team Title is already registered. Please choose another.");
-            if (captainPhoneDoc.exists()) throw new Error("That captain mobile number is already registered. Please choose another.");
+            const isReservationActive = async (resDoc, fieldName, expectedKey) => {
+              if (!resDoc || !resDoc.exists()) return false;
+              const ownerTeamId = resDoc.data()?.teamId;
+              if (!ownerTeamId || ownerTeamId === slotId) return false;
+              if (!/^slot-([1-9]|1[0-9]|2[0-4])$/.test(ownerTeamId)) return false;
+              const ownerDoc = await transaction.get(doc(firebaseDb, "teams", ownerTeamId));
+              if (!ownerDoc.exists()) return false;
+              return ownerDoc.data()?.[fieldName] === expectedKey;
+            };
+
+            const [nameTaken, brandTaken, phoneTaken] = await Promise.all([
+              isReservationActive(teamNameDoc, "teamNameKey", teamNameKey),
+              isReservationActive(brandNameDoc, "brandNameKey", brandNameKey),
+              isReservationActive(captainPhoneDoc, "captainPhone", captainPhone)
+            ]);
+
+            if (nameTaken) throw new Error("That team name is already registered. Please choose another.");
+            if (brandTaken) throw new Error("That Team Title is already registered. Please choose another.");
+            if (phoneTaken) throw new Error("That captain mobile number is already registered. Please choose another.");
 
             transaction.set(slotRef, {
               slot: slotNumber,
