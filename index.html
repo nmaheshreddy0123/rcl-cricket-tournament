@@ -4,27 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reddy's Association | RCL-2027</title>
-  <meta name="description" content="Official tournament portal and team slot registration for RCL-2027 (Reddy's Cricket League) by Reddy's Association." />
+  <meta name="description" content="RCL-2027 by Reddy's Association — 24 Teams, 10 Overs, ₹2,22,222 Prize Pool (Winner ₹1,11,111), Entry Fee ₹22,222. Register your team slot online!" />
   <link rel="canonical" href="https://rcl-cricket-tournament.ai.studio/" />
+  <link rel="image_src" href="https://rcl-cricket-tournament.ai.studio/images/RCL_Logo_share.jpg?v=2027" />
 
   <!-- Social / WhatsApp Rich Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Reddy's Association" />
   <meta property="og:url" content="https://rcl-cricket-tournament.ai.studio/" />
   <meta property="og:title" content="Reddy's Association | RCL-2027" />
-  <meta property="og:description" content="Official tournament portal and team slot registration for RCL-2027 (Reddy's Cricket League) by Reddy's Association." />
-  <meta property="og:image" content="https://rcl-cricket-tournament.ai.studio/images/RCL_Logo_share.jpg" />
-  <meta property="og:image:secure_url" content="https://rcl-cricket-tournament.ai.studio/images/RCL_Logo_share.jpg" />
+  <meta property="og:description" content="24 Teams • 10 Overs • Prize Pool ₹2,22,222 (Winner ₹1,11,111) • Entry Fee ₹22,222 • Last Date: Dec 5, 2026. Register your team slot now!" />
+  <meta property="og:image" content="https://rcl-cricket-tournament.ai.studio/images/RCL_Logo_share.jpg?v=2027" />
+  <meta property="og:image:secure_url" content="https://rcl-cricket-tournament.ai.studio/images/RCL_Logo_share.jpg?v=2027" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="600" />
   <meta property="og:image:height" content="600" />
   <meta property="og:image:alt" content="RCL-2027 Reddy's Cricket League Official Logo" />
 
   <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Reddy's Association | RCL-2027" />
-  <meta name="twitter:description" content="Official tournament portal and team slot registration for RCL-2027 (Reddy's Cricket League) by Reddy's Association." />
-  <meta name="twitter:image" content="https://rcl-cricket-tournament.ai.studio/images/RCL_Logo_share.jpg" />
+  <meta name="twitter:description" content="24 Teams • 10 Overs • Prize Pool ₹2,22,222 (Winner ₹1,11,111) • Entry Fee ₹22,222 • Last Date: Dec 5, 2026. Register your team slot now!" />
+  <meta name="twitter:image" content="https://rcl-cricket-tournament.ai.studio/images/RCL_Logo_share.jpg?v=2027" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SportsEvent",
+      "name": "Reddy's Association | RCL-2027 (Reddy's Cricket League)",
+      "description": "Official tournament portal and team slot registration for RCL-2027 — 24 Teams, 10 Overs, ₹2,22,222 Total Prize Pool, Entry Fee ₹22,222.",
+      "url": "https://rcl-cricket-tournament.ai.studio/",
+      "image": "https://rcl-cricket-tournament.ai.studio/images/RCL_Logo_share.jpg?v=2027",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Reddy's Association"
+      }
+    }
+  </script>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1238,31 +1255,40 @@
     <div class="space-y-4 p-4 sm:p-5">
       <!-- WhatsApp Share Card Preview -->
       <div class="overflow-hidden rounded-xl border border-emerald-500/30 bg-slate-900/90">
-        <div class="flex items-center gap-3.5 p-3.5">
+        <div class="flex items-start gap-3.5 p-3.5">
           <img src="./images/RCL_Logo_share.jpg"
                alt="RCL-2027 Official Logo"
                onerror="this.onerror=null; this.src='./images/RCL_Logo.jpeg';"
                class="h-16 w-16 shrink-0 rounded-xl border border-amber-400/50 bg-black object-cover shadow-md" />
           <div class="min-w-0 flex-1 text-left">
             <p class="truncate text-sm font-extrabold text-white">Reddy's Association | RCL-2027</p>
+            <p class="mt-1 text-[11px] leading-relaxed text-slate-300">24 Teams • 10 Overs • Prize Pool ₹2,22,222 (Winner ₹1,11,111) • Entry Fee ₹22,222 • Last Date: Dec 5, 2026</p>
             <p class="mt-1 truncate text-xs font-medium text-emerald-400">https://rcl-cricket-tournament.ai.studio/</p>
-            <p class="mt-1 text-[11px] text-slate-400">RCL Logo • Official Tournament Portal</p>
           </div>
         </div>
       </div>
 
-      <!-- Direct WhatsApp Share CTA -->
-      <div class="pt-1">
-        <a id="share-website-whatsapp-btn"
-           href="https://wa.me/?text=Reddy's%20Association%20%7C%20RCL-2027%0Ahttps%3A%2F%2Frcl-cricket-tournament.ai.studio%2F"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/50 bg-[#25D366] px-4 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110">
+      <!-- Direct Share CTA (Attaches RCL Logo + Basic Details + URL on Mobile, WhatsApp Fallback on Desktop) -->
+      <div class="space-y-2.5 pt-1">
+        <button type="button" id="share-website-whatsapp-btn"
+                class="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/50 bg-[#25D366] px-4 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110">
           <svg viewBox="0 0 32 32" class="h-5 w-5 shrink-0 fill-current" aria-hidden="true">
             <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.2 28.8l6.58-1.72a12.75 12.75 0 0 0 6.23 1.62h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05a12.71 12.71 0 0 0-9.06-3.65Zm0 23.33h-.01a10.58 10.58 0 0 1-5.4-1.48l-.39-.23-3.9 1.02 1.04-3.8-.25-.39a10.56 10.56 0 0 1-1.63-5.65c0-5.85 4.76-10.61 10.61-10.61 2.83 0 5.5 1.1 7.5 3.11a10.54 10.54 0 0 1 3.1 7.5c0 5.85-4.76 10.53-10.67 10.53Zm5.82-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z" />
           </svg>
-          <span>Share URL on WhatsApp</span>
-        </a>
+          <span id="share-website-whatsapp-label">Share on WhatsApp (With RCL Logo)</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="copy-share-message-btn"
+                  class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-bold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300">
+            <span>📋 Copy Details &amp; URL</span>
+          </button>
+          <a href="./images/RCL_Logo_share.jpg" download="RCL-2027-Logo.jpg"
+             class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-bold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300">
+            <span>⬇️ Download RCL Logo</span>
+          </a>
+        </div>
+        <p id="share-website-status" class="min-h-4 text-center text-[11px] text-amber-300"></p>
       </div>
     </div>
   </dialog>
@@ -4340,17 +4366,106 @@
     // ==================== SHARE WEBSITE URL MODAL ====================
     const SHARE_WEBSITE_TITLE = "Reddy's Association | RCL-2027";
     const SHARE_WEBSITE_URL = "https://rcl-cricket-tournament.ai.studio/";
-    const SHARE_WEBSITE_WHATSAPP_MESSAGE = `${SHARE_WEBSITE_TITLE}\n${SHARE_WEBSITE_URL}`;
+
+    function buildWebsiteShareMessage() {
+      const bookedCount = rclTeamSlots.filter((slot) => slot.status === "booked").length;
+      const openCount = rclTeamSlots.length - bookedCount;
+      return [
+        "🏏 *Reddy's Association | RCL-2027*",
+        "Reddy's Cricket League — Official Tournament Portal",
+        "",
+        "🏆 *Prize Pool:* ₹2,22,222/- (Winner ₹1,11,111 | Runner-up ₹66,666)",
+        `👥 *Format:* 24 Teams • 10 Overs (${bookedCount} Booked / ${openCount} Open)`,
+        "💰 *Entry Fee:* ₹22,222/- (Last Date: Dec 5, 2026)",
+        "",
+        "👇 Register your team slot now:",
+        SHARE_WEBSITE_URL
+      ].join("\n");
+    }
+
+    async function loadShareLogoFile() {
+      const response = await fetch("./images/RCL_Logo_share.jpg");
+      if (!response.ok) {
+        throw new Error("Could not load RCL logo image");
+      }
+      const blob = await response.blob();
+      return new File([blob], "RCL-2027-Logo.jpg", { type: "image/jpeg" });
+    }
 
     const shareWebsiteDialog = document.getElementById("share-website-dialog");
     const shareWebsiteWhatsappBtn = document.getElementById("share-website-whatsapp-btn");
+    const shareWebsiteWhatsappLabel = document.getElementById("share-website-whatsapp-label");
+    const copyShareMessageBtn = document.getElementById("copy-share-message-btn");
+    const shareWebsiteStatus = document.getElementById("share-website-status");
 
-    if (shareWebsiteWhatsappBtn) {
-      shareWebsiteWhatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(SHARE_WEBSITE_WHATSAPP_MESSAGE)}`;
-    }
+    shareWebsiteWhatsappBtn?.addEventListener("click", async () => {
+      const shareMessage = buildWebsiteShareMessage();
+      if (shareWebsiteStatus) shareWebsiteStatus.textContent = "";
+
+      if (typeof navigator.share === "function") {
+        try {
+          if (shareWebsiteWhatsappLabel) shareWebsiteWhatsappLabel.textContent = "Preparing RCL Logo...";
+          const logoFile = await loadShareLogoFile();
+          if (typeof navigator.canShare === "function" && navigator.canShare({ files: [logoFile] })) {
+            await navigator.share({
+              files: [logoFile],
+              title: SHARE_WEBSITE_TITLE,
+              text: shareMessage
+            });
+            shareWebsiteDialog?.close();
+            return;
+          }
+        } catch (err) {
+          if (err?.name === "AbortError") {
+            return;
+          }
+        } finally {
+          if (shareWebsiteWhatsappLabel) shareWebsiteWhatsappLabel.textContent = "Share on WhatsApp (With RCL Logo)";
+        }
+      }
+
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
+      const link = document.createElement("a");
+      link.href = whatsappUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      if (shareWebsiteStatus) {
+        shareWebsiteStatus.textContent = "Opened WhatsApp with tournament details & URL. You can also download the RCL Logo above to attach on desktop.";
+      }
+    });
+
+    copyShareMessageBtn?.addEventListener("click", async () => {
+      const shareMessage = buildWebsiteShareMessage();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareMessage);
+        } else {
+          const tempArea = document.createElement("textarea");
+          tempArea.value = shareMessage;
+          tempArea.setAttribute("readonly", "");
+          tempArea.style.position = "fixed";
+          tempArea.style.opacity = "0";
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempArea);
+        }
+        if (shareWebsiteStatus) {
+          shareWebsiteStatus.textContent = "✓ Copied tournament details & URL to clipboard!";
+        }
+      } catch (_) {
+        if (shareWebsiteStatus) {
+          shareWebsiteStatus.textContent = "Could not copy automatically. Please use Share on WhatsApp above.";
+        }
+      }
+    });
 
     document.getElementById("header-share-btn")?.addEventListener("click", () => {
       window.toggleMobileMenu(true);
+      if (shareWebsiteStatus) shareWebsiteStatus.textContent = "";
       shareWebsiteDialog?.showModal();
     });
 
