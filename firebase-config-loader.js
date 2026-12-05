@@ -1,14 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const REQUIRED_ENV_KEYS = [
-  'FIREBASE_API_KEY',
-  'FIREBASE_AUTH_DOMAIN',
-  'FIREBASE_PROJECT_ID',
-  'FIREBASE_STORAGE_BUCKET',
-  'FIREBASE_APP_ID',
-];
-
 function parseEnvFile(content) {
   const values = {};
   const lines = content.split(/\r?\n/);
@@ -37,58 +29,74 @@ function parseEnvFile(content) {
   return values;
 }
 
-function readAppletSupplementalConfig(rootDir) {
+function readEnvExample(rootDir) {
+  const envExamplePath = path.join(rootDir, '.env.example');
+  if (!fs.existsSync(envExamplePath)) {
+    return {};
+  }
+  return parseEnvFile(fs.readFileSync(envExamplePath, 'utf8'));
+}
+
+function readAppletConfig(rootDir) {
   const appletConfigPath = path.join(rootDir, 'firebase-applet-config.json');
   if (!fs.existsSync(appletConfigPath)) {
-    return null;
+    return {};
   }
   try {
     return JSON.parse(fs.readFileSync(appletConfigPath, 'utf8'));
   } catch {
-    return null;
+    return {};
   }
 }
 
 function loadFirebaseConfig(rootDir) {
-  const envExamplePath = path.join(rootDir, '.env.example');
-  if (!fs.existsSync(envExamplePath)) {
-    throw new Error('.env.example was not found.');
-  }
+  const envValues = readEnvExample(rootDir);
+  const appletConfig = readAppletConfig(rootDir);
 
-  const envValues = parseEnvFile(fs.readFileSync(envExamplePath, 'utf8'));
-  const missingKeys = REQUIRED_ENV_KEYS.filter((key) => !envValues[key]);
-  if (missingKeys.length > 0) {
-    throw new Error(`Missing required Firebase values in .env.example: ${missingKeys.join(', ')}`);
-  }
+  const pick = (envKey, appletKey) =>
+    (envValues[envKey] || appletConfig[appletKey] || '').trim();
 
+  const projectId = pick('FIREBASE_PROJECT_ID', 'projectId');
   const config = {
-    apiKey: envValues.FIREBASE_API_KEY,
-    authDomain: envValues.FIREBASE_AUTH_DOMAIN,
-    projectId: envValues.FIREBASE_PROJECT_ID,
-    storageBucket: envValues.FIREBASE_STORAGE_BUCKET,
-    appId: envValues.FIREBASE_APP_ID,
+    apiKey: pick('FIREBASE_API_KEY', 'apiKey'),
+    authDomain: pick('FIREBASE_AUTH_DOMAIN', 'authDomain'),
+    projectId,
+    storageBucket: pick('FIREBASE_STORAGE_BUCKET', 'storageBucket'),
+    appId: pick('FIREBASE_APP_ID', 'appId'),
   };
 
-  const appletConfig = readAppletSupplementalConfig(rootDir);
-  const sameProject = appletConfig && appletConfig.projectId === config.projectId;
+  const missingFields = Object.entries(config)
+    .filter(([, value]) => !value)
+    .map(([key]) => key);
+  if (missingFields.length > 0) {
+    throw new Error(`Missing required Firebase configuration fields: ${missingFields.join(', ')}`);
+  }
 
-  const firestoreDatabaseId =
+  const sameProject = !appletConfig.projectId || appletConfig.projectId === config.projectId;
+
+  const firestoreDatabaseId = (
     envValues.FIREBASE_FIRESTORE_DATABASE_ID ||
-    (sameProject ? appletConfig.firestoreDatabaseId : '');
+    (sameProject ? appletConfig.firestoreDatabaseId : '') ||
+    ''
+  ).trim();
   if (firestoreDatabaseId) {
     config.firestoreDatabaseId = firestoreDatabaseId;
   }
 
-  const messagingSenderId =
+  const messagingSenderId = (
     envValues.FIREBASE_MESSAGING_SENDER_ID ||
-    (sameProject ? appletConfig.messagingSenderId : '');
+    (sameProject ? appletConfig.messagingSenderId : '') ||
+    ''
+  ).trim();
   if (messagingSenderId) {
     config.messagingSenderId = messagingSenderId;
   }
 
-  const measurementId =
+  const measurementId = (
     envValues.FIREBASE_MEASUREMENT_ID ||
-    (sameProject ? appletConfig.measurementId : '');
+    (sameProject ? appletConfig.measurementId : '') ||
+    ''
+  ).trim();
   if (measurementId) {
     config.measurementId = measurementId;
   }

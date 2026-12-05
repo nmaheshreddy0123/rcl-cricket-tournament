@@ -6,6 +6,11 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
+app.use((_req, res, next) => {
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  next();
+});
+
 app.get('/firebase-config.json', (_req, res) => {
   res.set('Cache-Control', 'no-store');
   try {

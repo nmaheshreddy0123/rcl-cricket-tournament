@@ -1294,11 +1294,16 @@
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
+      browserLocalPersistence,
+      browserSessionPersistence,
       getAuth,
+      getRedirectResult,
       GoogleAuthProvider,
       onAuthStateChanged,
+      setPersistence,
       signInAnonymously,
       signInWithPopup,
+      signInWithRedirect,
       signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
@@ -2087,8 +2092,9 @@
           || (error?.message && error.message.includes("ADMIN_ONLY_OPERATION"))
         ) {
           anonAuthUnavailable = true;
+          const activeProjectId = firebaseAuth?.app?.options?.projectId || "your Firebase project";
           throw new Error(
-            "Anonymous Sign-In is disabled in Firebase Console. Enable Authentication → Sign-in method → Anonymous for project indigo-influence-dbpf3."
+            `Anonymous Sign-In is disabled in Firebase Console. Enable Authentication → Sign-in method → Anonymous for project ${activeProjectId}.`
           );
         }
         throw error;
@@ -2142,7 +2148,7 @@
           } catch (_) {
             // Ignore non-JSON error body
           }
-          throw new Error(`Could not load Firebase config from .env.example${details}`);
+          throw new Error(`Could not load Firebase configuration${details}`);
         }
         const firebaseConfig = await response.json();
         if (
@@ -2152,16 +2158,50 @@
           !firebaseConfig.storageBucket ||
           !firebaseConfig.appId
         ) {
-          throw new Error("Incomplete Firebase configuration in .env.example");
+          throw new Error("Incomplete Firebase configuration");
         }
 
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
         firebaseAuth = getAuth(app);
+        try {
+          await setPersistence(firebaseAuth, browserLocalPersistence);
+        } catch (_) {
+          try {
+            await setPersistence(firebaseAuth, browserSessionPersistence);
+          } catch (_) {
+            // Keep default Firebase persistence if storage is restricted (e.g. private browsing)
+          }
+        }
         firebaseDb = firebaseConfig.firestoreDatabaseId
           ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
           : getFirestore(app);
         firebaseStorage = getStorage(app);
         firebaseReady = true;
+
+        try {
+          const redirectResult = await getRedirectResult(firebaseAuth);
+          if (redirectResult?.user) {
+            if (isVerifiedWebsiteOwner(redirectResult.user)) {
+              setTeamSyncStatus("");
+            } else {
+              const attemptedEmail = redirectResult.user?.email || "this account";
+              await signOut(firebaseAuth);
+              setTeamSyncStatus(
+                `Access denied: "${attemptedEmail}" is not allowed to log in. Only Website Owner (${ORGANISER_EMAIL}) is permitted.`,
+                true
+              );
+            }
+          }
+        } catch (redirectError) {
+          if (redirectError?.code === "auth/unauthorized-domain") {
+            setTeamSyncStatus(
+              `Admin login blocked: add "${window.location.hostname}" to Firebase Console → Authentication → Settings → Authorized domains.`,
+              true
+            );
+          } else if (redirectError?.code && redirectError.code !== "auth/no-auth-event") {
+            setTeamSyncStatus(`Admin login failed: ${redirectError.message || String(redirectError)}`, true);
+          }
+        }
 
         testConnection();
         if (firebaseConfig.storageBucket) {
@@ -2286,29 +2326,65 @@
       window.applyTeamFilters();
     }
 
+    let authActionInProgress = false;
+
+    function isEmbeddedInAppBrowser() {
+      const ua = navigator.userAgent || "";
+      return /(FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|Snapchat|Twitter|LinkedInApp|; wv\))/i.test(ua);
+    }
+
+    function isTopLevelWindow() {
+      try {
+        return window.self === window.top;
+      } catch (_) {
+        return false;
+      }
+    }
+
     async function handleOrganiserAuthAction() {
+      if (authActionInProgress) return;
       if (!firebaseReady || !firebaseAuth) {
         setTeamSyncStatus("Firebase is still initializing. Please try again in a moment.", true);
         return;
       }
       const user = firebaseAuth.currentUser;
       if (isVerifiedWebsiteOwner(user)) {
+        authActionInProgress = true;
         try {
           await signOut(firebaseAuth);
           window.toggleMobileMenu(true);
           setTeamSyncStatus("");
         } catch (error) {
           setTeamSyncStatus(`Could not log out: ${error.message}`, true);
+        } finally {
+          authActionInProgress = false;
         }
         return;
       }
 
+      if (isEmbeddedInAppBrowser()) {
+        window.toggleMobileMenu(true);
+        setTeamSyncStatus(
+          "Google blocks Admin Login inside in-app browsers (like WhatsApp or Instagram). Please tap the menu (⋮ / Share) and choose 'Open in Chrome' or 'Open in Safari'.",
+          true
+        );
+        document.getElementById("teams")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      authActionInProgress = true;
+      const authMenuBtn = document.getElementById("organiser-auth-menu-btn");
+      const authMenuLabel = document.getElementById("organiser-auth-menu-label");
+      if (authMenuBtn) authMenuBtn.disabled = true;
+      if (authMenuLabel) authMenuLabel.textContent = "Signing in...";
+
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({
+        prompt: "select_account",
+        login_hint: ORGANISER_EMAIL
+      });
+
       try {
-        const provider = new GoogleAuthProvider();
-        provider.setCustomParameters({
-          prompt: "select_account",
-          login_hint: ORGANISER_EMAIL
-        });
         const result = await signInWithPopup(firebaseAuth, provider);
         window.toggleMobileMenu(true);
         if (isVerifiedWebsiteOwner(result.user)) {
@@ -2325,12 +2401,44 @@
         }
         document.getElementById("teams")?.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (error) {
+        if (
+          (error?.code === "auth/popup-blocked" || error?.code === "auth/operation-not-supported-in-this-environment") &&
+          isTopLevelWindow()
+        ) {
+          try {
+            await signInWithRedirect(firebaseAuth, provider);
+            return;
+          } catch (redirectErr) {
+            error = redirectErr;
+          }
+        }
         if (error?.code === "auth/popup-closed-by-user" || error?.code === "auth/cancelled-popup-request") {
           return;
         }
         window.toggleMobileMenu(true);
-        setTeamSyncStatus(`Admin login failed: ${error?.message || String(error)}`, true);
+        if (error?.code === "auth/unauthorized-domain") {
+          setTeamSyncStatus(
+            `Admin login blocked: add "${window.location.hostname}" to Firebase Console → Authentication → Settings → Authorized domains.`,
+            true
+          );
+        } else if (error?.code === "auth/popup-blocked") {
+          setTeamSyncStatus(
+            "Popup was blocked by your browser. Please allow popups for this site and tap Admin Log In again.",
+            true
+          );
+        } else if (error?.code === "auth/network-request-failed") {
+          setTeamSyncStatus(
+            "Network error while contacting Google Sign-In. Check your internet connection and try again.",
+            true
+          );
+        } else {
+          setTeamSyncStatus(`Admin login failed: ${error?.message || String(error)}`, true);
+        }
         document.getElementById("teams")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } finally {
+        authActionInProgress = false;
+        if (authMenuBtn) authMenuBtn.disabled = false;
+        updateOrganiserAuthUI(firebaseAuth?.currentUser || null);
       }
     }
 
