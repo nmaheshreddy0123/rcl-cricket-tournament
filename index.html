@@ -3003,27 +3003,32 @@
           return;
         }
 
-        const sequenceRef = doc(firebaseDb, "registrationMeta", "sequence");
-        let sequenceSnapshot;
-        try {
-          try {
-            sequenceSnapshot = await getDocFromServer(sequenceRef);
-          } catch (serverErr) {
-            if (serverErr?.code === "unavailable" || (serverErr?.message && serverErr.message.includes("offline"))) {
-              sequenceSnapshot = await getDoc(sequenceRef);
-            } else {
-              throw serverErr;
-            }
+        const bookedSlotSet = new Set(
+          liveSlots
+            .map((s) => Number(s.slotNumber))
+            .filter((n) => Number.isInteger(n) && n >= 1 && n <= 24)
+        );
+        let slotNumber = null;
+        for (let candidate = 1; candidate <= 24; candidate += 1) {
+          if (!bookedSlotSet.has(candidate)) {
+            slotNumber = candidate;
+            break;
           }
-        } catch (err) {
-          handleFirestoreError(err, OperationType.GET, "registrationMeta/sequence");
         }
-
-        let slotNumber = sequenceSnapshot.exists() ? Number(sequenceSnapshot.data().nextSlot) : 1;
-        if (!Number.isInteger(slotNumber) || slotNumber < 1 || slotNumber > 24) {
+        if (slotNumber === null) {
           throw new Error("All 24 team slots have already been registered.");
         }
-        let slotId = `slot-${slotNumber}`;
+
+        let nextOpenSlotAfter = 25;
+        for (let candidate = 1; candidate <= 24; candidate += 1) {
+          if (candidate !== slotNumber && !bookedSlotSet.has(candidate)) {
+            nextOpenSlotAfter = candidate;
+            break;
+          }
+        }
+
+        const slotId = `slot-${slotNumber}`;
+        const sequenceRef = doc(firebaseDb, "registrationMeta", "sequence");
 
         setRegistrationFormStatus("Preparing team logo...", false);
         const logoResult = await uploadLogoWithFallback(logoFile, slotId, user.uid);
@@ -3031,32 +3036,32 @@
         const logoUrl = logoResult.logoUrl;
 
         setRegistrationFormStatus(`Saving Slot #${String(slotNumber).padStart(2, "0")} to Firestore...`, false);
+        const slotRef = doc(firebaseDb, "teams", slotId);
+        const prevSlotRef = slotNumber > 1 ? doc(firebaseDb, "teams", `slot-${slotNumber - 1}`) : null;
+        const registrationRef = doc(firebaseDb, "teamRegistrations", slotId);
         const teamNameRef = doc(firebaseDb, "teamNames", teamNameKey);
         const brandNameRef = doc(firebaseDb, "teamBrands", brandNameKey);
         const captainPhoneRef = doc(firebaseDb, "captainPhones", captainPhone);
 
         try {
           await runTransaction(firebaseDb, async (transaction) => {
-            const sequenceDoc = await transaction.get(sequenceRef);
-            const nextSlot = sequenceDoc.exists() ? Number(sequenceDoc.data().nextSlot) : 1;
-            if (!Number.isInteger(nextSlot) || nextSlot < 1 || nextSlot > 24) {
-              throw new Error("All 24 team slots have already been registered.");
-            }
-            if (nextSlot !== slotNumber && uploadedLogoRef) {
-              throw new Error("Another team just registered first. Submit again to take the next available slot.");
-            }
-            slotNumber = nextSlot;
-            slotId = `slot-${slotNumber}`;
-
-            const slotRef = doc(firebaseDb, "teams", slotId);
-            const registrationRef = doc(firebaseDb, "teamRegistrations", slotId);
-            const [slotDoc, teamNameDoc, brandNameDoc, captainPhoneDoc] = await Promise.all([
+            const [prevSlotDoc, slotDoc, teamNameDoc, brandNameDoc, captainPhoneDoc] = await Promise.all([
+              prevSlotRef ? transaction.get(prevSlotRef) : Promise.resolve(null),
               transaction.get(slotRef),
               transaction.get(teamNameRef),
               transaction.get(brandNameRef),
               transaction.get(captainPhoneRef)
             ]);
-            if (slotDoc.exists()) throw new Error("This slot is already registered. Reload the page and try again.");
+            if (prevSlotRef && (!prevSlotDoc || !prevSlotDoc.exists())) {
+              throw new Error(
+                `Slot #${String(slotNumber - 1).padStart(2, "0")} is empty. Teams must register in strict sequential order.`
+              );
+            }
+            if (slotDoc.exists()) {
+              throw new Error(
+                `Slot #${String(slotNumber).padStart(2, "0")} was just registered by another team. Submit again to take the next open slot.`
+              );
+            }
             if (teamNameDoc.exists()) throw new Error("That team name is already registered. Please choose another.");
             if (brandNameDoc.exists()) throw new Error("That Team Title is already registered. Please choose another.");
             if (captainPhoneDoc.exists()) throw new Error("That captain mobile number is already registered. Please choose another.");
@@ -3082,7 +3087,7 @@
               captainPhone,
               ownerUid: user.uid
             });
-            transaction.set(sequenceRef, { nextSlot: slotNumber + 1 });
+            transaction.set(sequenceRef, { nextSlot: nextOpenSlotAfter });
           });
         } catch (txError) {
           if (txError?.code === "permission-denied" || (txError?.message && txError.message.includes("Missing or insufficient permissions"))) {

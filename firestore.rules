@@ -32,22 +32,31 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
 
-    function sequenceSlotNumber(data) {
-      return !('nextSlot' in data)
-        ? -1
-        : (data.nextSlot is int
-          ? data.nextSlot
-          : (data.nextSlot is float
-            ? int(data.nextSlot)
-            : (data.nextSlot is string && data.nextSlot.matches('^([1-9]|1[0-9]|2[0-4])$')
-              ? int(data.nextSlot)
-              : -1)));
-    }
-
-    function slotIsNext(slot) {
-      return (!exists(/databases/$(database)/documents/registrationMeta/sequence) && slot == 1)
-        || (exists(/databases/$(database)/documents/registrationMeta/sequence)
-          && sequenceSlotNumber(get(/databases/$(database)/documents/registrationMeta/sequence).data) == slot);
+    function previousSlotExists(slot) {
+      return slot == 1
+        || (slot == 2 && exists(/databases/$(database)/documents/teams/slot-1))
+        || (slot == 3 && exists(/databases/$(database)/documents/teams/slot-2))
+        || (slot == 4 && exists(/databases/$(database)/documents/teams/slot-3))
+        || (slot == 5 && exists(/databases/$(database)/documents/teams/slot-4))
+        || (slot == 6 && exists(/databases/$(database)/documents/teams/slot-5))
+        || (slot == 7 && exists(/databases/$(database)/documents/teams/slot-6))
+        || (slot == 8 && exists(/databases/$(database)/documents/teams/slot-7))
+        || (slot == 9 && exists(/databases/$(database)/documents/teams/slot-8))
+        || (slot == 10 && exists(/databases/$(database)/documents/teams/slot-9))
+        || (slot == 11 && exists(/databases/$(database)/documents/teams/slot-10))
+        || (slot == 12 && exists(/databases/$(database)/documents/teams/slot-11))
+        || (slot == 13 && exists(/databases/$(database)/documents/teams/slot-12))
+        || (slot == 14 && exists(/databases/$(database)/documents/teams/slot-13))
+        || (slot == 15 && exists(/databases/$(database)/documents/teams/slot-14))
+        || (slot == 16 && exists(/databases/$(database)/documents/teams/slot-15))
+        || (slot == 17 && exists(/databases/$(database)/documents/teams/slot-16))
+        || (slot == 18 && exists(/databases/$(database)/documents/teams/slot-17))
+        || (slot == 19 && exists(/databases/$(database)/documents/teams/slot-18))
+        || (slot == 20 && exists(/databases/$(database)/documents/teams/slot-19))
+        || (slot == 21 && exists(/databases/$(database)/documents/teams/slot-20))
+        || (slot == 22 && exists(/databases/$(database)/documents/teams/slot-21))
+        || (slot == 23 && exists(/databases/$(database)/documents/teams/slot-22))
+        || (slot == 24 && exists(/databases/$(database)/documents/teams/slot-23));
     }
 
     function slotExistsAfter(slot) {
@@ -223,8 +232,8 @@ service cloud.firestore {
         && incoming().paymentStatus == 'pending'
         && incoming().registeredAt == request.time
         && slotMatchesId(teamId, incoming().slot)
-        && slotIsNext(incoming().slot)
-        && getAfter(/databases/$(database)/documents/registrationMeta/sequence).data.nextSlot == incoming().slot + 1
+        && previousSlotExists(incoming().slot)
+        && isValidSequence(getAfter(/databases/$(database)/documents/registrationMeta/sequence).data)
         && getAfter(/databases/$(database)/documents/teamNames/$(incoming().teamNameKey)).data.teamId == teamId
         && getAfter(/databases/$(database)/documents/teamBrands/$(incoming().brandNameKey)).data.teamId == teamId
         && getAfter(/databases/$(database)/documents/captainPhones/$(incoming().captainPhone)).data.teamId == teamId
@@ -392,16 +401,12 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && metaId == 'sequence'
         && isValidSequence(incoming())
-        && incoming().nextSlot == 2
-        && slotExistsAfter(1);
+        && slotExistsAfter(incoming().nextSlot - 1);
       allow update: if isSignedIn()
         && metaId == 'sequence'
         && isValidSequence(incoming())
         && incoming().diff(existing()).affectedKeys().hasOnly(['nextSlot'])
-        && sequenceSlotNumber(existing()) >= 1
-        && sequenceSlotNumber(existing()) <= 24
-        && incoming().nextSlot == sequenceSlotNumber(existing()) + 1
-        && slotExistsAfter(sequenceSlotNumber(existing()));
+        && slotExistsAfter(incoming().nextSlot - 1);
       allow delete: if false;
     }
   }
