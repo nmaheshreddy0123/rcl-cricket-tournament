@@ -2131,13 +2131,28 @@
 
     async function startTeamSync() {
       try {
-        const response = await fetch("./firebase-applet-config.json", { cache: "no-store" });
+        const response = await fetch("./firebase-config.json", { cache: "no-store" });
         if (!response.ok) {
-          throw new Error("Could not load firebase-applet-config.json");
+          let details = "";
+          try {
+            const errBody = await response.json();
+            if (errBody && errBody.error) {
+              details = `: ${errBody.error}`;
+            }
+          } catch (_) {
+            // Ignore non-JSON error body
+          }
+          throw new Error(`Could not load Firebase config from .env.example${details}`);
         }
         const firebaseConfig = await response.json();
-        if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.appId) {
-          throw new Error("Incomplete Firebase configuration in firebase-applet-config.json");
+        if (
+          !firebaseConfig.apiKey ||
+          !firebaseConfig.authDomain ||
+          !firebaseConfig.projectId ||
+          !firebaseConfig.storageBucket ||
+          !firebaseConfig.appId
+        ) {
+          throw new Error("Incomplete Firebase configuration in .env.example");
         }
 
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);

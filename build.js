@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { loadFirebaseConfig } = require('./firebase-config-loader');
 
 const root = __dirname;
 const dist = path.join(root, 'dist');
@@ -20,7 +21,8 @@ fs.cpSync(sourceImages, distImages, {
   recursive: true,
   filter: (sourcePath) => path.basename(sourcePath) !== 'README.md',
 });
-fs.copyFileSync(path.join(root, 'firebase-applet-config.json'), path.join(dist, 'firebase-applet-config.json'));
+const firebaseConfig = loadFirebaseConfig(root);
+fs.writeFileSync(path.join(dist, 'firebase-config.json'), `${JSON.stringify(firebaseConfig, null, 2)}\n`);
 
 // Keep source URLs rooted at /images locally while making them deploy-safe.
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
