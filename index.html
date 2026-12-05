@@ -2079,11 +2079,23 @@
 
     async function ensureAuthenticatedUser() {
       if (!firebaseAuth) return null;
-      if (firebaseAuth.currentUser) return firebaseAuth.currentUser;
+      if (firebaseAuth.currentUser) {
+        try {
+          await firebaseAuth.currentUser.getIdToken();
+        } catch (_) {
+          // Proceed with current session if token refresh fails transiently
+        }
+        return firebaseAuth.currentUser;
+      }
       try {
         const cred = await signInAnonymously(firebaseAuth);
         currentUser = cred.user;
         anonAuthUnavailable = false;
+        try {
+          await cred.user.getIdToken();
+        } catch (_) {
+          // Ignore transient refresh failure
+        }
         return cred.user;
       } catch (error) {
         if (
@@ -2687,9 +2699,12 @@
           canvas.height = height;
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, width, height);
-          let dataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          if (dataUrl.length > 60000) {
+          let dataUrl = canvas.toDataURL("image/jpeg", 0.75);
+          if (dataUrl.length > 50000) {
             dataUrl = canvas.toDataURL("image/jpeg", 0.55);
+          }
+          if (dataUrl.length > 50000) {
+            dataUrl = canvas.toDataURL("image/jpeg", 0.38);
           }
           if (dataUrl.length > 65000) {
             reject(new Error("Logo image is too complex to compress. Please choose a smaller image."));
@@ -2724,7 +2739,11 @@
         await Promise.race([uploadTask, timeoutPromise]);
         const downloadUrl = await getDownloadURL(logoRef);
         return { logoUrl: downloadUrl, uploadedLogoRef: logoRef };
-      } catch (_storageError) {
+      } catch (storageError) {
+        const code = storageError?.code || "";
+        if (code === "storage/bucket-not-found" || code === "storage/unauthorized" || code === "storage/project-not-found") {
+          firebaseStorage._bucketMissing = true;
+        }
         const compressedUrl = await compressLogoToDataUrl(logoFile);
         return { logoUrl: compressedUrl, uploadedLogoRef: null };
       }
@@ -2961,16 +2980,24 @@
         const sequenceRef = doc(firebaseDb, "registrationMeta", "sequence");
         let sequenceSnapshot;
         try {
-          sequenceSnapshot = await getDoc(sequenceRef);
+          try {
+            sequenceSnapshot = await getDocFromServer(sequenceRef);
+          } catch (serverErr) {
+            if (serverErr?.code === "unavailable" || (serverErr?.message && serverErr.message.includes("offline"))) {
+              sequenceSnapshot = await getDoc(sequenceRef);
+            } else {
+              throw serverErr;
+            }
+          }
         } catch (err) {
           handleFirestoreError(err, OperationType.GET, "registrationMeta/sequence");
         }
 
-        const slotNumber = sequenceSnapshot.exists() ? Number(sequenceSnapshot.data().nextSlot) : 1;
+        let slotNumber = sequenceSnapshot.exists() ? Number(sequenceSnapshot.data().nextSlot) : 1;
         if (!Number.isInteger(slotNumber) || slotNumber < 1 || slotNumber > 24) {
           throw new Error("All 24 team slots have already been registered.");
         }
-        const slotId = `slot-${slotNumber}`;
+        let slotId = `slot-${slotNumber}`;
 
         setRegistrationFormStatus("Preparing team logo...", false);
         const logoResult = await uploadLogoWithFallback(logoFile, slotId, user.uid);
@@ -2978,25 +3005,31 @@
         const logoUrl = logoResult.logoUrl;
 
         setRegistrationFormStatus(`Saving Slot #${String(slotNumber).padStart(2, "0")} to Firestore...`, false);
-        const slotRef = doc(firebaseDb, "teams", slotId);
         const teamNameRef = doc(firebaseDb, "teamNames", teamNameKey);
         const brandNameRef = doc(firebaseDb, "teamBrands", brandNameKey);
         const captainPhoneRef = doc(firebaseDb, "captainPhones", captainPhone);
-        const registrationRef = doc(firebaseDb, "teamRegistrations", slotId);
 
         try {
           await runTransaction(firebaseDb, async (transaction) => {
-            const [sequenceDoc, slotDoc, teamNameDoc, brandNameDoc, captainPhoneDoc] = await Promise.all([
-              transaction.get(sequenceRef),
+            const sequenceDoc = await transaction.get(sequenceRef);
+            const nextSlot = sequenceDoc.exists() ? Number(sequenceDoc.data().nextSlot) : 1;
+            if (!Number.isInteger(nextSlot) || nextSlot < 1 || nextSlot > 24) {
+              throw new Error("All 24 team slots have already been registered.");
+            }
+            if (nextSlot !== slotNumber && uploadedLogoRef) {
+              throw new Error("Another team just registered first. Submit again to take the next available slot.");
+            }
+            slotNumber = nextSlot;
+            slotId = `slot-${slotNumber}`;
+
+            const slotRef = doc(firebaseDb, "teams", slotId);
+            const registrationRef = doc(firebaseDb, "teamRegistrations", slotId);
+            const [slotDoc, teamNameDoc, brandNameDoc, captainPhoneDoc] = await Promise.all([
               transaction.get(slotRef),
               transaction.get(teamNameRef),
               transaction.get(brandNameRef),
               transaction.get(captainPhoneRef)
             ]);
-            const nextSlot = sequenceDoc.exists() ? Number(sequenceDoc.data().nextSlot) : 1;
-            if (nextSlot !== slotNumber) {
-              throw new Error("Another team just registered first. Submit again to take the next available slot.");
-            }
             if (slotDoc.exists()) throw new Error("This slot is already registered. Reload the page and try again.");
             if (teamNameDoc.exists()) throw new Error("That team name is already registered. Please choose another.");
             if (brandNameDoc.exists()) throw new Error("That Team Title is already registered. Please choose another.");
