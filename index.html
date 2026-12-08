@@ -2566,8 +2566,47 @@
     }
 
     let paymentScreenshotPreviewUrl = null;
+    let selectedPaymentScreenshotFile = null;
+
+    const ALLOWED_PAYMENT_SCREENSHOT_TYPES = {
+      "image/jpeg": "jpg",
+      "image/jpg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp"
+    };
 
     const PAYMENT_NOTIFY_BUTTON_HTML = `<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg><span>Notify RCL Organisers Group</span>`;
+
+    function getNormalizedScreenshotType(file) {
+      if (!file) return "";
+      const rawType = String(file.type || "").toLowerCase().trim();
+      if (rawType === "image/jpg") return "image/jpeg";
+      if (ALLOWED_PAYMENT_SCREENSHOT_TYPES[rawType]) return rawType;
+      const name = String(file.name || "").toLowerCase();
+      if (name.endsWith(".jpg") || name.endsWith(".jpeg")) return "image/jpeg";
+      if (name.endsWith(".png")) return "image/png";
+      if (name.endsWith(".webp")) return "image/webp";
+      return "";
+    }
+
+    function isValidPaymentScreenshotFile(file) {
+      const mimeType = getNormalizedScreenshotType(file);
+      return Boolean(file && mimeType && file.size > 0 && file.size <= PAYMENT_SCREENSHOT_MAX_BYTES);
+    }
+
+    function buildShareableScreenshotFile(file, slotNumber) {
+      const mimeType = getNormalizedScreenshotType(file) || "image/jpeg";
+      const ext = ALLOWED_PAYMENT_SCREENSHOT_TYPES[mimeType] || "jpg";
+      const slotDigits = String(slotNumber).padStart(2, "0");
+      const safeFilename = `RCL-2027-Slot-${slotDigits}-Payment.${ext}`;
+      if (file.type === mimeType && file.name && /\.(jpe?g|png|webp)$/i.test(file.name)) {
+        return file;
+      }
+      return new File([file], safeFilename, {
+        type: mimeType,
+        lastModified: file.lastModified || Date.now()
+      });
+    }
 
     function buildPaymentWhatsAppMessage(details) {
       const slotDigits = String(details.slotNumber).padStart(2, "0");
@@ -2609,6 +2648,7 @@
       const screenshotInput = document.getElementById("payment-screenshot-input");
       const screenshotWrap = document.getElementById("payment-screenshot-preview-wrap");
       const screenshotPreview = document.getElementById("payment-screenshot-preview");
+      selectedPaymentScreenshotFile = null;
       if (paymentScreenshotPreviewUrl) {
         URL.revokeObjectURL(paymentScreenshotPreviewUrl);
         paymentScreenshotPreviewUrl = null;
@@ -2650,12 +2690,8 @@
 
     function updatePaymentDoneButtonState() {
       const doneButton = document.getElementById("done-payment-dialog");
-      const file = document.getElementById("payment-screenshot-input")?.files?.[0];
-      const hasValidImage = Boolean(
-        file
-        && ["image/jpeg", "image/png", "image/webp"].includes(file.type)
-        && file.size <= PAYMENT_SCREENSHOT_MAX_BYTES
-      );
+      const file = selectedPaymentScreenshotFile || document.getElementById("payment-screenshot-input")?.files?.[0];
+      const hasValidImage = isValidPaymentScreenshotFile(file);
 
       if (hasValidImage) {
         if (doneButton) {
@@ -2677,11 +2713,11 @@
       status.className = `min-h-4 text-center text-[11px] ${isError ? "font-medium text-red-400" : "text-amber-300"}`;
     }
 
-    function notifyOrganisersOnWhatsApp() {
+    async function notifyOrganisersOnWhatsApp() {
       const doneButton = document.getElementById("done-payment-dialog");
-      const file = document.getElementById("payment-screenshot-input")?.files?.[0];
+      const file = selectedPaymentScreenshotFile || document.getElementById("payment-screenshot-input")?.files?.[0];
       if (!pendingPaymentDetails || paymentSubmissionInProgress || !doneButton || !file) return;
-      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > PAYMENT_SCREENSHOT_MAX_BYTES) {
+      if (!isValidPaymentScreenshotFile(file)) {
         setPaymentActionStatus("Choose a JPG, PNG, or WebP screenshot smaller than 5 MB.", true);
         updatePaymentDoneButtonState();
         return;
@@ -2699,14 +2735,47 @@
         captainPhone: pendingPaymentDetails.captainPhone || existingSlot?.captainPhone || ownedCaptainPhones.get(slotId) || ""
       };
 
+      const whatsappMessage = buildPaymentWhatsAppMessage(paymentDetailsSnapshot);
+      const shareFile = buildShareableScreenshotFile(file, slotNumber);
+      const shareTitle = `RCL-2027 Slot #${String(slotNumber).padStart(2, "0")} Payment`;
+
       paymentSubmissionInProgress = true;
+      doneButton.disabled = true;
+      doneButton.innerHTML = `<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg><span>Opening Share...</span>`;
+      setPaymentActionStatus("");
+
       try {
-        setPaymentActionStatus("");
+        const canShareWithFiles = typeof navigator.share === "function"
+          && typeof navigator.canShare === "function"
+          && navigator.canShare({ files: [shareFile] });
+
+        if (canShareWithFiles) {
+          const shareData = navigator.canShare({ files: [shareFile], title: shareTitle, text: whatsappMessage })
+            ? { files: [shareFile], title: shareTitle, text: whatsappMessage }
+            : navigator.canShare({ files: [shareFile], text: whatsappMessage })
+              ? { files: [shareFile], text: whatsappMessage }
+              : { files: [shareFile], title: shareTitle, text: whatsappMessage };
+
+          try {
+            await navigator.share(shareData);
+            document.getElementById("payment-confirmation-dialog")?.close();
+            setTeamSyncStatus("");
+            return;
+          } catch (shareErr) {
+            if (shareErr?.name === "AbortError") {
+              setPaymentActionStatus("Share cancelled. Tap Notify RCL Organisers Group to try again.", false);
+              return;
+            }
+          }
+        }
+
         startWhatsAppPaymentNotification(paymentDetailsSnapshot);
         document.getElementById("payment-confirmation-dialog")?.close();
-        setTeamSyncStatus("");
+        setTeamSyncStatus("Opened WhatsApp with payment details. Please attach the payment screenshot in the RCL Organisers group.", false);
       } finally {
         paymentSubmissionInProgress = false;
+        doneButton.innerHTML = PAYMENT_NOTIFY_BUTTON_HTML;
+        updatePaymentDoneButtonState();
       }
     }
 
@@ -3246,7 +3315,8 @@
         URL.revokeObjectURL(paymentScreenshotPreviewUrl);
         paymentScreenshotPreviewUrl = null;
       }
-      if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > PAYMENT_SCREENSHOT_MAX_BYTES) {
+      if (!isValidPaymentScreenshotFile(file)) {
+        selectedPaymentScreenshotFile = null;
         if (file) {
           event.currentTarget.value = "";
           setPaymentActionStatus(
@@ -3264,6 +3334,7 @@
         updatePaymentDoneButtonState();
         return;
       }
+      selectedPaymentScreenshotFile = file;
       paymentScreenshotPreviewUrl = URL.createObjectURL(file);
       if (preview) preview.src = paymentScreenshotPreviewUrl;
       setPaymentActionStatus("");
