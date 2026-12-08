@@ -52,6 +52,7 @@ function sendHtmlWithResolvedMeta(req, res) {
     }
   }
 
+  res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.send(html);
 }
