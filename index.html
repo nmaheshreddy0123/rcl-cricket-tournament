@@ -855,8 +855,8 @@
           <div class="p-3 sm:p-5 space-y-4">
             <!-- PUBLIC PANEL 1 (from Studio #3): LEAGUE GROUPS(A-H) -->
             <div class="public-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-              <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
-                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="public-panel-1-body">
+              <div data-toggle-panel="public-panel-1-body" class="grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center text-left" aria-expanded="true" aria-controls="public-panel-1-body">
                   <h4 class="truncate text-xs font-bold text-white sm:text-base">1) League Groups(A-H)</h4>
                 </button>
                 <button type="button" id="export-public-groups-pdf-btn" disabled
@@ -869,8 +869,7 @@
                   </svg>
                   <span id="export-public-groups-pdf-label">Export Groups</span>
                 </button>
-                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="public-panel-1-body" aria-label="Toggle League Groups(A-H)">
-                  <span id="public-panel-1-meta" class="hidden font-mono text-xs tabular-nums text-slate-400 sm:inline">8 / 8 Complete</span>
+                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex cursor-pointer items-center justify-end text-right" aria-expanded="true" aria-controls="public-panel-1-body" aria-label="Toggle League Groups(A-H)">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
               </div>
@@ -881,8 +880,8 @@
 
             <!-- PUBLIC PANEL 2 (from Studio #4): 24 LEAGUE MATCHES SCHEDULE -->
             <div class="public-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-              <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
-                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="public-panel-2-body">
+              <div data-toggle-panel="public-panel-2-body" class="grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center text-left" aria-expanded="true" aria-controls="public-panel-2-body">
                   <h4 class="truncate text-xs font-bold text-white sm:text-base">2) 24 League Matches Schedule</h4>
                 </button>
                 <button type="button" id="export-public-leagues-pdf-btn" disabled
@@ -895,8 +894,7 @@
                   </svg>
                   <span id="export-public-leagues-pdf-label">Export Leagues</span>
                 </button>
-                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="public-panel-2-body" aria-label="Toggle 24 League Matches Schedule">
-                  <span id="public-panel-2-meta" class="hidden font-mono text-xs tabular-nums text-slate-400 sm:inline">24 / 24 Ready</span>
+                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex cursor-pointer items-center justify-end text-right" aria-expanded="true" aria-controls="public-panel-2-body" aria-label="Toggle 24 League Matches Schedule">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
               </div>
@@ -908,8 +906,8 @@
 
             <!-- PUBLIC PANEL 3 (from Studio #5): KNOCKOUT STAGE (TENTATIVE) -->
             <div class="public-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-              <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
-                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="public-panel-3-body">
+              <div data-toggle-panel="public-panel-3-body" class="grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center text-left" aria-expanded="true" aria-controls="public-panel-3-body">
                   <h4 class="truncate text-xs font-bold text-white sm:text-base">3) Knockout Stage (Tentative)</h4>
                 </button>
                 <button type="button" id="export-public-knockouts-pdf-btn" disabled
@@ -922,8 +920,7 @@
                   </svg>
                   <span id="export-public-knockouts-pdf-label">Export Knockouts</span>
                 </button>
-                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="public-panel-3-body" aria-label="Toggle Knockout Stage">
-                  <span class="hidden text-xs text-amber-300/90 sm:inline">QF · SF · Final</span>
+                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex cursor-pointer items-center justify-end text-right" aria-expanded="true" aria-controls="public-panel-3-body" aria-label="Toggle Knockout Stage">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
               </div>
@@ -935,7 +932,7 @@
 
             <!-- PUBLIC PANEL 4 (from Studio #6): LIVE ON CRICHEROES APP -->
             <div class="public-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-              <button type="button" class="public-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="public-panel-4-body">
+              <button type="button" class="public-subpanel-toggle flex w-full cursor-pointer select-none items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="public-panel-4-body">
                 <div class="min-w-0">
                   <h4 class="text-sm font-bold text-white sm:text-base">4) Live On CricHeroes App</h4>
                 </div>
@@ -1070,7 +1067,7 @@
 
             <!-- Inline Reset Confirmation (iframe-safe, no window.confirm) -->
             <div id="draw-reset-confirm-bar" class="hidden mt-3 flex flex-col justify-between gap-3 rounded-lg border border-red-500/40 bg-red-950/30 px-3.5 py-2.5 sm:flex-row sm:items-center">
-              <p class="text-xs font-medium text-red-200">Reset all 24 drawn cards, clear group placements, and re-shuffle a fresh sealed deck?</p>
+              <p class="text-xs font-medium text-red-200">Reset all 24 drawn cards, clear group placements, remove any published schedule from the website, and re-shuffle a fresh sealed deck?</p>
               <div class="flex items-center gap-2 shrink-0">
                 <button type="button" id="draw-reset-confirm-yes" class="whitespace-nowrap rounded-md bg-red-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-red-500">Yes, Reset Draw</button>
                 <button type="button" id="draw-reset-confirm-no" class="whitespace-nowrap rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800">Cancel</button>
@@ -1145,8 +1142,8 @@
 
           <!-- ==================== SUB-PANEL 3: LEAGUE GROUPS(A-H) ==================== -->
           <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-            <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
-              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="draw-panel-3-body">
+            <div data-toggle-panel="draw-panel-3-body" class="grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center text-left" aria-expanded="true" aria-controls="draw-panel-3-body">
                 <h4 class="truncate text-xs font-bold text-white sm:text-base">3) League Groups(A-H)</h4>
               </button>
               <button type="button" id="export-studio-groups-pdf-btn" disabled
@@ -1172,8 +1169,8 @@
 
           <!-- ==================== SUB-PANEL 4: 24 LEAGUE MATCHES SCHEDULE ==================== -->
           <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-            <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
-              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="draw-panel-4-body">
+            <div data-toggle-panel="draw-panel-4-body" class="grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center text-left" aria-expanded="true" aria-controls="draw-panel-4-body">
                 <h4 class="truncate text-xs font-bold text-white sm:text-base">4) 24 League Matches Schedule</h4>
               </button>
               <button type="button" id="export-studio-leagues-pdf-btn" disabled
@@ -1200,8 +1197,8 @@
 
           <!-- ==================== SUB-PANEL 5: KNOCKOUT STAGE (TENTATIVE) ==================== -->
           <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-            <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
-              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="draw-panel-5-body">
+            <div data-toggle-panel="draw-panel-5-body" class="grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center text-left" aria-expanded="true" aria-controls="draw-panel-5-body">
                 <h4 class="truncate text-xs font-bold text-white sm:text-base">5) Knockout Stage (Tentative)</h4>
               </button>
               <button type="button" id="export-studio-knockouts-pdf-btn" disabled
@@ -1228,7 +1225,7 @@
 
           <!-- ==================== SUB-PANEL 6: LIVE ON CRICHEROES APP ==================== -->
           <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-            <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-6-body">
+            <button type="button" class="draw-subpanel-toggle flex w-full cursor-pointer select-none items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-6-body">
               <div class="min-w-0">
                 <h4 class="text-sm font-bold text-white sm:text-base">6) Live On CricHeroes App</h4>
               </div>
@@ -7788,8 +7785,6 @@
       if (metaEl) metaEl.textContent = `${drawnCount}/24 Teams Drawn · 8 Groups · 24 League Matches`;
 
       const publicCompleteGroups = renderGroupCardsInto(document.getElementById("public-groups-grid"), assignments, "");
-      const publicPanel1Meta = document.getElementById("public-panel-1-meta");
-      if (publicPanel1Meta) publicPanel1Meta.textContent = `${publicCompleteGroups} / 8 Complete`;
 
       const showPublicExports = Boolean(isLive && publicCompleteGroups === DRAW_GROUPS.length);
       syncExportButtonVisibility(
@@ -7809,9 +7804,6 @@
       );
 
       const matches = buildLeagueMatchesFromAssignments(assignments);
-      const publicReadyMatches = matches.filter((m) => m.ready).length;
-      const publicPanel2Meta = document.getElementById("public-panel-2-meta");
-      if (publicPanel2Meta) publicPanel2Meta.textContent = `${publicReadyMatches} / 24 Ready`;
       renderMatchFiltersInto(
         document.getElementById("public-match-group-filters"),
         drawPublicMatchFilter,
@@ -8097,24 +8089,55 @@
       }
     }
 
-    function handleConfirmedResetDraw() {
+    async function handleConfirmedResetDraw() {
+      if (drawSavingInProgress) return;
       if (drawRouletteTimer) {
         clearTimeout(drawRouletteTimer);
         drawRouletteTimer = null;
       }
       drawRouletteActive = false;
       drawLastRevealedCode = "";
+      drawSavingInProgress = true;
+
+      const confirmYesBtn = document.getElementById("draw-reset-confirm-yes");
+      if (confirmYesBtn) confirmYesBtn.disabled = true;
+
       drawStudioState.deckOrder = shuffleArray(DRAW_ALL_CODES);
       drawStudioState.assignments = {};
       drawStudioState.history = [];
       drawStudioState.selectedSlot = 0;
       drawStudioState.published = false;
+      publicPublishedState = null;
+      drawStudioForceOpen = false;
+      drawStudioMatchFilter = "ALL";
+      drawPublicMatchFilter = "ALL";
 
       document.getElementById("draw-reset-confirm-bar")?.classList.add("hidden");
       playDrawSound("shuffle");
-      setDrawStudioStatus('Draw Studio reset with a freshly shuffled 24-card deck. Click "Publish Schedules" when ready to update public fixtures.', false);
+      renderPublicPublishedSchedule();
       renderDrawStudio({ triggerShuffleAnimation: true });
-      persistDrawStudioState();
+      updateCaptainsDrawStudioDisplay();
+
+      try {
+        await persistDrawStudioState();
+        if (firebaseDb && isOrganiserAdmin && verifiedAdminEmail) {
+          await deleteDoc(doc(firebaseDb, "drawState", "published"));
+        }
+        setDrawStudioStatus('Draw reset complete! All drawn details and published schedules were cleared from the database with a freshly shuffled 24-card deck.', false);
+      } catch (error) {
+        setDrawStudioStatus(`Draw Studio reset, but could not clear published schedule in database: ${error?.message || String(error)}`, true);
+        try {
+          handleFirestoreError(error, OperationType.DELETE, "drawState/published");
+        } catch (_) {
+          // Structured error already logged
+        }
+      } finally {
+        drawSavingInProgress = false;
+        if (confirmYesBtn) confirmYesBtn.disabled = false;
+        renderPublicPublishedSchedule();
+        renderDrawStudio();
+        updateCaptainsDrawStudioDisplay();
+      }
     }
 
     function subscribePublishedDrawSchedule() {
@@ -8279,6 +8302,26 @@
         if (!bodyId) return;
         const isExpanded = toggle.getAttribute("aria-expanded") === "true";
         setPublicSubpanelExpanded(bodyId, !isExpanded);
+      });
+    });
+
+    // Clicking anywhere on a multi-button panel header bar toggles collapse/expand (excluding inner buttons/links)
+    document.querySelectorAll("[data-toggle-panel]").forEach((headerEl) => {
+      headerEl.addEventListener("click", (event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest("button, a")) {
+          return;
+        }
+        const bodyId = headerEl.getAttribute("data-toggle-panel");
+        if (!bodyId) return;
+        const body = document.getElementById(bodyId);
+        if (!body) return;
+        const nextExpanded = body.classList.contains("hidden");
+        if (bodyId.startsWith("public-")) {
+          setPublicSubpanelExpanded(bodyId, nextExpanded);
+        } else {
+          setSubpanelExpanded(bodyId, nextExpanded);
+        }
       });
     });
 
