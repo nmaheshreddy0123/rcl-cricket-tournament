@@ -828,64 +828,132 @@
       </div>
 
       <!-- ==================== 7A. PUBLIC PUBLISHED DRAW & MATCH SCHEDULE ==================== -->
-      <div id="public-published-schedule" class="hidden mt-8 space-y-6">
-        <div class="overflow-hidden rounded-2xl border border-amber-500/35 bg-slate-950/90">
-          <div class="flex flex-col justify-between gap-3 border-b border-slate-800 bg-slate-900/70 px-5 py-4 sm:flex-row sm:items-center">
-            <div>
-              <p class="text-xs font-semibold text-emerald-400">Official Published Schedule · 10 Overs League</p>
-              <h3 class="font-display mt-0.5 text-2xl tracking-wide text-white sm:text-3xl">RCL-2027 OFFICIAL GROUPS &amp; LEAGUE FIXTURES</h3>
+      <div id="public-published-schedule" class="hidden space-y-4">
+        <div class="overflow-hidden rounded-2xl border border-amber-500/40 bg-[#070a12] shadow-2xl">
+          <div class="flex flex-col justify-between gap-3 border-b border-slate-800/90 bg-gradient-to-r from-slate-950 via-slate-900/95 to-slate-950 px-3.5 py-3.5 sm:flex-row sm:items-center sm:px-6 sm:py-4">
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold text-emerald-400 sm:text-xs">Official Published Schedule · 10 Overs League</p>
+              <h3 class="font-display mt-0.5 text-xl tracking-wide text-white sm:text-3xl">RCL-2027 OFFICIAL GROUPS &amp; LEAGUE FIXTURES</h3>
+              <p id="public-schedule-meta" class="mt-0.5 font-mono text-[11px] tabular-nums text-slate-400 sm:text-xs">24/24 Teams · 8 Groups · 24 League Matches</p>
             </div>
-            <p id="public-schedule-meta" class="font-mono text-xs tabular-nums text-slate-400">24 Teams · 8 Groups · 24 Matches</p>
+            <div class="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
+              <button type="button" id="public-expand-all-btn"
+                      class="inline-flex min-w-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300 sm:px-3 sm:text-xs">
+                Expand All
+              </button>
+              <button type="button" id="public-collapse-all-btn"
+                      class="inline-flex min-w-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300 sm:px-3 sm:text-xs">
+                Collapse All
+              </button>
+              <button type="button" id="public-open-draw-studio-btn"
+                      class="hidden col-span-2 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-400/50 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/25 hover:text-white sm:px-3 sm:text-xs">
+                <span id="public-open-draw-studio-label">Edit Draw Studio</span>
+              </button>
+            </div>
           </div>
 
-          <div class="p-4 sm:p-6 space-y-8">
-            <!-- Public Groups A-H -->
-            <div>
-              <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                <h4 class="font-royal text-sm font-extrabold tracking-wide text-amber-300 sm:text-base">League Groups (Group A – Group H)</h4>
-                <span class="text-xs text-slate-400">3 Teams Per Group · Top Team Qualifies to Quarter-Finals</span>
+          <div class="p-3 sm:p-5 space-y-4">
+            <!-- PUBLIC PANEL 1 (from Studio #3): LEAGUE GROUPS(A-H) -->
+            <div class="public-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+              <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="public-panel-1-body">
+                  <h4 class="truncate text-xs font-bold text-white sm:text-base">1) League Groups(A-H)</h4>
+                </button>
+                <button type="button" id="export-public-groups-pdf-btn" disabled
+                        title="Export League Groups(A-H) PDF"
+                        class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
+                  <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-public-groups-pdf-label">Export Groups</span>
+                </button>
+                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="public-panel-1-body" aria-label="Toggle League Groups(A-H)">
+                  <span id="public-panel-1-meta" class="hidden font-mono text-xs tabular-nums text-slate-400 sm:inline">8 / 8 Complete</span>
+                  <svg class="draw-panel-chevron h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
               </div>
-              <div id="public-groups-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+              <div id="public-panel-1-body" class="border-t border-slate-800/80 p-2.5 sm:p-4">
+                <div id="public-groups-grid" class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"></div>
+              </div>
             </div>
 
-            <div class="h-px bg-slate-800/90"></div>
+            <!-- PUBLIC PANEL 2 (from Studio #4): 24 LEAGUE MATCHES SCHEDULE -->
+            <div class="public-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+              <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="public-panel-2-body">
+                  <h4 class="truncate text-xs font-bold text-white sm:text-base">2) 24 League Matches Schedule</h4>
+                </button>
+                <button type="button" id="export-public-leagues-pdf-btn" disabled
+                        title="Export 24 League Matches PDF"
+                        class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
+                  <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-public-leagues-pdf-label">Export Leagues</span>
+                </button>
+                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="public-panel-2-body" aria-label="Toggle 24 League Matches Schedule">
+                  <span id="public-panel-2-meta" class="hidden font-mono text-xs tabular-nums text-slate-400 sm:inline">24 / 24 Ready</span>
+                  <svg class="draw-panel-chevron h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <div id="public-panel-2-body" class="border-t border-slate-800/80 p-4 space-y-3">
+                <div id="public-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-9"></div>
+                <div id="public-matches-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
+              </div>
+            </div>
 
-            <!-- Public 24 League Matches -->
-            <div>
-              <div class="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                <div>
-                  <h4 class="font-royal text-sm font-extrabold tracking-wide text-amber-300 sm:text-base">24 League Matches Schedule</h4>
-                  <p class="mt-0.5 text-xs text-slate-400">Round-robin stage · 3 matches per group · 10 Overs per innings</p>
+            <!-- PUBLIC PANEL 3 (from Studio #5): KNOCKOUT STAGE (TENTATIVE) -->
+            <div class="public-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+              <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="public-panel-3-body">
+                  <h4 class="truncate text-xs font-bold text-white sm:text-base">3) Knockout Stage (Tentative)</h4>
+                </button>
+                <button type="button" id="export-public-knockouts-pdf-btn" disabled
+                        title="Export Knockout Stage PDF"
+                        class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
+                  <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-public-knockouts-pdf-label">Export Knockouts</span>
+                </button>
+                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="public-panel-3-body" aria-label="Toggle Knockout Stage">
+                  <span class="hidden text-xs text-amber-300/90 sm:inline">QF · SF · Final</span>
+                  <svg class="draw-panel-chevron h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <div id="public-panel-3-body" class="border-t border-slate-800/80 p-4 space-y-3">
+                <p class="text-xs text-slate-400">Top team from each of the 8 groups advances to Quarter-Finals. Final dates, timings, and knockout tie-breakers will be decided by the RCL Organising Committee after the league stage.</p>
+                <div id="public-knockout-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-3"></div>
+              </div>
+            </div>
+
+            <!-- PUBLIC PANEL 4 (from Studio #6): LIVE ON CRICHEROES APP -->
+            <div class="public-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+              <button type="button" class="public-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="public-panel-4-body">
+                <div class="min-w-0">
+                  <h4 class="text-sm font-bold text-white sm:text-base">4) Live On CricHeroes App</h4>
                 </div>
-                <div id="public-match-group-filters" class="flex flex-wrap items-center gap-1 rounded-lg bg-slate-900 p-1 border border-slate-800"></div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </button>
+              <div id="public-panel-4-body" class="border-t border-slate-800/80 p-4 sm:p-5">
+                <div class="flex flex-col items-center justify-center rounded-xl border border-[#009270]/45 bg-gradient-to-b from-[#009270]/12 via-slate-900/80 to-slate-950 px-4 py-6 text-center">
+                  <a id="public-cricheroes-link-btn" href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
+                     class="cricbuzz-live-btn inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap rounded-xl px-6 py-2.5 text-sm font-extrabold tracking-wide text-white transition hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
+                    <span class="cricbuzz-live-dot inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-red-400 ring-2 ring-white/80" aria-hidden="true"></span>
+                    <span>Live On CricHeroes App</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <p class="mt-2.5 text-xs font-medium text-slate-300 sm:text-sm">Ball-to-ball live scoring, points table and MVPs</p>
+                </div>
               </div>
-              <div id="public-matches-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
-            </div>
-
-            <div class="h-px bg-slate-800/90"></div>
-
-            <!-- Public Tentative Knockout Stage -->
-            <div>
-              <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                <h4 class="font-royal text-sm font-extrabold tracking-wide text-amber-300 sm:text-base">Knockout Stage (Tentative)</h4>
-                <span class="text-xs text-slate-400">Quarter-Finals · Semi-Finals · Grand Final — Dates &amp; pairings subject to committee confirmation</span>
-              </div>
-              <div id="public-knockout-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-3"></div>
-            </div>
-
-            <div class="h-px bg-slate-800/90"></div>
-
-            <!-- Public CricHeroes Live Tracking -->
-            <div class="flex flex-col items-center justify-center rounded-xl border border-[#009270]/45 bg-gradient-to-b from-[#009270]/12 via-slate-900/90 to-slate-950 px-5 py-6 text-center">
-              <p class="text-xs font-semibold text-emerald-300">Official Live Scoring Partner</p>
-              <h4 class="font-display mt-1 text-2xl text-white sm:text-3xl">TRACK LIVE MATCHES SCHEDULE IN CRICHEROES APP</h4>
-              <a id="public-cricheroes-link-btn" href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
-                 class="cricbuzz-live-btn mt-4 inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap rounded-xl px-6 py-2.5 text-sm font-extrabold tracking-wide text-white transition hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
-                <span class="cricbuzz-live-dot inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-red-400 ring-2 ring-white/80" aria-hidden="true"></span>
-                <span>LIVE · Track Live Matches on CricHeroes App</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <p class="mt-2.5 text-xs font-medium text-slate-300 sm:text-sm">Ball-to-ball live scoring, points table and MVPs</p>
             </div>
           </div>
         </div>
@@ -1075,55 +1143,82 @@
             </div>
           </div>
 
-          <!-- ==================== SUB-PANEL 3: LEAGUE GROUPS (GROUP A - GROUP H) ==================== -->
+          <!-- ==================== SUB-PANEL 3: LEAGUE GROUPS(A-H) ==================== -->
           <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-            <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-3-body">
-              <div class="min-w-0">
-                <h4 class="text-sm font-bold text-white sm:text-base">3) League Groups (Group A – Group H)</h4>
-              </div>
-              <div class="flex items-center gap-3 shrink-0">
-                <span id="draw-panel-3-meta" class="font-mono text-xs tabular-nums text-slate-400">0 / 8 Complete</span>
-                <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </div>
-            </button>
+            <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="draw-panel-3-body">
+                <h4 class="truncate text-xs font-bold text-white sm:text-base">3) League Groups(A-H)</h4>
+              </button>
+              <button type="button" id="export-studio-groups-pdf-btn" disabled
+                      title="Available once schedule is published"
+                      class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
+                <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="export-studio-groups-pdf-label">Export Groups</span>
+              </button>
+              <button type="button" class="draw-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="draw-panel-3-body" aria-label="Toggle League Groups(A-H)">
+                <span id="draw-panel-3-meta" class="hidden font-mono text-xs tabular-nums text-slate-400 sm:inline">0 / 8 Complete</span>
+                <svg class="draw-panel-chevron h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
 
-            <div id="draw-panel-3-body" class="border-t border-slate-800/80 p-4">
-              <div id="draw-league-groups-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+            <div id="draw-panel-3-body" class="border-t border-slate-800/80 p-2.5 sm:p-4">
+              <div id="draw-league-groups-grid" class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"></div>
             </div>
           </div>
 
           <!-- ==================== SUB-PANEL 4: 24 LEAGUE MATCHES SCHEDULE ==================== -->
           <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-            <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-4-body">
-              <div class="min-w-0">
-                <h4 class="text-sm font-bold text-white sm:text-base">4) 24 League Matches Schedule</h4>
-              </div>
-              <div class="flex items-center gap-3 shrink-0">
-                <span id="draw-panel-4-meta" class="font-mono text-xs tabular-nums text-slate-400">0 / 24 Ready</span>
-                <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </div>
-            </button>
+            <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="draw-panel-4-body">
+                <h4 class="truncate text-xs font-bold text-white sm:text-base">4) 24 League Matches Schedule</h4>
+              </button>
+              <button type="button" id="export-studio-leagues-pdf-btn" disabled
+                      title="Available once schedule is published"
+                      class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
+                <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="export-studio-leagues-pdf-label">Export Leagues</span>
+              </button>
+              <button type="button" class="draw-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="draw-panel-4-body" aria-label="Toggle 24 League Matches Schedule">
+                <span id="draw-panel-4-meta" class="hidden font-mono text-xs tabular-nums text-slate-400 sm:inline">0 / 24 Ready</span>
+                <svg class="draw-panel-chevron h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
 
             <div id="draw-panel-4-body" class="border-t border-slate-800/80 p-4 space-y-3">
-              <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                <p class="text-xs text-slate-400">Interleaved across 3 rounds so every team gets balanced rest (M01–M08 Round 1 · M09–M16 Round 2 · M17–M24 Round 3).</p>
-                <div id="studio-match-group-filters" class="flex flex-wrap items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 p-1"></div>
-              </div>
+              <div id="studio-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-9"></div>
               <div id="draw-league-matches-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
             </div>
           </div>
 
           <!-- ==================== SUB-PANEL 5: KNOCKOUT STAGE (TENTATIVE) ==================== -->
           <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
-            <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-5-body">
-              <div class="min-w-0">
-                <h4 class="text-sm font-bold text-white sm:text-base">5) Knockout Stage (Tentative)</h4>
-              </div>
-              <div class="flex items-center gap-3 shrink-0">
-                <span class="text-xs text-amber-300/90">QF · SF · Final</span>
-                <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </div>
-            </button>
+            <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-2.5 transition hover:bg-slate-900/70 sm:gap-2 sm:px-4">
+              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 items-center text-left" aria-expanded="true" aria-controls="draw-panel-5-body">
+                <h4 class="truncate text-xs font-bold text-white sm:text-base">5) Knockout Stage (Tentative)</h4>
+              </button>
+              <button type="button" id="export-studio-knockouts-pdf-btn" disabled
+                      title="Available once schedule is published"
+                      class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
+                <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="export-studio-knockouts-pdf-label">Export Knockouts</span>
+              </button>
+              <button type="button" class="draw-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="draw-panel-5-body" aria-label="Toggle Knockout Stage">
+                <span class="hidden text-xs text-amber-300/90 sm:inline">QF · SF · Final</span>
+                <svg class="draw-panel-chevron h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
 
             <div id="draw-panel-5-body" class="border-t border-slate-800/80 p-4 space-y-3">
               <p class="text-xs text-slate-400">Top team from each of the 8 groups advances to Quarter-Finals. Final dates, timings, and knockout tie-breakers will be decided by the RCL Organising Committee after the league stage.</p>
@@ -1131,14 +1226,13 @@
             </div>
           </div>
 
-          <!-- ==================== SUB-PANEL 6: TRACK LIVE MATCHES SCHEDULE IN CRICHEROES APP ==================== -->
+          <!-- ==================== SUB-PANEL 6: LIVE ON CRICHEROES APP ==================== -->
           <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
             <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-6-body">
               <div class="min-w-0">
-                <h4 class="text-sm font-bold text-white sm:text-base">6) Track Live Matches Schedule in CricHeroes App</h4>
+                <h4 class="text-sm font-bold text-white sm:text-base">6) Live On CricHeroes App</h4>
               </div>
               <div class="flex items-center gap-3 shrink-0">
-                <span class="text-xs text-emerald-400">Live Scoring Link</span>
                 <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </div>
             </button>
@@ -1149,7 +1243,7 @@
                 <a id="studio-cricheroes-link-btn" href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
                    class="cricbuzz-live-btn inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap rounded-xl px-6 py-2.5 text-sm font-extrabold tracking-wide text-white transition hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
                   <span class="cricbuzz-live-dot inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-red-400 ring-2 ring-white/80" aria-hidden="true"></span>
-                  <span>LIVE · Track Live Matches on CricHeroes App</span>
+                  <span>Live On CricHeroes App</span>
                   <span aria-hidden="true">↗</span>
                 </a>
                 <p class="mt-2.5 text-xs font-medium text-slate-300 sm:text-sm">Ball-to-ball live scoring, points table and MVPs</p>
@@ -5884,6 +5978,961 @@
       }
     });
 
+    // ==================== DIRECT PDF EXPORT FOR LEAGUE GROUPS (A-H) ====================
+    const PDF_GROUP_HEX_COLORS = {
+      A: "#fbbf24",
+      B: "#38bdf8",
+      C: "#34d399",
+      D: "#fb7185",
+      E: "#a78bfa",
+      F: "#fb923c",
+      G: "#2dd4bf",
+      H: "#e879f9"
+    };
+
+    async function renderLeagueGroupsPdfCanvas(assignments) {
+      if (document.fonts) {
+        await Promise.race([
+          Promise.allSettled([
+            document.fonts.ready,
+            document.fonts.load('400 58px "Bebas Neue"'),
+            document.fonts.load('700 18px "Cinzel"'),
+            document.fonts.load('800 20px "Plus Jakarta Sans"'),
+            document.fonts.load('600 14px "Plus Jakarta Sans"')
+          ]),
+          new Promise((resolve) => setTimeout(resolve, 900))
+        ]);
+      }
+
+      const resolvedEntries = {};
+      const logoUrls = new Set();
+      DRAW_GROUPS.forEach((group) => {
+        [1, 2, 3].forEach((idx) => {
+          const code = `${group}${idx}`;
+          const entry = resolveAssignmentDisplay(assignments?.[code]);
+          resolvedEntries[code] = entry;
+          if (entry && entry.logoUrl && isValidExportLogoUrl(entry.logoUrl)) {
+            logoUrls.add(entry.logoUrl);
+          }
+        });
+      });
+
+      const uniqueLogoList = Array.from(logoUrls);
+      const [raCrestImg, rclCrestImg, defaultRclLogoImg, ...loadedTeamLogos] = await Promise.all([
+        loadCanvasSafeImage("./images/RA_Logo.jpeg"),
+        loadCanvasSafeImage("./images/RCL_Logo_share.jpg"),
+        loadCanvasSafeImage("./images/RCL_Logo.jpeg"),
+        ...uniqueLogoList.map((url) => getCachedCanvasLogo(url))
+      ]);
+      const logoImgMap = new Map();
+      uniqueLogoList.forEach((url, i) => {
+        if (loadedTeamLogos[i]) logoImgMap.set(url, loadedTeamLogos[i]);
+      });
+
+      const width = 1200;
+      const padX = 36;
+      const headerHeight = 224;
+      const cols = 2;
+      const rowsCount = 4;
+      const gapX = 24;
+      const gapY = 20;
+      const cardW = (width - padX * 2 - gapX) / cols;
+      const cardH = 292;
+      const footerHeight = 84;
+      const bottomPad = 20;
+      const height = headerHeight + rowsCount * cardH + (rowsCount - 1) * gapY + footerHeight + bottomPad;
+
+      const renderScale = 1.8;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(width * renderScale);
+      canvas.height = Math.round(height * renderScale);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(renderScale, renderScale);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+      bgGrad.addColorStop(0, "#080e1c");
+      bgGrad.addColorStop(0.5, "#0b1326");
+      bgGrad.addColorStop(1, "#070c18");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      const headerSheen = ctx.createLinearGradient(0, 0, width, 0);
+      headerSheen.addColorStop(0, "rgba(14, 165, 233, 0.07)");
+      headerSheen.addColorStop(0.5, "rgba(250, 204, 21, 0.09)");
+      headerSheen.addColorStop(1, "rgba(245, 158, 11, 0.07)");
+      ctx.fillStyle = headerSheen;
+      ctx.fillRect(0, 0, width, 156);
+
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.34)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(14, 14, width - 28, height - 28);
+
+      const topBarGrad = ctx.createLinearGradient(0, 0, width, 0);
+      topBarGrad.addColorStop(0, "#0ea5e9");
+      topBarGrad.addColorStop(0.25, "#f59e0b");
+      topBarGrad.addColorStop(0.5, "#fef08a");
+      topBarGrad.addColorStop(0.75, "#f59e0b");
+      topBarGrad.addColorStop(1, "#0ea5e9");
+      ctx.fillStyle = topBarGrad;
+      ctx.fillRect(14, 14, width - 28, 6);
+
+      const drawCircularCrest = (img, cx, cy, radius, ringColors, fallbackText) => {
+        ctx.save();
+        const outerGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+        outerGrad.addColorStop(0, ringColors[0]);
+        outerGrad.addColorStop(0.5, ringColors[1]);
+        outerGrad.addColorStop(1, ringColors[2]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius + 3, 0, Math.PI * 2);
+        ctx.fillStyle = outerGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#060a14";
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius - 1.5, 0, Math.PI * 2);
+        ctx.clip();
+        if (img) {
+          const scale = Math.max((radius * 2) / img.width, (radius * 2) / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+        } else {
+          ctx.fillStyle = "#fde047";
+          ctx.font = '800 22px "Cinzel", Georgia, serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(fallbackText, cx, cy + 2);
+        }
+        ctx.restore();
+        ctx.restore();
+      };
+
+      drawCircularCrest(raCrestImg, 96, 102, 48, ["#0ea5e9", "#fde047", "#f59e0b"], "RA");
+      drawCircularCrest(rclCrestImg || defaultRclLogoImg, width - 96, 102, 48, ["#f59e0b", "#fef08a", "#ef4444"], "RCL");
+
+      const centerX = width / 2;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#facc15";
+      ctx.font = '700 14px "Cinzel", Georgia, serif';
+      ctx.fillText("REDDY'S ASSOCIATION  •  REDDY'S CRICKET LEAGUE", centerX, 54);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = '400 58px "Bebas Neue", Impact, sans-serif';
+      ctx.fillText("RCL-2027 LEAGUE GROUPS (A–H)", centerX, 108);
+
+      const drawnCount = Object.values(resolvedEntries).filter(Boolean).length;
+      const exportedOn = getExportDateStamp();
+      const pillW = 790;
+      const pillH = 34;
+      drawRoundedRectPath(ctx, centerX - pillW / 2, 152, pillW, pillH, 10);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = '700 13.5px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(
+        `24 TEAMS  ·  8 GROUPS  ·  3 TEAMS PER GROUP  ·  ${drawnCount}/24 DRAWN  ·  ${exportedOn}`,
+        centerX,
+        169
+      );
+
+      DRAW_GROUPS.forEach((group, groupIndex) => {
+        const col = groupIndex % cols;
+        const row = Math.floor(groupIndex / cols);
+        const cardX = padX + col * (cardW + gapX);
+        const cardY = headerHeight + row * (cardH + gapY);
+        const accentHex = PDF_GROUP_HEX_COLORS[group] || "#fbbf24";
+        const codes = [`${group}1`, `${group}2`, `${group}3`];
+        const filled = codes.filter((c) => Boolean(resolvedEntries[c])).length;
+
+        drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, 16);
+        ctx.fillStyle = "#0c1426";
+        ctx.fill();
+        ctx.strokeStyle = filled === 3 ? "rgba(251, 191, 36, 0.45)" : "rgba(51, 65, 85, 0.85)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Top colored accent bar inside card
+        ctx.save();
+        drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, 16);
+        ctx.clip();
+        ctx.fillStyle = accentHex;
+        ctx.fillRect(cardX, cardY, cardW, 4);
+        ctx.restore();
+
+        // Card header
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = accentHex;
+        ctx.font = '800 20px "Cinzel", Georgia, serif';
+        ctx.fillText(`GROUP ${group}`, cardX + 20, cardY + 30);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = filled === 3 ? "#34d399" : "#94a3b8";
+        ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${filled} / 3`, cardX + cardW - 20, cardY + 30);
+
+        ctx.beginPath();
+        ctx.moveTo(cardX + 18, cardY + 50);
+        ctx.lineTo(cardX + cardW - 18, cardY + 50);
+        ctx.strokeStyle = "rgba(51, 65, 85, 0.7)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // 3 Team rows
+        const rowX = cardX + 16;
+        const rowW = cardW - 32;
+        const rowH = 66;
+        const rowGap = 10;
+        const firstRowY = cardY + 62;
+
+        codes.forEach((code, idx) => {
+          const ry = firstRowY + idx * (rowH + rowGap);
+          const entry = resolvedEntries[code];
+
+          drawRoundedRectPath(ctx, rowX, ry, rowW, rowH, 11);
+          if (entry) {
+            ctx.fillStyle = "#111c33";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(71, 85, 105, 0.75)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Slot code
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = accentHex;
+            ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(code, rowX + 26, ry + rowH / 2);
+
+            // Square logo box
+            const logoBoxSize = 48;
+            const logoX = rowX + 52;
+            const logoY = ry + (rowH - logoBoxSize) / 2;
+            drawRoundedRectPath(ctx, logoX, logoY, logoBoxSize, logoBoxSize, 8);
+            ctx.fillStyle = "#030712";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            const logoImg = (entry.logoUrl && logoImgMap.get(entry.logoUrl)) || defaultRclLogoImg;
+            if (logoImg) {
+              ctx.save();
+              drawRoundedRectPath(ctx, logoX + 1, logoY + 1, logoBoxSize - 2, logoBoxSize - 2, 7);
+              ctx.clip();
+              const pad = 2;
+              const avail = logoBoxSize - pad * 2;
+              const scale = Math.min(avail / logoImg.width, avail / logoImg.height);
+              const dw = logoImg.width * scale;
+              const dh = logoImg.height * scale;
+              ctx.drawImage(logoImg, logoX + (logoBoxSize - dw) / 2, logoY + (logoBoxSize - dh) / 2, dw, dh);
+              ctx.restore();
+            }
+
+            // Team Name + Captain
+            const textX = logoX + logoBoxSize + 14;
+            const maxTextW = rowX + rowW - textX - 14;
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#ffffff";
+            ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(truncateCanvasText(ctx, entry.teamName || "TEAM", maxTextW), textX, ry + 23);
+
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = '600 13.5px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(truncateCanvasText(ctx, entry.captainName ? `Captain: ${entry.captainName}` : "Registered Team", maxTextW), textX, ry + 46);
+          } else {
+            ctx.fillStyle = "rgba(10, 16, 30, 0.72)";
+            ctx.fill();
+            ctx.save();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = "rgba(71, 85, 105, 0.55)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "#64748b";
+            ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(code, rowX + 26, ry + rowH / 2);
+
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#64748b";
+            ctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText("Awaiting card draw…", rowX + 54, ry + rowH / 2);
+          }
+        });
+      });
+
+      // Footer
+      const footerY = height - footerHeight;
+      ctx.beginPath();
+      ctx.moveTo(padX, footerY + 10);
+      ctx.lineTo(width - padX, footerY + 10);
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#facc15";
+      ctx.font = '700 15px "Cinzel", Georgia, serif';
+      ctx.fillText("REDDY'S ASSOCIATION  •  RCL-2027 OFFICIAL LEAGUE GROUPS", centerX, footerY + 34);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = '600 12.5px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("rcl-cricket-tournament.ai.studio  •  Website powered by N MAHESH REDDY from GDP", centerX, footerY + 58);
+
+      return canvas;
+    }
+
+    let schedulePdfExportInProgress = false;
+    function areAllGroupsFulfilled(assignments) {
+      if (!assignments || typeof assignments !== "object") return false;
+      return DRAW_ALL_CODES.every((code) => Boolean(assignments[code]));
+    }
+
+    function syncExportButtonVisibility(btnEl, show, titleText) {
+      if (!btnEl) return;
+      btnEl.classList.toggle("hidden", !show);
+      btnEl.classList.toggle("inline-flex", show);
+      if (!schedulePdfExportInProgress) {
+        btnEl.disabled = !show;
+      }
+      if (titleText) btnEl.title = titleText;
+    }
+
+    async function drawSchedulePdfBackdropAndHeader(ctx, width, height, titleText, subtitleText, raCrestImg, rclCrestImg) {
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+      bgGrad.addColorStop(0, "#080e1c");
+      bgGrad.addColorStop(0.5, "#0b1326");
+      bgGrad.addColorStop(1, "#070c18");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      const headerSheen = ctx.createLinearGradient(0, 0, width, 0);
+      headerSheen.addColorStop(0, "rgba(14, 165, 233, 0.07)");
+      headerSheen.addColorStop(0.5, "rgba(250, 204, 21, 0.09)");
+      headerSheen.addColorStop(1, "rgba(245, 158, 11, 0.07)");
+      ctx.fillStyle = headerSheen;
+      ctx.fillRect(0, 0, width, 156);
+
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.34)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(14, 14, width - 28, height - 28);
+
+      const topBarGrad = ctx.createLinearGradient(0, 0, width, 0);
+      topBarGrad.addColorStop(0, "#0ea5e9");
+      topBarGrad.addColorStop(0.25, "#f59e0b");
+      topBarGrad.addColorStop(0.5, "#fef08a");
+      topBarGrad.addColorStop(0.75, "#f59e0b");
+      topBarGrad.addColorStop(1, "#0ea5e9");
+      ctx.fillStyle = topBarGrad;
+      ctx.fillRect(14, 14, width - 28, 6);
+
+      const drawCrest = (img, cx, cy, radius, ringColors, fallbackText) => {
+        ctx.save();
+        const outerGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+        outerGrad.addColorStop(0, ringColors[0]);
+        outerGrad.addColorStop(0.5, ringColors[1]);
+        outerGrad.addColorStop(1, ringColors[2]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius + 3, 0, Math.PI * 2);
+        ctx.fillStyle = outerGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#060a14";
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius - 1.5, 0, Math.PI * 2);
+        ctx.clip();
+        if (img) {
+          const scale = Math.max((radius * 2) / img.width, (radius * 2) / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+        } else {
+          ctx.fillStyle = "#fde047";
+          ctx.font = '800 22px "Cinzel", Georgia, serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(fallbackText, cx, cy + 2);
+        }
+        ctx.restore();
+        ctx.restore();
+      };
+
+      drawCrest(raCrestImg, 96, 102, 48, ["#0ea5e9", "#fde047", "#f59e0b"], "RA");
+      drawCrest(rclCrestImg, width - 96, 102, 48, ["#f59e0b", "#fef08a", "#ef4444"], "RCL");
+
+      const centerX = width / 2;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#facc15";
+      ctx.font = '700 14px "Cinzel", Georgia, serif';
+      ctx.fillText("REDDY'S ASSOCIATION  •  REDDY'S CRICKET LEAGUE", centerX, 54);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = '400 54px "Bebas Neue", Impact, sans-serif';
+      ctx.fillText(titleText, centerX, 108);
+
+      const pillW = 820;
+      const pillH = 34;
+      drawRoundedRectPath(ctx, centerX - pillW / 2, 152, pillW, pillH, 10);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(subtitleText, centerX, 169);
+    }
+
+    function drawSchedulePdfFooter(ctx, width, height, footerHeight, padX, footerTitle) {
+      const centerX = width / 2;
+      const footerY = height - footerHeight;
+      ctx.beginPath();
+      ctx.moveTo(padX, footerY + 10);
+      ctx.lineTo(width - padX, footerY + 10);
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#facc15";
+      ctx.font = '700 15px "Cinzel", Georgia, serif';
+      ctx.fillText(footerTitle, centerX, footerY + 34);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = '600 12.5px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("rcl-cricket-tournament.ai.studio  •  Website powered by N MAHESH REDDY from GDP", centerX, footerY + 58);
+    }
+
+    async function renderLeagueMatchesPdfCanvas(assignments) {
+      if (document.fonts) {
+        await Promise.race([
+          Promise.allSettled([
+            document.fonts.ready,
+            document.fonts.load('400 54px "Bebas Neue"'),
+            document.fonts.load('700 16px "Cinzel"'),
+            document.fonts.load('800 18px "Plus Jakarta Sans"'),
+            document.fonts.load('600 13px "Plus Jakarta Sans"')
+          ]),
+          new Promise((resolve) => setTimeout(resolve, 900))
+        ]);
+      }
+
+      const [raCrestImg, rclCrestImg] = await Promise.all([
+        loadCanvasSafeImage("./images/RA_Logo.jpeg"),
+        loadCanvasSafeImage("./images/RCL_Logo_share.jpg")
+      ]);
+
+      const matches = buildLeagueMatchesFromAssignments(assignments || {});
+      const width = 1200;
+      const padX = 36;
+      const headerHeight = 216;
+      const roundHeaderH = 34;
+      const cardH = 82;
+      const gapX = 20;
+      const gapY = 12;
+      const roundBlockGap = 22;
+      const cardW = (width - padX * 2 - gapX) / 2;
+      const footerHeight = 84;
+      const bottomPad = 18;
+      const singleRoundH = roundHeaderH + 4 * cardH + 3 * gapY;
+      const height = headerHeight + 3 * singleRoundH + 2 * roundBlockGap + footerHeight + bottomPad;
+
+      const renderScale = 1.75;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(width * renderScale);
+      canvas.height = Math.round(height * renderScale);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(renderScale, renderScale);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      const exportedOn = getExportDateStamp();
+      await drawSchedulePdfBackdropAndHeader(
+        ctx,
+        width,
+        height,
+        "RCL-2027 • 24 LEAGUE MATCHES SCHEDULE",
+        `ROUND-ROBIN STAGE  ·  3 ROUNDS  ·  24 MATCHES  ·  10 OVERS  ·  ${exportedOn}`,
+        raCrestImg,
+        rclCrestImg
+      );
+
+      const roundTitles = [
+        { round: 1, label: "ROUND 1  (MATCHES M01 – M08)" },
+        { round: 2, label: "ROUND 2  (MATCHES M09 – M16)" },
+        { round: 3, label: "ROUND 3  (MATCHES M17 – M24)" }
+      ];
+
+      roundTitles.forEach((rt, rIdx) => {
+        const baseY = headerHeight + rIdx * (singleRoundH + roundBlockGap);
+        const roundMatches = matches.filter((m) => m.round === rt.round);
+
+        // Round Header bar
+        drawRoundedRectPath(ctx, padX, baseY, width - padX * 2, 28, 8);
+        ctx.fillStyle = "rgba(251, 191, 36, 0.12)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = '800 13px "Cinzel", Georgia, serif';
+        ctx.fillText(rt.label, padX + 14, baseY + 14);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("10 OVERS PER INNINGS", width - padX - 14, baseY + 14);
+
+        roundMatches.forEach((m, mIdx) => {
+          const col = mIdx % 2;
+          const row = Math.floor(mIdx / 2);
+          const cx = padX + col * (cardW + gapX);
+          const cy = baseY + roundHeaderH + row * (cardH + gapY);
+          const accentHex = PDF_GROUP_HEX_COLORS[m.group] || "#fbbf24";
+
+          drawRoundedRectPath(ctx, cx, cy, cardW, cardH, 12);
+          ctx.fillStyle = "#0e172c";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(71, 85, 105, 0.78)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Left accent stripe
+          ctx.save();
+          drawRoundedRectPath(ctx, cx, cy, cardW, cardH, 12);
+          ctx.clip();
+          ctx.fillStyle = accentHex;
+          ctx.fillRect(cx, cy, 4, cardH);
+          ctx.restore();
+
+          // Top row: Match No + Group + Overs
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+          const matchCode = `M${String(m.matchNo).padStart(2, "0")}`;
+          ctx.fillText(matchCode, cx + 16, cy + 20);
+
+          ctx.fillStyle = accentHex;
+          ctx.font = '800 12.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(`•  GROUP ${m.group}`, cx + 52, cy + 20);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = '600 11.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText("10 Overs", cx + cardW - 14, cy + 20);
+
+          // Matchup row: Team A VS Team B
+          const midX = cx + cardW / 2;
+          const sideMaxW = (cardW / 2) - 44;
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = '700 10.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(m.slotA, cx + 16, cy + 42);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = '800 15.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(truncateCanvasText(ctx, m.teamA, sideMaxW), cx + 16, cy + 62);
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = '400 22px "Bebas Neue", Impact, sans-serif';
+          ctx.fillText("VS", midX, cy + 56);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = '700 10.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(m.slotB, cx + cardW - 14, cy + 42);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = '800 15.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(truncateCanvasText(ctx, m.teamB, sideMaxW), cx + cardW - 14, cy + 62);
+        });
+      });
+
+      drawSchedulePdfFooter(ctx, width, height, footerHeight, padX, "REDDY'S ASSOCIATION  •  RCL-2027 OFFICIAL MATCH SCHEDULE");
+      return canvas;
+    }
+
+    async function renderKnockoutStagePdfCanvas() {
+      if (document.fonts) {
+        await Promise.race([
+          Promise.allSettled([
+            document.fonts.ready,
+            document.fonts.load('400 54px "Bebas Neue"'),
+            document.fonts.load('700 18px "Cinzel"'),
+            document.fonts.load('800 20px "Plus Jakarta Sans"'),
+            document.fonts.load('600 14px "Plus Jakarta Sans"')
+          ]),
+          new Promise((resolve) => setTimeout(resolve, 900))
+        ]);
+      }
+
+      const [raCrestImg, rclCrestImg] = await Promise.all([
+        loadCanvasSafeImage("./images/RA_Logo.jpeg"),
+        loadCanvasSafeImage("./images/RCL_Logo_share.jpg")
+      ]);
+
+      const width = 1200;
+      const height = 1140;
+      const padX = 44;
+      const footerHeight = 84;
+      const renderScale = 1.8;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(width * renderScale);
+      canvas.height = Math.round(height * renderScale);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(renderScale, renderScale);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      const exportedOn = getExportDateStamp();
+      await drawSchedulePdfBackdropAndHeader(
+        ctx,
+        width,
+        height,
+        "RCL-2027 KNOCKOUT STAGE (TENTATIVE)",
+        `TOP TEAM FROM EACH GROUP (A–H) QUALIFIES  ·  QF · SF · GRAND FINALE  ·  ${exportedOn}`,
+        raCrestImg,
+        rclCrestImg
+      );
+
+      const centerX = width / 2;
+
+      // Stage 1: Quarter-Finals (4 matches in 2x2 grid)
+      const qfY = 224;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = '800 17px "Cinzel", Georgia, serif';
+      ctx.fillText("QUARTER-FINALS (4 MATCHES)", padX, qfY);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("10 OVERS · KNOCKOUT · TENTATIVE", width - padX, qfY);
+
+      const qfList = [
+        ["QF 1", "Group A Winner", "Group B Winner"],
+        ["QF 2", "Group C Winner", "Group D Winner"],
+        ["QF 3", "Group E Winner", "Group F Winner"],
+        ["QF 4", "Group G Winner", "Group H Winner"]
+      ];
+      const qfGapX = 24;
+      const qfGapY = 16;
+      const qfW = (width - padX * 2 - qfGapX) / 2;
+      const qfH = 92;
+
+      qfList.forEach(([code, left, right], i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const cx = padX + col * (qfW + qfGapX);
+        const cy = qfY + 24 + row * (qfH + qfGapY);
+
+        drawRoundedRectPath(ctx, cx, cy, qfW, qfH, 14);
+        ctx.fillStyle = "#0e172c";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.4)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(code, cx + 20, cy + 26);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(left, cx + 20, cy + 58);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = '400 24px "Bebas Neue", Impact, sans-serif';
+        ctx.fillText("VS", cx + qfW / 2, cy + 58);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(right, cx + qfW - 20, cy + 58);
+      });
+
+      // Downward arrow indicator
+      const arrow1Y = qfY + 24 + 2 * qfH + qfGapY + 22;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#34d399";
+      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("▼   WINNERS ADVANCE TO SEMI-FINALS   ▼", centerX, arrow1Y);
+
+      // Stage 2: Semi-Finals (2 matches side by side)
+      const sfY = arrow1Y + 40;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#34d399";
+      ctx.font = '800 17px "Cinzel", Georgia, serif';
+      ctx.fillText("SEMI-FINALS (2 MATCHES)", padX, sfY);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("10 OVERS · KNOCKOUT · TENTATIVE", width - padX, sfY);
+
+      const sfList = [
+        ["SF 1", "Winner QF 1", "Winner QF 2"],
+        ["SF 2", "Winner QF 3", "Winner QF 4"]
+      ];
+      const sfH = 108;
+      sfList.forEach(([code, left, right], i) => {
+        const cx = padX + i * (qfW + qfGapX);
+        const cy = sfY + 24;
+
+        drawRoundedRectPath(ctx, cx, cy, qfW, sfH, 14);
+        ctx.fillStyle = "#0b1a24";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#34d399";
+        ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(code, cx + 20, cy + 28);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(left, cx + 20, cy + 64);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = '400 26px "Bebas Neue", Impact, sans-serif';
+        ctx.fillText("VS", cx + qfW / 2, cy + 64);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(right, cx + qfW - 20, cy + 64);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("10 Overs · Knockout", cx + 20, cy + 90);
+      });
+
+      const arrow2Y = sfY + 24 + sfH + 26;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("▼   ROAD TO THE CHAMPIONSHIP FINAL   ▼", centerX, arrow2Y);
+
+      // Stage 3: Grand Finale Championship Card
+      const finalY = arrow2Y + 26;
+      const finalW = 780;
+      const finalH = 220;
+      const finalX = centerX - finalW / 2;
+
+      const finalGrad = ctx.createLinearGradient(finalX, finalY, finalX, finalY + finalH);
+      finalGrad.addColorStop(0, "rgba(120, 53, 15, 0.45)");
+      finalGrad.addColorStop(0.5, "#0c1324");
+      finalGrad.addColorStop(1, "#05070e");
+      drawRoundedRectPath(ctx, finalX, finalY, finalW, finalH, 18);
+      ctx.fillStyle = finalGrad;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.72)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = '800 15px "Cinzel", Georgia, serif';
+      ctx.fillText("RCL-2027 CHAMPIONSHIP GRAND FINALE", centerX, finalY + 40);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = '400 50px "Bebas Neue", Impact, sans-serif';
+      ctx.fillText("WINNER SF 1   VS   WINNER SF 2", centerX, finalY + 102);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("Champions Trophy & ₹1,11,111/-", centerX, finalY + 150);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = '600 12.5px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("Final dates, timings & tie-breakers confirmed by Reddy's Association after league stage", centerX, finalY + 186);
+
+      drawSchedulePdfFooter(ctx, width, height, footerHeight, padX, "REDDY'S ASSOCIATION  •  RCL-2027 KNOCKOUT STAGE");
+      return canvas;
+    }
+
+    async function runScheduleSectionPdfExport({
+      btnEl,
+      labelEl,
+      notifyStudio,
+      requirePublished,
+      assignments,
+      renderCanvas,
+      pdfFilename,
+      shareMessage,
+      successLabel
+    }) {
+      if (schedulePdfExportInProgress) return;
+      const isPublishedReady = requirePublished
+        ? Boolean(drawStudioState.published && areAllGroupsFulfilled(assignments))
+        : Boolean(publicPublishedState && publicPublishedState.published && areAllGroupsFulfilled(assignments));
+      if (!isPublishedReady) {
+        if (notifyStudio) {
+          setDrawStudioStatus("Publish the completed schedule first to enable PDF export.", true);
+        }
+        return;
+      }
+
+      schedulePdfExportInProgress = true;
+      const originalLabel = labelEl ? labelEl.textContent : "Export";
+      if (btnEl) btnEl.disabled = true;
+      if (labelEl) labelEl.textContent = "Preparing PDF…";
+
+      try {
+        const canvas = await renderCanvas();
+        const pdfBlob = buildPdfFromCanvasPages([canvas]);
+        const pdfFile = new File([pdfBlob], pdfFilename, { type: "application/pdf" });
+
+        if (isMobileShareDevice() && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          try {
+            const shareData = navigator.canShare({ files: [pdfFile], text: shareMessage })
+              ? { files: [pdfFile], title: pdfFilename, text: shareMessage }
+              : { files: [pdfFile], title: pdfFilename };
+            await navigator.share(shareData);
+            if (notifyStudio) setDrawStudioStatus(`${successLabel} PDF shared!`, false);
+            return;
+          } catch (shareErr) {
+            if (shareErr?.name === "AbortError") {
+              return;
+            }
+          }
+        }
+
+        triggerBlobDownload(pdfBlob, pdfFilename);
+        if (notifyStudio) setDrawStudioStatus(`${successLabel} PDF downloaded — ready to share on WhatsApp!`, false);
+      } catch (err) {
+        console.error(`${successLabel} PDF export failed:`, err);
+        if (notifyStudio) setDrawStudioStatus(`Could not export ${successLabel} PDF. Please try again.`, true);
+      } finally {
+        schedulePdfExportInProgress = false;
+        if (btnEl) btnEl.disabled = !isPublishedReady;
+        if (labelEl) labelEl.textContent = originalLabel;
+      }
+    }
+
+    document.getElementById("export-studio-groups-pdf-btn")?.addEventListener("click", () => {
+      runScheduleSectionPdfExport({
+        btnEl: document.getElementById("export-studio-groups-pdf-btn"),
+        labelEl: document.getElementById("export-studio-groups-pdf-label"),
+        notifyStudio: true,
+        requirePublished: true,
+        assignments: drawStudioState.assignments || {},
+        renderCanvas: () => renderLeagueGroupsPdfCanvas(drawStudioState.assignments || {}),
+        pdfFilename: "RCL-2027-League-Groups-A-H.pdf",
+        shareMessage: "RCL-2027 Official League Groups (A–H) 🏏🏆",
+        successLabel: "League Groups (A-H)"
+      });
+    });
+
+    document.getElementById("export-studio-leagues-pdf-btn")?.addEventListener("click", () => {
+      runScheduleSectionPdfExport({
+        btnEl: document.getElementById("export-studio-leagues-pdf-btn"),
+        labelEl: document.getElementById("export-studio-leagues-pdf-label"),
+        notifyStudio: true,
+        requirePublished: true,
+        assignments: drawStudioState.assignments || {},
+        renderCanvas: () => renderLeagueMatchesPdfCanvas(drawStudioState.assignments || {}),
+        pdfFilename: "RCL-2027-League-Matches-Schedule.pdf",
+        shareMessage: "RCL-2027 Official 24 League Matches Schedule 🏏🏆",
+        successLabel: "24 League Matches"
+      });
+    });
+
+    document.getElementById("export-studio-knockouts-pdf-btn")?.addEventListener("click", () => {
+      runScheduleSectionPdfExport({
+        btnEl: document.getElementById("export-studio-knockouts-pdf-btn"),
+        labelEl: document.getElementById("export-studio-knockouts-pdf-label"),
+        notifyStudio: true,
+        requirePublished: true,
+        assignments: drawStudioState.assignments || {},
+        renderCanvas: () => renderKnockoutStagePdfCanvas(),
+        pdfFilename: "RCL-2027-Knockout-Stage-Schedule.pdf",
+        shareMessage: "RCL-2027 Knockout Stage & Grand Finale Schedule 🏆🏏",
+        successLabel: "Knockout Stage"
+      });
+    });
+
+    document.getElementById("export-public-groups-pdf-btn")?.addEventListener("click", () => {
+      const assignments = (publicPublishedState && publicPublishedState.assignments) || {};
+      runScheduleSectionPdfExport({
+        btnEl: document.getElementById("export-public-groups-pdf-btn"),
+        labelEl: document.getElementById("export-public-groups-pdf-label"),
+        notifyStudio: false,
+        requirePublished: false,
+        assignments,
+        renderCanvas: () => renderLeagueGroupsPdfCanvas(assignments),
+        pdfFilename: "RCL-2027-League-Groups-A-H.pdf",
+        shareMessage: "RCL-2027 Official League Groups (A–H) 🏏🏆",
+        successLabel: "League Groups (A-H)"
+      });
+    });
+
+    document.getElementById("export-public-leagues-pdf-btn")?.addEventListener("click", () => {
+      const assignments = (publicPublishedState && publicPublishedState.assignments) || {};
+      runScheduleSectionPdfExport({
+        btnEl: document.getElementById("export-public-leagues-pdf-btn"),
+        labelEl: document.getElementById("export-public-leagues-pdf-label"),
+        notifyStudio: false,
+        requirePublished: false,
+        assignments,
+        renderCanvas: () => renderLeagueMatchesPdfCanvas(assignments),
+        pdfFilename: "RCL-2027-League-Matches-Schedule.pdf",
+        shareMessage: "RCL-2027 Official 24 League Matches Schedule 🏏🏆",
+        successLabel: "24 League Matches"
+      });
+    });
+
+    document.getElementById("export-public-knockouts-pdf-btn")?.addEventListener("click", () => {
+      const assignments = (publicPublishedState && publicPublishedState.assignments) || {};
+      runScheduleSectionPdfExport({
+        btnEl: document.getElementById("export-public-knockouts-pdf-btn"),
+        labelEl: document.getElementById("export-public-knockouts-pdf-label"),
+        notifyStudio: false,
+        requirePublished: false,
+        assignments,
+        renderCanvas: () => renderKnockoutStagePdfCanvas(),
+        pdfFilename: "RCL-2027-Knockout-Stage-Schedule.pdf",
+        shareMessage: "RCL-2027 Knockout Stage & Grand Finale Schedule 🏆🏏",
+        successLabel: "Knockout Stage"
+      });
+    });
+
     // ==================== SHARE WEBSITE URL MODAL ====================
     const SHARE_WEBSITE_URL = "https://rcl-cricket-tournament.ai.studio/";
 
@@ -6072,6 +7121,7 @@
     let drawStudioMatchFilter = "ALL";
     let drawPublicMatchFilter = "ALL";
     let drawSavingInProgress = false;
+    let drawStudioForceOpen = false;
 
     function getDrawParticipants() {
       const list = [];
@@ -6209,34 +7259,34 @@
           const isHighlight = highlightCode && highlightCode === code;
           if (entry) {
             const avatar = entry.logoUrl
-              ? `<img src="${escapeDrawHtml(entry.logoUrl)}" alt="${escapeDrawHtml(entry.teamName)}" class="h-7 w-7 shrink-0 rounded-full border border-amber-400/60 bg-black object-cover" />`
-              : `<div class="gold-gradient flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950">${escapeDrawHtml(entry.teamName.charAt(0).toUpperCase())}</div>`;
+              ? `<img src="${escapeDrawHtml(entry.logoUrl)}" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-5 w-5 shrink-0 rounded-md border border-amber-400/60 bg-slate-950 object-contain sm:h-7 sm:w-7" />`
+              : `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" class="h-5 w-5 shrink-0 rounded-md border border-amber-400/50 bg-slate-950 object-contain opacity-90 sm:h-7 sm:w-7" />`;
             return `
-              <div class="flex items-center gap-2.5 rounded-lg border ${isHighlight ? "border-amber-400 bg-amber-500/15 rcl-slot-spotlight" : "border-slate-800 bg-slate-900/90"} px-2.5 py-2">
-                <span class="font-mono text-xs font-extrabold tabular-nums ${textAccent} w-6 shrink-0">${code}</span>
+              <div class="flex items-center gap-1.5 rounded-lg border ${isHighlight ? "border-amber-400 bg-amber-500/15 rcl-slot-spotlight" : "border-slate-800 bg-slate-900/90"} px-1.5 py-1.5 sm:gap-2 sm:px-2.5 sm:py-2">
+                <span class="font-mono text-[10px] font-extrabold tabular-nums ${textAccent} w-4 shrink-0 sm:w-6 sm:text-xs">${code}</span>
                 ${avatar}
                 <div class="min-w-0 flex-1">
-                  <p class="truncate text-xs font-bold text-white">${escapeDrawHtml(entry.teamName)}</p>
-                  <p class="truncate text-[11px] text-slate-400">${escapeDrawHtml(entry.captainName)}</p>
+                  <p class="truncate text-[10.5px] font-bold leading-tight text-white sm:text-xs" title="${escapeDrawHtml(entry.teamName)}">${escapeDrawHtml(entry.teamName)}</p>
+                  <p class="truncate text-[9px] leading-tight text-slate-400 sm:text-[11px]" title="${escapeDrawHtml(entry.captainName)}">${escapeDrawHtml(entry.captainName)}</p>
                 </div>
               </div>
             `;
           }
           return `
-            <div class="flex items-center gap-2.5 rounded-lg border border-dashed border-slate-800 bg-slate-950/60 px-2.5 py-2">
-              <span class="font-mono text-xs font-bold tabular-nums text-slate-500 w-6 shrink-0">${code}</span>
-              <span class="text-xs text-slate-500">Awaiting card draw…</span>
+            <div class="flex items-center gap-1.5 rounded-lg border border-dashed border-slate-800 bg-slate-950/60 px-1.5 py-1.5 sm:gap-2 sm:px-2.5 sm:py-2">
+              <span class="font-mono text-[10px] font-bold tabular-nums text-slate-500 w-4 shrink-0 sm:w-6 sm:text-xs">${code}</span>
+              <span class="truncate text-[10px] text-slate-500 sm:text-xs">Awaiting draw…</span>
             </div>
           `;
         }).join("");
 
         return `
-          <div class="rounded-xl border ${filledInGroup === 3 ? "border-amber-500/45" : "border-slate-800"} bg-slate-950/90 p-3">
-            <div class="mb-2.5 flex items-baseline justify-between gap-2 border-b border-slate-800/80 pb-2">
-              <h5 class="font-royal text-sm font-extrabold ${textAccent}">Group ${group}</h5>
-              <span class="font-mono text-[11px] tabular-nums ${filledInGroup === 3 ? "text-emerald-400 font-bold" : "text-slate-400"}">${filledInGroup}/3</span>
+          <div class="min-w-0 rounded-xl border ${filledInGroup === 3 ? "border-amber-500/45" : "border-slate-800"} bg-slate-950/90 p-2 sm:p-3">
+            <div class="mb-2 flex items-baseline justify-between gap-1 border-b border-slate-800/80 pb-1.5 sm:mb-2.5 sm:pb-2">
+              <h5 class="font-royal text-xs font-extrabold ${textAccent} sm:text-sm">Group ${group}</h5>
+              <span class="font-mono text-[10px] tabular-nums ${filledInGroup === 3 ? "text-emerald-400 font-bold" : "text-slate-400"} sm:text-[11px]">${filledInGroup}/3</span>
             </div>
-            <div class="space-y-2">${rowsHtml}</div>
+            <div class="space-y-1.5 sm:space-y-2">${rowsHtml}</div>
           </div>
         `;
       }).join("");
@@ -6248,12 +7298,13 @@
     function renderMatchFiltersInto(containerEl, activeFilter, onChange) {
       if (!containerEl) return;
       const options = ["ALL", ...DRAW_GROUPS];
-      containerEl.innerHTML = options.map((opt) => {
+      containerEl.innerHTML = options.map((opt, idx) => {
         const active = opt === activeFilter;
         const label = opt === "ALL" ? "All 24" : `Grp ${opt}`;
+        const spanClass = idx < 5 ? "col-span-4 md:col-span-1" : "col-span-5 md:col-span-1";
         return `
-          <button type="button" data-match-group="${opt}"
-                  class="whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-bold transition ${active ? "bg-amber-500 text-slate-950 shadow-sm" : "text-slate-400 hover:bg-slate-800 hover:text-white"}">
+          <button type="button" data-match-group="${opt}" aria-pressed="${active ? "true" : "false"}"
+                  class="${spanClass} inline-flex items-center justify-center whitespace-nowrap rounded-lg border px-1 py-1.5 text-[10.5px] transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:px-2 sm:py-2 sm:text-xs ${active ? "gold-gradient border-amber-300/90 font-extrabold text-slate-950 shadow-[0_0_12px_-3px_rgba(245,158,11,0.55)]" : "border-slate-700/90 bg-slate-900/90 font-bold text-slate-200 hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300"}">
             ${label}
           </button>
         `;
@@ -6349,7 +7400,7 @@
             </div>
             <div class="mt-3 rounded-lg border border-amber-500/35 bg-black/70 p-4 text-center">
               <p class="font-mono text-[11px] font-bold text-amber-400">RCL-2027 CHAMPIONSHIP FINAL</p>
-              <p class="font-display mt-2 text-xl text-white sm:text-2xl">Winner SF 1 <span class="gold-text">VS</span> Winner SF 2</p>
+              <p class="font-display mt-2 whitespace-nowrap text-[18px] text-white sm:text-[22px]">Winner SF 1 <span class="gold-text">VS</span> Winner SF 2</p>
               <p class="mt-2 text-xs text-slate-400">Champions Trophy &amp; ₹1,11,111/-</p>
             </div>
           </div>
@@ -6646,11 +7697,17 @@
         publishMeta.className = drawStudioState.published ? "font-semibold text-emerald-400" : "font-medium text-slate-400";
       }
 
+      const allGroupsFulfilled = areAllGroupsFulfilled(drawStudioState.assignments);
       if (pickBtn) pickBtn.disabled = drawnCount >= 24 || drawRouletteActive;
       if (shuffleBtn) shuffleBtn.disabled = drawnCount >= 24 || drawRouletteActive;
       if (undoBtn) undoBtn.disabled = drawStudioState.history.length === 0 || drawRouletteActive;
       if (resetBtn) resetBtn.disabled = drawRouletteActive;
-      if (publishBtn) publishBtn.disabled = drawnCount === 0 || drawRouletteActive || drawSavingInProgress;
+      if (publishBtn) {
+        publishBtn.disabled = !allGroupsFulfilled || drawRouletteActive || drawSavingInProgress;
+        publishBtn.title = allGroupsFulfilled
+          ? "Publish League Groups, 24 Matches, Knockouts & Live Link to everyone"
+          : `Complete all 8 groups (${drawnCount}/24 drawn) to enable Publish Schedules`;
+      }
       if (publishBtnLabel) {
         publishBtnLabel.textContent = drawStudioState.published ? "Update Published" : "Publish Schedules";
       }
@@ -6667,6 +7724,23 @@
       const completeGroups = renderGroupCardsInto(groupsGrid, drawStudioState.assignments, drawLastRevealedCode);
       const panel3Meta = document.getElementById("draw-panel-3-meta");
       if (panel3Meta) panel3Meta.textContent = `${completeGroups} / 8 Complete`;
+
+      const showStudioExports = Boolean(drawStudioState.published && completeGroups === DRAW_GROUPS.length);
+      syncExportButtonVisibility(
+        document.getElementById("export-studio-groups-pdf-btn"),
+        showStudioExports,
+        "Export League Groups(A-H) as PDF to share on WhatsApp"
+      );
+      syncExportButtonVisibility(
+        document.getElementById("export-studio-leagues-pdf-btn"),
+        showStudioExports,
+        "Export 24 League Matches Schedule as PDF to share on WhatsApp"
+      );
+      syncExportButtonVisibility(
+        document.getElementById("export-studio-knockouts-pdf-btn"),
+        showStudioExports,
+        "Export Knockout Stage as PDF to share on WhatsApp"
+      );
 
       const matches = buildLeagueMatchesFromAssignments(drawStudioState.assignments);
       const readyMatches = matches.filter((m) => m.ready).length;
@@ -6696,6 +7770,7 @@
         container.classList.add("hidden");
         if (defaultCards) defaultCards.classList.remove("hidden");
         if (topCricLink) topCricLink.href = DEFAULT_CRICHEROES_URL;
+        updateCaptainsDrawStudioDisplay();
         return;
       }
 
@@ -6712,9 +7787,31 @@
       const metaEl = document.getElementById("public-schedule-meta");
       if (metaEl) metaEl.textContent = `${drawnCount}/24 Teams Drawn · 8 Groups · 24 League Matches`;
 
-      renderGroupCardsInto(document.getElementById("public-groups-grid"), assignments, "");
+      const publicCompleteGroups = renderGroupCardsInto(document.getElementById("public-groups-grid"), assignments, "");
+      const publicPanel1Meta = document.getElementById("public-panel-1-meta");
+      if (publicPanel1Meta) publicPanel1Meta.textContent = `${publicCompleteGroups} / 8 Complete`;
+
+      const showPublicExports = Boolean(isLive && publicCompleteGroups === DRAW_GROUPS.length);
+      syncExportButtonVisibility(
+        document.getElementById("export-public-groups-pdf-btn"),
+        showPublicExports,
+        "Export League Groups(A-H) as PDF to share on WhatsApp"
+      );
+      syncExportButtonVisibility(
+        document.getElementById("export-public-leagues-pdf-btn"),
+        showPublicExports,
+        "Export 24 League Matches Schedule as PDF to share on WhatsApp"
+      );
+      syncExportButtonVisibility(
+        document.getElementById("export-public-knockouts-pdf-btn"),
+        showPublicExports,
+        "Export Knockout Stage as PDF to share on WhatsApp"
+      );
 
       const matches = buildLeagueMatchesFromAssignments(assignments);
+      const publicReadyMatches = matches.filter((m) => m.ready).length;
+      const publicPanel2Meta = document.getElementById("public-panel-2-meta");
+      if (publicPanel2Meta) publicPanel2Meta.textContent = `${publicReadyMatches} / 24 Ready`;
       renderMatchFiltersInto(
         document.getElementById("public-match-group-filters"),
         drawPublicMatchFilter,
@@ -6725,6 +7822,7 @@
       );
       renderMatchesInto(document.getElementById("public-matches-grid"), matches, drawPublicMatchFilter);
       renderKnockoutBracketInto(document.getElementById("public-knockout-grid"));
+      updateCaptainsDrawStudioDisplay();
     }
 
     function buildCleanAssignmentsPayload(assignments) {
@@ -6783,8 +7881,8 @@
     async function handlePublishSchedules() {
       if (!firebaseDb || !isOrganiserAdmin || !verifiedAdminEmail || drawSavingInProgress) return;
       const drawnCount = Object.keys(drawStudioState.assignments).length;
-      if (drawnCount === 0) {
-        setDrawStudioStatus("Draw at least one team card before publishing schedules.", true);
+      if (!areAllGroupsFulfilled(drawStudioState.assignments)) {
+        setDrawStudioStatus(`Complete all 8 League Groups (${drawnCount}/24 teams drawn) before publishing schedules.`, true);
         return;
       }
 
@@ -6809,7 +7907,7 @@
         }));
         const safeUrl = sanitizeCricHeroesUrl(drawStudioState.cricHeroesUrl);
 
-        await setDoc(doc(firebaseDb, "drawState", "published"), {
+        const publishedPayload = {
           published: true,
           totalDrawn: Object.keys(cleanAssignments).length,
           assignments: cleanAssignments,
@@ -6818,12 +7916,28 @@
           publishedBy: verifiedAdminEmail,
           publishedAt: serverTimestamp(),
           updatedAt: serverTimestamp()
-        });
+        };
+
+        await setDoc(doc(firebaseDb, "drawState", "published"), publishedPayload);
 
         drawStudioState.published = true;
+        drawStudioForceOpen = false;
+        publicPublishedState = {
+          published: true,
+          totalDrawn: publishedPayload.totalDrawn,
+          assignments: cleanAssignments,
+          matches,
+          cricHeroesUrl: safeUrl,
+          publishedBy: verifiedAdminEmail
+        };
         await persistDrawStudioState();
         playDrawSound("publish");
         setDrawStudioStatus(`Published live! ${drawnCount}/24 teams, 8 groups & 24 league matches are now visible to everyone.`, false);
+        renderPublicPublishedSchedule();
+        updateCaptainsDrawStudioDisplay();
+        setTimeout(() => {
+          document.getElementById("public-published-schedule")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 180);
       } catch (error) {
         setDrawStudioStatus(`Could not publish schedules: ${error?.message || String(error)}`, true);
         try {
@@ -6834,6 +7948,7 @@
       } finally {
         drawSavingInProgress = false;
         renderDrawStudio();
+        updateCaptainsDrawStudioDisplay();
       }
     }
 
@@ -7040,6 +8155,7 @@
           };
         }
         renderDrawStudio();
+        updateCaptainsDrawStudioDisplay();
       }, (error) => {
         try {
           handleFirestoreError(error, OperationType.GET, "drawState/studio");
@@ -7049,13 +8165,38 @@
       });
     }
 
+    function isSchedulePublishedLive() {
+      return Boolean(drawStudioState.published || (publicPublishedState && publicPublishedState.published === true));
+    }
+
+    function updateCaptainsDrawStudioDisplay() {
+      const studioEl = document.getElementById("captains-draw-studio");
+      const openBtn = document.getElementById("public-open-draw-studio-btn");
+      const openLabel = document.getElementById("public-open-draw-studio-label");
+      const publishedLive = isSchedulePublishedLive();
+      const shouldShowStudio = Boolean(isOrganiserAdmin && (!publishedLive || drawStudioForceOpen));
+
+      if (studioEl) {
+        studioEl.classList.toggle("hidden", !shouldShowStudio);
+      }
+      if (openBtn) {
+        const showToggleBtn = Boolean(isOrganiserAdmin && publicPublishedState && publicPublishedState.published === true);
+        openBtn.classList.toggle("hidden", !showToggleBtn);
+        openBtn.classList.toggle("inline-flex", showToggleBtn);
+        if (openLabel) {
+          openLabel.textContent = shouldShowStudio ? "Hide Draw Studio" : "Edit Draw Studio";
+        }
+      }
+    }
+
     function syncDrawStudioVisibility() {
       const studioEl = document.getElementById("captains-draw-studio");
       if (!studioEl) return;
+      drawStudioForceOpen = false;
       if (isOrganiserAdmin) {
-        studioEl.classList.remove("hidden");
         renderDrawStudio();
         subscribeDrawStudio(true);
+        updateCaptainsDrawStudioDisplay();
       } else {
         studioEl.classList.add("hidden");
         if (drawRouletteTimer) {
@@ -7064,14 +8205,17 @@
           drawRouletteActive = false;
         }
         subscribeDrawStudio(false);
+        updateCaptainsDrawStudioDisplay();
       }
     }
 
     function setSubpanelExpanded(bodyId, expanded) {
       const body = document.getElementById(bodyId);
-      const toggle = document.querySelector(`.draw-subpanel-toggle[aria-controls="${bodyId}"]`);
-      if (!body || !toggle) return;
-      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      const toggles = document.querySelectorAll(`.draw-subpanel-toggle[aria-controls="${bodyId}"]`);
+      if (!body || !toggles.length) return;
+      toggles.forEach((toggle) => {
+        toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      });
       body.classList.toggle("hidden", !expanded);
     }
 
@@ -7117,6 +8261,51 @@
         const bodyId = toggle.getAttribute("aria-controls");
         if (bodyId) setSubpanelExpanded(bodyId, false);
       });
+    });
+
+    function setPublicSubpanelExpanded(bodyId, expanded) {
+      const body = document.getElementById(bodyId);
+      const toggles = document.querySelectorAll(`.public-subpanel-toggle[aria-controls="${bodyId}"]`);
+      if (!body || !toggles.length) return;
+      toggles.forEach((toggle) => {
+        toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      });
+      body.classList.toggle("hidden", !expanded);
+    }
+
+    document.querySelectorAll(".public-subpanel-toggle").forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        const bodyId = toggle.getAttribute("aria-controls");
+        if (!bodyId) return;
+        const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+        setPublicSubpanelExpanded(bodyId, !isExpanded);
+      });
+    });
+
+    document.getElementById("public-expand-all-btn")?.addEventListener("click", () => {
+      document.querySelectorAll(".public-subpanel-toggle").forEach((toggle) => {
+        const bodyId = toggle.getAttribute("aria-controls");
+        if (bodyId) setPublicSubpanelExpanded(bodyId, true);
+      });
+    });
+
+    document.getElementById("public-collapse-all-btn")?.addEventListener("click", () => {
+      document.querySelectorAll(".public-subpanel-toggle").forEach((toggle) => {
+        const bodyId = toggle.getAttribute("aria-controls");
+        if (bodyId) setPublicSubpanelExpanded(bodyId, false);
+      });
+    });
+
+    document.getElementById("public-open-draw-studio-btn")?.addEventListener("click", () => {
+      if (!isOrganiserAdmin) return;
+      drawStudioForceOpen = !drawStudioForceOpen;
+      updateCaptainsDrawStudioDisplay();
+      if (drawStudioForceOpen) {
+        renderDrawStudio();
+        setTimeout(() => {
+          document.getElementById("captains-draw-studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      }
     });
 
     // Wire Studio Toolbar Actions
