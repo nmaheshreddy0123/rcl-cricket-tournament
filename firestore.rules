@@ -14,6 +14,13 @@ service cloud.firestore {
       return teamId is string && teamId.matches('^slot-([1-9]|1[0-9]|2[0-4])$');
     }
 
+    function isValidAdminEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 128
+        && email.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -26,10 +33,47 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isAdmin() {
+    function hasVerifiedEmail() {
       return isSignedIn()
-        && request.auth.token.email == 'nmaheshreddy0123@gmail.com'
+        && 'email' in request.auth.token
+        && request.auth.token.email is string
+        && request.auth.token.email.size() >= 5
+        && request.auth.token.email.size() <= 128
+        && 'email_verified' in request.auth.token
         && request.auth.token.email_verified == true;
+    }
+
+    function authEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function isPrimaryOwner() {
+      return hasVerifiedEmail()
+        && authEmail() == 'nmaheshreddy0123@gmail.com';
+    }
+
+    function isStoredAdmin() {
+      return hasVerifiedEmail()
+        && isValidAdminEmail(authEmail())
+        && exists(/databases/$(database)/documents/adminEmails/$(authEmail()))
+        && (
+          !('active' in get(/databases/$(database)/documents/adminEmails/$(authEmail())).data)
+          || get(/databases/$(database)/documents/adminEmails/$(authEmail())).data.active == true
+        )
+        && (
+          !('role' in get(/databases/$(database)/documents/adminEmails/$(authEmail())).data)
+          || get(/databases/$(database)/documents/adminEmails/$(authEmail())).data.role == 'admin'
+        );
+    }
+
+    function isInitialCoAdminBootstrap() {
+      return hasVerifiedEmail()
+        && authEmail() == 'kiranakreddy6467@gmail.com'
+        && !exists(/databases/$(database)/documents/adminEmails/nmaheshreddy0123@gmail.com);
+    }
+
+    function isAdmin() {
+      return isPrimaryOwner() || isStoredAdmin() || isInitialCoAdminBootstrap();
     }
 
     function previousSlotExists(slot) {
@@ -125,11 +169,15 @@ service cloud.firestore {
 
     function isValidLogoUrl(url) {
       return url is string
-        && url.size() > 0
-        && url.size() <= 65536
         && (
-          (url.size() > 8 && url[0:8] == 'https://')
-          || isValidDataImageUrl(url)
+          url == ''
+          || (
+            url.size() <= 65536
+            && (
+              (url.size() > 8 && url[0:8] == 'https://')
+              || isValidDataImageUrl(url)
+            )
+          )
         );
     }
 
@@ -141,6 +189,12 @@ service cloud.firestore {
           isValidDataImageUrl(url)
           || url.matches('^https://firebasestorage\\.googleapis\\.com/v0/b/[^/]+/o/payment-screenshots%2Fslot-([1-9]|1[0-9]|2[0-4])%2F[A-Za-z0-9_-]+%2F[A-Za-z0-9_.-]+\\?alt=media&token=[A-Za-z0-9_-]+$')
         );
+    }
+
+    function isValidCricHeroesUrl(url) {
+      return url is string
+        && url.size() <= 300
+        && (url == '' || (url.size() > 8 && url[0:8] == 'https://'));
     }
 
     function isValidTeamSlot(data) {
@@ -211,8 +265,169 @@ service cloud.firestore {
         && data.nextSlot <= 25;
     }
 
+    function isValidAdminEmailRecord(data, adminEmail) {
+      return data.keys().hasAll([
+          'email', 'role', 'active', 'addedBy', 'addedAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'email', 'role', 'active', 'addedBy', 'addedAt', 'updatedAt', 'updatedBy'
+        ])
+        && isValidAdminEmail(adminEmail)
+        && isValidAdminEmail(data.email)
+        && data.email == adminEmail
+        && data.role is string
+        && data.role == 'admin'
+        && data.active is bool
+        && isValidAdminEmail(data.addedBy)
+        && data.addedAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('updatedBy' in data) || isValidAdminEmail(data.updatedBy));
+    }
+
+    function isValidDrawStudioState(data) {
+      return data.keys().hasAll([
+          'deckOrder', 'assignments', 'history', 'selectedSlot', 'cricHeroesUrl', 'published', 'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'deckOrder', 'assignments', 'history', 'selectedSlot', 'cricHeroesUrl', 'published', 'updatedBy', 'updatedAt'
+        ])
+        && data.deckOrder is list
+        && data.deckOrder.size() == 24
+        && data.deckOrder[0] is string
+        && data.deckOrder[0].size() == 2
+        && data.assignments is map
+        && data.assignments.size() <= 24
+        && data.assignments.keys().hasOnly([
+          'A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3', 'D1', 'D2', 'D3',
+          'E1', 'E2', 'E3', 'F1', 'F2', 'F3', 'G1', 'G2', 'G3', 'H1', 'H2', 'H3'
+        ])
+        && data.history is list
+        && data.history.size() <= 24
+        && (data.history.size() == 0 || data.history[0] is map)
+        && data.selectedSlot is int
+        && data.selectedSlot >= 0
+        && data.selectedSlot <= 24
+        && isValidCricHeroesUrl(data.cricHeroesUrl)
+        && data.published is bool
+        && isValidAdminEmail(data.updatedBy)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPublishedDrawSchedule(data) {
+      return data.keys().hasAll([
+          'published', 'totalDrawn', 'assignments', 'matches', 'cricHeroesUrl', 'publishedBy', 'publishedAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'published', 'totalDrawn', 'assignments', 'matches', 'cricHeroesUrl', 'publishedBy', 'publishedAt', 'updatedAt'
+        ])
+        && data.published is bool
+        && data.totalDrawn is int
+        && data.totalDrawn >= 0
+        && data.totalDrawn <= 24
+        && data.assignments is map
+        && data.assignments.size() <= 24
+        && data.assignments.keys().hasOnly([
+          'A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3', 'D1', 'D2', 'D3',
+          'E1', 'E2', 'E3', 'F1', 'F2', 'F3', 'G1', 'G2', 'G3', 'H1', 'H2', 'H3'
+        ])
+        && data.matches is list
+        && data.matches.size() <= 24
+        && (data.matches.size() == 0 || data.matches[0] is map)
+        && isValidCricHeroesUrl(data.cricHeroesUrl)
+        && isValidAdminEmail(data.publishedBy)
+        && data.publishedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     match /test/{docId} {
       allow get: if docId == 'connection';
+    }
+
+    match /drawState/{docId} {
+      allow list: if false;
+      allow get: if (docId == 'published')
+        || (docId == 'studio' && hasVerifiedEmail() && isAdmin());
+      allow create: if hasVerifiedEmail()
+        && isValidId(docId)
+        && (
+          (
+            docId == 'studio'
+            && isValidDrawStudioState(incoming())
+            && incoming().updatedBy == authEmail()
+            && incoming().updatedAt == request.time
+            && isAdmin()
+          )
+          || (
+            docId == 'published'
+            && isValidPublishedDrawSchedule(incoming())
+            && incoming().publishedBy == authEmail()
+            && incoming().publishedAt == request.time
+            && incoming().updatedAt == request.time
+            && isAdmin()
+          )
+        );
+      allow update: if hasVerifiedEmail()
+        && isValidId(docId)
+        && (
+          (
+            docId == 'studio'
+            && isValidDrawStudioState(incoming())
+            && incoming().updatedBy == authEmail()
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'deckOrder', 'assignments', 'history', 'selectedSlot', 'cricHeroesUrl', 'published', 'updatedBy', 'updatedAt'
+            ])
+            && isAdmin()
+          )
+          || (
+            docId == 'published'
+            && isValidPublishedDrawSchedule(incoming())
+            && incoming().publishedBy == authEmail()
+            && incoming().publishedAt == request.time
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'published', 'totalDrawn', 'assignments', 'matches', 'cricHeroesUrl', 'publishedBy', 'publishedAt', 'updatedAt'
+            ])
+            && isAdmin()
+          )
+        );
+      allow delete: if hasVerifiedEmail()
+        && (docId == 'studio' || docId == 'published')
+        && isAdmin();
+    }
+
+    match /adminEmails/{adminEmail} {
+      allow get: if hasVerifiedEmail()
+        && isValidAdminEmail(adminEmail)
+        && (authEmail() == adminEmail || isAdmin());
+      allow list: if hasVerifiedEmail() && isAdmin();
+      allow create: if hasVerifiedEmail()
+        && isValidAdminEmail(adminEmail)
+        && isValidAdminEmailRecord(incoming(), adminEmail)
+        && incoming().active == true
+        && incoming().addedBy == authEmail()
+        && incoming().addedAt == request.time
+        && incoming().updatedAt == request.time
+        && !('updatedBy' in incoming())
+        && isAdmin();
+      allow update: if hasVerifiedEmail()
+        && isValidAdminEmail(adminEmail)
+        && isValidAdminEmailRecord(incoming(), adminEmail)
+        && incoming().email == existing().email
+        && incoming().addedBy == existing().addedBy
+        && incoming().addedAt == existing().addedAt
+        && incoming().updatedAt == request.time
+        && 'updatedBy' in incoming()
+        && incoming().updatedBy == authEmail()
+        && (adminEmail != 'nmaheshreddy0123@gmail.com' || incoming().active == true)
+        && (adminEmail != authEmail() || incoming().active == true)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['active', 'updatedAt', 'updatedBy'])
+        && isAdmin();
+      allow delete: if hasVerifiedEmail()
+        && isValidAdminEmail(adminEmail)
+        && adminEmail != 'nmaheshreddy0123@gmail.com'
+        && adminEmail != authEmail()
+        && isAdmin();
     }
 
     match /teams/{teamId} {
@@ -222,9 +437,15 @@ service cloud.firestore {
         && isValidSlotId(teamId)
         && isValidTeamSlot(incoming())
         && 'brandName' in incoming()
-        && incoming().brandName.size() > 0
         && 'brandNameKey' in incoming()
-        && isValidId(incoming().brandNameKey)
+        && (
+          (incoming().brandName == '' && incoming().brandNameKey == '')
+          || (
+            incoming().brandName.size() > 0
+            && isValidId(incoming().brandNameKey)
+            && getAfter(/databases/$(database)/documents/teamBrands/$(incoming().brandNameKey)).data.teamId == teamId
+          )
+        )
         && 'captainPhone' in incoming()
         && incoming().captainPhone.matches('^[0-9]{10}$')
         && !('updatedAt' in incoming())
@@ -235,7 +456,6 @@ service cloud.firestore {
         && previousSlotExists(incoming().slot)
         && isValidSequence(getAfter(/databases/$(database)/documents/registrationMeta/sequence).data)
         && getAfter(/databases/$(database)/documents/teamNames/$(incoming().teamNameKey)).data.teamId == teamId
-        && getAfter(/databases/$(database)/documents/teamBrands/$(incoming().brandNameKey)).data.teamId == teamId
         && getAfter(/databases/$(database)/documents/captainPhones/$(incoming().captainPhone)).data.teamId == teamId
         && getAfter(/databases/$(database)/documents/teamRegistrations/$(teamId)).data.teamId == teamId
         && getAfter(/databases/$(database)/documents/teamRegistrations/$(teamId)).data.ownerUid == request.auth.uid;
@@ -275,14 +495,19 @@ service cloud.firestore {
                   )
                 )
                 && 'brandName' in incoming()
-                && incoming().brandName.size() > 0
                 && 'brandNameKey' in incoming()
-                && isValidId(incoming().brandNameKey)
+                && (
+                  (incoming().brandName == '' && incoming().brandNameKey == '')
+                  || (incoming().brandName.size() > 0 && isValidId(incoming().brandNameKey))
+                )
                 && (
                   ('brandNameKey' in existing() && incoming().brandNameKey == existing().brandNameKey)
                   || (
                     (!('brandNameKey' in existing()) || existing().brandNameKey == '' || !existsAfter(/databases/$(database)/documents/teamBrands/$(existing().brandNameKey)))
-                    && getAfter(/databases/$(database)/documents/teamBrands/$(incoming().brandNameKey)).data.teamId == teamId
+                    && (
+                      incoming().brandNameKey == ''
+                      || getAfter(/databases/$(database)/documents/teamBrands/$(incoming().brandNameKey)).data.teamId == teamId
+                    )
                   )
                 )
                 && 'captainPhone' in incoming()

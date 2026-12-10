@@ -24,22 +24,22 @@
         },
         "brandName": {
           "type": "string",
-          "minLength": 1,
+          "minLength": 0,
           "maxLength": 500,
-          "description": "Required unique team title or tagline."
+          "description": "Optional unique team title or tagline (empty string if not yet finalized; can be added or updated later by admins)."
         },
         "brandNameKey": {
           "type": "string",
-          "minLength": 1,
+          "minLength": 0,
           "maxLength": 128,
-          "pattern": "^[a-zA-Z0-9_\\-]+$",
-          "description": "Normalized unique key for the team title (case-insensitive, spaces and punctuation ignored)."
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$",
+          "description": "Normalized unique key for the team title (case-insensitive, spaces and punctuation ignored; empty string when Team Title is not yet set)."
         },
         "logoUrl": {
           "type": "string",
-          "minLength": 1,
+          "minLength": 0,
           "maxLength": 65536,
-          "description": "Download URL or compact compressed image Data URL for the team logo."
+          "description": "Optional download URL or compact compressed image Data URL for the team logo (empty string defaults to the official RCL logo on team cards until uploaded)."
         },
         "captainName": {
           "type": "string",
@@ -146,6 +146,147 @@
         }
       },
       "required": ["nextSlot"]
+    },
+    "AdminEmail": {
+      "title": "AdminEmail",
+      "description": "Authorized administrator email record controlling admin role access to RCL 2027 management features.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$",
+          "description": "Lowercase verified Google email address of the administrator (matches the document ID)."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Role granted to the email address."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this administrator email currently has active admin access."
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$",
+          "description": "Email address of the administrator who added this record."
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the admin email was added."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the admin email record was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$",
+          "description": "Email address of the administrator who last updated this record."
+        }
+      },
+      "required": ["email", "role", "active", "addedBy", "addedAt", "updatedAt"]
+    },
+    "DrawStudioState": {
+      "title": "DrawStudioState",
+      "description": "Admin-only live state for the RCL 2027 Captains Draw Studio, storing the shuffled 24-card deck (A1-H3), drawn assignments, undo history, and CricHeroes tournament link.",
+      "type": "object",
+      "properties": {
+        "deckOrder": {
+          "type": "array",
+          "description": "Shuffled list of exactly 24 card codes from A1 through H3."
+        },
+        "assignments": {
+          "type": "object",
+          "description": "Map of revealed card code (A1-H3) to drawn team assignment details (slotNumber, teamName, captainName)."
+        },
+        "history": {
+          "type": "array",
+          "description": "Ordered draw history entries (up to 24) supporting Undo Last."
+        },
+        "selectedSlot": {
+          "type": "integer",
+          "description": "Currently selected captain slot number (0 if none selected, 1-24 if stepping to draw)."
+        },
+        "cricHeroesUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "CricHeroes tournament URL for live match tracking."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the current draw has been published to the public schedule."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$",
+          "description": "Lowercase email of the admin who last updated the draw studio."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest draw studio update."
+        }
+      },
+      "required": ["deckOrder", "assignments", "history", "selectedSlot", "cricHeroesUrl", "published", "updatedBy", "updatedAt"]
+    },
+    "PublishedDrawSchedule": {
+      "title": "PublishedDrawSchedule",
+      "description": "Publicly readable published RCL 2027 League Groups (A-H), 24 League Matches schedule, and CricHeroes live tracking link.",
+      "type": "object",
+      "properties": {
+        "published": {
+          "type": "boolean",
+          "description": "Whether the schedule is currently live for public visitors."
+        },
+        "totalDrawn": {
+          "type": "integer",
+          "description": "Count of teams drawn into groups (0 to 24)."
+        },
+        "assignments": {
+          "type": "object",
+          "description": "Map of revealed card codes (A1-H3) to public team assignment details (slotNumber, teamName, captainName)."
+        },
+        "matches": {
+          "type": "array",
+          "description": "Ordered list of the 24 league stage matches across Groups A through H."
+        },
+        "cricHeroesUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Official CricHeroes tournament link for live scoring, points table, and MVPs."
+        },
+        "publishedBy": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$",
+          "description": "Lowercase email of the admin who published the schedule."
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the schedule was published."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest publish update."
+        }
+      },
+      "required": ["published", "totalDrawn", "assignments", "matches", "cricHeroesUrl", "publishedBy", "publishedAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -172,6 +313,18 @@
     "/registrationMeta/{metaId}": {
       "schema": { "$ref": "#/entities/RegistrationSequence" },
       "description": "Registration sequence metadata document at registrationMeta/sequence."
+    },
+    "/adminEmails/{adminEmail}": {
+      "schema": { "$ref": "#/entities/AdminEmail" },
+      "description": "Authorized admin email directory keyed by lowercase email address (e.g., nmaheshreddy0123@gmail.com, kiranakreddy6467@gmail.com)."
+    },
+    "/drawState/studio": {
+      "schema": { "$ref": "#/entities/DrawStudioState" },
+      "description": "Admin-only Captains Draw Studio live draft state including secret shuffled card deck order."
+    },
+    "/drawState/published": {
+      "schema": { "$ref": "#/entities/PublishedDrawSchedule" },
+      "description": "Publicly readable published RCL 2027 League Groups (A-H), 24 League Matches, and CricHeroes tournament link."
     }
   }
 }

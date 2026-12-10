@@ -66,6 +66,7 @@
     #team-registration-dialog input,
     #payment-confirmation-dialog input,
     #admin-payment-dialog select,
+    #admin-emails-dialog input,
     #team-search {
       background-color: #0f172a;
       color: #ffffff;
@@ -79,6 +80,10 @@
     #payment-confirmation-dialog input:-webkit-autofill:hover,
     #payment-confirmation-dialog input:-webkit-autofill:focus,
     #payment-confirmation-dialog input:-webkit-autofill:active,
+    #admin-emails-dialog input:-webkit-autofill,
+    #admin-emails-dialog input:-webkit-autofill:hover,
+    #admin-emails-dialog input:-webkit-autofill:focus,
+    #admin-emails-dialog input:-webkit-autofill:active,
     #team-search:-webkit-autofill {
       -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
       box-shadow: 0 0 0 1000px #0f172a inset !important;
@@ -235,12 +240,178 @@
       background-color: #f59e0b !important;
       color: #020617 !important;
     }
+    .organisers-slider-viewport {
+      --org-gap: 10px;
+      container-type: inline-size;
+      overflow: hidden;
+      width: 100%;
+    }
+    .organisers-slider-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: organisersSlideRTL 22s linear infinite;
+    }
+    .organisers-slider-viewport:hover .organisers-slider-track,
+    .organisers-slider-viewport:focus-within .organisers-slider-track,
+    .organisers-slider-viewport:active .organisers-slider-track {
+      animation-play-state: paused;
+    }
+    .organisers-slider-group {
+      display: flex;
+      flex-shrink: 0;
+      gap: var(--org-gap);
+      padding-right: var(--org-gap);
+    }
+    .organiser-smart-card {
+      flex: 0 0 auto;
+      width: min(150px, calc((100vw - 42px) / 2));
+      width: min(150px, calc((100cqi - var(--org-gap)) / 2));
+    }
+    @media (min-width: 640px) {
+      .organisers-slider-viewport {
+        --org-gap: 12px;
+      }
+      .organiser-smart-card {
+        width: 170px;
+      }
+    }
+    @keyframes organisersSlideRTL {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+    .rcl-draw-card {
+      perspective: 900px;
+    }
+    .rcl-draw-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .rcl-draw-card[data-flipped="true"] .rcl-draw-card-inner {
+      transform: rotateY(180deg);
+    }
+    .rcl-draw-card-face {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rcl-draw-card-back {
+      transform: rotateY(180deg);
+    }
+    .rcl-casino-table {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.2), transparent 68%),
+        radial-gradient(ellipse at 50% 100%, rgba(245, 158, 11, 0.08), transparent 60%),
+        linear-gradient(180deg, #062119 0%, #071512 58%, #070a12 100%);
+    }
+    .rcl-sealed-pattern {
+      background-color: #2b0710;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(220, 38, 38, 0.45) 0%, rgba(127, 29, 29, 0.88) 58%, #1d050b 100%),
+        repeating-linear-gradient(45deg, rgba(253, 224, 71, 0.14) 0px, rgba(253, 224, 71, 0.14) 1px, transparent 1px, transparent 9px),
+        repeating-linear-gradient(-45deg, rgba(253, 224, 71, 0.14) 0px, rgba(253, 224, 71, 0.14) 1px, transparent 1px, transparent 9px);
+    }
+    .rcl-casino-card-back-face {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.14), transparent 62%),
+        linear-gradient(160deg, #111827 0%, #090d16 55%, #03050a 100%);
+    }
+    .rummy-shuffle-btn {
+      background: linear-gradient(135deg, #d946ef 0%, #9333ea 48%, #5b21b6 100%);
+      border: 1px solid rgba(253, 224, 71, 0.65);
+      box-shadow: 0 6px 20px -4px rgba(168, 85, 247, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .rummy-shuffle-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #e879f9 0%, #a855f7 48%, #6d28d9 100%);
+      border-color: rgba(254, 240, 138, 0.92);
+      box-shadow: 0 8px 24px -4px rgba(192, 132, 252, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    @keyframes rclCardShufflePulse {
+      0% { transform: translateY(0) scale(1) rotate(0deg); }
+      35% { transform: translateY(-5px) scale(0.95) rotate(-2deg); }
+      70% { transform: translateY(2px) scale(1.02) rotate(2deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+    .rcl-card-shuffling {
+      animation: rclCardShufflePulse 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes rclSlotSpotlight {
+      0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.85); }
+      55% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35), 0 0 22px rgba(245, 158, 11, 0.45); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+    .rcl-slot-spotlight {
+      animation: rclSlotSpotlight 1.5s ease-out;
+    }
+    .draw-panel-chevron {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [aria-expanded="false"] .draw-panel-chevron {
+      transform: rotate(-90deg);
+    }
+    @keyframes cricbuzzLiveGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0, 146, 112, 0.75), 0 8px 20px -4px rgba(0, 146, 112, 0.55);
+        filter: brightness(1);
+      }
+      50% {
+        box-shadow: 0 0 0 7px rgba(0, 180, 137, 0), 0 0 26px rgba(0, 212, 161, 0.78);
+        filter: brightness(1.12);
+      }
+    }
+    @keyframes cricbuzzLiveDotBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.9);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scale(0.8);
+        box-shadow: 0 0 0 5px rgba(255, 255, 255, 0);
+      }
+    }
+    .cricbuzz-live-btn {
+      background: linear-gradient(135deg, #00b489 0%, #009270 55%, #007358 100%);
+      border: 1px solid rgba(110, 231, 183, 0.65);
+      color: #ffffff;
+      animation: cricbuzzLiveGlow 1.6s ease-in-out infinite;
+    }
+    .cricbuzz-live-btn:hover {
+      background: linear-gradient(135deg, #00c496 0%, #00a17c 55%, #008264 100%);
+    }
+    .cricbuzz-live-dot {
+      animation: cricbuzzLiveDotBlink 1.05s ease-in-out infinite;
+    }
     @media (prefers-reduced-motion: reduce) {
       .hero-3d-banner,
       .hero-3d-sheen,
       .phonepe-blink,
-      .ready-play-signal {
+      .ready-play-signal,
+      .organisers-slider-track,
+      .rcl-card-shuffling,
+      .rcl-slot-spotlight,
+      .cricbuzz-live-btn,
+      .cricbuzz-live-dot {
         animation: none;
+      }
+      .rcl-draw-card-inner,
+      .draw-panel-chevron {
+        transition: none;
+      }
+      .organisers-slider-viewport {
+        overflow-x: auto;
       }
     }
   </style>
@@ -343,7 +514,11 @@
         <a href="#gallery" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2 transition hover:bg-amber-500/15 hover:text-amber-300">RCL Posters &amp; Map</a>
         <a href="#organisers" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2 transition hover:bg-amber-500/15 hover:text-amber-300">Founders &amp; Organisers</a>
         <a href="#sponsors" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2 transition hover:bg-amber-500/15 hover:text-amber-300">Sponsors &amp; Supporters</a>
-        <div class="mt-1 border-t border-slate-800 pt-2">
+        <div class="mt-1 space-y-1 border-t border-slate-800 pt-2">
+          <button type="button" id="manage-admins-menu-btn"
+                  class="hidden w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-bold text-emerald-300 transition hover:bg-emerald-500/15 hover:text-emerald-200">
+            <span>👥 Manage Admin Emails</span>
+          </button>
           <button type="button" id="organiser-auth-menu-btn"
                   class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-bold text-amber-300 transition hover:bg-amber-500/15 hover:text-amber-200">
             <span id="organiser-auth-menu-label">🔐 Admin . Log In</span>
@@ -616,13 +791,13 @@
           <p class="mt-1.5 text-xs text-amber-300/95 sm:text-sm">Official match fixtures and schedule will be released soon!</p>
         </div>
 
-        <a href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
+        <a id="schedule-cricheroes-top-link" href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
            class="gold-gradient rounded-xl px-5 py-2.5 text-center text-xs font-extrabold text-slate-950 transition hover:scale-105">
           Open RCL on CricHeroes ↗
         </a>
       </div>
 
-      <div class="space-y-4">
+      <div id="default-fixtures-cards" class="space-y-4">
         <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
           <div class="flex items-center gap-4">
             <div class="min-w-[85px] rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-center">
@@ -647,6 +822,338 @@
               <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">🏆 RCL 2027 GRAND FINALE</span>
               <h4 class="text-base font-bold text-white sm:text-lg">Knockout Rounds &amp; Championship Final</h4>
               <p class="text-xs text-slate-400">Team Schedule coming soon!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 7A. PUBLIC PUBLISHED DRAW & MATCH SCHEDULE ==================== -->
+      <div id="public-published-schedule" class="hidden mt-8 space-y-6">
+        <div class="overflow-hidden rounded-2xl border border-amber-500/35 bg-slate-950/90">
+          <div class="flex flex-col justify-between gap-3 border-b border-slate-800 bg-slate-900/70 px-5 py-4 sm:flex-row sm:items-center">
+            <div>
+              <p class="text-xs font-semibold text-emerald-400">Official Published Schedule · 10 Overs League</p>
+              <h3 class="font-display mt-0.5 text-2xl tracking-wide text-white sm:text-3xl">RCL-2027 OFFICIAL GROUPS &amp; LEAGUE FIXTURES</h3>
+            </div>
+            <p id="public-schedule-meta" class="font-mono text-xs tabular-nums text-slate-400">24 Teams · 8 Groups · 24 Matches</p>
+          </div>
+
+          <div class="p-4 sm:p-6 space-y-8">
+            <!-- Public Groups A-H -->
+            <div>
+              <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-royal text-sm font-extrabold tracking-wide text-amber-300 sm:text-base">League Groups (Group A – Group H)</h4>
+                <span class="text-xs text-slate-400">3 Teams Per Group · Top Team Qualifies to Quarter-Finals</span>
+              </div>
+              <div id="public-groups-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+            </div>
+
+            <div class="h-px bg-slate-800/90"></div>
+
+            <!-- Public 24 League Matches -->
+            <div>
+              <div class="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <div>
+                  <h4 class="font-royal text-sm font-extrabold tracking-wide text-amber-300 sm:text-base">24 League Matches Schedule</h4>
+                  <p class="mt-0.5 text-xs text-slate-400">Round-robin stage · 3 matches per group · 10 Overs per innings</p>
+                </div>
+                <div id="public-match-group-filters" class="flex flex-wrap items-center gap-1 rounded-lg bg-slate-900 p-1 border border-slate-800"></div>
+              </div>
+              <div id="public-matches-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
+            </div>
+
+            <div class="h-px bg-slate-800/90"></div>
+
+            <!-- Public Tentative Knockout Stage -->
+            <div>
+              <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-royal text-sm font-extrabold tracking-wide text-amber-300 sm:text-base">Knockout Stage (Tentative)</h4>
+                <span class="text-xs text-slate-400">Quarter-Finals · Semi-Finals · Grand Final — Dates &amp; pairings subject to committee confirmation</span>
+              </div>
+              <div id="public-knockout-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-3"></div>
+            </div>
+
+            <div class="h-px bg-slate-800/90"></div>
+
+            <!-- Public CricHeroes Live Tracking -->
+            <div class="flex flex-col items-center justify-center rounded-xl border border-[#009270]/45 bg-gradient-to-b from-[#009270]/12 via-slate-900/90 to-slate-950 px-5 py-6 text-center">
+              <p class="text-xs font-semibold text-emerald-300">Official Live Scoring Partner</p>
+              <h4 class="font-display mt-1 text-2xl text-white sm:text-3xl">TRACK LIVE MATCHES SCHEDULE IN CRICHEROES APP</h4>
+              <a id="public-cricheroes-link-btn" href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
+                 class="cricbuzz-live-btn mt-4 inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap rounded-xl px-6 py-2.5 text-sm font-extrabold tracking-wide text-white transition hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
+                <span class="cricbuzz-live-dot inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-red-400 ring-2 ring-white/80" aria-hidden="true"></span>
+                <span>LIVE · Track Live Matches on CricHeroes App</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <p class="mt-2.5 text-xs font-medium text-slate-300 sm:text-sm">Ball-to-ball live scoring, points table and MVPs</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 7B. ADMIN-ONLY CAPTAINS DRAW STUDIO ==================== -->
+      <div id="captains-draw-studio" class="hidden mt-8 overflow-hidden rounded-2xl border border-amber-500/40 bg-[#070a12] shadow-2xl">
+        <!-- Studio Master Collapsible Header -->
+        <div class="flex flex-col justify-between gap-3 border-b border-slate-800/90 bg-gradient-to-r from-slate-950 via-slate-900/95 to-slate-950 px-3 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-4">
+          <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <!-- Modern Random Pick Badge Icon (compact Stage 1 style) -->
+            <div class="flex min-w-[58px] shrink-0 flex-col items-center justify-center rounded-xl border border-amber-500/40 bg-gradient-to-b from-slate-900 via-[#0d1526] to-slate-950 px-1.5 py-1.5 text-center shadow-[0_6px_18px_-6px_rgba(245,158,11,0.35)] sm:min-w-[66px] sm:px-2" aria-hidden="true">
+              <svg class="h-5 w-5 text-amber-400" viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="randomPickGold" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fef08a" />
+                    <stop offset="55%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#d97706" />
+                  </linearGradient>
+                </defs>
+                <!-- Back fanned card -->
+                <rect x="4.5" y="7.5" width="12" height="16.5" rx="2.5" transform="rotate(-14 10.5 15.75)" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+                <!-- Front glowing picked card -->
+                <rect x="13" y="5" width="13" height="18" rx="2.5" transform="rotate(9 19.5 14)" fill="#111827" stroke="url(#randomPickGold)" stroke-width="1.8" />
+                <!-- Shuffle / random pick arrows inside front card -->
+                <path d="M16.2 12.2h2.2c.9 0 1.4.4 1.9 1.2l1.1 1.7c.4.7.9 1 1.7 1h1" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M16.2 16.2h2.1c.8 0 1.3-.3 1.7-1l1.1-1.8c.5-.8 1-1.2 1.9-1.2h1.1" stroke="url(#randomPickGold)" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M22.8 10.7l1.6 1.5-1.6 1.5" stroke="url(#randomPickGold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M22.8 14.6l1.6 1.5-1.6 1.5" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="mt-0.5 block text-[8px] font-extrabold leading-none tracking-wide text-amber-300 sm:text-[8.5px]">RANDOM PICK</span>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-nowrap items-center gap-x-0.5 overflow-x-auto whitespace-nowrap text-[9.5px] leading-tight tracking-tight text-amber-300/90 min-[400px]:text-[10.5px] sm:gap-x-1 sm:text-[11px]">
+                <span class="font-semibold">Admin Only</span>
+                <span aria-hidden="true" class="text-slate-600">·</span>
+                <span id="draw-studio-progress-meta" class="font-mono tabular-nums text-slate-300">0/24 Drawn</span>
+                <span aria-hidden="true" class="text-slate-600">·</span>
+                <span id="draw-studio-publish-meta" class="font-medium text-slate-400">Draft Mode</span>
+              </div>
+              <h3 class="font-display mt-0.5 text-xl leading-tight tracking-wide text-white sm:text-2xl">
+                CAPTAINS DRAW <span class="gold-text">STUDIO</span>
+              </h3>
+            </div>
+          </div>
+
+          <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:shrink-0 sm:items-center sm:gap-2">
+            <button type="button" id="draw-expand-all-btn"
+                    class="inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-1.5 text-[10px] font-bold tracking-tight text-emerald-100 shadow-[0_4px_12px_-4px_rgba(16,185,129,0.35)] transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
+              <svg class="h-3 w-3 shrink-0 text-emerald-300 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>
+              <span>Expand All</span>
+            </button>
+            <button type="button" id="draw-collapse-all-btn"
+                    class="inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-sky-400/45 bg-gradient-to-b from-sky-500/20 via-slate-800/85 to-slate-950/90 px-2 py-1.5 text-[10px] font-bold tracking-tight text-sky-100 shadow-[0_4px_12px_-4px_rgba(56,189,248,0.28)] transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:from-sky-500/35 hover:to-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
+              <svg class="h-3 w-3 shrink-0 text-sky-300 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 5-5 5 5"/><path d="m7 18 5-5 5 5"/></svg>
+              <span>Collapse All</span>
+            </button>
+            <button type="button" id="toggle-draw-studio-btn" aria-expanded="true" aria-controls="captains-draw-studio-body"
+                    class="inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-400/50 bg-gradient-to-b from-amber-500/25 via-amber-700/20 to-amber-950/75 px-2 py-1.5 text-[10px] font-bold tracking-tight text-amber-100 shadow-[0_4px_12px_-4px_rgba(245,158,11,0.35)] transition duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:from-amber-500/40 hover:to-amber-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
+              <span id="toggle-draw-studio-label">Collapse Studio</span>
+              <svg class="draw-panel-chevron h-3 w-3 shrink-0 text-amber-300 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Studio Body -->
+        <div id="captains-draw-studio-body" class="p-4 sm:p-6 space-y-5">
+          <!-- Studio Control Toolbar: 2 rows (3x2) on mobile, 1 clean horizontal line on laptop & desktop -->
+          <div class="rounded-xl border border-amber-500/20 bg-gradient-to-b from-slate-900/90 to-slate-950/95 p-2.5 shadow-inner sm:p-3">
+            <div class="grid grid-cols-3 gap-1.5 sm:gap-2 lg:flex lg:flex-nowrap lg:items-center lg:gap-2">
+              <button type="button" id="draw-pick-captain-btn"
+                      class="gold-gradient inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-amber-200/80 px-2 py-2 text-center text-[10px] font-extrabold leading-tight text-slate-950 shadow-[0_6px_18px_-4px_rgba(245,158,11,0.55)] transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:flex-1 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Pick Random Captain</span>
+              </button>
+
+              <button type="button" id="draw-shuffle-cards-btn"
+                      class="rummy-shuffle-btn inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-center text-[10px] font-extrabold leading-tight text-white transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:flex-1 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
+                <!-- Rummy 3-Card Fan Icon -->
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="5.5" width="9.5" height="13.5" rx="1.8" transform="rotate(-16 7.25 12.25)" fill="#1e1b4b" stroke="#fde047" stroke-width="1.3"/>
+                  <rect x="7.5" y="4" width="9.5" height="14" rx="1.8" fill="#ffffff" stroke="#fde047" stroke-width="1.3"/>
+                  <rect x="12" y="5.5" width="9.5" height="13.5" rx="1.8" transform="rotate(15 16.75 12.25)" fill="#991b1b" stroke="#fde047" stroke-width="1.3"/>
+                  <path d="M12.25 8.5l2 2.4-2 2.4-2-2.4 2-2.4Z" fill="#dc2626"/>
+                </svg>
+                <span>Shuffle RCL Cards</span>
+              </button>
+
+              <button type="button" id="draw-undo-btn"
+                      class="inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-sky-400/40 bg-gradient-to-b from-sky-500/15 via-slate-800/80 to-slate-950/90 px-2 py-2 text-center text-[10px] font-bold leading-tight text-sky-100 shadow-[0_6px_16px_-4px_rgba(56,189,248,0.22)] transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:from-sky-500/30 hover:to-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
+                <svg class="h-4 w-4 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                <span>Undo Last</span>
+              </button>
+
+              <button type="button" id="draw-sound-toggle-btn" aria-pressed="true"
+                      class="inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-2 text-center text-[10px] font-bold leading-tight text-emerald-100 shadow-[0_6px_16px_-4px_rgba(16,185,129,0.3)] transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
+                <svg id="draw-sound-icon" class="h-4 w-4 shrink-0 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span id="draw-sound-label">Sound: On</span>
+              </button>
+
+              <button type="button" id="draw-reset-btn"
+                      class="inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-rose-500/50 bg-gradient-to-b from-rose-500/25 via-red-900/25 to-red-950/85 px-2 py-2 text-center text-[10px] font-bold leading-tight text-rose-100 shadow-[0_6px_16px_-4px_rgba(244,63,94,0.28)] transition duration-200 hover:-translate-y-0.5 hover:border-rose-400 hover:from-rose-600/85 hover:to-red-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
+                <svg class="h-4 w-4 shrink-0 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span>Reset Draw</span>
+              </button>
+
+              <button type="button" id="draw-publish-btn"
+                      class="inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-emerald-300/70 bg-gradient-to-b from-emerald-500 via-emerald-600 to-teal-700 px-2 py-2 text-center text-[10px] font-extrabold leading-tight text-white shadow-[0_6px_20px_-4px_rgba(16,185,129,0.55)] transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:flex-1 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-4 xl:text-xs">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span id="draw-publish-btn-label">Publish Schedules</span>
+              </button>
+            </div>
+
+            <!-- Inline Reset Confirmation (iframe-safe, no window.confirm) -->
+            <div id="draw-reset-confirm-bar" class="hidden mt-3 flex flex-col justify-between gap-3 rounded-lg border border-red-500/40 bg-red-950/30 px-3.5 py-2.5 sm:flex-row sm:items-center">
+              <p class="text-xs font-medium text-red-200">Reset all 24 drawn cards, clear group placements, and re-shuffle a fresh sealed deck?</p>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="draw-reset-confirm-yes" class="whitespace-nowrap rounded-md bg-red-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-red-500">Yes, Reset Draw</button>
+                <button type="button" id="draw-reset-confirm-no" class="whitespace-nowrap rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800">Cancel</button>
+              </div>
+            </div>
+
+            <!-- Live Studio Status Line -->
+            <p id="draw-studio-status" class="hidden mt-2.5 text-xs font-medium text-amber-300" role="status" aria-live="polite"></p>
+          </div>
+
+          <!-- ==================== SUB-PANEL 1: RANDOM CAPTAIN STEPPING TO DRAW ==================== -->
+          <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+            <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-1-body">
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white sm:text-base">1) Random Captain Stepping to Draw</h4>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span id="draw-panel-1-meta" class="font-mono text-xs tabular-nums text-slate-400">24 Waiting</span>
+                <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </button>
+
+            <div id="draw-panel-1-body" class="border-t border-slate-800/80 p-3.5 sm:p-4 space-y-3.5">
+              <!-- Compact Active Captain Spotlight Stage -->
+              <div id="draw-active-captain-stage" class="flex flex-col items-start justify-between gap-3 rounded-xl border border-amber-500/35 bg-gradient-to-r from-slate-900 via-[#0e1424] to-slate-900 px-3.5 py-2.5 sm:flex-row sm:items-center sm:px-4 sm:py-3">
+                <div class="flex w-full min-w-0 items-center gap-3 sm:w-auto sm:flex-1">
+                  <div id="draw-active-captain-avatar" class="gold-gradient flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-amber-400/70 text-sm font-black text-slate-950 shadow-md">
+                    ?
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p id="draw-active-captain-kicker" class="text-[11px] font-semibold leading-tight text-amber-300">Awaiting Next Captain</p>
+                    <h5 id="draw-active-team-name" class="font-display truncate text-[20px] leading-tight tracking-wide text-white sm:text-[24px]">Tap "Pick Random Captain"</h5>
+                    <p id="draw-active-captain-sub" class="mt-0.5 text-[11px] leading-snug text-slate-400">Or select any waiting team captain below to step up and draw a sealed RCL card.</p>
+                  </div>
+                </div>
+                <div id="draw-last-reveal-box" class="hidden w-full shrink-0 rounded-lg border border-emerald-500/40 bg-emerald-950/30 px-3 py-1.5 text-left sm:w-auto sm:text-right">
+                  <p class="text-[10px] font-semibold text-emerald-300">Latest Card Revealed</p>
+                  <p id="draw-last-reveal-text" class="mt-0.5 text-[11px] font-bold text-white"></p>
+                </div>
+              </div>
+
+              <!-- Waiting Captains Roster Strip -->
+              <div>
+                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-slate-300">Waiting Captains Queue (Click any team to bring captain to podium)</span>
+                  <span id="draw-waiting-count-note" class="font-mono text-[11px] tabular-nums text-slate-400"></span>
+                </div>
+                <div id="draw-waiting-captains-list" class="grid max-h-48 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-4"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== SUB-PANEL 2: DRAW A RCL SEALED CARDS (SHUFFLED A1 TO H3) ==================== -->
+          <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+            <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-2-body">
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white sm:text-base">2) Draw a RCL Sealed Cards (Shuffled A1 to H3)</h4>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span id="draw-panel-2-meta" class="font-mono text-xs tabular-nums text-slate-400">24 Sealed</span>
+                <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </button>
+
+            <div id="draw-panel-2-body" class="rcl-casino-table border-t border-emerald-500/25 p-3.5 sm:p-5">
+              <p id="draw-deck-instruction" class="mb-3.5 text-xs font-medium text-emerald-100/85">
+                All 24 casino-style RCL cards (A1–H3) are sealed in shuffled order. Bring a captain to the podium above, then tap any sealed card to reveal their official group slot.
+              </p>
+              <div id="draw-sealed-cards-grid" class="grid grid-cols-3 gap-2.5 min-[440px]:grid-cols-4 sm:grid-cols-6 sm:gap-3 lg:grid-cols-8"></div>
+            </div>
+          </div>
+
+          <!-- ==================== SUB-PANEL 3: LEAGUE GROUPS (GROUP A - GROUP H) ==================== -->
+          <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+            <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-3-body">
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white sm:text-base">3) League Groups (Group A – Group H)</h4>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span id="draw-panel-3-meta" class="font-mono text-xs tabular-nums text-slate-400">0 / 8 Complete</span>
+                <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </button>
+
+            <div id="draw-panel-3-body" class="border-t border-slate-800/80 p-4">
+              <div id="draw-league-groups-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+            </div>
+          </div>
+
+          <!-- ==================== SUB-PANEL 4: 24 LEAGUE MATCHES SCHEDULE ==================== -->
+          <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+            <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-4-body">
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white sm:text-base">4) 24 League Matches Schedule</h4>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span id="draw-panel-4-meta" class="font-mono text-xs tabular-nums text-slate-400">0 / 24 Ready</span>
+                <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </button>
+
+            <div id="draw-panel-4-body" class="border-t border-slate-800/80 p-4 space-y-3">
+              <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <p class="text-xs text-slate-400">Interleaved across 3 rounds so every team gets balanced rest (M01–M08 Round 1 · M09–M16 Round 2 · M17–M24 Round 3).</p>
+                <div id="studio-match-group-filters" class="flex flex-wrap items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 p-1"></div>
+              </div>
+              <div id="draw-league-matches-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
+            </div>
+          </div>
+
+          <!-- ==================== SUB-PANEL 5: KNOCKOUT STAGE (TENTATIVE) ==================== -->
+          <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+            <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-5-body">
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white sm:text-base">5) Knockout Stage (Tentative)</h4>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="text-xs text-amber-300/90">QF · SF · Final</span>
+                <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </button>
+
+            <div id="draw-panel-5-body" class="border-t border-slate-800/80 p-4 space-y-3">
+              <p class="text-xs text-slate-400">Top team from each of the 8 groups advances to Quarter-Finals. Final dates, timings, and knockout tie-breakers will be decided by the RCL Organising Committee after the league stage.</p>
+              <div id="draw-knockout-stage-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-3"></div>
+            </div>
+          </div>
+
+          <!-- ==================== SUB-PANEL 6: TRACK LIVE MATCHES SCHEDULE IN CRICHEROES APP ==================== -->
+          <div class="draw-subpanel overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+            <button type="button" class="draw-subpanel-toggle flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-900/70" aria-expanded="true" aria-controls="draw-panel-6-body">
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white sm:text-base">6) Track Live Matches Schedule in CricHeroes App</h4>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="text-xs text-emerald-400">Live Scoring Link</span>
+                <svg class="draw-panel-chevron h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </button>
+
+            <div id="draw-panel-6-body" class="border-t border-slate-800/80 p-4 sm:p-5">
+              <!-- Prominent Cricbuzz-Green Live Tracking Button + Subtitle -->
+              <div class="flex flex-col items-center justify-center rounded-xl border border-[#009270]/45 bg-gradient-to-b from-[#009270]/12 via-slate-900/80 to-slate-950 px-4 py-6 text-center">
+                <a id="studio-cricheroes-link-btn" href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
+                   class="cricbuzz-live-btn inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap rounded-xl px-6 py-2.5 text-sm font-extrabold tracking-wide text-white transition hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
+                  <span class="cricbuzz-live-dot inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-red-400 ring-2 ring-white/80" aria-hidden="true"></span>
+                  <span>LIVE · Track Live Matches on CricHeroes App</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <p class="mt-2.5 text-xs font-medium text-slate-300 sm:text-sm">Ball-to-ball live scoring, points table and MVPs</p>
+              </div>
             </div>
           </div>
         </div>
@@ -845,162 +1352,302 @@
         </p>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Naresh -->
-        <article class="group relative overflow-hidden rounded-2xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black p-4 shadow-xl transition hover:-translate-y-0.5 hover:border-amber-400/80 sm:p-5">
-          <div class="flex items-center gap-3.5">
-            <div class="gold-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black text-slate-950 shadow-md">
-              N
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-royal truncate text-base font-extrabold text-white sm:text-lg">Naresh</h3>
-              <p class="mt-0.5 font-mono text-xs font-semibold text-slate-300">📱 +91 9845332293</p>
-            </div>
-          </div>
-          <div class="mt-4 flex items-center gap-2">
-            <a href="tel:+919845332293"
-               aria-label="Call Naresh at +91 9845332293"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500 hover:text-slate-950">
-              <span>📞</span>
-              <span>Call</span>
-            </a>
-            <a href="https://wa.me/919845332293" target="_blank" rel="noopener noreferrer"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 transition hover:bg-[#25D366] hover:text-slate-950">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
+      <div class="mt-8 organisers-slider-viewport" aria-label="RA Founders and Organisers slider">
+        <div class="organisers-slider-track">
+          <!-- Group 1 -->
+          <div class="organisers-slider-group">
+            <!-- Naresh -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  N
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Naresh</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 9845332293</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+919845332293"
+                   title="Call Naresh"
+                   aria-label="Call Naresh at +91 9845332293"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/919845332293" target="_blank" rel="noopener noreferrer"
+                   title="WhatsApp Naresh"
+                   aria-label="WhatsApp Naresh at +91 9845332293"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
 
-        <!-- Sudhakar -->
-        <article class="group relative overflow-hidden rounded-2xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black p-4 shadow-xl transition hover:-translate-y-0.5 hover:border-amber-400/80 sm:p-5">
-          <div class="flex items-center gap-3.5">
-            <div class="gold-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black text-slate-950 shadow-md">
-              S
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-royal truncate text-base font-extrabold text-white sm:text-lg">Sudhakar</h3>
-              <p class="mt-0.5 font-mono text-xs font-semibold text-slate-300">📱 +91 8220298526</p>
-            </div>
-          </div>
-          <div class="mt-4 flex items-center gap-2">
-            <a href="tel:+918220298526"
-               aria-label="Call Sudhakar at +91 8220298526"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500 hover:text-slate-950">
-              <span>📞</span>
-              <span>Call</span>
-            </a>
-            <a href="https://wa.me/918220298526" target="_blank" rel="noopener noreferrer"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 transition hover:bg-[#25D366] hover:text-slate-950">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
+            <!-- Sudhakar -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  S
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Sudhakar</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 8220298526</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+918220298526"
+                   title="Call Sudhakar"
+                   aria-label="Call Sudhakar at +91 8220298526"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/918220298526" target="_blank" rel="noopener noreferrer"
+                   title="WhatsApp Sudhakar"
+                   aria-label="WhatsApp Sudhakar at +91 8220298526"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
 
-        <!-- Rupachandra -->
-        <article class="group relative overflow-hidden rounded-2xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black p-4 shadow-xl transition hover:-translate-y-0.5 hover:border-amber-400/80 sm:p-5">
-          <div class="flex items-center gap-3.5">
-            <div class="gold-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black text-slate-950 shadow-md">
-              R
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-royal truncate text-base font-extrabold text-white sm:text-lg">Rupachandra</h3>
-              <p class="mt-0.5 font-mono text-xs font-semibold text-slate-300">📱 +91 9790930072</p>
-            </div>
-          </div>
-          <div class="mt-4 flex items-center gap-2">
-            <a href="tel:+919790930072"
-               aria-label="Call Rupachandra at +91 9790930072"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500 hover:text-slate-950">
-              <span>📞</span>
-              <span>Call</span>
-            </a>
-            <a href="https://wa.me/919790930072" target="_blank" rel="noopener noreferrer"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 transition hover:bg-[#25D366] hover:text-slate-950">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
+            <!-- Rupachandra -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  R
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Rupachandra</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 9790930072</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+919790930072"
+                   title="Call Rupachandra"
+                   aria-label="Call Rupachandra at +91 9790930072"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/919790930072" target="_blank" rel="noopener noreferrer"
+                   title="WhatsApp Rupachandra"
+                   aria-label="WhatsApp Rupachandra at +91 9790930072"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
 
-        <!-- Nagesh -->
-        <article class="group relative overflow-hidden rounded-2xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black p-4 shadow-xl transition hover:-translate-y-0.5 hover:border-amber-400/80 sm:p-5">
-          <div class="flex items-center gap-3.5">
-            <div class="gold-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black text-slate-950 shadow-md">
-              N
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-royal truncate text-base font-extrabold text-white sm:text-lg">Nagesh</h3>
-              <p class="mt-0.5 font-mono text-xs font-semibold text-slate-300">📱 +91 9738449989</p>
-            </div>
-          </div>
-          <div class="mt-4 flex items-center gap-2">
-            <a href="tel:+919738449989"
-               aria-label="Call Nagesh at +91 9738449989"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500 hover:text-slate-950">
-              <span>📞</span>
-              <span>Call</span>
-            </a>
-            <a href="https://wa.me/919738449989" target="_blank" rel="noopener noreferrer"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 transition hover:bg-[#25D366] hover:text-slate-950">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
+            <!-- Nagesh -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  N
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Nagesh</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 9738449989</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+919738449989"
+                   title="Call Nagesh"
+                   aria-label="Call Nagesh at +91 9738449989"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/919738449989" target="_blank" rel="noopener noreferrer"
+                   title="WhatsApp Nagesh"
+                   aria-label="WhatsApp Nagesh at +91 9738449989"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
 
-        <!-- Bhaskar -->
-        <article class="group relative overflow-hidden rounded-2xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black p-4 shadow-xl transition hover:-translate-y-0.5 hover:border-amber-400/80 sm:p-5">
-          <div class="flex items-center gap-3.5">
-            <div class="gold-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black text-slate-950 shadow-md">
-              B
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-royal truncate text-base font-extrabold text-white sm:text-lg">Bhaskar</h3>
-              <p class="mt-0.5 font-mono text-xs font-semibold text-slate-300">📱 +91 9866528853</p>
-            </div>
-          </div>
-          <div class="mt-4 flex items-center gap-2">
-            <a href="tel:+919866528853"
-               aria-label="Call Bhaskar at +91 9866528853"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500 hover:text-slate-950">
-              <span>📞</span>
-              <span>Call</span>
-            </a>
-            <a href="https://wa.me/919866528853" target="_blank" rel="noopener noreferrer"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 transition hover:bg-[#25D366] hover:text-slate-950">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
+            <!-- Bhaskar -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  B
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Bhaskar</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 9866528853</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+919866528853"
+                   title="Call Bhaskar"
+                   aria-label="Call Bhaskar at +91 9866528853"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/919866528853" target="_blank" rel="noopener noreferrer"
+                   title="WhatsApp Bhaskar"
+                   aria-label="WhatsApp Bhaskar at +91 9866528853"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
 
-        <!-- Ramesh -->
-        <article class="group relative overflow-hidden rounded-2xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black p-4 shadow-xl transition hover:-translate-y-0.5 hover:border-amber-400/80 sm:p-5">
-          <div class="flex items-center gap-3.5">
-            <div class="gold-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black text-slate-950 shadow-md">
-              R
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-royal truncate text-base font-extrabold text-white sm:text-lg">Ramesh</h3>
-              <p class="mt-0.5 font-mono text-xs font-semibold text-slate-300">📱 +91 9347930395</p>
-            </div>
+            <!-- Ramesh -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  R
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Ramesh</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 9347930395</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+919347930395"
+                   title="Call Ramesh"
+                   aria-label="Call Ramesh at +91 9347930395"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/919347930395" target="_blank" rel="noopener noreferrer"
+                   title="WhatsApp Ramesh"
+                   aria-label="WhatsApp Ramesh at +91 9347930395"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
           </div>
-          <div class="mt-4 flex items-center gap-2">
-            <a href="tel:+919347930395"
-               aria-label="Call Ramesh at +91 9347930395"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500 hover:text-slate-950">
-              <span>📞</span>
-              <span>Call</span>
-            </a>
-            <a href="https://wa.me/919347930395" target="_blank" rel="noopener noreferrer"
-               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300 transition hover:bg-[#25D366] hover:text-slate-950">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
-              <span>WhatsApp</span>
-            </a>
+
+          <!-- Group 2 (Seamless Loop Duplicate) -->
+          <div class="organisers-slider-group" aria-hidden="true">
+            <!-- Naresh -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  N
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Naresh</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 9845332293</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+919845332293" tabindex="-1"
+                   title="Call Naresh"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/919845332293" target="_blank" rel="noopener noreferrer" tabindex="-1"
+                   title="WhatsApp Naresh"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Sudhakar -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  S
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Sudhakar</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 8220298526</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+918220298526" tabindex="-1"
+                   title="Call Sudhakar"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/918220298526" target="_blank" rel="noopener noreferrer" tabindex="-1"
+                   title="WhatsApp Sudhakar"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Rupachandra -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  R
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Rupachandra</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 9790930072</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+919790930072" tabindex="-1"
+                   title="Call Rupachandra"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/919790930072" target="_blank" rel="noopener noreferrer" tabindex="-1"
+                   title="WhatsApp Rupachandra"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Nagesh -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  N
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Nagesh</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 9738449989</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+919738449989" tabindex="-1"
+                   title="Call Nagesh"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/919738449989" target="_blank" rel="noopener noreferrer" tabindex="-1"
+                   title="WhatsApp Nagesh"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Bhaskar -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  B
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Bhaskar</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 9866528853</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+919866528853" tabindex="-1"
+                   title="Call Bhaskar"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/919866528853" target="_blank" rel="noopener noreferrer" tabindex="-1"
+                   title="WhatsApp Bhaskar"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Ramesh -->
+            <article class="organiser-smart-card group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-black px-2.5 py-2.5 text-center shadow-lg transition hover:border-amber-400/80 sm:px-3 sm:py-3">
+              <div class="flex max-w-full items-center justify-center gap-1.5">
+                <div class="gold-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950 shadow-sm sm:h-7 sm:w-7 sm:text-xs">
+                  R
+                </div>
+                <h3 class="font-royal truncate text-xs font-extrabold text-white sm:text-[13px]">Ramesh</h3>
+              </div>
+              <p class="mt-1.5 text-center font-mono text-[11px] font-semibold tracking-tight text-slate-200 whitespace-nowrap">+91 9347930395</p>
+              <div class="mt-2 flex items-center justify-center gap-2.5">
+                <a href="tel:+919347930395" tabindex="-1"
+                   title="Call Ramesh"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/15 text-amber-300 shadow-sm transition hover:scale-110 hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                </a>
+                <a href="https://wa.me/919347930395" target="_blank" rel="noopener noreferrer" tabindex="-1"
+                   title="WhatsApp Ramesh"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/50 bg-[#25D366]/15 text-[#25D366] shadow-sm transition hover:scale-110 hover:bg-[#25D366] hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" /></svg>
+                </a>
+              </div>
+            </article>
           </div>
-        </article>
+        </div>
       </div>
     </div>
   </section>
@@ -1046,7 +1693,7 @@
         <button type="button" id="close-registration-dialog" class="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-slate-700" aria-label="Close registration form">✕</button>
       </div>
 
-      <p id="registration-dialog-subtitle" class="text-xs text-slate-300">Enter your team details to register this open slot. Team name, Team Title, and captain mobile number must each be unique.</p>
+      <p id="registration-dialog-subtitle" class="text-xs text-slate-300">Enter your team details to register this open slot. Team Name and Captain Mobile must be unique. Team Title &amp; Team Logo are optional and can be added later.</p>
 
       <div class="space-y-1">
         <label class="block text-xs font-semibold text-slate-200">
@@ -1061,19 +1708,19 @@
 
       <div class="space-y-1">
         <label class="block text-xs font-semibold text-slate-200">
-          Team Title: <span class="text-red-400" aria-hidden="true">*</span>
-          <input id="registration-brand-name" name="brandName" required autocomplete="off"
+          Team Title <span class="font-normal text-slate-400">(Optional)</span>:
+          <input id="registration-brand-name" name="brandName" autocomplete="off"
                  aria-describedby="registration-brand-name-error"
                  class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
-                 placeholder="Enter Team Title (e.g: GDP Tigers)" />
+                 placeholder="Enter Team Title if finalized (e.g: GDP Tigers)" />
         </label>
         <p id="registration-brand-name-error" class="hidden mt-1 text-xs font-medium text-red-400" role="alert" aria-live="polite"></p>
       </div>
 
       <div class="space-y-1">
         <label class="block text-xs font-semibold text-slate-200">
-          <span id="registration-logo-label">Team Logo:</span> <span id="registration-logo-required" class="text-red-400" aria-hidden="true">*</span>
-          <input id="registration-team-logo" name="teamLogo" type="file" accept="image/jpeg,image/png,image/webp" required
+          <span id="registration-logo-label">Team Logo <span class="font-normal text-slate-400">(Optional)</span>:</span> <span id="registration-logo-required" class="hidden text-red-400" aria-hidden="true">*</span>
+          <input id="registration-team-logo" name="teamLogo" type="file" accept="image/jpeg,image/png,image/webp"
                  aria-describedby="registration-team-logo-error"
                  class="mt-1 block w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-300 focus:border-amber-400 focus:outline-none file:mr-2 file:rounded-md file:border-0 file:bg-amber-500 file:px-2.5 file:py-1 file:font-bold file:text-slate-950" />
         </label>
@@ -1228,6 +1875,50 @@
     </form>
   </dialog>
 
+  <dialog id="admin-emails-dialog" class="w-[min(100%-2rem,30rem)] max-h-[90dvh] overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 p-0 text-white shadow-2xl backdrop:bg-black/80">
+    <div class="flex max-h-[90dvh] flex-col">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3.5 sm:px-6">
+        <div class="min-w-0">
+          <h2 class="font-display text-base tracking-wide text-white sm:text-lg">ADMIN EMAILS</h2>
+          <p class="mt-0.5 truncate text-xs font-semibold text-amber-300">Firestore Collection: adminEmails</p>
+        </div>
+        <button type="button" id="close-admin-emails-dialog" class="shrink-0 rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-slate-700" aria-label="Close admin emails dialog">✕</button>
+      </div>
+
+      <div class="space-y-4 overflow-y-auto px-4 py-4 sm:px-6">
+        <form id="admin-emails-form" class="space-y-2.5">
+          <label for="admin-email-input" class="block text-xs font-semibold text-slate-200">
+            Add New Admin Gmail / Email ID:
+          </label>
+          <div class="flex flex-col gap-2 sm:flex-row">
+            <input type="email" id="admin-email-input" name="adminEmail" required maxlength="128" autocomplete="off"
+                   placeholder="example@gmail.com"
+                   class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+            <button type="submit" id="add-admin-email-btn"
+                    class="shrink-0 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60">
+              Add Admin
+            </button>
+          </div>
+          <p id="admin-emails-form-status" class="min-h-4 text-xs text-slate-400" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Active Admins</h3>
+            <span id="admin-emails-count" class="text-[11px] font-semibold text-amber-300">0</span>
+          </div>
+          <ul id="admin-emails-list" class="divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-900/60"></ul>
+        </div>
+
+        <div class="flex items-center justify-end pt-1">
+          <button type="button" id="done-admin-emails-dialog" class="rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="slot-order-alert-dialog" role="alertdialog" aria-labelledby="slot-order-alert-title" aria-describedby="slot-order-alert-message"
           class="m-auto w-[min(100%-2rem,26rem)] rounded-2xl border border-amber-500/60 bg-slate-950 p-0 text-white shadow-2xl backdrop:bg-black/80">
     <div class="space-y-4 p-5 text-center sm:p-6">
@@ -1353,14 +2044,17 @@
     import {
       getFirestore,
       collection,
+      deleteDoc,
       doc,
       getDoc,
       getDocs,
       getDocFromServer,
+      limit,
       onSnapshot,
       query,
       where,
       runTransaction,
+      setDoc,
       updateDoc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1419,7 +2113,13 @@
       return { slotNumber: idx + 1, name: `Slot #${String(idx + 1).padStart(2, "0")}`, status: "open" };
     });
 
-    const ORGANISER_EMAIL = "nmaheshreddy0123@gmail.com";
+    const PRIMARY_OWNER_EMAIL = "nmaheshreddy0123@gmail.com";
+    const BOOTSTRAPPED_ADMIN_EMAILS = [
+      "nmaheshreddy0123@gmail.com",
+      "kiranakreddy6467@gmail.com"
+    ];
+    const ADMIN_EMAILS_COLLECTION = "adminEmails";
+    const ADMIN_EMAIL_REGEX = /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/;
     const PAYMENT_UPI_NUMBER = "9845332293";
     const PAYMENT_UPI_ID = "9845332293-4@axl";
     const PAYMENT_AMOUNT = 22222;
@@ -1435,7 +2135,12 @@
     let anonAuthUnavailable = false;
     let currentUser = null;
     let isOrganiserAdmin = false;
+    let verifiedAdminEmail = "";
     let privateRegsUnsubscribe = null;
+    let adminEmailsUnsubscribe = null;
+    let adminEmailsCache = [];
+    let bootstrappedAdminsSeededForSession = false;
+    let authCheckSeq = 0;
     let teamLogoPreviewUrl = null;
     let editingSlotNumber = null;
     let pendingPaymentDetails = null;
@@ -1716,12 +2421,14 @@
             openImageInLightbox(slot.logoUrl, `${slot.teamName || slot.name} — Team Logo`);
           });
           logoContainer.append(logo);
-        } else if (!isBooked) {
-          const logoPlaceholder = document.createElement("span");
-          logoPlaceholder.className = "text-xl text-slate-500";
-          logoPlaceholder.setAttribute("aria-hidden", "true");
-          logoPlaceholder.textContent = "🏏";
-          logoContainer.append(logoPlaceholder);
+        } else {
+          const defaultLogo = document.createElement("img");
+          defaultLogo.src = "./images/RCL_Logo.jpeg";
+          defaultLogo.alt = isBooked ? `${slot.teamName || slot.name} default RCL logo` : "RCL 2027 Logo";
+          defaultLogo.className = isBooked
+            ? "h-full w-full object-contain opacity-95"
+            : "h-full w-full object-contain opacity-85";
+          logoContainer.append(defaultLogo);
         }
         card.append(logoContainer);
 
@@ -1789,7 +2496,7 @@
         if (!isBooked) {
           const cardStatus = document.createElement("p");
           cardStatus.className = "mt-auto pt-2 text-[11px] font-semibold text-amber-400";
-          cardStatus.textContent = "Click here to register and pay";
+          cardStatus.textContent = "Click to register & pay";
           card.append(cardStatus);
         }
 
@@ -1898,12 +2605,12 @@
         teamLogoPreviewUrl = null;
       }
       document.getElementById("registration-logo-preview").classList.add("hidden");
-      document.getElementById("registration-team-logo").required = true;
-      document.getElementById("registration-logo-required").classList.remove("hidden");
-      document.getElementById("registration-logo-label").textContent = "Team Logo:";
+      document.getElementById("registration-team-logo").required = false;
+      document.getElementById("registration-logo-required").classList.add("hidden");
+      document.getElementById("registration-logo-label").innerHTML = 'Team Logo <span class="font-normal text-slate-400">(Optional)</span>:';
       document.getElementById("registration-dialog-title").textContent = "REGISTER YOUR TEAM";
       document.getElementById("registration-dialog-subtitle").textContent =
-        "Enter your team details to register this open slot. Team name, Team Title, and captain mobile number must each be unique.";
+        "Enter your team details to register this open slot. Team Name and Captain Mobile must be unique. Team Title & Team Logo are optional and can be added later.";
       document.getElementById("submit-team-registration").textContent = "Submit Team Registration";
       document.getElementById("registration-slot-label").textContent =
         `Next in order: Slot #${String(nextSlot.slotNumber).padStart(2, "0")}`;
@@ -1922,7 +2629,7 @@
     }
 
     function openTeamEdit(slotNumber) {
-      if (!isOrganiserAdmin || !isVerifiedWebsiteOwner(firebaseAuth?.currentUser)) return;
+      if (!isVerifiedAdminSession(firebaseAuth?.currentUser)) return;
       const slot = rclTeamSlots[slotNumber - 1];
       const slotId = `slot-${slotNumber}`;
       const ownedPhone = ownedCaptainPhones.get(slotId) || "";
@@ -1950,10 +2657,10 @@
 
       document.getElementById("registration-team-logo").required = false;
       document.getElementById("registration-logo-required").classList.add("hidden");
-      document.getElementById("registration-logo-label").textContent = "Team Logo:";
+      document.getElementById("registration-logo-label").innerHTML = 'Team Logo <span class="font-normal text-slate-400">(Optional — upload to add or replace)</span>:';
       document.getElementById("registration-dialog-title").textContent = "ADMIN: UPDATE TEAM";
       document.getElementById("registration-dialog-subtitle").textContent =
-        "Admin-only edit mode. Team name, Team Title, and captain mobile number must each remain unique.";
+        "Admin-only edit mode. Add or update Team Title and Team Logo anytime. Team Name, Captain Mobile, and any Team Title must remain unique.";
       document.getElementById("submit-team-registration").textContent = "Update Team Details";
       document.getElementById("registration-slot-label").textContent =
         `Admin Editing Slot #${String(slotNumber).padStart(2, "0")}`;
@@ -2065,12 +2772,11 @@
       }
       const captainPhone = digitsOnlyPhone;
       const logoFile = document.getElementById("registration-team-logo").files[0];
-      const validLogo = editingSlotNumber !== null
-        ? (!logoFile || (["image/jpeg", "image/png", "image/webp"].includes(logoFile.type) && logoFile.size <= 5 * 1024 * 1024))
-        : (logoFile && ["image/jpeg", "image/png", "image/webp"].includes(logoFile.type) && logoFile.size <= 5 * 1024 * 1024);
+      const validLogo = !logoFile
+        || (["image/jpeg", "image/png", "image/webp"].includes(logoFile.type) && logoFile.size <= 5 * 1024 * 1024);
       const validPhoneDigits = /^\d{10}$/.test(captainPhone);
       const hasValidTeamName = Boolean(canonicalTeamValue(teamName));
-      const hasValidBrandName = Boolean(canonicalTeamValue(brandName));
+      const hasValidBrandName = !brandName || Boolean(canonicalTeamValue(brandName));
       const duplicateCheck = checkDuplicateTeamFields(teamName, brandName, captainPhone, editingSlotNumber);
       const duplicateError = duplicateCheck.message;
 
@@ -2239,13 +2945,22 @@
         try {
           const redirectResult = await getRedirectResult(firebaseAuth);
           if (redirectResult?.user) {
-            if (isVerifiedWebsiteOwner(redirectResult.user)) {
+            const { authorized, email } = await verifyAdminAccess(redirectResult.user);
+            if (authorized) {
+              currentUser = redirectResult.user;
+              updateOrganiserAuthUI(redirectResult.user, true, email);
+              ensureBootstrappedAdminEmails(email);
+              subscribeAdminEmails(redirectResult.user);
+              subscribeOwnedRegistrations(redirectResult.user);
               setTeamSyncStatus("");
             } else {
               const attemptedEmail = redirectResult.user?.email || "this account";
               await signOut(firebaseAuth);
+              updateOrganiserAuthUI(null, false, "");
+              subscribeAdminEmails(null);
+              subscribeOwnedRegistrations(null);
               setTeamSyncStatus(
-                `Access denied: "${attemptedEmail}" is not allowed to log in. Only Website Owner (${ORGANISER_EMAIL}) is permitted.`,
+                `Access denied: "${attemptedEmail}" is not authorized for admin access.`,
                 true
               );
             }
@@ -2298,6 +3013,12 @@
           });
           updateTeamCounts();
           window.applyTeamFilters();
+          if (typeof renderDrawStudio === "function") {
+            renderDrawStudio();
+          }
+          if (typeof renderPublicPublishedSchedule === "function") {
+            renderPublicPublishedSchedule();
+          }
           if (typeof warmExportLogoCache === "function") {
             warmExportLogoCache();
           }
@@ -2314,25 +3035,43 @@
           }
         });
 
+        subscribePublishedDrawSchedule();
+
         let initialAuthChecked = false;
         let unauthorizedSignOutInProgress = false;
         onAuthStateChanged(firebaseAuth, async (user) => {
-          if (user && !user.isAnonymous && !isVerifiedWebsiteOwner(user)) {
-            currentUser = null;
-            updateOrganiserAuthUI(null);
-            subscribeOwnedRegistrations(null);
-            if (!unauthorizedSignOutInProgress) {
-              unauthorizedSignOutInProgress = true;
-              try {
-                await signOut(firebaseAuth);
-              } finally {
-                unauthorizedSignOutInProgress = false;
-              }
+          const seq = ++authCheckSeq;
+          if (user && !user.isAnonymous) {
+            if (authActionInProgress) {
+              return;
             }
+            const { authorized, email } = await verifyAdminAccess(user);
+            if (seq !== authCheckSeq) return;
+            if (!authorized) {
+              currentUser = null;
+              updateOrganiserAuthUI(null, false, "");
+              subscribeAdminEmails(null);
+              subscribeOwnedRegistrations(null);
+              if (!unauthorizedSignOutInProgress) {
+                unauthorizedSignOutInProgress = true;
+                try {
+                  await signOut(firebaseAuth);
+                } finally {
+                  unauthorizedSignOutInProgress = false;
+                }
+              }
+              return;
+            }
+            currentUser = user;
+            updateOrganiserAuthUI(user, true, email);
+            ensureBootstrappedAdminEmails(email);
+            subscribeAdminEmails(user);
+            subscribeOwnedRegistrations(user);
             return;
           }
           currentUser = user;
-          updateOrganiserAuthUI(user);
+          updateOrganiserAuthUI(user, false, "");
+          subscribeAdminEmails(null);
           subscribeOwnedRegistrations(user);
           if (!user && !initialAuthChecked) {
             initialAuthChecked = true;
@@ -2358,27 +3097,372 @@
       window.applyTeamFilters();
     }
 
-    function isVerifiedWebsiteOwner(user) {
-      if (!user || user.isAnonymous) return false;
-      const email = (user.email || "").trim().toLowerCase();
-      return Boolean(email === ORGANISER_EMAIL && user.emailVerified === true);
+    function normalizeAdminEmail(email) {
+      return String(email || "").trim().toLowerCase();
     }
 
-    function updateOrganiserAuthUI(user) {
-      isOrganiserAdmin = isVerifiedWebsiteOwner(user);
+    function isValidAdminEmailFormat(email) {
+      return typeof email === "string"
+        && email.length >= 5
+        && email.length <= 128
+        && ADMIN_EMAIL_REGEX.test(email);
+    }
+
+    function isVerifiedAdminSession(user = firebaseAuth?.currentUser) {
+      if (!isOrganiserAdmin || !user || user.isAnonymous || user.emailVerified !== true) {
+        return false;
+      }
+      const email = normalizeAdminEmail(user.email);
+      return Boolean(email && email === verifiedAdminEmail);
+    }
+
+    async function verifyAdminAccess(user) {
+      if (!user || user.isAnonymous || user.emailVerified !== true) {
+        return { authorized: false, email: "" };
+      }
+      const email = normalizeAdminEmail(user.email);
+      if (!isValidAdminEmailFormat(email)) {
+        return { authorized: false, email };
+      }
+      if (email === PRIMARY_OWNER_EMAIL) {
+        return { authorized: true, email };
+      }
+      if (!firebaseDb) {
+        return { authorized: false, email };
+      }
+      try {
+        const adminSnap = await getDoc(doc(firebaseDb, ADMIN_EMAILS_COLLECTION, email));
+        if (adminSnap.exists()) {
+          const data = adminSnap.data() || {};
+          const isActive = data.active !== false;
+          const isAdminRole = !("role" in data) || data.role === "admin";
+          return {
+            authorized: isActive && isAdminRole,
+            email
+          };
+        }
+        if (BOOTSTRAPPED_ADMIN_EMAILS.includes(email)) {
+          try {
+            const ownerSnap = await getDoc(doc(firebaseDb, ADMIN_EMAILS_COLLECTION, PRIMARY_OWNER_EMAIL));
+            return { authorized: !ownerSnap.exists(), email };
+          } catch (_) {
+            return { authorized: false, email };
+          }
+        }
+        return { authorized: false, email };
+      } catch (error) {
+        try {
+          handleFirestoreError(error, OperationType.GET, `${ADMIN_EMAILS_COLLECTION}/${email}`);
+        } catch (_) {
+          // Structured error already logged
+        }
+        return { authorized: false, email };
+      }
+    }
+
+    async function ensureBootstrappedAdminEmails(actorEmail, { forceRetry = false } = {}) {
+      if (!firebaseDb) return;
+      if (bootstrappedAdminsSeededForSession && !forceRetry) return;
+      const normalizedActor = normalizeAdminEmail(actorEmail);
+      if (!isValidAdminEmailFormat(normalizedActor)) return;
+      bootstrappedAdminsSeededForSession = true;
+      const ownerRef = doc(firebaseDb, ADMIN_EMAILS_COLLECTION, PRIMARY_OWNER_EMAIL);
+      try {
+        const ownerSnap = await getDoc(ownerRef);
+        if (ownerSnap.exists()) {
+          return;
+        }
+        const orderedSeedEmails = [
+          ...BOOTSTRAPPED_ADMIN_EMAILS.filter((email) => email !== PRIMARY_OWNER_EMAIL),
+          PRIMARY_OWNER_EMAIL
+        ];
+        for (const targetEmail of orderedSeedEmails) {
+          const ref = doc(firebaseDb, ADMIN_EMAILS_COLLECTION, targetEmail);
+          const existingSnap = await getDoc(ref);
+          if (!existingSnap.exists()) {
+            await setDoc(ref, {
+              email: targetEmail,
+              role: "admin",
+              active: true,
+              addedBy: normalizedActor,
+              addedAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          }
+        }
+        setAdminEmailsFormStatus("Initialized adminEmails collection in Firestore.", false);
+      } catch (error) {
+        bootstrappedAdminsSeededForSession = false;
+        const message = `Could not initialize adminEmails: ${error?.message || String(error)}`;
+        setAdminEmailsFormStatus(message, true);
+        setTeamSyncStatus(message, true);
+        try {
+          handleFirestoreError(error, OperationType.WRITE, ADMIN_EMAILS_COLLECTION);
+        } catch (_) {
+          // Structured error already logged
+        }
+      }
+    }
+
+    function setAdminEmailsFormStatus(message, isError = false) {
+      const statusEl = document.getElementById("admin-emails-form-status");
+      if (!statusEl) return;
+      statusEl.textContent = message || "";
+      statusEl.className = `min-h-4 text-xs ${isError ? "text-red-400" : "text-emerald-300"}`;
+    }
+
+    function renderAdminEmailsList() {
+      const listEl = document.getElementById("admin-emails-list");
+      const countEl = document.getElementById("admin-emails-count");
+      if (!listEl) return;
+
+      const activeAdmins = adminEmailsCache
+        .filter((item) => item.active === true)
+        .sort((a, b) => {
+          if (a.email === PRIMARY_OWNER_EMAIL) return -1;
+          if (b.email === PRIMARY_OWNER_EMAIL) return 1;
+          return a.email.localeCompare(b.email);
+        });
+
+      if (countEl) countEl.textContent = `${activeAdmins.length} active`;
+      listEl.replaceChildren();
+
+      if (activeAdmins.length === 0) {
+        const emptyItem = document.createElement("li");
+        emptyItem.className = "px-3 py-3 text-center text-xs text-slate-400";
+        emptyItem.textContent = "No admin emails found yet.";
+        listEl.append(emptyItem);
+        return;
+      }
+
+      activeAdmins.forEach((item) => {
+        const row = document.createElement("li");
+        row.className = "flex items-center justify-between gap-2 px-3 py-2.5";
+
+        const info = document.createElement("div");
+        info.className = "min-w-0 flex-1";
+        const emailText = document.createElement("p");
+        emailText.className = "truncate font-mono text-xs font-semibold text-white";
+        emailText.textContent = item.email;
+
+        const badges = document.createElement("div");
+        badges.className = "mt-1 flex flex-wrap items-center gap-1.5";
+        if (item.email === PRIMARY_OWNER_EMAIL) {
+          const ownerBadge = document.createElement("span");
+          ownerBadge.className = "rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300";
+          ownerBadge.textContent = "Primary Owner";
+          badges.append(ownerBadge);
+        } else {
+          const adminBadge = document.createElement("span");
+          adminBadge.className = "rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300";
+          adminBadge.textContent = "Admin";
+          badges.append(adminBadge);
+        }
+        if (item.email === verifiedAdminEmail) {
+          const selfBadge = document.createElement("span");
+          selfBadge.className = "rounded bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-bold text-sky-300";
+          selfBadge.textContent = "Signed In";
+          badges.append(selfBadge);
+        }
+
+        info.append(emailText, badges);
+        row.append(info);
+
+        const canRemove = item.email !== PRIMARY_OWNER_EMAIL && item.email !== verifiedAdminEmail;
+        if (canRemove) {
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "shrink-0 rounded-lg border border-red-500/40 bg-red-500/10 px-2.5 py-1 text-[11px] font-bold text-red-300 transition hover:bg-red-500/20";
+          removeBtn.textContent = "Remove";
+          removeBtn.addEventListener("click", () => removeAdminEmail(item.email, removeBtn));
+          row.append(removeBtn);
+        }
+
+        listEl.append(row);
+      });
+    }
+
+    function subscribeAdminEmails(user) {
+      if (adminEmailsUnsubscribe) {
+        adminEmailsUnsubscribe();
+        adminEmailsUnsubscribe = null;
+      }
+      adminEmailsCache = [];
+      if (!user || !firebaseDb || !isOrganiserAdmin) {
+        renderAdminEmailsList();
+        return;
+      }
+      const adminQuery = query(collection(firebaseDb, ADMIN_EMAILS_COLLECTION), limit(50));
+      adminEmailsUnsubscribe = onSnapshot(adminQuery, (snapshot) => {
+        const nextList = [];
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data() || {};
+          const email = normalizeAdminEmail(data.email || docSnap.id);
+          if (!email) return;
+          const isActive = data.active !== false && (!("role" in data) || data.role === "admin");
+          nextList.push({
+            email,
+            role: data.role || "admin",
+            active: isActive,
+            addedBy: data.addedBy || ""
+          });
+        });
+        adminEmailsCache = nextList;
+        renderAdminEmailsList();
+
+        if (verifiedAdminEmail && verifiedAdminEmail !== PRIMARY_OWNER_EMAIL) {
+          const ownerInitialized = nextList.some((item) => item.email === PRIMARY_OWNER_EMAIL);
+          const selfDoc = nextList.find((item) => item.email === verifiedAdminEmail);
+          if (ownerInitialized && (!selfDoc || selfDoc.active !== true)) {
+            document.getElementById("admin-emails-dialog")?.close();
+            signOut(firebaseAuth).catch(() => {});
+            setTeamSyncStatus(`Admin access for "${verifiedAdminEmail}" has been revoked.`, true);
+          }
+        }
+      }, (error) => {
+        try {
+          handleFirestoreError(error, OperationType.LIST, ADMIN_EMAILS_COLLECTION);
+        } catch (err) {
+          console.warn("Could not sync adminEmails:", err.message);
+        }
+      });
+    }
+
+    function openAdminEmailsModal() {
+      if (!firebaseDb || !isVerifiedAdminSession(firebaseAuth?.currentUser)) return;
+      window.toggleMobileMenu(true);
+      const inputEl = document.getElementById("admin-email-input");
+      if (inputEl) inputEl.value = "";
+      setAdminEmailsFormStatus("", false);
+      renderAdminEmailsList();
+      document.getElementById("admin-emails-dialog")?.showModal();
+      if (adminEmailsCache.length === 0) {
+        setAdminEmailsFormStatus("Syncing adminEmails collection with Firestore...", false);
+        ensureBootstrappedAdminEmails(verifiedAdminEmail, { forceRetry: true });
+      }
+    }
+
+    async function submitAddAdminEmail(event) {
+      event.preventDefault();
+      if (!firebaseDb || !isVerifiedAdminSession(firebaseAuth?.currentUser)) return;
+
+      const inputEl = document.getElementById("admin-email-input");
+      const addBtn = document.getElementById("add-admin-email-btn");
+      const targetEmail = normalizeAdminEmail(inputEl?.value);
+
+      if (!isValidAdminEmailFormat(targetEmail)) {
+        setAdminEmailsFormStatus("Enter a valid email address (e.g. name@gmail.com).", true);
+        return;
+      }
+
+      if (addBtn) {
+        addBtn.disabled = true;
+        addBtn.textContent = "Saving...";
+      }
+      setAdminEmailsFormStatus("", false);
+
+      const targetRef = doc(firebaseDb, ADMIN_EMAILS_COLLECTION, targetEmail);
+      try {
+        const existingSnap = await getDoc(targetRef);
+        if (existingSnap.exists()) {
+          const existingData = existingSnap.data();
+          if (existingData?.active === true) {
+            setAdminEmailsFormStatus(`"${targetEmail}" is already an active admin.`, false);
+            if (inputEl) inputEl.value = "";
+            return;
+          }
+          await updateDoc(targetRef, {
+            active: true,
+            updatedAt: serverTimestamp(),
+            updatedBy: verifiedAdminEmail
+          });
+          setAdminEmailsFormStatus(`Re-activated admin access for "${targetEmail}".`, false);
+        } else {
+          await setDoc(targetRef, {
+            email: targetEmail,
+            role: "admin",
+            active: true,
+            addedBy: verifiedAdminEmail,
+            addedAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          setAdminEmailsFormStatus(`Added "${targetEmail}" to adminEmails.`, false);
+        }
+        if (inputEl) inputEl.value = "";
+      } catch (error) {
+        setAdminEmailsFormStatus(`Could not add admin email: ${error?.message || String(error)}`, true);
+        try {
+          handleFirestoreError(error, OperationType.WRITE, `${ADMIN_EMAILS_COLLECTION}/${targetEmail}`);
+        } catch (_) {
+          // Structured error already logged
+        }
+      } finally {
+        if (addBtn) {
+          addBtn.disabled = false;
+          addBtn.textContent = "Add Admin";
+        }
+      }
+    }
+
+    async function removeAdminEmail(targetEmail, buttonEl) {
+      if (!firebaseDb || !isVerifiedAdminSession(firebaseAuth?.currentUser)) return;
+      if (!targetEmail || targetEmail === PRIMARY_OWNER_EMAIL || targetEmail === verifiedAdminEmail) return;
+
+      if (buttonEl) {
+        buttonEl.disabled = true;
+        buttonEl.textContent = "Removing...";
+      }
+      setAdminEmailsFormStatus("", false);
+
+      try {
+        await deleteDoc(doc(firebaseDb, ADMIN_EMAILS_COLLECTION, targetEmail));
+        setAdminEmailsFormStatus(`Removed "${targetEmail}" from adminEmails.`, false);
+      } catch (error) {
+        setAdminEmailsFormStatus(`Could not remove admin email: ${error?.message || String(error)}`, true);
+        try {
+          handleFirestoreError(error, OperationType.DELETE, `${ADMIN_EMAILS_COLLECTION}/${targetEmail}`);
+        } catch (_) {
+          // Structured error already logged
+        }
+      } finally {
+        if (buttonEl) {
+          buttonEl.disabled = false;
+          buttonEl.textContent = "Remove";
+        }
+      }
+    }
+
+    function updateOrganiserAuthUI(user, isAdminVerified = false, email = "") {
+      isOrganiserAdmin = Boolean(isAdminVerified && user && !user.isAnonymous && user.emailVerified === true);
+      verifiedAdminEmail = isOrganiserAdmin ? normalizeAdminEmail(email || user.email) : "";
+      if (!isOrganiserAdmin) {
+        bootstrappedAdminsSeededForSession = false;
+      }
 
       const authMenuBtn = document.getElementById("organiser-auth-menu-btn");
       const authMenuLabel = document.getElementById("organiser-auth-menu-label");
+      const manageAdminsBtn = document.getElementById("manage-admins-menu-btn");
 
       if (isOrganiserAdmin) {
         if (authMenuLabel) authMenuLabel.textContent = "✓ Admin . Log Out";
-        if (authMenuBtn) authMenuBtn.title = `Signed in as ${user.email} — Click to Admin . Log Out`;
+        if (authMenuBtn) authMenuBtn.title = `Signed in as ${verifiedAdminEmail} — Click to Admin . Log Out`;
+        if (manageAdminsBtn) {
+          manageAdminsBtn.classList.remove("hidden");
+          manageAdminsBtn.classList.add("flex");
+        }
       } else {
         if (authMenuLabel) authMenuLabel.textContent = "🔐 Admin . Log In";
-        if (authMenuBtn) authMenuBtn.title = `Website Owner only (${ORGANISER_EMAIL})`;
+        if (authMenuBtn) authMenuBtn.title = "Authorized Admins only";
+        if (manageAdminsBtn) {
+          manageAdminsBtn.classList.add("hidden");
+          manageAdminsBtn.classList.remove("flex");
+        }
       }
 
       window.applyTeamFilters();
+      if (typeof syncDrawStudioVisibility === "function") {
+        syncDrawStudioVisibility();
+      }
     }
 
     let authActionInProgress = false;
@@ -2412,10 +3496,14 @@
         return;
       }
       const user = firebaseAuth.currentUser;
-      if (isVerifiedWebsiteOwner(user)) {
+      if (isVerifiedAdminSession(user)) {
         authActionInProgress = true;
         try {
           await signOut(firebaseAuth);
+          currentUser = null;
+          updateOrganiserAuthUI(null, false, "");
+          subscribeAdminEmails(null);
+          subscribeOwnedRegistrations(null);
           window.toggleMobileMenu(true);
           setTeamSyncStatus("");
         } catch (error) {
@@ -2444,22 +3532,29 @@
 
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({
-        prompt: "select_account",
-        login_hint: ORGANISER_EMAIL
+        prompt: "select_account"
       });
 
       try {
         const result = await signInWithPopup(firebaseAuth, provider);
         window.toggleMobileMenu(true);
-        if (isVerifiedWebsiteOwner(result.user)) {
+        const { authorized, email } = await verifyAdminAccess(result.user);
+        if (authorized) {
+          currentUser = result.user;
+          updateOrganiserAuthUI(result.user, true, email);
+          ensureBootstrappedAdminEmails(email);
+          subscribeAdminEmails(result.user);
+          subscribeOwnedRegistrations(result.user);
           setTeamSyncStatus("");
         } else {
           const attemptedEmail = result.user?.email || "this account";
           await signOut(firebaseAuth);
-          updateOrganiserAuthUI(null);
+          currentUser = null;
+          updateOrganiserAuthUI(null, false, "");
+          subscribeAdminEmails(null);
           subscribeOwnedRegistrations(null);
           setTeamSyncStatus(
-            `Access denied: "${attemptedEmail}" is not allowed to log in. Only Website Owner (${ORGANISER_EMAIL}) is permitted.`,
+            `Access denied: "${attemptedEmail}" is not authorized for admin access.`,
             true
           );
         }
@@ -2499,14 +3594,14 @@
       } finally {
         authActionInProgress = false;
         if (authMenuBtn) authMenuBtn.disabled = false;
-        updateOrganiserAuthUI(firebaseAuth?.currentUser || null);
+        updateOrganiserAuthUI(firebaseAuth?.currentUser || null, isOrganiserAdmin, verifiedAdminEmail);
       }
     }
 
     let adminEditingPaymentSlotNumber = null;
 
     function openAdminPaymentModal(slotNumber) {
-      if (!firebaseDb || !isOrganiserAdmin || !isVerifiedWebsiteOwner(firebaseAuth?.currentUser)) return;
+      if (!firebaseDb || !isVerifiedAdminSession(firebaseAuth?.currentUser)) return;
       const slot = rclTeamSlots[slotNumber - 1];
       if (!slot || slot.status !== "booked") return;
 
@@ -2536,7 +3631,7 @@
 
     async function submitAdminPaymentStatus(event) {
       event.preventDefault();
-      if (!firebaseDb || !isOrganiserAdmin || !isVerifiedWebsiteOwner(firebaseAuth?.currentUser)) return;
+      if (!firebaseDb || !isVerifiedAdminSession(firebaseAuth?.currentUser)) return;
       if (adminEditingPaymentSlotNumber === null) return;
 
       const slotNumber = adminEditingPaymentSlotNumber;
@@ -2570,7 +3665,7 @@
       } catch (error) {
         if (error?.code === "permission-denied" || (error?.message && error.message.includes("Missing or insufficient permissions"))) {
           if (statusEl) {
-            statusEl.textContent = `Permission denied updating Slot #${String(slotNumber).padStart(2, "0")}. Sign in with the authorised organiser account.`;
+            statusEl.textContent = `Permission denied updating Slot #${String(slotNumber).padStart(2, "0")}. Sign in with an authorized admin account.`;
           }
           try {
             handleFirestoreError(error, OperationType.UPDATE, `teams/${slotId}`);
@@ -3179,7 +4274,7 @@
         document.getElementById("registration-team-name").focus();
         return;
       }
-      if (!brandNameKey) {
+      if (brandName && !brandNameKey) {
         setFieldInlineError("registration-brand-name", "registration-brand-name-error", "Team Title must contain letters or numbers.");
         document.getElementById("registration-brand-name").focus();
         return;
@@ -3223,11 +4318,6 @@
         document.getElementById("registration-team-logo").focus();
         return;
       }
-      if (!isEditMode && !logoFile) {
-        setFieldInlineError("registration-team-logo", "registration-team-logo-error", "Choose a JPG, PNG, or WebP logo smaller than 5 MB.");
-        document.getElementById("registration-team-logo").focus();
-        return;
-      }
 
       submitButton.disabled = true;
       setRegistrationFormStatus("Connecting to tournament database...", false);
@@ -3262,8 +4352,8 @@
         }
 
         if (isEditMode) {
-          if (!isOrganiserAdmin || !isVerifiedWebsiteOwner(user)) {
-            throw new Error("Only the Website Owner (nmaheshreddy0123@gmail.com) can edit registered teams.");
+          if (!isVerifiedAdminSession(user)) {
+            throw new Error("Only an authorized admin can edit registered teams.");
           }
           const slotNumber = editingSlotNumber;
           const slotId = `slot-${slotNumber}`;
@@ -3272,7 +4362,7 @@
             throw new Error("Could not find the registered team slot to update.");
           }
 
-          let logoUrl = existingSlot.logoUrl;
+          let logoUrl = existingSlot.logoUrl || "";
           if (logoFile) {
             setRegistrationFormStatus("Preparing updated team logo...", false);
             const logoResult = await uploadLogoWithFallback(logoFile, slotId, user.uid);
@@ -3303,7 +4393,7 @@
 
               const newTeamNameRef = doc(firebaseDb, "teamNames", teamNameKey);
               const oldTeamNameRef = oldTeamNameKey ? doc(firebaseDb, "teamNames", oldTeamNameKey) : null;
-              const newBrandRef = doc(firebaseDb, "teamBrands", brandNameKey);
+              const newBrandRef = brandNameKey ? doc(firebaseDb, "teamBrands", brandNameKey) : null;
               const oldBrandRef = oldBrandNameKey ? doc(firebaseDb, "teamBrands", oldBrandNameKey) : null;
               const newPhoneRef = doc(firebaseDb, "captainPhones", captainPhone);
               const oldPhoneRef = /^\d{10}$/.test(oldCaptainPhone) ? doc(firebaseDb, "captainPhones", oldCaptainPhone) : null;
@@ -3311,7 +4401,7 @@
               const [newTeamNameDoc, oldTeamNameDoc, newBrandDoc, oldBrandDoc, newPhoneDoc, oldPhoneDoc] = await Promise.all([
                 nameChanged ? transaction.get(newTeamNameRef) : Promise.resolve(null),
                 nameChanged && oldTeamNameRef ? transaction.get(oldTeamNameRef) : Promise.resolve(null),
-                brandChanged ? transaction.get(newBrandRef) : Promise.resolve(null),
+                brandChanged && newBrandRef ? transaction.get(newBrandRef) : Promise.resolve(null),
                 brandChanged && oldBrandRef ? transaction.get(oldBrandRef) : Promise.resolve(null),
                 (phoneChanged || rawPhoneChanged) ? transaction.get(newPhoneRef) : Promise.resolve(null),
                 phoneChanged && oldPhoneRef ? transaction.get(oldPhoneRef) : Promise.resolve(null)
@@ -3329,7 +4419,7 @@
 
               const [nameTaken, brandTaken, phoneTaken] = await Promise.all([
                 nameChanged ? isReservationActive(newTeamNameDoc, "teamNameKey", teamNameKey) : Promise.resolve(false),
-                brandChanged ? isReservationActive(newBrandDoc, "brandNameKey", brandNameKey) : Promise.resolve(false),
+                brandChanged && brandNameKey ? isReservationActive(newBrandDoc, "brandNameKey", brandNameKey) : Promise.resolve(false),
                 (phoneChanged || rawPhoneChanged) ? isReservationActive(newPhoneDoc, "captainPhone", captainPhone) : Promise.resolve(false)
               ]);
 
@@ -3353,7 +4443,9 @@
                 if (oldBrandDoc && oldBrandDoc.exists()) {
                   transaction.delete(oldBrandRef);
                 }
-                transaction.set(newBrandRef, { teamId: slotId });
+                if (newBrandRef) {
+                  transaction.set(newBrandRef, { teamId: slotId });
+                }
               }
               if (phoneChanged || rawPhoneChanged) {
                 if (phoneChanged && oldPhoneDoc && oldPhoneDoc.exists() && oldPhoneDoc.data()?.teamId === slotId) {
@@ -3427,17 +4519,20 @@
         const slotId = `slot-${slotNumber}`;
         const sequenceRef = doc(firebaseDb, "registrationMeta", "sequence");
 
-        setRegistrationFormStatus("Preparing team logo...", false);
-        const logoResult = await uploadLogoWithFallback(logoFile, slotId, user.uid);
-        uploadedLogoRef = logoResult.uploadedLogoRef;
-        const logoUrl = logoResult.logoUrl;
+        let logoUrl = "";
+        if (logoFile) {
+          setRegistrationFormStatus("Preparing team logo...", false);
+          const logoResult = await uploadLogoWithFallback(logoFile, slotId, user.uid);
+          uploadedLogoRef = logoResult.uploadedLogoRef;
+          logoUrl = logoResult.logoUrl;
+        }
 
         setRegistrationFormStatus(`Saving Slot #${String(slotNumber).padStart(2, "0")} to Firestore...`, false);
         const slotRef = doc(firebaseDb, "teams", slotId);
         const prevSlotRef = slotNumber > 1 ? doc(firebaseDb, "teams", `slot-${slotNumber - 1}`) : null;
         const registrationRef = doc(firebaseDb, "teamRegistrations", slotId);
         const teamNameRef = doc(firebaseDb, "teamNames", teamNameKey);
-        const brandNameRef = doc(firebaseDb, "teamBrands", brandNameKey);
+        const brandNameRef = brandNameKey ? doc(firebaseDb, "teamBrands", brandNameKey) : null;
         const captainPhoneRef = doc(firebaseDb, "captainPhones", captainPhone);
 
         try {
@@ -3446,7 +4541,7 @@
               prevSlotRef ? transaction.get(prevSlotRef) : Promise.resolve(null),
               transaction.get(slotRef),
               transaction.get(teamNameRef),
-              transaction.get(brandNameRef),
+              brandNameRef ? transaction.get(brandNameRef) : Promise.resolve(null),
               transaction.get(captainPhoneRef)
             ]);
             if (prevSlotRef && (!prevSlotDoc || !prevSlotDoc.exists())) {
@@ -3471,7 +4566,7 @@
 
             const [nameTaken, brandTaken, phoneTaken] = await Promise.all([
               isReservationActive(teamNameDoc, "teamNameKey", teamNameKey),
-              isReservationActive(brandNameDoc, "brandNameKey", brandNameKey),
+              brandNameKey ? isReservationActive(brandNameDoc, "brandNameKey", brandNameKey) : Promise.resolve(false),
               isReservationActive(captainPhoneDoc, "captainPhone", captainPhone)
             ]);
 
@@ -3492,7 +4587,9 @@
               registeredAt: serverTimestamp()
             });
             transaction.set(teamNameRef, { teamId: slotId });
-            transaction.set(brandNameRef, { teamId: slotId });
+            if (brandNameRef) {
+              transaction.set(brandNameRef, { teamId: slotId });
+            }
             transaction.set(captainPhoneRef, { teamId: slotId });
             transaction.set(registrationRef, {
               teamId: slotId,
@@ -3569,7 +4666,15 @@
     }
 
     document.getElementById("team-registration-form").addEventListener("submit", submitTeamRegistration);
+    document.getElementById("manage-admins-menu-btn")?.addEventListener("click", openAdminEmailsModal);
     document.getElementById("organiser-auth-menu-btn")?.addEventListener("click", handleOrganiserAuthAction);
+    document.getElementById("admin-emails-form")?.addEventListener("submit", submitAddAdminEmail);
+    document.getElementById("close-admin-emails-dialog")?.addEventListener("click", () => {
+      document.getElementById("admin-emails-dialog")?.close();
+    });
+    document.getElementById("done-admin-emails-dialog")?.addEventListener("click", () => {
+      document.getElementById("admin-emails-dialog")?.close();
+    });
     document.getElementById("team-registration-dialog").addEventListener("close", () => {
       editingSlotNumber = null;
     });
@@ -4813,6 +5918,1234 @@
         event.currentTarget.close();
       }
     });
+
+    // ==================== CAPTAINS DRAW STUDIO & PUBLISHED SCHEDULE ENGINE ====================
+    const DRAW_GROUPS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+    const DRAW_ALL_CODES = DRAW_GROUPS.flatMap((g) => [`${g}1`, `${g}2`, `${g}3`]);
+    const DEFAULT_CRICHEROES_URL = "https://cricheroes.com/";
+    const DRAW_GROUP_ACCENTS = {
+      A: "text-amber-300 border-amber-500/40",
+      B: "text-emerald-300 border-emerald-500/40",
+      C: "text-sky-300 border-sky-500/40",
+      D: "text-rose-300 border-rose-500/40",
+      E: "text-violet-300 border-violet-500/40",
+      F: "text-orange-300 border-orange-500/40",
+      G: "text-teal-300 border-teal-500/40",
+      H: "text-yellow-300 border-yellow-500/40"
+    };
+
+    function escapeDrawHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeCricHeroesUrl(rawUrl) {
+      const trimmed = String(rawUrl || "").trim().slice(0, 300);
+      if (!trimmed) return DEFAULT_CRICHEROES_URL;
+      if (/^https:\/\/[^\s]+$/i.test(trimmed)) return trimmed;
+      return DEFAULT_CRICHEROES_URL;
+    }
+
+    function shuffleArray(items) {
+      const arr = [...items];
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        let rand = Math.random();
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          rand = buf[0] / 4294967296;
+        }
+        const j = Math.floor(rand * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function isValidDeckOrder(arr) {
+      if (!Array.isArray(arr) || arr.length !== 24) return false;
+      const set = new Set(arr);
+      if (set.size !== 24) return false;
+      return DRAW_ALL_CODES.every((code) => set.has(code));
+    }
+
+    function isReducedMotionPreferred() {
+      return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    // Web Audio API synthesized feedback (zero external audio dependencies)
+    let drawSoundEnabled = true;
+    try {
+      const savedSound = localStorage.getItem("rcl_draw_sound");
+      if (savedSound === "off") drawSoundEnabled = false;
+    } catch (_) {
+      // Ignore storage access restrictions
+    }
+    let drawAudioCtx = null;
+
+    function getDrawAudioContext() {
+      if (!drawSoundEnabled) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!drawAudioCtx) {
+        drawAudioCtx = new AudioCtx();
+      }
+      if (drawAudioCtx.state === "suspended") {
+        drawAudioCtx.resume().catch(() => {});
+      }
+      return drawAudioCtx;
+    }
+
+    function playTone(ctx, freq, startOffset, duration, type = "sine", peakGain = 0.08) {
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const now = ctx.currentTime + startOffset;
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (_) {
+        // Ignore audio errors
+      }
+    }
+
+    function playDrawSound(effect) {
+      if (!drawSoundEnabled) return;
+      const ctx = getDrawAudioContext();
+      if (!ctx) return;
+
+      if (effect === "tick") {
+        playTone(ctx, 560, 0, 0.045, "triangle", 0.05);
+      } else if (effect === "select") {
+        playTone(ctx, 523.25, 0, 0.12, "triangle", 0.08);
+        playTone(ctx, 659.25, 0.08, 0.14, "triangle", 0.08);
+        playTone(ctx, 783.99, 0.16, 0.22, "sine", 0.09);
+      } else if (effect === "shuffle") {
+        for (let i = 0; i < 6; i += 1) {
+          playTone(ctx, 320 + i * 48, i * 0.045, 0.045, "triangle", 0.05);
+        }
+      } else if (effect === "reveal") {
+        playTone(ctx, 440, 0, 0.12, "triangle", 0.07);
+        playTone(ctx, 554.37, 0.09, 0.14, "triangle", 0.08);
+        playTone(ctx, 659.25, 0.18, 0.18, "sine", 0.09);
+        playTone(ctx, 880, 0.28, 0.34, "sine", 0.1);
+      } else if (effect === "groupComplete") {
+        playTone(ctx, 523.25, 0, 0.14, "triangle", 0.08);
+        playTone(ctx, 659.25, 0.1, 0.14, "triangle", 0.08);
+        playTone(ctx, 783.99, 0.2, 0.16, "triangle", 0.09);
+        playTone(ctx, 1046.5, 0.32, 0.4, "sine", 0.1);
+      } else if (effect === "undo") {
+        playTone(ctx, 440, 0, 0.1, "sine", 0.06);
+        playTone(ctx, 330, 0.09, 0.14, "sine", 0.06);
+      } else if (effect === "publish") {
+        playTone(ctx, 523.25, 0, 0.12, "sine", 0.08);
+        playTone(ctx, 659.25, 0.09, 0.12, "sine", 0.08);
+        playTone(ctx, 783.99, 0.18, 0.16, "sine", 0.09);
+        playTone(ctx, 1046.5, 0.28, 0.36, "triangle", 0.1);
+      }
+    }
+
+    let drawStudioState = {
+      deckOrder: shuffleArray(DRAW_ALL_CODES),
+      assignments: {},
+      history: [],
+      selectedSlot: 0,
+      cricHeroesUrl: DEFAULT_CRICHEROES_URL,
+      published: false
+    };
+
+    let publicPublishedState = null;
+    let drawStudioUnsubscribe = null;
+    let publishedScheduleUnsubscribe = null;
+    let drawRouletteTimer = null;
+    let drawRouletteActive = false;
+    let drawLastRevealedCode = "";
+    let drawStudioMatchFilter = "ALL";
+    let drawPublicMatchFilter = "ALL";
+    let drawSavingInProgress = false;
+
+    function getDrawParticipants() {
+      const list = [];
+      for (let i = 0; i < 24; i += 1) {
+        const slot = rclTeamSlots[i];
+        const slotNumber = i + 1;
+        if (slot && slot.status === "booked") {
+          list.push({
+            slotNumber,
+            teamName: String(slot.teamName || slot.name || `Team #${slotNumber}`).slice(0, 60),
+            captainName: String(slot.captainName || "Captain").slice(0, 80),
+            logoUrl: slot.logoUrl || "",
+            booked: true
+          });
+        } else {
+          list.push({
+            slotNumber,
+            teamName: `Team Slot #${String(slotNumber).padStart(2, "0")}`,
+            captainName: "Pending Registration",
+            logoUrl: "",
+            booked: false
+          });
+        }
+      }
+      return list;
+    }
+
+    function getParticipantBySlot(slotNumber) {
+      const idx = Number(slotNumber) - 1;
+      const participants = getDrawParticipants();
+      if (idx >= 0 && idx < participants.length) {
+        return participants[idx];
+      }
+      return null;
+    }
+
+    function resolveAssignmentDisplay(assignment) {
+      if (!assignment) return null;
+      const live = getParticipantBySlot(assignment.slotNumber);
+      return {
+        slotNumber: Number(assignment.slotNumber) || 0,
+        teamName: (live && live.booked ? live.teamName : assignment.teamName) || `Team #${assignment.slotNumber}`,
+        captainName: (live && live.booked ? live.captainName : assignment.captainName) || "Captain",
+        logoUrl: live && live.logoUrl ? live.logoUrl : ""
+      };
+    }
+
+    function getAssignedSlotNumbersSet(assignments) {
+      const set = new Set();
+      Object.values(assignments || {}).forEach((entry) => {
+        if (entry && Number(entry.slotNumber) >= 1 && Number(entry.slotNumber) <= 24) {
+          set.add(Number(entry.slotNumber));
+        }
+      });
+      return set;
+    }
+
+    function buildLeagueMatchesFromAssignments(assignments) {
+      // Interleaved 3-round round-robin across Groups A-H (24 total matches)
+      const roundPairs = [
+        { round: 1, a: 1, b: 2 },
+        { round: 2, a: 2, b: 3 },
+        { round: 3, a: 3, b: 1 }
+      ];
+      const matches = [];
+      let matchNo = 1;
+      roundPairs.forEach(({ round, a, b }) => {
+        DRAW_GROUPS.forEach((group) => {
+          const codeA = `${group}${a}`;
+          const codeB = `${group}${b}`;
+          const infoA = resolveAssignmentDisplay(assignments[codeA]);
+          const infoB = resolveAssignmentDisplay(assignments[codeB]);
+          matches.push({
+            matchNo,
+            round,
+            group,
+            slotA: codeA,
+            slotB: codeB,
+            teamA: infoA ? infoA.teamName.slice(0, 60) : `TBD (${codeA})`,
+            teamB: infoB ? infoB.teamName.slice(0, 60) : `TBD (${codeB})`,
+            captainA: infoA ? infoA.captainName.slice(0, 80) : "",
+            captainB: infoB ? infoB.captainName.slice(0, 80) : "",
+            ready: Boolean(infoA && infoB)
+          });
+          matchNo += 1;
+        });
+      });
+      return matches;
+    }
+
+    function setDrawStudioStatus(message, isError = false) {
+      const el = document.getElementById("draw-studio-status");
+      if (!el) return;
+      if (!message) {
+        el.textContent = "";
+        el.classList.add("hidden");
+        return;
+      }
+      el.textContent = message;
+      el.classList.remove("hidden", "text-amber-300", "text-emerald-300", "text-red-400");
+      el.classList.add(isError ? "text-red-400" : "text-emerald-300");
+    }
+
+    function renderSoundButtonState() {
+      const btn = document.getElementById("draw-sound-toggle-btn");
+      const label = document.getElementById("draw-sound-label");
+      const icon = document.getElementById("draw-sound-icon");
+      if (!btn || !label || !icon) return;
+
+      btn.setAttribute("aria-pressed", drawSoundEnabled ? "true" : "false");
+      label.textContent = drawSoundEnabled ? "Sound: On" : "Sound: Off";
+      if (drawSoundEnabled) {
+        btn.className = "inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-2 text-center text-[10px] font-bold leading-tight text-emerald-100 shadow-[0_6px_16px_-4px_rgba(16,185,129,0.3)] transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs";
+        icon.setAttribute("class", "h-4 w-4 shrink-0 text-emerald-300");
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+      } else {
+        btn.className = "inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-slate-700 bg-gradient-to-b from-slate-800/80 to-slate-950 px-2 py-2 text-center text-[10px] font-bold leading-tight text-slate-400 transition duration-200 hover:-translate-y-0.5 hover:border-slate-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs";
+        icon.setAttribute("class", "h-4 w-4 shrink-0 text-slate-400");
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>';
+      }
+    }
+
+    function renderGroupCardsInto(containerEl, assignments, highlightCode = "") {
+      if (!containerEl) return;
+      let completeCount = 0;
+      const html = DRAW_GROUPS.map((group) => {
+        const codes = [`${group}1`, `${group}2`, `${group}3`];
+        const filledInGroup = codes.filter((c) => Boolean(assignments[c])).length;
+        if (filledInGroup === 3) completeCount += 1;
+        const accent = DRAW_GROUP_ACCENTS[group] || "text-amber-300 border-amber-500/40";
+        const [textAccent] = accent.split(" ");
+
+        const rowsHtml = codes.map((code) => {
+          const entry = resolveAssignmentDisplay(assignments[code]);
+          const isHighlight = highlightCode && highlightCode === code;
+          if (entry) {
+            const avatar = entry.logoUrl
+              ? `<img src="${escapeDrawHtml(entry.logoUrl)}" alt="${escapeDrawHtml(entry.teamName)}" class="h-7 w-7 shrink-0 rounded-full border border-amber-400/60 bg-black object-cover" />`
+              : `<div class="gold-gradient flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-slate-950">${escapeDrawHtml(entry.teamName.charAt(0).toUpperCase())}</div>`;
+            return `
+              <div class="flex items-center gap-2.5 rounded-lg border ${isHighlight ? "border-amber-400 bg-amber-500/15 rcl-slot-spotlight" : "border-slate-800 bg-slate-900/90"} px-2.5 py-2">
+                <span class="font-mono text-xs font-extrabold tabular-nums ${textAccent} w-6 shrink-0">${code}</span>
+                ${avatar}
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-xs font-bold text-white">${escapeDrawHtml(entry.teamName)}</p>
+                  <p class="truncate text-[11px] text-slate-400">${escapeDrawHtml(entry.captainName)}</p>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="flex items-center gap-2.5 rounded-lg border border-dashed border-slate-800 bg-slate-950/60 px-2.5 py-2">
+              <span class="font-mono text-xs font-bold tabular-nums text-slate-500 w-6 shrink-0">${code}</span>
+              <span class="text-xs text-slate-500">Awaiting card draw…</span>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="rounded-xl border ${filledInGroup === 3 ? "border-amber-500/45" : "border-slate-800"} bg-slate-950/90 p-3">
+            <div class="mb-2.5 flex items-baseline justify-between gap-2 border-b border-slate-800/80 pb-2">
+              <h5 class="font-royal text-sm font-extrabold ${textAccent}">Group ${group}</h5>
+              <span class="font-mono text-[11px] tabular-nums ${filledInGroup === 3 ? "text-emerald-400 font-bold" : "text-slate-400"}">${filledInGroup}/3</span>
+            </div>
+            <div class="space-y-2">${rowsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      containerEl.innerHTML = html;
+      return completeCount;
+    }
+
+    function renderMatchFiltersInto(containerEl, activeFilter, onChange) {
+      if (!containerEl) return;
+      const options = ["ALL", ...DRAW_GROUPS];
+      containerEl.innerHTML = options.map((opt) => {
+        const active = opt === activeFilter;
+        const label = opt === "ALL" ? "All 24" : `Grp ${opt}`;
+        return `
+          <button type="button" data-match-group="${opt}"
+                  class="whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-bold transition ${active ? "bg-amber-500 text-slate-950 shadow-sm" : "text-slate-400 hover:bg-slate-800 hover:text-white"}">
+            ${label}
+          </button>
+        `;
+      }).join("");
+      containerEl.querySelectorAll("button[data-match-group]").forEach((btn) => {
+        btn.addEventListener("click", () => onChange(btn.dataset.matchGroup));
+      });
+    }
+
+    function renderMatchesInto(containerEl, matches, filterGroup) {
+      if (!containerEl) return;
+      const filtered = filterGroup === "ALL"
+        ? matches
+        : matches.filter((m) => m.group === filterGroup);
+
+      containerEl.innerHTML = filtered.map((m) => {
+        const matchLabel = `M${String(m.matchNo).padStart(2, "0")}`;
+        const accent = DRAW_GROUP_ACCENTS[m.group] || "text-amber-300 border-amber-500/40";
+        const [textAccent] = accent.split(" ");
+        const teamAClass = m.teamA.startsWith("TBD") ? "text-slate-500 font-medium" : "text-white font-bold";
+        const teamBClass = m.teamB.startsWith("TBD") ? "text-slate-500 font-medium" : "text-white font-bold";
+        return `
+          <div class="flex flex-col gap-2 rounded-xl border ${m.ready ? "border-slate-700/90 bg-slate-900/80" : "border-slate-800/80 bg-slate-950/70"} p-3">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <div class="flex items-center gap-2 font-mono tabular-nums">
+                <span class="font-extrabold text-amber-300">${matchLabel}</span>
+                <span aria-hidden="true" class="text-slate-600">·</span>
+                <span class="font-bold ${textAccent}">Group ${escapeDrawHtml(m.group)}</span>
+                <span aria-hidden="true" class="text-slate-600">·</span>
+                <span class="text-slate-400">Round ${m.round}</span>
+              </div>
+              <span class="text-slate-400">10 Overs</span>
+            </div>
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs">
+              <div class="min-w-0">
+                <span class="block font-mono text-[10px] text-slate-500">${escapeDrawHtml(m.slotA)}</span>
+                <span class="block truncate ${teamAClass}">${escapeDrawHtml(m.teamA)}</span>
+              </div>
+              <span class="font-display px-1.5 text-sm tracking-wider text-amber-400">VS</span>
+              <div class="min-w-0 text-right">
+                <span class="block font-mono text-[10px] text-slate-500">${escapeDrawHtml(m.slotB)}</span>
+                <span class="block truncate ${teamBClass}">${escapeDrawHtml(m.teamB)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderKnockoutBracketInto(containerEl) {
+      if (!containerEl) return;
+      containerEl.innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-2.5">
+          <div class="flex items-baseline justify-between border-b border-slate-800 pb-2">
+            <h5 class="font-royal text-xs font-extrabold tracking-wide text-amber-300">Quarter-Finals (4 Matches)</h5>
+            <span class="text-[11px] text-slate-400">Tentative</span>
+          </div>
+          ${[
+            ["QF 1", "Group A Winner", "Group B Winner"],
+            ["QF 2", "Group C Winner", "Group D Winner"],
+            ["QF 3", "Group E Winner", "Group F Winner"],
+            ["QF 4", "Group G Winner", "Group H Winner"]
+          ].map(([code, left, right]) => `
+            <div class="rounded-lg border border-slate-800/90 bg-slate-950/80 px-3 py-2 text-xs">
+              <span class="font-mono text-[10px] font-bold text-amber-400">${code}</span>
+              <p class="mt-0.5 font-semibold text-slate-200">${left} <span class="text-amber-400">vs</span> ${right}</p>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-2.5">
+          <div class="flex items-baseline justify-between border-b border-slate-800 pb-2">
+            <h5 class="font-royal text-xs font-extrabold tracking-wide text-emerald-300">Semi-Finals (2 Matches)</h5>
+            <span class="text-[11px] text-slate-400">Tentative</span>
+          </div>
+          ${[
+            ["SF 1", "Winner QF 1", "Winner QF 2"],
+            ["SF 2", "Winner QF 3", "Winner QF 4"]
+          ].map(([code, left, right]) => `
+            <div class="rounded-lg border border-slate-800/90 bg-slate-950/80 px-3 py-3 text-xs">
+              <span class="font-mono text-[10px] font-bold text-emerald-400">${code}</span>
+              <p class="mt-1 font-semibold text-slate-200">${left} <span class="text-amber-400">vs</span> ${right}</p>
+              <p class="mt-1 text-[11px] text-slate-500">10 Overs · Knockout</p>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="rounded-xl border border-amber-500/40 bg-gradient-to-b from-amber-950/30 via-slate-950 to-black p-4 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-baseline justify-between border-b border-amber-500/25 pb-2">
+              <h5 class="font-royal text-xs font-extrabold tracking-wide text-amber-300">Grand Finale</h5>
+              <span class="text-[11px] text-amber-300/80">Tentative</span>
+            </div>
+            <div class="mt-3 rounded-lg border border-amber-500/35 bg-black/70 p-4 text-center">
+              <p class="font-mono text-[11px] font-bold text-amber-400">RCL-2027 CHAMPIONSHIP FINAL</p>
+              <p class="font-display mt-2 text-xl text-white sm:text-2xl">Winner SF 1 <span class="gold-text">VS</span> Winner SF 2</p>
+              <p class="mt-2 text-xs text-slate-400">Champions Trophy &amp; ₹1,11,111/-</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400">Final knockout dates and ground timings will be confirmed by Reddy's Association after the 24 league matches conclude.</p>
+        </div>
+      `;
+    }
+
+    function renderActiveCaptainStage(previewParticipant = null) {
+      const avatarEl = document.getElementById("draw-active-captain-avatar");
+      const kickerEl = document.getElementById("draw-active-captain-kicker");
+      const teamEl = document.getElementById("draw-active-team-name");
+      const subEl = document.getElementById("draw-active-captain-sub");
+      const revealBox = document.getElementById("draw-last-reveal-box");
+      const revealText = document.getElementById("draw-last-reveal-text");
+      const deckInstruction = document.getElementById("draw-deck-instruction");
+
+      const drawnCount = Object.keys(drawStudioState.assignments).length;
+      const activeParticipant = previewParticipant || (drawStudioState.selectedSlot ? getParticipantBySlot(drawStudioState.selectedSlot) : null);
+
+      if (activeParticipant) {
+        if (avatarEl) {
+          if (activeParticipant.logoUrl) {
+            avatarEl.innerHTML = `<img src="${escapeDrawHtml(activeParticipant.logoUrl)}" alt="${escapeDrawHtml(activeParticipant.teamName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-full w-full bg-slate-950 object-contain" />`;
+          } else {
+            avatarEl.innerHTML = `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(activeParticipant.teamName)}" referrerpolicy="no-referrer" class="h-full w-full bg-slate-950 object-contain ${activeParticipant.booked ? "opacity-95" : "opacity-85"}" />`;
+          }
+        }
+        if (kickerEl) {
+          kickerEl.textContent = previewParticipant
+            ? "Selecting Random Captain…"
+            : `Stepping Up To Draw · Slot #${String(activeParticipant.slotNumber).padStart(2, "0")}`;
+        }
+        if (teamEl) teamEl.textContent = activeParticipant.teamName;
+        if (subEl) {
+          subEl.textContent = previewParticipant
+            ? `Captain: ${activeParticipant.captainName}`
+            : `Captain: ${activeParticipant.captainName} — Tap any sealed RCL card in Panel 2 to draw!`;
+        }
+        if (deckInstruction && !previewParticipant) {
+          deckInstruction.textContent = `${activeParticipant.teamName} (Capt. ${activeParticipant.captainName}) is on stage — tap any sealed RCL card below to reveal their group slot!`;
+        }
+      } else {
+        if (avatarEl) avatarEl.textContent = drawnCount === 24 ? "✓" : "?";
+        if (kickerEl) {
+          kickerEl.textContent = drawnCount === 24 ? "All 24 Teams Drawn" : "Awaiting Next Captain";
+        }
+        if (teamEl) {
+          teamEl.textContent = drawnCount === 24 ? "Draw Complete — Ready to Publish!" : 'Tap "Pick Random Captain"';
+        }
+        if (subEl) {
+          subEl.textContent = drawnCount === 24
+            ? 'Review all 8 groups & 24 league matches below, then click "Publish Schedules".'
+            : "Or click any waiting team below to bring their captain to the draw podium.";
+        }
+        if (deckInstruction) {
+          deckInstruction.textContent = drawnCount === 24
+            ? "All 24 sealed RCL cards (A1–H3) have been drawn! Use Undo Last if a correction is needed, or click Publish Schedules."
+            : "All 24 cards (A1–H3) are sealed in shuffled order. Bring a captain to the podium above, then tap any sealed card to reveal their official group slot.";
+        }
+      }
+
+      if (revealBox && revealText) {
+        const last = drawStudioState.history.length ? drawStudioState.history[drawStudioState.history.length - 1] : null;
+        if (last) {
+          const groupLetter = last.cardCode.charAt(0);
+          const groupSlot = last.cardCode.charAt(1);
+          revealText.textContent = `${last.teamName} → ${last.cardCode} (Group ${groupLetter} · Slot ${groupSlot})`;
+          revealBox.classList.remove("hidden");
+        } else {
+          revealBox.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderWaitingCaptainsQueue() {
+      const listEl = document.getElementById("draw-waiting-captains-list");
+      const metaEl = document.getElementById("draw-panel-1-meta");
+      const noteEl = document.getElementById("draw-waiting-count-note");
+      if (!listEl) return;
+
+      const assignedSlots = getAssignedSlotNumbersSet(drawStudioState.assignments);
+      const participants = getDrawParticipants();
+      const waiting = participants.filter((p) => !assignedSlots.has(p.slotNumber));
+      const bookedWaiting = waiting.filter((p) => p.booked).length;
+
+      if (metaEl) metaEl.textContent = `${waiting.length} Waiting`;
+      if (noteEl) {
+        noteEl.textContent = `${bookedWaiting} Registered Waiting · ${24 - waiting.length}/24 Drawn`;
+      }
+
+      if (!waiting.length) {
+        listEl.innerHTML = `
+          <div class="col-span-full rounded-lg border border-emerald-500/30 bg-emerald-950/20 px-4 py-3 text-center text-xs font-semibold text-emerald-300">
+            All 24 captains have drawn their RCL group cards!
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = waiting.map((p) => {
+        const isSelected = Number(drawStudioState.selectedSlot) === p.slotNumber;
+        const avatarHtml = p.logoUrl
+          ? `<img src="${escapeDrawHtml(p.logoUrl)}" alt="${escapeDrawHtml(p.teamName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-9 w-9 shrink-0 rounded-lg border ${isSelected ? "border-amber-300 ring-2 ring-amber-400/40" : "border-amber-400/60"} bg-slate-950 object-contain shadow-sm" />`
+          : p.booked
+            ? `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(p.teamName)}" referrerpolicy="no-referrer" class="h-9 w-9 shrink-0 rounded-lg border ${isSelected ? "border-amber-300 ring-2 ring-amber-400/40" : "border-amber-400/60"} bg-slate-950 object-contain opacity-95 shadow-sm" />`
+            : `<img src="./images/RCL_Logo.jpeg" alt="RCL Team Slot" referrerpolicy="no-referrer" class="h-9 w-9 shrink-0 rounded-lg border border-slate-700 bg-slate-950 object-contain opacity-80 shadow-sm" />`;
+        return `
+          <button type="button" data-select-captain-slot="${p.slotNumber}"
+                  class="flex items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left transition ${isSelected ? "border-amber-400 bg-amber-500/15 shadow-[0_0_16px_-4px_rgba(245,158,11,0.4)]" : "border-slate-800 bg-slate-900/75 hover:border-amber-500/50 hover:bg-slate-900"}">
+            ${avatarHtml}
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-xs font-bold text-white">${escapeDrawHtml(p.teamName)}</p>
+              <p class="truncate text-[11px] text-slate-400">${escapeDrawHtml(p.captainName)}</p>
+            </div>
+            ${isSelected ? '<span class="text-[10px] font-extrabold text-amber-300 shrink-0">ON STAGE</span>' : ""}
+          </button>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("button[data-select-captain-slot]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (drawRouletteActive) return;
+          const slotNum = Number(btn.dataset.selectCaptainSlot);
+          if (!slotNum) return;
+          drawStudioState.selectedSlot = slotNum;
+          playDrawSound("select");
+          setDrawStudioStatus("");
+          renderDrawStudio();
+          persistDrawStudioState();
+        });
+      });
+    }
+
+    const CASINO_CARD_SUITS = [
+      { symbol: "♠", color: "text-amber-300" },
+      { symbol: "♦", color: "text-rose-300" },
+      { symbol: "♣", color: "text-emerald-300" },
+      { symbol: "♥", color: "text-rose-300" }
+    ];
+
+    function buildCasinoBackFaceHtml(code, assigned, suit, textAccent) {
+      const groupLetter = code.charAt(0);
+      return `
+        <div class="pointer-events-none absolute inset-[4px] rounded-[8px] border border-amber-400/25"></div>
+        <div class="relative z-10 flex w-full items-center justify-between px-0.5 leading-none">
+          <span class="font-mono text-[10px] font-extrabold ${textAccent}">${code}</span>
+          <span class="text-[11px] ${suit.color}" aria-hidden="true">${suit.symbol}</span>
+        </div>
+        <div class="relative z-10 my-auto flex flex-col items-center">
+          <span class="font-mono text-[8.5px] font-bold tracking-widest text-slate-400">GROUP ${groupLetter}</span>
+          <span class="font-display text-[26px] leading-none tracking-wider ${textAccent} drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">${code}</span>
+        </div>
+        <div class="relative z-10 w-full rounded-md border border-slate-800/90 bg-slate-950/90 px-1.5 py-1">
+          <p class="truncate text-[10px] font-extrabold leading-tight text-white">${escapeDrawHtml(assigned.teamName)}</p>
+          <p class="truncate text-[8.5px] leading-tight text-slate-400">${escapeDrawHtml(assigned.captainName)}</p>
+        </div>
+      `;
+    }
+
+    function renderSealedCardsDeck(triggerShuffleAnimation = false) {
+      const gridEl = document.getElementById("draw-sealed-cards-grid");
+      const metaEl = document.getElementById("draw-panel-2-meta");
+      if (!gridEl) return;
+
+      const drawnCount = Object.keys(drawStudioState.assignments).length;
+      const sealedCount = 24 - drawnCount;
+      if (metaEl) metaEl.textContent = `${sealedCount} Sealed · ${drawnCount} Drawn`;
+
+      const hasActiveCaptain = Number(drawStudioState.selectedSlot) > 0 && !drawRouletteActive;
+      const existingButtons = gridEl.querySelectorAll("button[data-deck-index]");
+
+      // Update in-place whenever 24 cards already exist so CSS 3D flip animates smoothly
+      if (existingButtons.length === 24) {
+        drawStudioState.deckOrder.forEach((code, idx) => {
+          const btn = existingButtons[idx];
+          const assigned = resolveAssignmentDisplay(drawStudioState.assignments[code]);
+          const isFlipped = Boolean(assigned);
+          const suit = CASINO_CARD_SUITS[idx % CASINO_CARD_SUITS.length];
+          btn.dataset.cardCode = code;
+          btn.dataset.flipped = isFlipped ? "true" : "false";
+          btn.disabled = isFlipped;
+          btn.setAttribute(
+            "aria-label",
+            isFlipped
+              ? `Card #${String(idx + 1).padStart(2, "0")} revealed as ${code} for ${assigned.teamName}`
+              : `Draw sealed casino RCL card #${String(idx + 1).padStart(2, "0")}`
+          );
+
+          const frontEl = btn.querySelector(".rcl-draw-card-front");
+          const backEl = btn.querySelector(".rcl-draw-card-back");
+
+          if (frontEl) {
+            frontEl.className = `rcl-draw-card-face rcl-draw-card-front rcl-sealed-pattern flex flex-col items-center justify-center overflow-hidden rounded-xl border-2 p-2 text-center transition duration-200 ${
+              hasActiveCaptain
+                ? "border-amber-300/90 shadow-[0_8px_20px_-6px_rgba(251,191,36,0.5)] group-hover:-translate-y-1.5 group-hover:border-yellow-200 group-hover:shadow-[0_14px_28px_-6px_rgba(251,191,36,0.72)]"
+                : "border-amber-500/45 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)] opacity-95 group-hover:-translate-y-0.5 group-hover:border-amber-400/75"
+            }`;
+          }
+
+          if (backEl) {
+            const groupLetter = code.charAt(0);
+            const accent = DRAW_GROUP_ACCENTS[groupLetter] || "text-amber-300 border-amber-500/40";
+            const [textAccent, borderAccent] = accent.split(" ");
+            backEl.className = `rcl-draw-card-face rcl-draw-card-back rcl-casino-card-back-face flex flex-col items-center justify-between overflow-hidden rounded-xl border-2 ${borderAccent} p-1.5 text-center shadow-[0_10px_24px_-6px_rgba(0,0,0,0.9)]`;
+            backEl.innerHTML = isFlipped ? buildCasinoBackFaceHtml(code, assigned, suit, textAccent) : "";
+          }
+
+          if (triggerShuffleAnimation && !isFlipped) {
+            btn.classList.remove("rcl-card-shuffling");
+            void btn.offsetWidth;
+            btn.classList.add("rcl-card-shuffling");
+          }
+        });
+        return;
+      }
+
+      gridEl.innerHTML = drawStudioState.deckOrder.map((code, idx) => {
+        const assigned = resolveAssignmentDisplay(drawStudioState.assignments[code]);
+        const isFlipped = Boolean(assigned);
+        const cardNum = String(idx + 1).padStart(2, "0");
+        const groupLetter = code.charAt(0);
+        const accent = DRAW_GROUP_ACCENTS[groupLetter] || "text-amber-300 border-amber-500/40";
+        const [textAccent, borderAccent] = accent.split(" ");
+        const suit = CASINO_CARD_SUITS[idx % CASINO_CARD_SUITS.length];
+
+        return `
+          <button type="button"
+                  data-deck-index="${idx}"
+                  data-card-code="${code}"
+                  data-flipped="${isFlipped ? "true" : "false"}"
+                  ${isFlipped ? "disabled" : ""}
+                  aria-label="${isFlipped ? `Card #${cardNum} revealed as ${code} for ${escapeDrawHtml(assigned.teamName)}` : `Draw sealed casino RCL card #${cardNum}`}"
+                  class="rcl-draw-card group block h-[126px] w-full rounded-xl p-0 align-top focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${isFlipped ? "cursor-default" : "cursor-pointer"}">
+            <div class="rcl-draw-card-inner">
+              <!-- Sealed Sportive Casino Card Front -->
+              <div class="rcl-draw-card-face rcl-draw-card-front rcl-sealed-pattern flex flex-col items-center justify-center overflow-hidden rounded-xl border-2 ${hasActiveCaptain ? "border-amber-300/90 shadow-[0_8px_20px_-6px_rgba(251,191,36,0.5)] group-hover:-translate-y-1.5 group-hover:border-yellow-200 group-hover:shadow-[0_14px_28px_-6px_rgba(251,191,36,0.72)]" : "border-amber-500/45 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)] opacity-95 group-hover:-translate-y-0.5 group-hover:border-amber-400/75"} p-2 text-center transition duration-200">
+                <!-- Ornate Inner Casino Filigree Frame -->
+                <div class="pointer-events-none absolute inset-[4px] rounded-[8px] border border-amber-300/40"></div>
+                <div class="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent"></div>
+
+                <!-- Top-Left Corner Pip -->
+                <div class="pointer-events-none absolute left-2 top-1.5 z-10 flex flex-col items-center leading-none">
+                  <span class="font-mono text-[9.5px] font-extrabold tabular-nums text-amber-200">${cardNum}</span>
+                  <span class="text-[10px] leading-none ${suit.color}" aria-hidden="true">${suit.symbol}</span>
+                </div>
+
+                <!-- Center Sportive Casino Diamond Crest + Centered Tap Card -->
+                <div class="relative z-10 flex flex-col items-center justify-center pt-1">
+                  <div class="gold-gradient flex h-9 w-9 rotate-45 items-center justify-center rounded-lg border border-yellow-100/80 shadow-[0_4px_14px_rgba(245,158,11,0.55)]">
+                    <span class="-rotate-45 font-royal text-[10px] font-black tracking-tight text-slate-950">RCL</span>
+                  </div>
+                  <span class="mt-2.5 text-[9.5px] font-extrabold tracking-wide text-amber-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">Tap Card</span>
+                </div>
+
+                <!-- Bottom-Right Inverted Corner Pip -->
+                <div class="pointer-events-none absolute bottom-1.5 right-2 z-10 flex rotate-180 flex-col items-center leading-none">
+                  <span class="font-mono text-[9.5px] font-extrabold tabular-nums text-amber-200">${cardNum}</span>
+                  <span class="text-[10px] leading-none ${suit.color}" aria-hidden="true">${suit.symbol}</span>
+                </div>
+              </div>
+
+              <!-- Revealed Championship Casino Face Card -->
+              <div class="rcl-draw-card-face rcl-draw-card-back rcl-casino-card-back-face flex flex-col items-center justify-between overflow-hidden rounded-xl border-2 ${borderAccent} p-1.5 text-center shadow-[0_10px_24px_-6px_rgba(0,0,0,0.9)]">
+                ${isFlipped ? buildCasinoBackFaceHtml(code, assigned, suit, textAccent) : ""}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll("button[data-deck-index]").forEach((btn) => {
+        btn.addEventListener("click", () => handleSealedCardClick(Number(btn.dataset.deckIndex)));
+      });
+    }
+
+    function renderDrawStudio(options = {}) {
+      const { triggerShuffleAnimation = false } = options;
+      const drawnCount = Object.keys(drawStudioState.assignments).length;
+
+      const progressMeta = document.getElementById("draw-studio-progress-meta");
+      const publishMeta = document.getElementById("draw-studio-publish-meta");
+      const pickBtn = document.getElementById("draw-pick-captain-btn");
+      const shuffleBtn = document.getElementById("draw-shuffle-cards-btn");
+      const undoBtn = document.getElementById("draw-undo-btn");
+      const resetBtn = document.getElementById("draw-reset-btn");
+      const publishBtn = document.getElementById("draw-publish-btn");
+      const publishBtnLabel = document.getElementById("draw-publish-btn-label");
+      const studioCricBtn = document.getElementById("studio-cricheroes-link-btn");
+
+      if (progressMeta) progressMeta.textContent = `${drawnCount}/24 Drawn`;
+      if (publishMeta) {
+        publishMeta.textContent = drawStudioState.published ? "Published Live ✓" : "Draft Mode";
+        publishMeta.className = drawStudioState.published ? "font-semibold text-emerald-400" : "font-medium text-slate-400";
+      }
+
+      if (pickBtn) pickBtn.disabled = drawnCount >= 24 || drawRouletteActive;
+      if (shuffleBtn) shuffleBtn.disabled = drawnCount >= 24 || drawRouletteActive;
+      if (undoBtn) undoBtn.disabled = drawStudioState.history.length === 0 || drawRouletteActive;
+      if (resetBtn) resetBtn.disabled = drawRouletteActive;
+      if (publishBtn) publishBtn.disabled = drawnCount === 0 || drawRouletteActive || drawSavingInProgress;
+      if (publishBtnLabel) {
+        publishBtnLabel.textContent = drawStudioState.published ? "Update Published" : "Publish Schedules";
+      }
+
+      const safeUrl = sanitizeCricHeroesUrl(drawStudioState.cricHeroesUrl);
+      if (studioCricBtn) studioCricBtn.href = safeUrl;
+
+      renderSoundButtonState();
+      renderActiveCaptainStage();
+      renderWaitingCaptainsQueue();
+      renderSealedCardsDeck(triggerShuffleAnimation);
+
+      const groupsGrid = document.getElementById("draw-league-groups-grid");
+      const completeGroups = renderGroupCardsInto(groupsGrid, drawStudioState.assignments, drawLastRevealedCode);
+      const panel3Meta = document.getElementById("draw-panel-3-meta");
+      if (panel3Meta) panel3Meta.textContent = `${completeGroups} / 8 Complete`;
+
+      const matches = buildLeagueMatchesFromAssignments(drawStudioState.assignments);
+      const readyMatches = matches.filter((m) => m.ready).length;
+      const panel4Meta = document.getElementById("draw-panel-4-meta");
+      if (panel4Meta) panel4Meta.textContent = `${readyMatches} / 24 Ready`;
+
+      renderMatchFiltersInto(
+        document.getElementById("studio-match-group-filters"),
+        drawStudioMatchFilter,
+        (nextGroup) => {
+          drawStudioMatchFilter = nextGroup;
+          renderDrawStudio();
+        }
+      );
+      renderMatchesInto(document.getElementById("draw-league-matches-grid"), matches, drawStudioMatchFilter);
+      renderKnockoutBracketInto(document.getElementById("draw-knockout-stage-grid"));
+    }
+
+    function renderPublicPublishedSchedule() {
+      const container = document.getElementById("public-published-schedule");
+      const defaultCards = document.getElementById("default-fixtures-cards");
+      const topCricLink = document.getElementById("schedule-cricheroes-top-link");
+      if (!container) return;
+
+      const isLive = Boolean(publicPublishedState && publicPublishedState.published === true);
+      if (!isLive) {
+        container.classList.add("hidden");
+        if (defaultCards) defaultCards.classList.remove("hidden");
+        if (topCricLink) topCricLink.href = DEFAULT_CRICHEROES_URL;
+        return;
+      }
+
+      container.classList.remove("hidden");
+      if (defaultCards) defaultCards.classList.add("hidden");
+
+      const safeUrl = sanitizeCricHeroesUrl(publicPublishedState.cricHeroesUrl);
+      if (topCricLink) topCricLink.href = safeUrl;
+      const pubCricBtn = document.getElementById("public-cricheroes-link-btn");
+      if (pubCricBtn) pubCricBtn.href = safeUrl;
+
+      const assignments = publicPublishedState.assignments || {};
+      const drawnCount = Object.keys(assignments).length;
+      const metaEl = document.getElementById("public-schedule-meta");
+      if (metaEl) metaEl.textContent = `${drawnCount}/24 Teams Drawn · 8 Groups · 24 League Matches`;
+
+      renderGroupCardsInto(document.getElementById("public-groups-grid"), assignments, "");
+
+      const matches = buildLeagueMatchesFromAssignments(assignments);
+      renderMatchFiltersInto(
+        document.getElementById("public-match-group-filters"),
+        drawPublicMatchFilter,
+        (nextGroup) => {
+          drawPublicMatchFilter = nextGroup;
+          renderPublicPublishedSchedule();
+        }
+      );
+      renderMatchesInto(document.getElementById("public-matches-grid"), matches, drawPublicMatchFilter);
+      renderKnockoutBracketInto(document.getElementById("public-knockout-grid"));
+    }
+
+    function buildCleanAssignmentsPayload(assignments) {
+      const clean = {};
+      DRAW_ALL_CODES.forEach((code) => {
+        const entry = assignments[code];
+        if (entry && Number(entry.slotNumber) >= 1 && Number(entry.slotNumber) <= 24) {
+          clean[code] = {
+            slotNumber: Number(entry.slotNumber),
+            teamName: String(entry.teamName || `Team #${entry.slotNumber}`).slice(0, 60),
+            captainName: String(entry.captainName || "Captain").slice(0, 80)
+          };
+        }
+      });
+      return clean;
+    }
+
+    function buildCleanHistoryPayload(history) {
+      return (Array.isArray(history) ? history : [])
+        .filter((h) => h && DRAW_ALL_CODES.includes(h.cardCode))
+        .slice(0, 24)
+        .map((h) => ({
+          cardCode: String(h.cardCode),
+          slotNumber: Number(h.slotNumber) || 1,
+          teamName: String(h.teamName || "").slice(0, 60),
+          captainName: String(h.captainName || "").slice(0, 80)
+        }));
+    }
+
+    async function persistDrawStudioState() {
+      if (!firebaseDb || !isOrganiserAdmin || !verifiedAdminEmail) return;
+      try {
+        const payload = {
+          deckOrder: isValidDeckOrder(drawStudioState.deckOrder)
+            ? drawStudioState.deckOrder
+            : shuffleArray(DRAW_ALL_CODES),
+          assignments: buildCleanAssignmentsPayload(drawStudioState.assignments),
+          history: buildCleanHistoryPayload(drawStudioState.history),
+          selectedSlot: Math.max(0, Math.min(24, Number(drawStudioState.selectedSlot) || 0)),
+          cricHeroesUrl: sanitizeCricHeroesUrl(drawStudioState.cricHeroesUrl),
+          published: Boolean(drawStudioState.published),
+          updatedBy: verifiedAdminEmail,
+          updatedAt: serverTimestamp()
+        };
+        await setDoc(doc(firebaseDb, "drawState", "studio"), payload);
+      } catch (error) {
+        setDrawStudioStatus(`Could not sync draw draft: ${error?.message || String(error)}`, true);
+        try {
+          handleFirestoreError(error, OperationType.WRITE, "drawState/studio");
+        } catch (_) {
+          // Structured error already logged
+        }
+      }
+    }
+
+    async function handlePublishSchedules() {
+      if (!firebaseDb || !isOrganiserAdmin || !verifiedAdminEmail || drawSavingInProgress) return;
+      const drawnCount = Object.keys(drawStudioState.assignments).length;
+      if (drawnCount === 0) {
+        setDrawStudioStatus("Draw at least one team card before publishing schedules.", true);
+        return;
+      }
+
+      drawSavingInProgress = true;
+      const publishBtn = document.getElementById("draw-publish-btn");
+      const publishBtnLabel = document.getElementById("draw-publish-btn-label");
+      if (publishBtn) publishBtn.disabled = true;
+      if (publishBtnLabel) publishBtnLabel.textContent = "Publishing…";
+
+      try {
+        const cleanAssignments = buildCleanAssignmentsPayload(drawStudioState.assignments);
+        const matches = buildLeagueMatchesFromAssignments(cleanAssignments).map((m) => ({
+          matchNo: m.matchNo,
+          round: m.round,
+          group: m.group,
+          slotA: m.slotA,
+          slotB: m.slotB,
+          teamA: m.teamA,
+          teamB: m.teamB,
+          captainA: m.captainA,
+          captainB: m.captainB
+        }));
+        const safeUrl = sanitizeCricHeroesUrl(drawStudioState.cricHeroesUrl);
+
+        await setDoc(doc(firebaseDb, "drawState", "published"), {
+          published: true,
+          totalDrawn: Object.keys(cleanAssignments).length,
+          assignments: cleanAssignments,
+          matches,
+          cricHeroesUrl: safeUrl,
+          publishedBy: verifiedAdminEmail,
+          publishedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+
+        drawStudioState.published = true;
+        await persistDrawStudioState();
+        playDrawSound("publish");
+        setDrawStudioStatus(`Published live! ${drawnCount}/24 teams, 8 groups & 24 league matches are now visible to everyone.`, false);
+      } catch (error) {
+        setDrawStudioStatus(`Could not publish schedules: ${error?.message || String(error)}`, true);
+        try {
+          handleFirestoreError(error, OperationType.WRITE, "drawState/published");
+        } catch (_) {
+          // Structured error already logged
+        }
+      } finally {
+        drawSavingInProgress = false;
+        renderDrawStudio();
+      }
+    }
+
+    function handlePickRandomCaptain() {
+      if (drawRouletteActive) return;
+      const assignedSlots = getAssignedSlotNumbersSet(drawStudioState.assignments);
+      const allWaiting = getDrawParticipants().filter((p) => !assignedSlots.has(p.slotNumber));
+      if (!allWaiting.length) {
+        setDrawStudioStatus("All 24 teams have already drawn their cards!", false);
+        return;
+      }
+
+      // Prioritize real registered/booked teams first; fall back to open slots once all registered teams have drawn
+      const bookedWaiting = allWaiting.filter((p) => p.booked);
+      const pool = bookedWaiting.length > 0 ? bookedWaiting : allWaiting;
+
+      const pickIndex = (() => {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          return buf[0] % pool.length;
+        }
+        return Math.floor(Math.random() * pool.length);
+      })();
+      const chosen = pool[pickIndex];
+
+      // Ensure Panel 1 is expanded so everyone can watch the captain podium
+      setSubpanelExpanded("draw-panel-1-body", true);
+
+      if (isReducedMotionPreferred() || pool.length === 1) {
+        drawStudioState.selectedSlot = chosen.slotNumber;
+        playDrawSound("select");
+        setDrawStudioStatus(`${chosen.teamName} (Capt. ${chosen.captainName}) stepped up! Tap any sealed RCL card in Panel 2.`, false);
+        renderDrawStudio();
+        persistDrawStudioState();
+        return;
+      }
+
+      drawRouletteActive = true;
+      renderDrawStudio();
+      let step = 0;
+      const totalSteps = Math.min(14, Math.max(8, pool.length * 2));
+
+      const runStep = () => {
+        if (step < totalSteps) {
+          const preview = pool[step % pool.length];
+          renderActiveCaptainStage(preview);
+          playDrawSound("tick");
+          step += 1;
+          const delay = 55 + step * 10;
+          drawRouletteTimer = setTimeout(runStep, delay);
+        } else {
+          drawRouletteActive = false;
+          drawRouletteTimer = null;
+          drawStudioState.selectedSlot = chosen.slotNumber;
+          playDrawSound("select");
+          setDrawStudioStatus(`${chosen.teamName} (Capt. ${chosen.captainName}) stepped up! Tap any sealed RCL card in Panel 2.`, false);
+          renderDrawStudio();
+          persistDrawStudioState();
+        }
+      };
+
+      runStep();
+    }
+
+    function handleSealedCardClick(deckIndex) {
+      if (drawRouletteActive) return;
+      const code = drawStudioState.deckOrder[deckIndex];
+      if (!code || drawStudioState.assignments[code]) return;
+
+      if (!drawStudioState.selectedSlot) {
+        setDrawStudioStatus('First tap "Pick Random Captain" (or select a waiting captain in Panel 1) before drawing a card.', true);
+        setSubpanelExpanded("draw-panel-1-body", true);
+        const pickBtn = document.getElementById("draw-pick-captain-btn");
+        pickBtn?.focus();
+        return;
+      }
+
+      const participant = getParticipantBySlot(drawStudioState.selectedSlot);
+      if (!participant) {
+        drawStudioState.selectedSlot = 0;
+        renderDrawStudio();
+        return;
+      }
+
+      const entry = {
+        slotNumber: participant.slotNumber,
+        teamName: participant.teamName,
+        captainName: participant.captainName
+      };
+
+      drawStudioState.assignments[code] = entry;
+      drawStudioState.history.push({ cardCode: code, ...entry });
+      drawStudioState.selectedSlot = 0;
+      drawLastRevealedCode = code;
+
+      const groupLetter = code.charAt(0);
+      const groupSlot = code.charAt(1);
+      const groupFilled = [`${groupLetter}1`, `${groupLetter}2`, `${groupLetter}3`]
+        .filter((c) => Boolean(drawStudioState.assignments[c])).length;
+
+      playDrawSound(groupFilled === 3 ? "groupComplete" : "reveal");
+      setDrawStudioStatus(
+        `${entry.teamName} drew card ${code} → auto-populated into Group ${groupLetter} (Slot ${groupSlot})!`,
+        false
+      );
+
+      renderDrawStudio();
+      persistDrawStudioState();
+    }
+
+    function handleShuffleRemainingCards() {
+      if (drawRouletteActive) return;
+      const unflippedIndices = [];
+      const unflippedCodes = [];
+      drawStudioState.deckOrder.forEach((code, idx) => {
+        if (!drawStudioState.assignments[code]) {
+          unflippedIndices.push(idx);
+          unflippedCodes.push(code);
+        }
+      });
+      if (unflippedCodes.length <= 1) return;
+
+      const shuffled = shuffleArray(unflippedCodes);
+      unflippedIndices.forEach((deckIdx, i) => {
+        drawStudioState.deckOrder[deckIdx] = shuffled[i];
+      });
+
+      playDrawSound("shuffle");
+      setDrawStudioStatus(`Shuffled ${unflippedCodes.length} remaining sealed RCL cards.`, false);
+      renderDrawStudio({ triggerShuffleAnimation: true });
+      persistDrawStudioState();
+    }
+
+    function handleUndoLastDraw() {
+      if (drawRouletteActive || !drawStudioState.history.length) return;
+      const last = drawStudioState.history.pop();
+      if (last && last.cardCode) {
+        delete drawStudioState.assignments[last.cardCode];
+        drawStudioState.selectedSlot = Number(last.slotNumber) || 0;
+        drawLastRevealedCode = "";
+        playDrawSound("undo");
+        setDrawStudioStatus(`Undid ${last.teamName} (${last.cardCode}). Captain returned to podium.`, false);
+        renderDrawStudio();
+        persistDrawStudioState();
+      }
+    }
+
+    function handleConfirmedResetDraw() {
+      if (drawRouletteTimer) {
+        clearTimeout(drawRouletteTimer);
+        drawRouletteTimer = null;
+      }
+      drawRouletteActive = false;
+      drawLastRevealedCode = "";
+      drawStudioState.deckOrder = shuffleArray(DRAW_ALL_CODES);
+      drawStudioState.assignments = {};
+      drawStudioState.history = [];
+      drawStudioState.selectedSlot = 0;
+      drawStudioState.published = false;
+
+      document.getElementById("draw-reset-confirm-bar")?.classList.add("hidden");
+      playDrawSound("shuffle");
+      setDrawStudioStatus('Draw Studio reset with a freshly shuffled 24-card deck. Click "Publish Schedules" when ready to update public fixtures.', false);
+      renderDrawStudio({ triggerShuffleAnimation: true });
+      persistDrawStudioState();
+    }
+
+    function subscribePublishedDrawSchedule() {
+      if (!firebaseDb) return;
+      if (publishedScheduleUnsubscribe) {
+        publishedScheduleUnsubscribe();
+        publishedScheduleUnsubscribe = null;
+      }
+      publishedScheduleUnsubscribe = onSnapshot(doc(firebaseDb, "drawState", "published"), (snap) => {
+        publicPublishedState = snap.exists() ? snap.data() : null;
+        renderPublicPublishedSchedule();
+      }, (error) => {
+        try {
+          handleFirestoreError(error, OperationType.GET, "drawState/published");
+        } catch (_) {
+          // Structured error already logged
+        }
+      });
+    }
+
+    function subscribeDrawStudio(enable) {
+      if (drawStudioUnsubscribe) {
+        drawStudioUnsubscribe();
+        drawStudioUnsubscribe = null;
+      }
+      if (!enable || !firebaseDb || !isOrganiserAdmin) return;
+
+      drawStudioUnsubscribe = onSnapshot(doc(firebaseDb, "drawState", "studio"), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          drawStudioState = {
+            deckOrder: isValidDeckOrder(data.deckOrder) ? data.deckOrder : shuffleArray(DRAW_ALL_CODES),
+            assignments: data.assignments && typeof data.assignments === "object" ? { ...data.assignments } : {},
+            history: Array.isArray(data.history) ? [...data.history] : [],
+            selectedSlot: Number(data.selectedSlot) || 0,
+            cricHeroesUrl: sanitizeCricHeroesUrl(data.cricHeroesUrl),
+            published: Boolean(data.published)
+          };
+        }
+        renderDrawStudio();
+      }, (error) => {
+        try {
+          handleFirestoreError(error, OperationType.GET, "drawState/studio");
+        } catch (_) {
+          // Structured error already logged
+        }
+      });
+    }
+
+    function syncDrawStudioVisibility() {
+      const studioEl = document.getElementById("captains-draw-studio");
+      if (!studioEl) return;
+      if (isOrganiserAdmin) {
+        studioEl.classList.remove("hidden");
+        renderDrawStudio();
+        subscribeDrawStudio(true);
+      } else {
+        studioEl.classList.add("hidden");
+        if (drawRouletteTimer) {
+          clearTimeout(drawRouletteTimer);
+          drawRouletteTimer = null;
+          drawRouletteActive = false;
+        }
+        subscribeDrawStudio(false);
+      }
+    }
+
+    function setSubpanelExpanded(bodyId, expanded) {
+      const body = document.getElementById(bodyId);
+      const toggle = document.querySelector(`.draw-subpanel-toggle[aria-controls="${bodyId}"]`);
+      if (!body || !toggle) return;
+      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      body.classList.toggle("hidden", !expanded);
+    }
+
+    // Wire collapsible studio master toggle & 6 sub-panel toggles
+    document.getElementById("toggle-draw-studio-btn")?.addEventListener("click", () => {
+      const btn = document.getElementById("toggle-draw-studio-btn");
+      const body = document.getElementById("captains-draw-studio-body");
+      const label = document.getElementById("toggle-draw-studio-label");
+      if (!btn || !body) return;
+      const isExpanded = btn.getAttribute("aria-expanded") === "true";
+      const next = !isExpanded;
+      btn.setAttribute("aria-expanded", next ? "true" : "false");
+      body.classList.toggle("hidden", !next);
+      if (label) label.textContent = next ? "Collapse Studio" : "Expand Studio";
+    });
+
+    document.querySelectorAll(".draw-subpanel-toggle").forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        const bodyId = toggle.getAttribute("aria-controls");
+        if (!bodyId) return;
+        const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+        setSubpanelExpanded(bodyId, !isExpanded);
+      });
+    });
+
+    document.getElementById("draw-expand-all-btn")?.addEventListener("click", () => {
+      const masterBtn = document.getElementById("toggle-draw-studio-btn");
+      const masterBody = document.getElementById("captains-draw-studio-body");
+      const masterLabel = document.getElementById("toggle-draw-studio-label");
+      if (masterBtn && masterBody) {
+        masterBtn.setAttribute("aria-expanded", "true");
+        masterBody.classList.remove("hidden");
+        if (masterLabel) masterLabel.textContent = "Collapse Studio";
+      }
+      document.querySelectorAll(".draw-subpanel-toggle").forEach((toggle) => {
+        const bodyId = toggle.getAttribute("aria-controls");
+        if (bodyId) setSubpanelExpanded(bodyId, true);
+      });
+    });
+
+    document.getElementById("draw-collapse-all-btn")?.addEventListener("click", () => {
+      document.querySelectorAll(".draw-subpanel-toggle").forEach((toggle) => {
+        const bodyId = toggle.getAttribute("aria-controls");
+        if (bodyId) setSubpanelExpanded(bodyId, false);
+      });
+    });
+
+    // Wire Studio Toolbar Actions
+    document.getElementById("draw-pick-captain-btn")?.addEventListener("click", handlePickRandomCaptain);
+    document.getElementById("draw-shuffle-cards-btn")?.addEventListener("click", handleShuffleRemainingCards);
+    document.getElementById("draw-undo-btn")?.addEventListener("click", handleUndoLastDraw);
+
+    document.getElementById("draw-sound-toggle-btn")?.addEventListener("click", () => {
+      drawSoundEnabled = !drawSoundEnabled;
+      try {
+        localStorage.setItem("rcl_draw_sound", drawSoundEnabled ? "on" : "off");
+      } catch (_) {
+        // Ignore storage errors
+      }
+      renderSoundButtonState();
+      if (drawSoundEnabled) playDrawSound("tick");
+    });
+
+    document.getElementById("draw-reset-btn")?.addEventListener("click", () => {
+      document.getElementById("draw-reset-confirm-bar")?.classList.remove("hidden");
+    });
+    document.getElementById("draw-reset-confirm-no")?.addEventListener("click", () => {
+      document.getElementById("draw-reset-confirm-bar")?.classList.add("hidden");
+    });
+    document.getElementById("draw-reset-confirm-yes")?.addEventListener("click", handleConfirmedResetDraw);
+    document.getElementById("draw-publish-btn")?.addEventListener("click", handlePublishSchedules);
+
+    // Initialize default sound label state on load
+    renderSoundButtonState();
   </script>
 </body>
 </html>
