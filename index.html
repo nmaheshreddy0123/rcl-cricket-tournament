@@ -1318,7 +1318,107 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
-    /* 4. RCL 2027 Gallery & Ground Location 3D Showcase */
+    /* 3B. Captains Draw Digital Studio 3D Stage & Light Professional Schedule Cards */
+    .rcl-studio-shell-3d {
+      position: relative;
+      background:
+        radial-gradient(ellipse 85% 42% at 50% 0%, rgba(251, 191, 36, 0.15), transparent 62%),
+        radial-gradient(ellipse 55% 40% at 88% 12%, rgba(56, 189, 248, 0.1), transparent 60%),
+        linear-gradient(176deg, #0d1426 0%, #070b15 48%, #04070e 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.48);
+      box-shadow:
+        0 9px 0 #0b1020,
+        0 10px 0 rgba(251, 191, 36, 0.36),
+        0 32px 64px -14px rgba(0, 0, 0, 0.96),
+        0 0 54px -14px rgba(245, 158, 11, 0.34),
+        inset 0 1px 0 rgba(254, 249, 195, 0.38);
+    }
+    .rcl-studio-badge-3d {
+      box-shadow:
+        0 5px 0 #1c1205,
+        0 12px 22px -6px rgba(245, 158, 11, 0.48),
+        inset 0 1px 0 rgba(254, 249, 195, 0.45);
+      animation: rclBadgeLevitate3d 3.6s ease-in-out infinite;
+    }
+    .rcl-studio-toolbar-3d {
+      background:
+        radial-gradient(ellipse 75% 120% at 50% 0%, rgba(251, 191, 36, 0.08), transparent 68%),
+        linear-gradient(180deg, rgba(17, 26, 46, 0.96) 0%, rgba(8, 12, 24, 0.98) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      box-shadow:
+        0 5px 0 #050811,
+        0 14px 28px -12px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(254, 249, 195, 0.2);
+    }
+    .rcl-studio-podium-3d {
+      box-shadow:
+        0 5px 0 #0b1121,
+        0 14px 28px -10px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(254, 249, 195, 0.24);
+    }
+    .rcl-waiting-card-3d {
+      box-shadow:
+        0 3px 0 #050811,
+        0 8px 16px -10px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.18s ease;
+    }
+    .rcl-waiting-card-3d:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 5px 0 #050811,
+        0 12px 22px -8px rgba(245, 158, 11, 0.38),
+        inset 0 1px 0 rgba(254, 249, 195, 0.26);
+    }
+    .rcl-studio-card-3d {
+      position: relative;
+      --mx: 50%;
+      --my: 24%;
+      --rx: 0deg;
+      --ry: 0deg;
+      box-shadow:
+        0 6px 0 #04070f,
+        0 16px 32px -12px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.2s ease;
+    }
+    .rcl-studio-card-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(254, 240, 138, 0.14), transparent 64%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .rcl-studio-card-3d > * {
+      position: relative;
+      z-index: 2;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .rcl-studio-card-3d {
+        transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+        will-change: transform;
+      }
+      .rcl-studio-card-3d:hover {
+        transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+        box-shadow:
+          0 9px 0 #04070f,
+          0 24px 40px -12px rgba(0, 0, 0, 0.96),
+          inset 0 1px 0 rgba(254, 249, 195, 0.34);
+      }
+      .rcl-studio-card-3d:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* 4. RCL 2027 Gallery Horizontal Touch Carousel */
     #gallery-carousel-track {
       overflow-x: auto;
       overflow-y: hidden;
@@ -1327,126 +1427,9 @@
       touch-action: pan-x pan-y;
       scroll-snap-type: x mandatory;
     }
-    #gallery .media-card {
-      position: relative;
-      --mx: 50%;
-      --my: 28%;
-      --rx: 3.5deg;
-      --ry: -2.5deg;
-      background: linear-gradient(160deg, rgba(20, 28, 48, 0.96), rgba(8, 12, 24, 0.99));
-      border: 1px solid rgba(251, 191, 36, 0.32);
-      box-shadow:
-        0 6px 0 #160f05,
-        0 7px 0 rgba(251, 191, 36, 0.3),
-        0 18px 34px -10px rgba(0, 0, 0, 0.92),
-        inset 0 1px 0 rgba(254, 249, 195, 0.28);
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.2s ease;
-    }
     #gallery .media-card img {
       -webkit-user-drag: none;
       user-select: none;
-    }
-    #gallery .media-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(180px circle at var(--mx) var(--my), rgba(254, 240, 138, 0.22), transparent 65%);
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      pointer-events: none;
-      z-index: 4;
-    }
-    #gallery .media-card::after {
-      content: "";
-      position: absolute;
-      top: -35%;
-      left: -82%;
-      width: 50%;
-      height: 175%;
-      background: linear-gradient(90deg, transparent, rgba(254, 249, 195, 0.22), transparent);
-      transform: skewX(-24deg) translateX(0);
-      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-      z-index: 5;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      #gallery .media-card {
-        transform: perspective(950px) rotateX(var(--rx, 3.5deg)) rotateY(var(--ry, -2.5deg)) translateY(0);
-        will-change: transform;
-      }
-      #gallery .media-card:hover {
-        border-color: rgba(253, 224, 71, 0.85);
-        transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-7px) scale(1.028);
-        box-shadow:
-          0 10px 0 #160f05,
-          0 11px 0 rgba(253, 224, 71, 0.58),
-          0 26px 44px -10px rgba(0, 0, 0, 0.96),
-          0 0 32px -6px rgba(251, 191, 36, 0.45),
-          inset 0 1px 0 rgba(254, 249, 195, 0.5);
-        z-index: 12;
-      }
-      #gallery .media-card:hover::before { opacity: 1; }
-      #gallery .media-card:hover::after { transform: skewX(-24deg) translateX(440%); }
-    }
-
-    .rcl-venue-card-3d {
-      position: relative;
-      overflow: hidden;
-      --mx: 50%;
-      --my: 30%;
-      --rx: 2deg;
-      --ry: 0deg;
-      background:
-        radial-gradient(ellipse 75% 50% at 20% 0%, rgba(251, 191, 36, 0.18), transparent 62%),
-        radial-gradient(ellipse 65% 50% at 90% 100%, rgba(16, 185, 129, 0.14), transparent 64%),
-        linear-gradient(164deg, rgba(16, 24, 44, 0.96) 0%, rgba(8, 12, 24, 0.99) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.44);
-      transform: perspective(1200px) rotateX(var(--rx, 2deg)) rotateY(var(--ry, 0deg));
-      box-shadow:
-        0 8px 0 #181005,
-        0 9px 0 rgba(251, 191, 36, 0.36),
-        0 28px 56px -14px rgba(0, 0, 0, 0.95),
-        0 0 42px -12px rgba(245, 158, 11, 0.32),
-        inset 0 1px 0 rgba(254, 249, 195, 0.36);
-      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.22s ease;
-      will-change: transform;
-    }
-    .rcl-venue-card-3d::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(254, 240, 138, 0.15), transparent 65%);
-      pointer-events: none;
-    }
-    .rcl-venue-card-3d:hover {
-      border-color: rgba(253, 224, 71, 0.8);
-      transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
-      box-shadow:
-        0 11px 0 #181005,
-        0 12px 0 rgba(253, 224, 71, 0.56),
-        0 34px 64px -14px rgba(0, 0, 0, 0.97),
-        0 0 50px -10px rgba(251, 191, 36, 0.44),
-        inset 0 1px 0 rgba(254, 249, 195, 0.5);
-    }
-    .rcl-venue-pin-3d {
-      box-shadow:
-        0 4px 0 #451a03,
-        0 10px 22px -4px rgba(245, 158, 11, 0.48),
-        inset 0 1px 0 rgba(254, 249, 195, 0.5);
-      animation: rclBadgeLevitate3d 3.2s ease-in-out infinite;
-    }
-    .rcl-map-bezel-3d {
-      box-shadow:
-        0 6px 0 #050812,
-        0 16px 30px -10px rgba(0, 0, 0, 0.92),
-        0 0 0 1px rgba(251, 191, 36, 0.28),
-        inset 0 2px 6px rgba(0, 0, 0, 0.7);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1466,7 +1449,7 @@
       .rcl-format-card-3d,
       .rcl-format-icon-3d,
       .rcl-schedule-badge-3d,
-      .rcl-venue-pin-3d {
+      .rcl-studio-badge-3d {
         animation: none !important;
       }
       .rcl-nav-3d-btn:hover,
@@ -1488,17 +1471,15 @@
       #teams-grid > button:hover,
       .rcl-schedule-card-3d,
       .rcl-schedule-card-3d:hover,
-      #gallery .media-card,
-      #gallery .media-card:hover,
-      .rcl-venue-card-3d,
-      .rcl-venue-card-3d:hover {
+      .rcl-studio-card-3d,
+      .rcl-studio-card-3d:hover,
+      .rcl-waiting-card-3d:hover {
         transform: none !important;
       }
       .rcl-step-header::after,
       .rcl-menu-3d-item::after,
       .organiser-smart-card::after,
-      .rcl-format-card-3d::after,
-      #gallery .media-card::after {
+      .rcl-format-card-3d::after {
         display: none;
       }
     }
@@ -2503,17 +2484,53 @@
               </button>
               <button type="button" id="public-open-draw-studio-btn"
                       class="hidden col-span-2 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-400/50 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/25 hover:text-white sm:px-3 sm:text-xs">
-                <span id="public-open-draw-studio-label">Edit Draw Studio</span>
+                <span id="public-open-draw-studio-label" class="tabular-nums">Edit Draw Studio</span>
               </button>
             </div>
           </div>
 
           <div class="p-3 sm:p-5 space-y-4">
+            <!-- PUBLISHED SCHEDULE PDF EXPORT BUTTONS (shown once schedule is published) -->
+            <div id="public-schedule-export-bar" class="hidden">
+              <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:items-center sm:justify-end sm:gap-2">
+                <button type="button" id="export-public-groups-pdf-btn" disabled
+                        title="Export League Groups(A-H) PDF"
+                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
+                  <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-public-groups-pdf-label" class="truncate">Export Groups</span>
+                </button>
+                <button type="button" id="export-public-leagues-pdf-btn" disabled
+                        title="Export 24 League Matches PDF"
+                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
+                  <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-public-leagues-pdf-label" class="truncate">Export Leagues</span>
+                </button>
+                <button type="button" id="export-public-knockouts-pdf-btn" disabled
+                        title="Export Knockout Stage PDF"
+                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
+                  <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-public-knockouts-pdf-label" class="truncate">Export Knockouts</span>
+                </button>
+              </div>
+            </div>
+
             <!-- PUBLIC PANEL 1 (from Studio #3): LEAGUE GROUPS(A-H) -->
             <div class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border border-slate-800/90 shadow-lg">
               <div class="rcl-step-accent-line bg-gradient-to-r from-emerald-500/80 via-amber-400/70 to-transparent" aria-hidden="true"></div>
-              <div data-toggle-panel="public-panel-1-body" class="rcl-step-header grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-3 transition hover:bg-slate-900/60 sm:gap-2 sm:px-4">
-                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center gap-2.5 text-left sm:gap-3" aria-expanded="true" aria-controls="public-panel-1-body">
+              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-slate-900/60 sm:px-4" aria-expanded="true" aria-controls="public-panel-1-body">
+                <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   <span class="rcl-step-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-400/45 bg-gradient-to-br from-emerald-500/25 to-teal-600/15 text-emerald-300 shadow-inner sm:h-9 sm:w-9" aria-hidden="true">
                     <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M12 2 4 5v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V5l-8-3Z" />
@@ -2524,23 +2541,11 @@
                     <h4 class="truncate text-xs font-extrabold tracking-wide text-white sm:text-base">League Groups(A-H)</h4>
                     <p class="hidden text-[11px] font-medium text-slate-400 sm:block">8 official pools · 3 teams per group</p>
                   </div>
-                </button>
-                <button type="button" id="export-public-groups-pdf-btn" disabled
-                        title="Export League Groups(A-H) PDF"
-                        class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
-                  <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span id="export-public-groups-pdf-label">Export Groups</span>
-                </button>
-                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex cursor-pointer items-center justify-end text-right" aria-expanded="true" aria-controls="public-panel-1-body" aria-label="Toggle League Groups(A-H)">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-emerald-400/50 hover:text-emerald-300">
-                    <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                  </span>
-                </button>
-              </div>
+                </div>
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-emerald-400/50 hover:text-emerald-300">
+                  <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
               <div id="public-panel-1-body" class="border-t border-slate-800/80 p-2 sm:p-4">
                 <div id="public-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3 lg:grid-cols-4"></div>
               </div>
@@ -2549,8 +2554,8 @@
             <!-- PUBLIC PANEL 2 (from Studio #4): 24 LEAGUE MATCHES SCHEDULE -->
             <div class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border border-slate-800/90 shadow-lg">
               <div class="rcl-step-accent-line bg-gradient-to-r from-sky-500/80 via-indigo-400/70 to-transparent" aria-hidden="true"></div>
-              <div data-toggle-panel="public-panel-2-body" class="rcl-step-header grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-3 transition hover:bg-slate-900/60 sm:gap-2 sm:px-4">
-                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center gap-2.5 text-left sm:gap-3" aria-expanded="true" aria-controls="public-panel-2-body">
+              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-slate-900/60 sm:px-4" aria-expanded="true" aria-controls="public-panel-2-body">
+                <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   <span class="rcl-step-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-sky-400/45 bg-gradient-to-br from-sky-500/25 to-indigo-600/15 text-sky-300 shadow-inner sm:h-9 sm:w-9" aria-hidden="true">
                     <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <rect x="3" y="4" width="18" height="17" rx="2.5" />
@@ -2562,23 +2567,11 @@
                     <h4 class="truncate text-xs font-extrabold tracking-wide text-white sm:text-base">24 League Matches Schedule</h4>
                     <p class="hidden text-[11px] font-medium text-slate-400 sm:block">3 round-robin rounds · 10 overs per match</p>
                   </div>
-                </button>
-                <button type="button" id="export-public-leagues-pdf-btn" disabled
-                        title="Export 24 League Matches PDF"
-                        class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
-                  <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span id="export-public-leagues-pdf-label">Export Leagues</span>
-                </button>
-                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex cursor-pointer items-center justify-end text-right" aria-expanded="true" aria-controls="public-panel-2-body" aria-label="Toggle 24 League Matches Schedule">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-sky-400/50 hover:text-sky-300">
-                    <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                  </span>
-                </button>
-              </div>
+                </div>
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-sky-400/50 hover:text-sky-300">
+                  <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
               <div id="public-panel-2-body" class="border-t border-slate-800/80 p-2.5 sm:p-4 space-y-3 sm:space-y-3.5">
                 <div id="public-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-9"></div>
                 <div id="public-matches-grid" class="grid grid-cols-1 gap-2 sm:gap-2.5 md:grid-cols-2"></div>
@@ -2588,15 +2581,15 @@
             <!-- PUBLIC PANEL 3 (from Studio #5): KNOCKOUT STAGE (TENTATIVE) -->
             <div class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border border-slate-800/90 shadow-lg">
               <div class="rcl-step-accent-line bg-gradient-to-r from-amber-400/90 via-orange-500/75 to-transparent" aria-hidden="true"></div>
-              <div data-toggle-panel="public-panel-3-body" class="rcl-step-header grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-3 transition hover:bg-slate-900/60 sm:gap-2 sm:px-4">
-                <button type="button" class="public-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center gap-2.5 text-left sm:gap-3" aria-expanded="true" aria-controls="public-panel-3-body">
+              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-slate-900/60 sm:px-4" aria-expanded="true" aria-controls="public-panel-3-body">
+                <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   <span class="rcl-step-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-400/50 bg-gradient-to-br from-amber-500/25 to-orange-600/15 text-amber-300 shadow-inner sm:h-9 sm:w-9" aria-hidden="true">
                     <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
                       <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
                       <path d="M4 22h16" />
                       <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-                      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                      <path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
                       <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
                     </svg>
                   </span>
@@ -2604,23 +2597,11 @@
                     <h4 class="truncate text-xs font-extrabold tracking-wide text-white sm:text-base">Knockout Stage (Tentative)</h4>
                     <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Road to the RCL-2027 Championship Final</p>
                   </div>
-                </button>
-                <button type="button" id="export-public-knockouts-pdf-btn" disabled
-                        title="Export Knockout Stage PDF"
-                        class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
-                  <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span id="export-public-knockouts-pdf-label">Export Knockouts</span>
-                </button>
-                <button type="button" class="public-subpanel-toggle col-start-3 justify-self-end flex cursor-pointer items-center justify-end text-right" aria-expanded="true" aria-controls="public-panel-3-body" aria-label="Toggle Knockout Stage">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300">
-                    <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                  </span>
-                </button>
-              </div>
+                </div>
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300">
+                  <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
               <div id="public-panel-3-body" class="border-t border-slate-800/80 p-2.5 sm:p-4 space-y-3 sm:space-y-3.5">
                 <p class="text-[11px] leading-relaxed text-slate-400 sm:text-xs">Top team from each of the 8 groups advances to Quarter-Finals. Final dates, timings, and knockout tie-breakers will be decided by the RCL Organising Committee after the league stage.</p>
                 <div id="public-knockout-grid" class="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3"></div>
@@ -2680,12 +2661,13 @@
       </div>
 
       <!-- ==================== 7B. ADMIN-ONLY CAPTAINS DRAW DIGITAL STUDIO ==================== -->
-      <div id="captains-draw-studio" class="hidden mt-6 overflow-hidden rounded-2xl border border-amber-500/40 bg-[#070a12] shadow-2xl">
+      <div id="captains-draw-studio" class="hidden rcl-studio-shell-3d mt-6 overflow-hidden rounded-2xl">
+        <div class="rcl-menu-3d-beam" aria-hidden="true"></div>
         <!-- Studio Master Collapsible Header -->
-        <div class="flex flex-col justify-between gap-3 border-b border-slate-800/90 bg-gradient-to-r from-slate-950 via-slate-900/95 to-slate-950 px-3 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-4">
-          <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
-            <!-- Modern Random Pick Badge Icon (compact Stage 1 style) -->
-            <div class="flex min-w-[58px] shrink-0 flex-col items-center justify-center rounded-xl border border-amber-500/40 bg-gradient-to-b from-slate-900 via-[#0d1526] to-slate-950 px-1.5 py-1.5 text-center shadow-[0_6px_18px_-6px_rgba(245,158,11,0.35)] sm:min-w-[66px] sm:px-2" aria-hidden="true">
+        <div class="flex flex-col justify-between gap-3 border-b border-amber-400/20 bg-gradient-to-r from-[#090e1d] via-[#131d36]/95 to-[#090e1d] px-3 py-3.5 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-4">
+          <div class="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+            <!-- Modern 3D Random Pick Badge Icon -->
+            <div class="rcl-studio-badge-3d flex min-w-[60px] shrink-0 flex-col items-center justify-center rounded-xl border border-amber-400/60 bg-gradient-to-b from-amber-500/20 via-[#0f172a] to-slate-950 px-1.5 py-1.5 text-center sm:min-w-[68px] sm:px-2" aria-hidden="true">
               <svg class="h-5 w-5 text-amber-400" viewBox="0 0 32 32" fill="none">
                 <defs>
                   <linearGradient id="randomPickGold" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
@@ -2704,36 +2686,36 @@
                 <path d="M22.8 10.7l1.6 1.5-1.6 1.5" stroke="url(#randomPickGold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M22.8 14.6l1.6 1.5-1.6 1.5" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span class="mt-0.5 block text-[8px] font-extrabold leading-none tracking-wide text-amber-300 sm:text-[8.5px]">RANDOM PICK</span>
+              <span class="mt-0.5 block text-[8px] font-extrabold leading-none tracking-wide text-amber-200 sm:text-[8.5px]">RANDOM PICK</span>
             </div>
 
             <div class="min-w-0 flex-1">
               <div class="flex flex-nowrap items-center gap-x-0.5 overflow-x-auto whitespace-nowrap text-[9.5px] leading-tight tracking-tight text-amber-300/90 min-[400px]:text-[10.5px] sm:gap-x-1 sm:text-[11px]">
                 <span class="font-semibold">Admin Only</span>
-                <span aria-hidden="true" class="text-slate-600">·</span>
-                <span id="draw-studio-progress-meta" class="font-mono tabular-nums text-slate-300">0/24 Drawn</span>
-                <span aria-hidden="true" class="text-slate-600">·</span>
-                <span id="draw-studio-publish-meta" class="font-medium text-slate-400">Draft Mode</span>
+                <span aria-hidden="true" class="text-slate-500">·</span>
+                <span id="draw-studio-progress-meta" class="font-mono tabular-nums text-slate-200">0/24 Drawn</span>
+                <span aria-hidden="true" class="text-slate-500">·</span>
+                <span id="draw-studio-publish-meta" class="font-medium text-slate-300">Draft Mode</span>
               </div>
-              <h3 class="font-display mt-0.5 text-xl leading-tight tracking-wide text-white sm:text-2xl">
-                CAPTAINS DRAW <span class="gold-text">DIGITAL STUDIO</span>
+              <h3 class="font-display rcl-heading-3d mt-0.5 text-xl leading-tight tracking-wide text-white sm:text-2xl">
+                CAPTAINS DRAW <span class="gold-text rcl-heading-gold-3d">DIGITAL STUDIO</span>
               </h3>
             </div>
           </div>
 
           <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:shrink-0 sm:items-center sm:gap-2">
             <button type="button" id="draw-expand-all-btn"
-                    class="inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-1.5 text-[10px] font-bold tracking-tight text-emerald-100 shadow-[0_4px_12px_-4px_rgba(16,185,129,0.35)] transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
+                    class="rcl-control-3d inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-1.5 text-[10px] font-bold tracking-tight text-emerald-100 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
               <svg class="h-3 w-3 shrink-0 text-emerald-300 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>
               <span>Expand All</span>
             </button>
             <button type="button" id="draw-collapse-all-btn"
-                    class="inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-sky-400/45 bg-gradient-to-b from-sky-500/20 via-slate-800/85 to-slate-950/90 px-2 py-1.5 text-[10px] font-bold tracking-tight text-sky-100 shadow-[0_4px_12px_-4px_rgba(56,189,248,0.28)] transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:from-sky-500/35 hover:to-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
+                    class="rcl-control-3d inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-sky-400/45 bg-gradient-to-b from-sky-500/20 via-slate-800/85 to-slate-950/90 px-2 py-1.5 text-[10px] font-bold tracking-tight text-sky-100 transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:from-sky-500/35 hover:to-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
               <svg class="h-3 w-3 shrink-0 text-sky-300 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 5-5 5 5"/><path d="m7 18 5-5 5 5"/></svg>
               <span>Collapse All</span>
             </button>
             <button type="button" id="toggle-draw-studio-btn" aria-expanded="true" aria-controls="captains-draw-studio-body"
-                    class="inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-400/50 bg-gradient-to-b from-amber-500/25 via-amber-700/20 to-amber-950/75 px-2 py-1.5 text-[10px] font-bold tracking-tight text-amber-100 shadow-[0_4px_12px_-4px_rgba(245,158,11,0.35)] transition duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:from-amber-500/40 hover:to-amber-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
+                    class="rcl-control-3d inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-400/50 bg-gradient-to-b from-amber-500/25 via-amber-700/20 to-amber-950/75 px-2 py-1.5 text-[10px] font-bold tracking-tight text-amber-100 transition duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:from-amber-500/40 hover:to-amber-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
               <span id="toggle-draw-studio-label">Collapse Studio</span>
               <svg class="draw-panel-chevron h-3 w-3 shrink-0 text-amber-300 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
@@ -2741,18 +2723,18 @@
         </div>
 
         <!-- Collapsible Studio Body -->
-        <div id="captains-draw-studio-body" class="p-4 sm:p-6 space-y-5">
+        <div id="captains-draw-studio-body" class="p-3.5 sm:p-6 space-y-5">
           <!-- Studio Control Toolbar: 2 rows (3x2) on mobile, 1 clean horizontal line on laptop & desktop -->
-          <div class="rounded-xl border border-amber-500/20 bg-gradient-to-b from-slate-900/90 to-slate-950/95 p-2.5 shadow-inner sm:p-3">
+          <div class="rcl-studio-toolbar-3d rounded-2xl p-2.5 sm:p-3">
             <div class="grid grid-cols-3 gap-1.5 sm:gap-2 lg:flex lg:flex-nowrap lg:items-center lg:gap-2">
               <button type="button" id="draw-pick-captain-btn"
-                      class="gold-gradient inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-amber-200/80 px-2 py-2 text-center text-[10px] font-extrabold leading-tight text-slate-950 shadow-[0_6px_18px_-4px_rgba(245,158,11,0.55)] transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:flex-1 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
+                      class="rcl-control-3d gold-gradient inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-amber-200/80 px-2 py-2 text-center text-[10px] font-extrabold leading-tight text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:flex-1 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 <span>Pick Random Captain</span>
               </button>
 
               <button type="button" id="draw-shuffle-cards-btn"
-                      class="rummy-shuffle-btn inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-center text-[10px] font-extrabold leading-tight text-white transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:flex-1 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
+                      class="rcl-control-3d rummy-shuffle-btn inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-center text-[10px] font-extrabold leading-tight text-white transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:flex-1 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
                 <!-- Rummy 3-Card Fan Icon -->
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <rect x="2.5" y="5.5" width="9.5" height="13.5" rx="1.8" transform="rotate(-16 7.25 12.25)" fill="#1e1b4b" stroke="#fde047" stroke-width="1.3"/>
@@ -2764,25 +2746,25 @@
               </button>
 
               <button type="button" id="draw-undo-btn"
-                      class="inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-sky-400/40 bg-gradient-to-b from-sky-500/15 via-slate-800/80 to-slate-950/90 px-2 py-2 text-center text-[10px] font-bold leading-tight text-sky-100 shadow-[0_6px_16px_-4px_rgba(56,189,248,0.22)] transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:from-sky-500/30 hover:to-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
+                      class="rcl-control-3d inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-sky-400/40 bg-gradient-to-b from-sky-500/15 via-slate-800/80 to-slate-950/90 px-2 py-2 text-center text-[10px] font-bold leading-tight text-sky-100 transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:from-sky-500/30 hover:to-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
                 <svg class="h-4 w-4 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
                 <span>Undo Last</span>
               </button>
 
               <button type="button" id="draw-sound-toggle-btn" aria-pressed="true"
-                      class="inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-2 text-center text-[10px] font-bold leading-tight text-emerald-100 shadow-[0_6px_16px_-4px_rgba(16,185,129,0.3)] transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
+                      class="rcl-control-3d inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-2 text-center text-[10px] font-bold leading-tight text-emerald-100 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
                 <svg id="draw-sound-icon" class="h-4 w-4 shrink-0 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                 <span id="draw-sound-label">Sound: On</span>
               </button>
 
               <button type="button" id="draw-reset-btn"
-                      class="inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-rose-500/50 bg-gradient-to-b from-rose-500/25 via-red-900/25 to-red-950/85 px-2 py-2 text-center text-[10px] font-bold leading-tight text-rose-100 shadow-[0_6px_16px_-4px_rgba(244,63,94,0.28)] transition duration-200 hover:-translate-y-0.5 hover:border-rose-400 hover:from-rose-600/85 hover:to-red-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
+                      class="rcl-control-3d inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-rose-500/50 bg-gradient-to-b from-rose-500/25 via-red-900/25 to-red-950/85 px-2 py-2 text-center text-[10px] font-bold leading-tight text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:border-rose-400 hover:from-rose-600/85 hover:to-red-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs">
                 <svg class="h-4 w-4 shrink-0 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                 <span>Reset Draw</span>
               </button>
 
               <button type="button" id="draw-publish-btn"
-                      class="inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-emerald-300/70 bg-gradient-to-b from-emerald-500 via-emerald-600 to-teal-700 px-2 py-2 text-center text-[10px] font-extrabold leading-tight text-white shadow-[0_6px_20px_-4px_rgba(16,185,129,0.55)] transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:flex-1 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-4 xl:text-xs">
+                      class="rcl-control-3d inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-emerald-300/70 bg-gradient-to-b from-emerald-500 via-emerald-600 to-teal-700 px-2 py-2 text-center text-[10px] font-extrabold leading-tight text-white transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:flex-1 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-4 xl:text-xs">
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 <span id="draw-publish-btn-label">Publish Schedules</span>
               </button>
@@ -2828,7 +2810,7 @@
 
             <div id="draw-panel-1-body" class="border-t border-slate-800/80 p-3.5 sm:p-4 space-y-4">
               <!-- Compact Active Captain Spotlight Stage -->
-              <div id="draw-active-captain-stage" class="flex flex-col items-start justify-between gap-3 rounded-xl border border-amber-500/35 bg-gradient-to-r from-slate-900 via-[#0e1424] to-slate-900 px-3.5 py-2.5 transition sm:flex-row sm:items-center sm:px-4 sm:py-3">
+              <div id="draw-active-captain-stage" class="rcl-studio-podium-3d flex flex-col items-start justify-between gap-3 rounded-xl border border-amber-400/45 bg-gradient-to-r from-[#0e172a] via-[#16223b] to-[#0e172a] px-3.5 py-2.5 transition sm:flex-row sm:items-center sm:px-4 sm:py-3">
                 <div class="flex w-full min-w-0 items-center gap-3 sm:w-auto sm:flex-1">
                   <div id="draw-active-captain-avatar" class="gold-gradient flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-amber-400/70 text-sm font-black text-slate-950 shadow-md transition">
                     ?
@@ -2894,11 +2876,47 @@
             </div>
           </div>
 
+          <!-- STUDIO PUBLISHED SCHEDULE PDF EXPORT BUTTONS (shown once schedule is published) -->
+          <div id="studio-schedule-export-bar" class="hidden">
+            <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:items-center sm:justify-end sm:gap-2">
+              <button type="button" id="export-studio-groups-pdf-btn" disabled
+                      title="Available once schedule is published"
+                      class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
+                <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="export-studio-groups-pdf-label" class="truncate">Export Groups</span>
+              </button>
+              <button type="button" id="export-studio-leagues-pdf-btn" disabled
+                      title="Available once schedule is published"
+                      class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
+                <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="export-studio-leagues-pdf-label" class="truncate">Export Leagues</span>
+              </button>
+              <button type="button" id="export-studio-knockouts-pdf-btn" disabled
+                      title="Available once schedule is published"
+                      class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
+                <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="export-studio-knockouts-pdf-label" class="truncate">Export Knockouts</span>
+              </button>
+            </div>
+          </div>
+
           <!-- ==================== SUB-PANEL 3: LEAGUE GROUPS(A-H) ==================== -->
           <div class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border border-slate-800/90 shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-emerald-500/80 via-amber-400/70 to-transparent" aria-hidden="true"></div>
-            <div data-toggle-panel="draw-panel-3-body" class="rcl-step-header grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-3 transition hover:bg-slate-900/60 sm:gap-2 sm:px-4">
-              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center gap-2.5 text-left sm:gap-3" aria-expanded="true" aria-controls="draw-panel-3-body">
+            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-slate-900/60 sm:px-4" aria-expanded="true" aria-controls="draw-panel-3-body">
+              <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <span class="rcl-step-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-400/45 bg-gradient-to-br from-emerald-500/25 to-teal-600/15 text-emerald-300 shadow-inner sm:h-9 sm:w-9" aria-hidden="true">
                   <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2 4 5v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V5l-8-3Z" />
@@ -2909,24 +2927,14 @@
                   <h4 class="truncate text-xs font-extrabold tracking-wide text-white sm:text-base">League Groups(A-H)</h4>
                   <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Live group standings matrix · 8 pools</p>
                 </div>
-              </button>
-              <button type="button" id="export-studio-groups-pdf-btn" disabled
-                      title="Available once schedule is published"
-                      class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
-                <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span id="export-studio-groups-pdf-label">Export Groups</span>
-              </button>
-              <button type="button" class="draw-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="draw-panel-3-body" aria-label="Toggle League Groups(A-H)">
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
                 <span id="draw-panel-3-meta" class="hidden font-mono text-xs font-semibold tabular-nums text-emerald-300/90 sm:inline">0 / 8 Complete</span>
                 <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-emerald-400/50 hover:text-emerald-300">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
-              </button>
-            </div>
+              </div>
+            </button>
 
             <div id="draw-panel-3-body" class="border-t border-slate-800/80 p-2 sm:p-4">
               <div id="draw-league-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3 lg:grid-cols-4"></div>
@@ -2936,8 +2944,8 @@
           <!-- ==================== SUB-PANEL 4: 24 LEAGUE MATCHES SCHEDULE ==================== -->
           <div class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border border-slate-800/90 shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-sky-500/80 via-indigo-400/70 to-transparent" aria-hidden="true"></div>
-            <div data-toggle-panel="draw-panel-4-body" class="rcl-step-header grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-3 transition hover:bg-slate-900/60 sm:gap-2 sm:px-4">
-              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center gap-2.5 text-left sm:gap-3" aria-expanded="true" aria-controls="draw-panel-4-body">
+            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-slate-900/60 sm:px-4" aria-expanded="true" aria-controls="draw-panel-4-body">
+              <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <span class="rcl-step-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-sky-400/45 bg-gradient-to-br from-sky-500/25 to-indigo-600/15 text-sky-300 shadow-inner sm:h-9 sm:w-9" aria-hidden="true">
                   <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="4" width="18" height="17" rx="2.5" />
@@ -2949,24 +2957,14 @@
                   <h4 class="truncate text-xs font-extrabold tracking-wide text-white sm:text-base">24 League Matches Schedule</h4>
                   <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Auto-generated fixtures across 3 rounds</p>
                 </div>
-              </button>
-              <button type="button" id="export-studio-leagues-pdf-btn" disabled
-                      title="Available once schedule is published"
-                      class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
-                <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span id="export-studio-leagues-pdf-label">Export Leagues</span>
-              </button>
-              <button type="button" class="draw-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="draw-panel-4-body" aria-label="Toggle 24 League Matches Schedule">
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
                 <span id="draw-panel-4-meta" class="hidden font-mono text-xs font-semibold tabular-nums text-sky-300/90 sm:inline">0 / 24 Ready</span>
                 <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-sky-400/50 hover:text-sky-300">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
-              </button>
-            </div>
+              </div>
+            </button>
 
             <div id="draw-panel-4-body" class="border-t border-slate-800/80 p-2.5 sm:p-4 space-y-3 sm:space-y-3.5">
               <div id="studio-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-9"></div>
@@ -2977,8 +2975,8 @@
           <!-- ==================== SUB-PANEL 5: KNOCKOUT STAGE (TENTATIVE) ==================== -->
           <div class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border border-slate-800/90 shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-amber-400/90 via-yellow-500/75 to-transparent" aria-hidden="true"></div>
-            <div data-toggle-panel="draw-panel-5-body" class="rcl-step-header grid cursor-pointer select-none grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-1.5 px-3 py-3 transition hover:bg-slate-900/60 sm:gap-2 sm:px-4">
-              <button type="button" class="draw-subpanel-toggle inline-flex min-w-0 cursor-pointer items-center gap-2.5 text-left sm:gap-3" aria-expanded="true" aria-controls="draw-panel-5-body">
+            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-slate-900/60 sm:px-4" aria-expanded="true" aria-controls="draw-panel-5-body">
+              <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <span class="rcl-step-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-400/50 bg-gradient-to-br from-amber-500/25 to-orange-600/15 text-amber-300 shadow-inner sm:h-9 sm:w-9" aria-hidden="true">
                   <svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
@@ -2993,24 +2991,14 @@
                   <h4 class="truncate text-xs font-extrabold tracking-wide text-white sm:text-base">Knockout Stage (Tentative)</h4>
                   <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Quarter-Finals, Semi-Finals &amp; Grand Finale</p>
                 </div>
-              </button>
-              <button type="button" id="export-studio-knockouts-pdf-btn" disabled
-                      title="Available once schedule is published"
-                      class="hidden col-start-2 justify-self-center gold-gradient shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-amber-300/80 px-2 py-0.5 text-[10px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:px-2.5 sm:py-[3px] sm:text-[10.5px]">
-                <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span id="export-studio-knockouts-pdf-label">Export Knockouts</span>
-              </button>
-              <button type="button" class="draw-subpanel-toggle col-start-3 justify-self-end flex items-center justify-end gap-2 text-right sm:gap-3" aria-expanded="true" aria-controls="draw-panel-5-body" aria-label="Toggle Knockout Stage">
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
                 <span class="hidden text-xs font-semibold text-amber-300/90 sm:inline">QF · SF · Final</span>
                 <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
-              </button>
-            </div>
+              </div>
+            </button>
 
             <div id="draw-panel-5-body" class="border-t border-slate-800/80 p-2.5 sm:p-4 space-y-3 sm:space-y-3.5">
               <p class="text-[11px] leading-relaxed text-slate-400 sm:text-xs">Top team from each of the 8 groups advances to Quarter-Finals. Final dates, timings, and knockout tie-breakers will be decided by the RCL Organising Committee after the league stage.</p>
@@ -3076,28 +3064,24 @@
 
   <!-- ==================== 8. RCL POSTER GALLERY & GROUND MAP ==================== -->
   <section id="gallery" class="relative scroll-mt-20 overflow-x-clip py-16 sm:py-20">
-    <div class="rcl-3d-stage-grid" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-amber-500/14 blur-[120px]"></div>
-    <div class="pointer-events-none absolute -right-24 bottom-12 h-72 w-72 rounded-full bg-sky-500/12 blur-[120px]"></div>
-
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="mb-5 flex flex-col items-start gap-3.5 text-left sm:mb-6">
         <div class="w-full">
           <span class="text-xs font-extrabold uppercase tracking-[0.24em] text-amber-400">Official Flyers &amp; Venue</span>
-          <h2 class="font-display rcl-heading-3d mt-1 whitespace-nowrap text-[clamp(0.92rem,4.1vw,2.75rem)] leading-tight text-white">RCL 2027 GALLERY &amp; <span class="rcl-heading-gold-3d">GROUND LOCATION</span></h2>
+          <h2 class="font-display mt-1 whitespace-nowrap text-[clamp(0.92rem,4.1vw,2.75rem)] leading-tight text-white">RCL 2027 GALLERY &amp; <span class="gold-text">GROUND LOCATION</span></h2>
         </div>
 
         <div class="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto">
-          <button type="button" data-media-type="all" data-active="true" aria-pressed="true" onclick="filterMedia('all', this)" class="media-filter-btn rcl-control-3d inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 sm:px-4 sm:text-xs">All Media</button>
-          <button type="button" data-media-type="image" data-active="false" aria-pressed="false" onclick="filterMedia('image', this)" class="media-filter-btn rcl-control-3d inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 hover:bg-slate-700 sm:px-4 sm:text-xs">📸 Posters</button>
-          <button type="button" data-media-type="video" data-active="false" aria-pressed="false" onclick="filterMedia('video', this)" class="media-filter-btn rcl-control-3d inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 hover:bg-slate-700 sm:px-4 sm:text-xs">🎬 Videos</button>
+          <button type="button" data-media-type="all" data-active="true" aria-pressed="true" onclick="filterMedia('all', this)" class="media-filter-btn inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:px-4 sm:text-xs">All Media</button>
+          <button type="button" data-media-type="image" data-active="false" aria-pressed="false" onclick="filterMedia('image', this)" class="media-filter-btn inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700 sm:px-4 sm:text-xs">📸 Posters</button>
+          <button type="button" data-media-type="video" data-active="false" aria-pressed="false" onclick="filterMedia('video', this)" class="media-filter-btn inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700 sm:px-4 sm:text-xs">🎬 Videos</button>
         </div>
       </div>
 
       <div class="space-y-7">
         <!-- RCL Posters, Logos & Video Single-Line Carousel (2 on Mobile, 4 on Laptop/Desktop) -->
         <div class="relative">
-          <div id="gallery-carousel-track" class="rcl-no-scrollbar flex flex-nowrap gap-3 overflow-x-auto snap-x snap-mandatory py-3 pb-5 lg:gap-4">
+          <div id="gallery-carousel-track" class="rcl-no-scrollbar flex flex-nowrap gap-3 overflow-x-auto snap-x snap-mandatory py-1 pb-2 lg:gap-4">
           <div class="media-card group w-[calc((100%-0.75rem)/2)] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-xl transition hover:border-amber-500/50 lg:w-[calc((100%-3rem)/4)]" data-type="image">
             <div class="relative cursor-pointer overflow-hidden" onclick="openCardLightbox(this, 'RCL 2027 — Registrations Open! Call 9790930072')">
               <img id="rcl-img-1"
@@ -3224,9 +3208,9 @@
           </div>
         </div>
 
-        <div id="gallery-bottom-nav" class="mt-3 flex items-center justify-between gap-3 rounded-xl border border-amber-400/25 bg-slate-950/85 px-3 py-2 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.92)] backdrop-blur-sm sm:mx-auto sm:max-w-md sm:px-4">
+        <div id="gallery-bottom-nav" class="mt-3 flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/85 px-3 py-2 sm:mx-auto sm:max-w-md sm:px-4">
           <button type="button" id="gallery-prev-btn" aria-label="Previous gallery item"
-                  class="rcl-control-3d inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-slate-900/95 px-3 text-xs font-bold text-amber-300 hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-35">
+                  class="inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-slate-900/95 px-3 text-xs font-bold text-amber-300 transition hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-35">
             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
             <span>Prev</span>
           </button>
@@ -3237,20 +3221,19 @@
           </div>
 
           <button type="button" id="gallery-next-btn" aria-label="Next gallery item"
-                  class="rcl-control-3d inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-slate-900/95 px-3 text-xs font-bold text-amber-300 hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-35">
+                  class="inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-slate-900/95 px-3 text-xs font-bold text-amber-300 transition hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-35">
             <span>Next</span>
             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- Ground Location Map (3D Smart Navigation Card) -->
-      <div id="ground-location-card" class="rcl-venue-card-3d rounded-2xl p-4 sm:p-5">
-        <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+      <!-- Ground Location Map Card -->
+      <div id="ground-location-card" class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl sm:p-5">
         <div id="ground-location-layout" class="relative grid grid-cols-1 items-center gap-4 md:grid-cols-[minmax(0,1fr)_minmax(290px,44%)] md:gap-5">
           <div class="flex min-w-0 flex-col justify-between gap-3.5">
             <div class="flex items-start gap-3">
-              <div class="rcl-venue-pin-3d flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-400/55 bg-gradient-to-b from-amber-500/25 via-slate-900 to-slate-950 text-amber-300" aria-hidden="true">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/10 text-amber-300" aria-hidden="true">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
                   <circle cx="12" cy="10" r="3" />
@@ -3266,14 +3249,14 @@
             <div class="flex flex-wrap items-center gap-2">
               <a href="https://www.google.com/maps/place/Reddy's+Cricket+Grounds/@13.254922,79.2748972,17z/data=!4m14!1m7!3m6!1s0x3bad579269b0abdd:0x48319b64feb3583a!2sMenatam+Palli+Road!8m2!3d13.2549168!4d79.2774721!16s%2Fg%2F11pl78wnyd!3m5!1s0x3bad57f6a7925bed:0xb21b772dbd143703!8m2!3d13.2531443!4d79.2781451!16s%2Fg%2F11ffv3qnb9?entry=ttu&amp;g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
                  target="_blank" rel="noopener noreferrer"
-                 class="gold-gradient rcl-control-3d inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/75 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:brightness-110 sm:flex-none">
+                 class="gold-gradient inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/75 px-3.5 py-2 text-xs font-extrabold text-slate-950 transition hover:brightness-110 sm:flex-none">
                 <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="3 11 22 2 13 21 11 13 3 11" />
                 </svg>
                 <span>Navigate ↗</span>
               </a>
               <button type="button" id="ground-copy-location-btn"
-                      class="rcl-control-3d inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/95 px-3 py-2 text-xs font-bold text-slate-200 hover:border-amber-400/60 hover:text-amber-300">
+                      class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/95 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">
                 <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -3281,13 +3264,13 @@
                 <span id="ground-copy-location-label">Copy Link</span>
               </button>
               <button type="button" id="ground-toggle-map-size-btn" aria-expanded="false" aria-controls="ground-map-frame"
-                      class="rcl-control-3d inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/95 px-3 py-2 text-xs font-bold text-slate-200 hover:border-sky-400/60 hover:text-sky-300">
+                      class="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/95 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-sky-400/60 hover:text-sky-300">
                 <span id="ground-toggle-map-size-label">Expand Map</span>
               </button>
             </div>
           </div>
 
-          <div id="ground-map-frame" class="rcl-map-bezel-3d relative h-[165px] overflow-hidden rounded-xl border border-amber-400/35 bg-slate-950 transition-all duration-300 sm:h-[185px] md:h-[190px]">
+          <div id="ground-map-frame" class="relative h-[165px] overflow-hidden rounded-xl border border-slate-800 bg-slate-950 transition-all duration-300 sm:h-[185px] md:h-[190px]">
             <iframe title="Reddy's Cricket Grounds Map"
                     src="https://www.google.com/maps?q=13.2531443,79.2781451&z=16&output=embed"
                     width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
@@ -4159,8 +4142,8 @@
       attachTilt(document.getElementById("format"), ".rcl-format-card-3d", 14, 16);
       attachTilt(document.getElementById("teams-grid"), "article, button", 12, 14);
       attachTilt(document.getElementById("schedule"), ".rcl-schedule-card-3d", 7, 9);
-      attachTilt(document.getElementById("gallery"), ".media-card", 12, 14, "video");
-      attachTilt(document.getElementById("gallery"), ".rcl-venue-card-3d", 6, 8, "#ground-map-frame");
+      attachTilt(document.getElementById("public-published-schedule"), ".rcl-studio-card-3d", 5, 6);
+      attachTilt(document.getElementById("captains-draw-studio"), ".rcl-studio-card-3d", 5, 6);
       attachTilt(document.getElementById("organisers"), ".organiser-smart-card", 16, 18);
       attachTilt(document.getElementById("sponsors"), ".rcl-sponsor-card-3d", 8, 10);
     })();
@@ -7046,8 +7029,8 @@
         btn.dataset.active = isActive ? "true" : "false";
         btn.setAttribute("aria-pressed", isActive ? "true" : "false");
         btn.className = isActive
-          ? "media-filter-btn rcl-control-3d inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:px-4 sm:text-xs"
-          : "media-filter-btn rcl-control-3d inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700 sm:px-4 sm:text-xs";
+          ? "media-filter-btn inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:px-4 sm:text-xs"
+          : "media-filter-btn inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700 sm:px-4 sm:text-xs";
       });
 
       document.querySelectorAll(".media-card").forEach((card) => {
@@ -9327,124 +9310,140 @@
     };
     const DRAW_GROUP_CARD_STYLES = {
       A: {
-        border: "border-yellow-400/65 shadow-[0_6px_22px_-12px_rgba(250,204,21,0.45)] hover:border-yellow-300 hover:shadow-[0_10px_28px_-10px_rgba(250,204,21,0.62)]",
-        borderComplete: "border-yellow-300/95 shadow-[0_10px_28px_-10px_rgba(250,204,21,0.62)] hover:border-yellow-200",
-        surface: "from-yellow-500/10 via-slate-900/95 to-slate-950",
+        border: "border-yellow-400/65 hover:border-yellow-300",
+        borderComplete: "border-yellow-300/95 ring-1 ring-yellow-400/35 hover:border-yellow-200",
+        surface: "from-yellow-500/18 via-[#0e172a] to-[#070b15]",
         divider: "border-yellow-400/35",
         bar: "bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-200",
         headerText: "bg-gradient-to-r from-yellow-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent",
-        matchBorder: "border-yellow-400/60 hover:border-yellow-300 hover:shadow-[0_10px_26px_-12px_rgba(250,204,21,0.58)]",
-        matchReadyBg: "bg-gradient-to-br from-yellow-500/12 via-[#0d1424] to-slate-950",
-        matchPendingBg: "bg-gradient-to-br from-yellow-500/[0.06] via-slate-950/95 to-slate-950",
+        codeText: "text-yellow-300",
+        avatarBorder: "border-yellow-400/70",
+        matchBorder: "border-yellow-400/60 hover:border-yellow-300",
+        matchReadyBg: "bg-gradient-to-br from-yellow-500/16 via-[#0f192f] to-[#070b15]",
+        matchPendingBg: "bg-gradient-to-br from-yellow-500/[0.08] via-[#0c1324] to-[#070b15]",
         matchCode: "text-yellow-300",
-        vsBadge: "border-yellow-400/55 bg-yellow-500/15 text-yellow-200 group-hover:border-yellow-300 group-hover:bg-yellow-500/25",
-        filterIdle: "border-yellow-400/40 bg-slate-900/90 text-yellow-200 hover:border-yellow-300 hover:bg-yellow-500/15 hover:text-yellow-100",
-        filterActive: "border-yellow-300 bg-gradient-to-r from-yellow-300 to-amber-400 font-extrabold text-slate-950 shadow-[0_0_16px_-3px_rgba(250,204,21,0.7)]"
+        vsBadge: "border-yellow-400/60 bg-yellow-500/15 text-yellow-200 group-hover:border-yellow-300 group-hover:bg-yellow-500/25",
+        filterIdle: "border-yellow-400/45 bg-slate-900/90 text-yellow-200 hover:border-yellow-300 hover:bg-yellow-500/15 hover:text-yellow-100",
+        filterActive: "border-yellow-300 bg-gradient-to-r from-yellow-300 to-amber-400 font-extrabold text-slate-950 shadow-[0_0_18px_-3px_rgba(250,204,21,0.72)]"
       },
       B: {
-        border: "border-emerald-400/65 shadow-[0_6px_22px_-12px_rgba(52,211,153,0.45)] hover:border-emerald-300 hover:shadow-[0_10px_28px_-10px_rgba(52,211,153,0.62)]",
-        borderComplete: "border-emerald-300/95 shadow-[0_10px_28px_-10px_rgba(52,211,153,0.62)] hover:border-emerald-200",
-        surface: "from-emerald-500/10 via-slate-900/95 to-slate-950",
+        border: "border-emerald-400/65 hover:border-emerald-300",
+        borderComplete: "border-emerald-300/95 ring-1 ring-emerald-400/35 hover:border-emerald-200",
+        surface: "from-emerald-500/18 via-[#0d1927] to-[#070b15]",
         divider: "border-emerald-400/35",
         bar: "bg-gradient-to-r from-emerald-300 via-green-400 to-teal-300",
         headerText: "bg-gradient-to-r from-emerald-200 via-emerald-300 to-green-400 bg-clip-text text-transparent",
-        matchBorder: "border-emerald-400/60 hover:border-emerald-300 hover:shadow-[0_10px_26px_-12px_rgba(52,211,153,0.58)]",
-        matchReadyBg: "bg-gradient-to-br from-emerald-500/12 via-[#0d1424] to-slate-950",
-        matchPendingBg: "bg-gradient-to-br from-emerald-500/[0.06] via-slate-950/95 to-slate-950",
+        codeText: "text-emerald-300",
+        avatarBorder: "border-emerald-400/70",
+        matchBorder: "border-emerald-400/60 hover:border-emerald-300",
+        matchReadyBg: "bg-gradient-to-br from-emerald-500/16 via-[#0d1b2b] to-[#070b15]",
+        matchPendingBg: "bg-gradient-to-br from-emerald-500/[0.08] via-[#0c1324] to-[#070b15]",
         matchCode: "text-emerald-300",
-        vsBadge: "border-emerald-400/55 bg-emerald-500/15 text-emerald-200 group-hover:border-emerald-300 group-hover:bg-emerald-500/25",
-        filterIdle: "border-emerald-400/40 bg-slate-900/90 text-emerald-200 hover:border-emerald-300 hover:bg-emerald-500/15 hover:text-emerald-100",
-        filterActive: "border-emerald-300 bg-gradient-to-r from-emerald-300 to-green-400 font-extrabold text-slate-950 shadow-[0_0_16px_-3px_rgba(52,211,153,0.7)]"
+        vsBadge: "border-emerald-400/60 bg-emerald-500/15 text-emerald-200 group-hover:border-emerald-300 group-hover:bg-emerald-500/25",
+        filterIdle: "border-emerald-400/45 bg-slate-900/90 text-emerald-200 hover:border-emerald-300 hover:bg-emerald-500/15 hover:text-emerald-100",
+        filterActive: "border-emerald-300 bg-gradient-to-r from-emerald-300 to-green-400 font-extrabold text-slate-950 shadow-[0_0_18px_-3px_rgba(52,211,153,0.72)]"
       },
       C: {
-        border: "border-cyan-400/65 shadow-[0_6px_22px_-12px_rgba(34,211,238,0.45)] hover:border-cyan-300 hover:shadow-[0_10px_28px_-10px_rgba(34,211,238,0.62)]",
-        borderComplete: "border-cyan-300/95 shadow-[0_10px_28px_-10px_rgba(34,211,238,0.62)] hover:border-cyan-200",
-        surface: "from-cyan-500/10 via-slate-900/95 to-slate-950",
+        border: "border-cyan-400/65 hover:border-cyan-300",
+        borderComplete: "border-cyan-300/95 ring-1 ring-cyan-400/35 hover:border-cyan-200",
+        surface: "from-cyan-500/18 via-[#0c192d] to-[#070b15]",
         divider: "border-cyan-400/35",
         bar: "bg-gradient-to-r from-cyan-300 via-sky-400 to-cyan-200",
         headerText: "bg-gradient-to-r from-cyan-200 via-cyan-300 to-sky-400 bg-clip-text text-transparent",
-        matchBorder: "border-cyan-400/60 hover:border-cyan-300 hover:shadow-[0_10px_26px_-12px_rgba(34,211,238,0.58)]",
-        matchReadyBg: "bg-gradient-to-br from-cyan-500/12 via-[#0d1424] to-slate-950",
-        matchPendingBg: "bg-gradient-to-br from-cyan-500/[0.06] via-slate-950/95 to-slate-950",
+        codeText: "text-cyan-300",
+        avatarBorder: "border-cyan-400/70",
+        matchBorder: "border-cyan-400/60 hover:border-cyan-300",
+        matchReadyBg: "bg-gradient-to-br from-cyan-500/16 via-[#0d1b30] to-[#070b15]",
+        matchPendingBg: "bg-gradient-to-br from-cyan-500/[0.08] via-[#0c1324] to-[#070b15]",
         matchCode: "text-cyan-300",
-        vsBadge: "border-cyan-400/55 bg-cyan-500/15 text-cyan-200 group-hover:border-cyan-300 group-hover:bg-cyan-500/25",
-        filterIdle: "border-cyan-400/40 bg-slate-900/90 text-cyan-200 hover:border-cyan-300 hover:bg-cyan-500/15 hover:text-cyan-100",
-        filterActive: "border-cyan-300 bg-gradient-to-r from-cyan-300 to-sky-400 font-extrabold text-slate-950 shadow-[0_0_16px_-3px_rgba(34,211,238,0.7)]"
+        vsBadge: "border-cyan-400/60 bg-cyan-500/15 text-cyan-200 group-hover:border-cyan-300 group-hover:bg-cyan-500/25",
+        filterIdle: "border-cyan-400/45 bg-slate-900/90 text-cyan-200 hover:border-cyan-300 hover:bg-cyan-500/15 hover:text-cyan-100",
+        filterActive: "border-cyan-300 bg-gradient-to-r from-cyan-300 to-sky-400 font-extrabold text-slate-950 shadow-[0_0_18px_-3px_rgba(34,211,238,0.72)]"
       },
       D: {
-        border: "border-rose-500/70 shadow-[0_6px_22px_-12px_rgba(244,63,94,0.48)] hover:border-rose-400 hover:shadow-[0_10px_28px_-10px_rgba(244,63,94,0.65)]",
-        borderComplete: "border-rose-400/95 shadow-[0_10px_28px_-10px_rgba(244,63,94,0.65)] hover:border-rose-300",
-        surface: "from-rose-500/12 via-slate-900/95 to-slate-950",
+        border: "border-rose-500/70 hover:border-rose-400",
+        borderComplete: "border-rose-400/95 ring-1 ring-rose-400/35 hover:border-rose-300",
+        surface: "from-rose-500/18 via-[#191226] to-[#070b15]",
         divider: "border-rose-400/35",
         bar: "bg-gradient-to-r from-rose-400 via-red-500 to-pink-400",
         headerText: "bg-gradient-to-r from-rose-300 via-rose-400 to-red-400 bg-clip-text text-transparent",
-        matchBorder: "border-rose-500/65 hover:border-rose-400 hover:shadow-[0_10px_26px_-12px_rgba(244,63,94,0.6)]",
-        matchReadyBg: "bg-gradient-to-br from-rose-500/14 via-[#0d1424] to-slate-950",
-        matchPendingBg: "bg-gradient-to-br from-rose-500/[0.06] via-slate-950/95 to-slate-950",
+        codeText: "text-rose-400",
+        avatarBorder: "border-rose-500/70",
+        matchBorder: "border-rose-500/65 hover:border-rose-400",
+        matchReadyBg: "bg-gradient-to-br from-rose-500/18 via-[#191429] to-[#070b15]",
+        matchPendingBg: "bg-gradient-to-br from-rose-500/[0.08] via-[#0c1324] to-[#070b15]",
         matchCode: "text-rose-400",
         vsBadge: "border-rose-400/60 bg-rose-500/15 text-rose-200 group-hover:border-rose-300 group-hover:bg-rose-500/25",
         filterIdle: "border-rose-400/45 bg-slate-900/90 text-rose-300 hover:border-rose-300 hover:bg-rose-500/15 hover:text-rose-100",
-        filterActive: "border-rose-300 bg-gradient-to-r from-rose-400 to-red-500 font-extrabold text-white shadow-[0_0_16px_-3px_rgba(244,63,94,0.72)]"
+        filterActive: "border-rose-300 bg-gradient-to-r from-rose-400 to-red-500 font-extrabold text-white shadow-[0_0_18px_-3px_rgba(244,63,94,0.72)]"
       },
       E: {
-        border: "border-indigo-400/70 shadow-[0_6px_22px_-12px_rgba(129,140,248,0.48)] hover:border-indigo-300 hover:shadow-[0_10px_28px_-10px_rgba(129,140,248,0.65)]",
-        borderComplete: "border-indigo-300/95 shadow-[0_10px_28px_-10px_rgba(129,140,248,0.65)] hover:border-indigo-200",
-        surface: "from-indigo-500/12 via-slate-900/95 to-slate-950",
+        border: "border-indigo-400/70 hover:border-indigo-300",
+        borderComplete: "border-indigo-300/95 ring-1 ring-indigo-400/35 hover:border-indigo-200",
+        surface: "from-indigo-500/18 via-[#111730] to-[#070b15]",
         divider: "border-indigo-400/35",
         bar: "bg-gradient-to-r from-indigo-400 via-blue-500 to-violet-400",
         headerText: "bg-gradient-to-r from-indigo-200 via-indigo-300 to-blue-400 bg-clip-text text-transparent",
-        matchBorder: "border-indigo-400/65 hover:border-indigo-300 hover:shadow-[0_10px_26px_-12px_rgba(129,140,248,0.6)]",
-        matchReadyBg: "bg-gradient-to-br from-indigo-500/14 via-[#0d1424] to-slate-950",
-        matchPendingBg: "bg-gradient-to-br from-indigo-500/[0.06] via-slate-950/95 to-slate-950",
+        codeText: "text-indigo-300",
+        avatarBorder: "border-indigo-400/70",
+        matchBorder: "border-indigo-400/65 hover:border-indigo-300",
+        matchReadyBg: "bg-gradient-to-br from-indigo-500/18 via-[#111934] to-[#070b15]",
+        matchPendingBg: "bg-gradient-to-br from-indigo-500/[0.08] via-[#0c1324] to-[#070b15]",
         matchCode: "text-indigo-300",
         vsBadge: "border-indigo-400/60 bg-indigo-500/15 text-indigo-200 group-hover:border-indigo-300 group-hover:bg-indigo-500/25",
         filterIdle: "border-indigo-400/45 bg-slate-900/90 text-indigo-200 hover:border-indigo-300 hover:bg-indigo-500/15 hover:text-indigo-100",
-        filterActive: "border-indigo-300 bg-gradient-to-r from-indigo-400 to-blue-500 font-extrabold text-white shadow-[0_0_16px_-3px_rgba(129,140,248,0.72)]"
+        filterActive: "border-indigo-300 bg-gradient-to-r from-indigo-400 to-blue-500 font-extrabold text-white shadow-[0_0_18px_-3px_rgba(129,140,248,0.72)]"
       },
       F: {
-        border: "border-fuchsia-400/70 shadow-[0_6px_22px_-12px_rgba(232,121,249,0.48)] hover:border-fuchsia-300 hover:shadow-[0_10px_28px_-10px_rgba(232,121,249,0.65)]",
-        borderComplete: "border-fuchsia-300/95 shadow-[0_10px_28px_-10px_rgba(232,121,249,0.65)] hover:border-fuchsia-200",
-        surface: "from-fuchsia-500/12 via-slate-900/95 to-slate-950",
+        border: "border-fuchsia-400/70 hover:border-fuchsia-300",
+        borderComplete: "border-fuchsia-300/95 ring-1 ring-fuchsia-400/35 hover:border-fuchsia-200",
+        surface: "from-fuchsia-500/18 via-[#18112b] to-[#070b15]",
         divider: "border-fuchsia-400/35",
         bar: "bg-gradient-to-r from-fuchsia-400 via-pink-500 to-purple-400",
         headerText: "bg-gradient-to-r from-fuchsia-200 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent",
-        matchBorder: "border-fuchsia-400/65 hover:border-fuchsia-300 hover:shadow-[0_10px_26px_-12px_rgba(232,121,249,0.6)]",
-        matchReadyBg: "bg-gradient-to-br from-fuchsia-500/14 via-[#0d1424] to-slate-950",
-        matchPendingBg: "bg-gradient-to-br from-fuchsia-500/[0.06] via-slate-950/95 to-slate-950",
+        codeText: "text-fuchsia-300",
+        avatarBorder: "border-fuchsia-400/70",
+        matchBorder: "border-fuchsia-400/65 hover:border-fuchsia-300",
+        matchReadyBg: "bg-gradient-to-br from-fuchsia-500/18 via-[#19122e] to-[#070b15]",
+        matchPendingBg: "bg-gradient-to-br from-fuchsia-500/[0.08] via-[#0c1324] to-[#070b15]",
         matchCode: "text-fuchsia-300",
         vsBadge: "border-fuchsia-400/60 bg-fuchsia-500/15 text-fuchsia-200 group-hover:border-fuchsia-300 group-hover:bg-fuchsia-500/25",
         filterIdle: "border-fuchsia-400/45 bg-slate-900/90 text-fuchsia-300 hover:border-fuchsia-300 hover:bg-fuchsia-500/15 hover:text-fuchsia-100",
-        filterActive: "border-fuchsia-300 bg-gradient-to-r from-fuchsia-400 to-pink-500 font-extrabold text-slate-950 shadow-[0_0_16px_-3px_rgba(232,121,249,0.72)]"
+        filterActive: "border-fuchsia-300 bg-gradient-to-r from-fuchsia-400 to-pink-500 font-extrabold text-slate-950 shadow-[0_0_18px_-3px_rgba(232,121,249,0.72)]"
       },
       G: {
-        border: "border-orange-500/70 shadow-[0_6px_22px_-12px_rgba(249,115,22,0.48)] hover:border-orange-400 hover:shadow-[0_10px_28px_-10px_rgba(249,115,22,0.65)]",
-        borderComplete: "border-orange-400/95 shadow-[0_10px_28px_-10px_rgba(249,115,22,0.65)] hover:border-orange-300",
-        surface: "from-orange-500/12 via-slate-900/95 to-slate-950",
+        border: "border-orange-500/70 hover:border-orange-400",
+        borderComplete: "border-orange-400/95 ring-1 ring-orange-400/35 hover:border-orange-300",
+        surface: "from-orange-500/18 via-[#1a1422] to-[#070b15]",
         divider: "border-orange-400/35",
         bar: "bg-gradient-to-r from-orange-400 via-amber-500 to-red-400",
         headerText: "bg-gradient-to-r from-orange-200 via-orange-400 to-red-400 bg-clip-text text-transparent",
-        matchBorder: "border-orange-500/65 hover:border-orange-400 hover:shadow-[0_10px_26px_-12px_rgba(249,115,22,0.6)]",
-        matchReadyBg: "bg-gradient-to-br from-orange-500/14 via-[#0d1424] to-slate-950",
-        matchPendingBg: "bg-gradient-to-br from-orange-500/[0.06] via-slate-950/95 to-slate-950",
+        codeText: "text-orange-400",
+        avatarBorder: "border-orange-500/70",
+        matchBorder: "border-orange-500/65 hover:border-orange-400",
+        matchReadyBg: "bg-gradient-to-br from-orange-500/18 via-[#1c1624] to-[#070b15]",
+        matchPendingBg: "bg-gradient-to-br from-orange-500/[0.08] via-[#0c1324] to-[#070b15]",
         matchCode: "text-orange-400",
         vsBadge: "border-orange-400/60 bg-orange-500/15 text-orange-200 group-hover:border-orange-300 group-hover:bg-orange-500/25",
         filterIdle: "border-orange-400/45 bg-slate-900/90 text-orange-300 hover:border-orange-300 hover:bg-orange-500/15 hover:text-orange-100",
-        filterActive: "border-orange-300 bg-gradient-to-r from-orange-400 to-amber-500 font-extrabold text-slate-950 shadow-[0_0_16px_-3px_rgba(249,115,22,0.72)]"
+        filterActive: "border-orange-300 bg-gradient-to-r from-orange-400 to-amber-500 font-extrabold text-slate-950 shadow-[0_0_18px_-3px_rgba(249,115,22,0.72)]"
       },
       H: {
-        border: "border-lime-400/65 shadow-[0_6px_22px_-12px_rgba(163,230,53,0.45)] hover:border-lime-300 hover:shadow-[0_10px_28px_-10px_rgba(163,230,53,0.62)]",
-        borderComplete: "border-lime-300/95 shadow-[0_10px_28px_-10px_rgba(163,230,53,0.62)] hover:border-lime-200",
-        surface: "from-lime-500/10 via-slate-900/95 to-slate-950",
+        border: "border-lime-400/65 hover:border-lime-300",
+        borderComplete: "border-lime-300/95 ring-1 ring-lime-400/35 hover:border-lime-200",
+        surface: "from-lime-500/16 via-[#101924] to-[#070b15]",
         divider: "border-lime-400/35",
         bar: "bg-gradient-to-r from-lime-300 via-green-400 to-yellow-300",
         headerText: "bg-gradient-to-r from-lime-200 via-lime-300 to-green-400 bg-clip-text text-transparent",
-        matchBorder: "border-lime-400/60 hover:border-lime-300 hover:shadow-[0_10px_26px_-12px_rgba(163,230,53,0.58)]",
-        matchReadyBg: "bg-gradient-to-br from-lime-500/12 via-[#0d1424] to-slate-950",
-        matchPendingBg: "bg-gradient-to-br from-lime-500/[0.06] via-slate-950/95 to-slate-950",
+        codeText: "text-lime-300",
+        avatarBorder: "border-lime-400/70",
+        matchBorder: "border-lime-400/60 hover:border-lime-300",
+        matchReadyBg: "bg-gradient-to-br from-lime-500/16 via-[#111c28] to-[#070b15]",
+        matchPendingBg: "bg-gradient-to-br from-lime-500/[0.08] via-[#0c1324] to-[#070b15]",
         matchCode: "text-lime-300",
-        vsBadge: "border-lime-400/55 bg-lime-500/15 text-lime-200 group-hover:border-lime-300 group-hover:bg-lime-500/25",
-        filterIdle: "border-lime-400/40 bg-slate-900/90 text-lime-200 hover:border-lime-300 hover:bg-lime-500/15 hover:text-lime-100",
-        filterActive: "border-lime-300 bg-gradient-to-r from-lime-300 to-green-400 font-extrabold text-slate-950 shadow-[0_0_16px_-3px_rgba(163,230,53,0.7)]"
+        vsBadge: "border-lime-400/60 bg-lime-500/15 text-lime-200 group-hover:border-lime-300 group-hover:bg-lime-500/25",
+        filterIdle: "border-lime-400/45 bg-slate-900/90 text-lime-200 hover:border-lime-300 hover:bg-lime-500/15 hover:text-lime-100",
+        filterActive: "border-lime-300 bg-gradient-to-r from-lime-300 to-green-400 font-extrabold text-slate-950 shadow-[0_0_18px_-3px_rgba(163,230,53,0.72)]"
       }
     };
 
@@ -9585,8 +9584,11 @@
     let drawLastRevealedCode = "";
     let drawStudioMatchFilter = "ALL";
     let drawPublicMatchFilter = "ALL";
+    const POST_PUBLISH_EDIT_WINDOW_MS = 10 * 60 * 1000;
     let drawSavingInProgress = false;
     let drawStudioForceOpen = false;
+    let drawEditWindowTimer = null;
+    let drawLastLocalPublishAtMs = 0;
 
     function getDrawParticipants() {
       const list = [];
@@ -9701,11 +9703,11 @@
       btn.setAttribute("aria-pressed", drawSoundEnabled ? "true" : "false");
       label.textContent = drawSoundEnabled ? "Sound: On" : "Sound: Off";
       if (drawSoundEnabled) {
-        btn.className = "inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-2 text-center text-[10px] font-bold leading-tight text-emerald-100 shadow-[0_6px_16px_-4px_rgba(16,185,129,0.3)] transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs";
+        btn.className = "rcl-control-3d inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-2 text-center text-[10px] font-bold leading-tight text-emerald-100 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs";
         icon.setAttribute("class", "h-4 w-4 shrink-0 text-emerald-300");
         icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
       } else {
-        btn.className = "inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-slate-700 bg-gradient-to-b from-slate-800/80 to-slate-950 px-2 py-2 text-center text-[10px] font-bold leading-tight text-slate-400 transition duration-200 hover:-translate-y-0.5 hover:border-slate-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs";
+        btn.className = "rcl-control-3d inline-flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border border-slate-700 bg-gradient-to-b from-slate-800/80 to-slate-950 px-2 py-2 text-center text-[10px] font-bold leading-tight text-slate-400 transition duration-200 hover:-translate-y-0.5 hover:border-slate-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 sm:min-h-[42px] sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:shrink-0 lg:whitespace-nowrap lg:px-3 lg:text-[11px] xl:px-3.5 xl:text-xs";
         icon.setAttribute("class", "h-4 w-4 shrink-0 text-slate-400");
         icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>';
       }
@@ -9718,9 +9720,9 @@
         const codes = [`${group}1`, `${group}2`, `${group}3`];
         const filledInGroup = codes.filter((c) => Boolean(assignments[c])).length;
         if (filledInGroup === 3) completeCount += 1;
-        const accent = DRAW_GROUP_ACCENTS[group] || "text-yellow-300 border-yellow-400/70";
-        const [textAccent, borderAccent] = accent.split(" ");
         const cardStyle = DRAW_GROUP_CARD_STYLES[group] || DRAW_GROUP_CARD_STYLES.A;
+        const textAccent = cardStyle.codeText;
+        const borderAccent = cardStyle.avatarBorder;
 
         const rowsHtml = codes.map((code) => {
           const entry = resolveAssignmentDisplay(assignments[code]);
@@ -9728,29 +9730,29 @@
           if (entry) {
             const avatar = entry.logoUrl
               ? `<img src="${escapeDrawHtml(entry.logoUrl)}" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-4 w-4 shrink-0 rounded border ${borderAccent} bg-slate-950 object-contain sm:h-7 sm:w-7 sm:rounded-md" />`
-              : `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" class="h-4 w-4 shrink-0 rounded border ${borderAccent} bg-slate-950 object-contain opacity-90 sm:h-7 sm:w-7 sm:rounded-md" />`;
+              : `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" class="h-4 w-4 shrink-0 rounded border ${borderAccent} bg-slate-950 object-contain opacity-95 sm:h-7 sm:w-7 sm:rounded-md" />`;
             return `
-              <div class="flex items-center gap-1 rounded-lg border ${isHighlight ? "border-amber-400 bg-amber-500/15 rcl-slot-spotlight" : "border-slate-800/90 bg-slate-900/90"} px-1 py-1 sm:gap-2 sm:px-2.5 sm:py-2">
+              <div class="flex items-center gap-1 rounded-lg border ${isHighlight ? "border-amber-400 bg-amber-500/20 rcl-slot-spotlight" : "border-slate-700/75 bg-[#0d1527]/95 shadow-[0_2px_0_#04070f,inset_0_1px_0_rgba(255,255,255,0.07)]"} px-1 py-1 sm:gap-2 sm:px-2.5 sm:py-2">
                 <span class="font-mono text-[8.5px] font-extrabold tabular-nums ${textAccent} w-3.5 shrink-0 sm:w-6 sm:text-xs">${code}</span>
                 ${avatar}
                 <div class="min-w-0 flex-1">
                   <p class="text-[8px] min-[390px]:text-[9px] font-bold leading-[1.15] tracking-tight text-white break-words sm:truncate sm:text-xs sm:tracking-normal" title="${escapeDrawHtml(entry.teamName)}">${escapeDrawHtml(entry.teamName)}</p>
-                  <p class="text-[7px] min-[390px]:text-[8px] leading-[1.15] tracking-tight text-slate-400 break-words sm:truncate sm:text-[11px] sm:tracking-normal" title="${escapeDrawHtml(entry.captainName)}">${escapeDrawHtml(entry.captainName)}</p>
+                  <p class="text-[7px] min-[390px]:text-[8px] leading-[1.15] tracking-tight text-slate-300/85 break-words sm:truncate sm:text-[11px] sm:tracking-normal" title="${escapeDrawHtml(entry.captainName)}">${escapeDrawHtml(entry.captainName)}</p>
                 </div>
               </div>
             `;
           }
           return `
-            <div class="flex items-center gap-1 rounded-lg border border-dashed border-slate-800 bg-slate-950/60 px-1 py-1 sm:gap-2 sm:px-2.5 sm:py-2">
-              <span class="font-mono text-[8.5px] font-bold tabular-nums ${textAccent} opacity-70 w-3.5 shrink-0 sm:w-6 sm:text-xs">${code}</span>
-              <span class="truncate text-[8.5px] text-slate-500 sm:text-xs">Awaiting draw…</span>
+            <div class="flex items-center gap-1 rounded-lg border border-dashed border-slate-700/80 bg-slate-950/65 px-1 py-1 sm:gap-2 sm:px-2.5 sm:py-2">
+              <span class="font-mono text-[8.5px] font-bold tabular-nums ${textAccent} opacity-75 w-3.5 shrink-0 sm:w-6 sm:text-xs">${code}</span>
+              <span class="truncate text-[8.5px] text-slate-400 sm:text-xs">Awaiting draw…</span>
             </div>
           `;
         }).join("");
 
         return `
-          <div class="group min-w-0 overflow-hidden rounded-xl border-[1.5px] ${filledInGroup === 3 ? cardStyle.borderComplete : cardStyle.border} bg-gradient-to-b ${cardStyle.surface} transition-all duration-200 hover:-translate-y-0.5">
-            <div class="h-[1px] w-full ${cardStyle.bar}"></div>
+          <div class="rcl-studio-card-3d group min-w-0 overflow-hidden rounded-xl border-[1.5px] ${filledInGroup === 3 ? cardStyle.borderComplete : cardStyle.border} bg-gradient-to-b ${cardStyle.surface}">
+            <div class="h-[3px] w-full ${cardStyle.bar}"></div>
             <div class="p-1.5 sm:p-3">
               <div class="mb-1.5 flex items-baseline justify-between gap-1 border-b ${cardStyle.divider} pb-1 sm:mb-2.5 sm:pb-2">
                 <h5 class="font-royal text-[11px] font-extrabold tracking-wide ${cardStyle.headerText} sm:text-sm">Group ${group}</h5>
@@ -9776,14 +9778,14 @@
         const groupStyle = opt !== "ALL" ? DRAW_GROUP_CARD_STYLES[opt] : null;
         const stateClasses = opt === "ALL"
           ? (active
-            ? "gold-gradient border-amber-300/90 font-extrabold text-slate-950 shadow-[0_0_16px_-3px_rgba(245,158,11,0.65)]"
+            ? "gold-gradient border-amber-300/90 font-extrabold text-slate-950 shadow-[0_0_18px_-3px_rgba(245,158,11,0.7)]"
             : "border-slate-700/90 bg-slate-900/90 font-bold text-slate-200 hover:-translate-y-0.5 hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300")
           : (active
             ? groupStyle.filterActive
             : `${groupStyle.filterIdle} font-bold hover:-translate-y-0.5`);
         return `
           <button type="button" data-match-group="${opt}" aria-pressed="${active ? "true" : "false"}"
-                  class="${spanClass} inline-flex items-center justify-center whitespace-nowrap rounded-lg border px-1 py-1.5 text-[10.5px] transition duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:px-2 sm:py-2 sm:text-xs ${stateClasses}">
+                  class="${spanClass} rcl-control-3d inline-flex items-center justify-center whitespace-nowrap rounded-lg border px-1 py-1.5 text-[10.5px] transition duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:px-2 sm:py-2 sm:text-xs ${stateClasses}">
             ${label}
           </button>
         `;
@@ -9801,9 +9803,9 @@
 
       containerEl.innerHTML = filtered.map((m) => {
         const matchLabel = `M${String(m.matchNo).padStart(2, "0")}`;
-        const accent = DRAW_GROUP_ACCENTS[m.group] || "text-yellow-300 border-yellow-400/70";
-        const [textAccent, borderAccent] = accent.split(" ");
         const cardStyle = DRAW_GROUP_CARD_STYLES[m.group] || DRAW_GROUP_CARD_STYLES.A;
+        const textAccent = cardStyle.codeText;
+        const borderAccent = cardStyle.avatarBorder;
         const teamAPending = m.teamA.startsWith("TBD");
         const teamBPending = m.teamB.startsWith("TBD");
         const teamAClass = teamAPending ? "text-slate-500 font-medium" : "text-white font-bold";
@@ -9815,14 +9817,14 @@
           ? `<img src="${escapeDrawHtml(m.logoB || "./images/RCL_Logo.jpeg")}" alt="${escapeDrawHtml(m.teamB)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-5 w-5 shrink-0 rounded border ${borderAccent} bg-slate-950 object-contain sm:h-7 sm:w-7 sm:rounded-md" />`
           : "";
         const captainAHtml = !teamAPending && m.captainA
-          ? `<span class="block text-[7.5px] min-[390px]:text-[8px] leading-tight tracking-tight text-slate-400 break-words sm:truncate sm:text-[10px] sm:tracking-normal" title="${escapeDrawHtml(m.captainA)}">${escapeDrawHtml(m.captainA)}</span>`
+          ? `<span class="block text-[7.5px] min-[390px]:text-[8px] leading-tight tracking-tight text-slate-300/85 break-words sm:truncate sm:text-[10px] sm:tracking-normal" title="${escapeDrawHtml(m.captainA)}">${escapeDrawHtml(m.captainA)}</span>`
           : "";
         const captainBHtml = !teamBPending && m.captainB
-          ? `<span class="block text-[7.5px] min-[390px]:text-[8px] leading-tight tracking-tight text-slate-400 break-words sm:truncate sm:text-[10px] sm:tracking-normal" title="${escapeDrawHtml(m.captainB)}">${escapeDrawHtml(m.captainB)}</span>`
+          ? `<span class="block text-[7.5px] min-[390px]:text-[8px] leading-tight tracking-tight text-slate-300/85 break-words sm:truncate sm:text-[10px] sm:tracking-normal" title="${escapeDrawHtml(m.captainB)}">${escapeDrawHtml(m.captainB)}</span>`
           : "";
         return `
-          <div class="group overflow-hidden rounded-xl border-[1.5px] ${cardStyle.matchBorder} ${m.ready ? cardStyle.matchReadyBg : cardStyle.matchPendingBg} transition-all duration-200 hover:-translate-y-0.5">
-            <div class="h-[2.5px] w-full ${cardStyle.bar}"></div>
+          <div class="rcl-studio-card-3d group overflow-hidden rounded-xl border-[1.5px] ${cardStyle.matchBorder} ${m.ready ? cardStyle.matchReadyBg : cardStyle.matchPendingBg}">
+            <div class="h-[3px] w-full ${cardStyle.bar}"></div>
             <div class="flex flex-col gap-2 p-2 sm:gap-2.5 sm:p-3">
               <div class="flex items-center justify-between gap-2 border-b ${cardStyle.divider} pb-1.5 text-[9.5px] sm:pb-2 sm:text-[11px]">
                 <div class="flex items-center gap-1.5 font-mono tabular-nums">
@@ -9830,23 +9832,23 @@
                   <span aria-hidden="true" class="text-slate-600">·</span>
                   <span class="font-extrabold ${cardStyle.headerText}">Group ${escapeDrawHtml(m.group)}</span>
                   <span aria-hidden="true" class="text-slate-600">·</span>
-                  <span class="text-slate-300/80">Round ${m.round}</span>
+                  <span class="text-slate-300/85">Round ${m.round}</span>
                 </div>
-                <span class="font-mono text-[9px] font-semibold tabular-nums ${textAccent} opacity-90 sm:text-[10.5px]">10 Overs</span>
+                <span class="font-mono text-[9px] font-semibold tabular-nums ${textAccent} opacity-95 sm:text-[10.5px]">10 Overs</span>
               </div>
               <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2">
                 <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
                   ${avatarA}
                   <div class="min-w-0 flex-1">
-                    <span class="block font-mono text-[8.5px] font-bold tabular-nums ${textAccent} opacity-80 sm:text-[10px]">${escapeDrawHtml(m.slotA)}</span>
+                    <span class="block font-mono text-[8.5px] font-bold tabular-nums ${textAccent} opacity-85 sm:text-[10px]">${escapeDrawHtml(m.slotA)}</span>
                     <span class="block text-[9px] min-[390px]:text-[10px] leading-[1.15] tracking-tight break-words sm:truncate sm:text-xs sm:tracking-normal ${teamAClass}" title="${escapeDrawHtml(m.teamA)}">${escapeDrawHtml(m.teamA)}</span>
                     ${captainAHtml}
                   </div>
                 </div>
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${cardStyle.vsBadge} font-display text-[10px] tracking-wider transition group-hover:scale-110 sm:h-7 sm:w-7 sm:text-xs">VS</span>
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${cardStyle.vsBadge} font-display text-[10px] tracking-wider shadow-[0_3px_0_#04070f] transition group-hover:scale-110 sm:h-7 sm:w-7 sm:text-xs">VS</span>
                 <div class="flex min-w-0 items-center justify-end gap-1.5 text-right sm:gap-2">
                   <div class="min-w-0 flex-1">
-                    <span class="block font-mono text-[8.5px] font-bold tabular-nums ${textAccent} opacity-80 sm:text-[10px]">${escapeDrawHtml(m.slotB)}</span>
+                    <span class="block font-mono text-[8.5px] font-bold tabular-nums ${textAccent} opacity-85 sm:text-[10px]">${escapeDrawHtml(m.slotB)}</span>
                     <span class="block text-[9px] min-[390px]:text-[10px] leading-[1.15] tracking-tight break-words sm:truncate sm:text-xs sm:tracking-normal ${teamBClass}" title="${escapeDrawHtml(m.teamB)}">${escapeDrawHtml(m.teamB)}</span>
                     ${captainBHtml}
                   </div>
@@ -9869,7 +9871,7 @@
           leftColor: "text-yellow-300",
           rightColor: "text-emerald-300",
           cardBorder: "border-yellow-400/60 hover:border-emerald-300 hover:shadow-[0_8px_22px_-10px_rgba(52,211,153,0.5)]",
-          cardBg: "bg-gradient-to-r from-yellow-500/10 via-slate-950/90 to-emerald-500/10",
+          cardBg: "bg-gradient-to-r from-yellow-500/14 via-[#0d1527] to-emerald-500/14",
           codeColor: "text-yellow-300",
           vsColor: "text-cyan-300"
         },
@@ -9880,7 +9882,7 @@
           leftColor: "text-cyan-300",
           rightColor: "text-rose-400",
           cardBorder: "border-cyan-400/60 hover:border-rose-400 hover:shadow-[0_8px_22px_-10px_rgba(244,63,94,0.5)]",
-          cardBg: "bg-gradient-to-r from-cyan-500/10 via-slate-950/90 to-rose-500/10",
+          cardBg: "bg-gradient-to-r from-cyan-500/14 via-[#0d1527] to-rose-500/14",
           codeColor: "text-cyan-300",
           vsColor: "text-rose-300"
         },
@@ -9891,7 +9893,7 @@
           leftColor: "text-indigo-300",
           rightColor: "text-fuchsia-400",
           cardBorder: "border-indigo-400/60 hover:border-fuchsia-400 hover:shadow-[0_8px_22px_-10px_rgba(232,121,249,0.5)]",
-          cardBg: "bg-gradient-to-r from-indigo-500/10 via-slate-950/90 to-fuchsia-500/10",
+          cardBg: "bg-gradient-to-r from-indigo-500/14 via-[#0d1527] to-fuchsia-500/14",
           codeColor: "text-indigo-300",
           vsColor: "text-fuchsia-300"
         },
@@ -9902,7 +9904,7 @@
           leftColor: "text-orange-400",
           rightColor: "text-lime-300",
           cardBorder: "border-orange-400/60 hover:border-lime-300 hover:shadow-[0_8px_22px_-10px_rgba(163,230,53,0.5)]",
-          cardBg: "bg-gradient-to-r from-orange-500/10 via-slate-950/90 to-lime-500/10",
+          cardBg: "bg-gradient-to-r from-orange-500/14 via-[#0d1527] to-lime-500/14",
           codeColor: "text-orange-400",
           vsColor: "text-lime-300"
         }
@@ -9914,7 +9916,7 @@
           left: "Winner QF 1",
           right: "Winner QF 2",
           cardBorder: "border-fuchsia-400/65 hover:border-pink-300 hover:shadow-[0_10px_26px_-10px_rgba(232,121,249,0.58)]",
-          cardBg: "bg-gradient-to-br from-fuchsia-500/14 via-slate-950/90 to-pink-500/10",
+          cardBg: "bg-gradient-to-br from-fuchsia-500/18 via-[#121029] to-pink-500/12",
           codeColor: "text-fuchsia-300",
           vsColor: "text-pink-400"
         },
@@ -9923,25 +9925,25 @@
           left: "Winner QF 3",
           right: "Winner QF 4",
           cardBorder: "border-violet-400/65 hover:border-fuchsia-300 hover:shadow-[0_10px_26px_-10px_rgba(167,139,250,0.58)]",
-          cardBg: "bg-gradient-to-br from-violet-500/14 via-slate-950/90 to-fuchsia-500/10",
+          cardBg: "bg-gradient-to-br from-violet-500/18 via-[#121029] to-fuchsia-500/12",
           codeColor: "text-violet-300",
           vsColor: "text-fuchsia-400"
         }
       ];
 
       containerEl.innerHTML = `
-        <div class="overflow-hidden rounded-xl border-2 border-cyan-400/75 bg-gradient-to-b from-cyan-950/35 via-slate-950 to-slate-950 shadow-[0_12px_34px_-12px_rgba(34,211,238,0.48)]">
-          <div class="h-[3px] w-full bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-500"></div>
+        <div class="rcl-studio-card-3d overflow-hidden rounded-xl border-2 border-cyan-400/75 bg-gradient-to-b from-cyan-500/16 via-[#0c172b] to-[#060a14]">
+          <div class="h-[3.5px] w-full bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-500"></div>
           <div class="p-3 sm:p-4 space-y-2 sm:space-y-2.5">
             <div class="flex items-baseline justify-between border-b border-cyan-400/35 pb-2">
               <h5 class="font-royal text-[11px] font-extrabold tracking-wide bg-gradient-to-r from-cyan-200 via-sky-300 to-indigo-300 bg-clip-text text-transparent sm:text-sm">Quarter-Finals · 4 Matches</h5>
-              <span class="text-[10px] font-semibold text-cyan-300/80 sm:text-[11px]">Tentative</span>
+              <span class="text-[10px] font-semibold text-cyan-300/85 sm:text-[11px]">Tentative</span>
             </div>
             ${qfMatches.map((qf) => `
-              <div class="rounded-lg border-[1.5px] ${qf.cardBorder} ${qf.cardBg} px-2.5 py-2 text-xs transition duration-200 hover:-translate-y-0.5 sm:px-3 sm:py-2.5">
+              <div class="rounded-lg border-[1.5px] ${qf.cardBorder} ${qf.cardBg} px-2.5 py-2 text-xs shadow-[0_3px_0_#04070f,inset_0_1px_0_rgba(255,255,255,0.08)] transition duration-200 hover:-translate-y-0.5 sm:px-3 sm:py-2.5">
                 <div class="flex items-center justify-between">
                   <span class="font-mono text-[9.5px] font-extrabold tabular-nums ${qf.codeColor} sm:text-[10.5px]">${qf.code}</span>
-                  <span class="font-mono text-[9px] tabular-nums text-cyan-200/70 sm:text-[10px]">10 Overs</span>
+                  <span class="font-mono text-[9px] tabular-nums text-cyan-200/75 sm:text-[10px]">10 Overs</span>
                 </div>
                 <p class="mt-1 flex items-center justify-between gap-1 text-[9.5px] min-[390px]:text-[10.5px] font-bold leading-tight whitespace-nowrap sm:block sm:text-xs"><span class="truncate ${qf.leftColor}">${qf.left}</span> <span class="shrink-0 px-0.5 font-display text-[11px] tracking-wider ${qf.vsColor} sm:px-1 sm:text-sm">VS</span> <span class="truncate ${qf.rightColor}">${qf.right}</span></p>
               </div>
@@ -9949,36 +9951,36 @@
           </div>
         </div>
 
-        <div class="overflow-hidden rounded-xl border-2 border-fuchsia-400/75 bg-gradient-to-b from-fuchsia-950/35 via-[#120926] to-slate-950 shadow-[0_12px_34px_-12px_rgba(232,121,249,0.5)]">
-          <div class="h-[3px] w-full bg-gradient-to-r from-fuchsia-400 via-pink-500 to-violet-400"></div>
+        <div class="rcl-studio-card-3d overflow-hidden rounded-xl border-2 border-fuchsia-400/75 bg-gradient-to-b from-fuchsia-500/16 via-[#140d28] to-[#060a14]">
+          <div class="h-[3.5px] w-full bg-gradient-to-r from-fuchsia-400 via-pink-500 to-violet-400"></div>
           <div class="p-3 sm:p-4 space-y-2.5 sm:space-y-3">
             <div class="flex items-baseline justify-between border-b border-fuchsia-400/35 pb-2">
               <h5 class="font-royal text-[11px] font-extrabold tracking-wide bg-gradient-to-r from-fuchsia-200 via-pink-300 to-violet-300 bg-clip-text text-transparent sm:text-sm">Semi-Finals · 2 Matches</h5>
-              <span class="text-[10px] font-semibold text-fuchsia-300/80 sm:text-[11px]">Tentative</span>
+              <span class="text-[10px] font-semibold text-fuchsia-300/85 sm:text-[11px]">Tentative</span>
             </div>
             ${sfMatches.map((sf) => `
-              <div class="rounded-lg border-[1.5px] ${sf.cardBorder} ${sf.cardBg} px-2.5 py-2.5 text-xs transition duration-200 hover:-translate-y-0.5 sm:px-3.5 sm:py-3.5">
+              <div class="rounded-lg border-[1.5px] ${sf.cardBorder} ${sf.cardBg} px-2.5 py-2.5 text-xs shadow-[0_3px_0_#04070f,inset_0_1px_0_rgba(255,255,255,0.08)] transition duration-200 hover:-translate-y-0.5 sm:px-3.5 sm:py-3.5">
                 <div class="flex items-center justify-between">
                   <span class="font-mono text-[9.5px] font-extrabold tabular-nums ${sf.codeColor} sm:text-[10.5px]">${sf.code}</span>
-                  <span class="font-mono text-[9px] font-semibold text-pink-300/80 sm:text-[10px]">Knockout</span>
+                  <span class="font-mono text-[9px] font-semibold text-pink-300/85 sm:text-[10px]">Knockout</span>
                 </div>
                 <p class="mt-1 text-[10.5px] min-[390px]:text-[11.5px] font-extrabold leading-tight whitespace-nowrap text-white sm:mt-1.5 sm:text-[13px]">${sf.left} <span class="px-1 font-display text-xs tracking-wider ${sf.vsColor} sm:px-1.5 sm:text-base">VS</span> ${sf.right}</p>
-                <p class="mt-1 text-[9.5px] text-fuchsia-200/75 sm:mt-1.5 sm:text-[11px]">10 Overs · Winner advances to Grand Finale</p>
+                <p class="mt-1 text-[9.5px] text-fuchsia-200/80 sm:mt-1.5 sm:text-[11px]">10 Overs · Winner advances to Grand Finale</p>
               </div>
             `).join("")}
           </div>
         </div>
 
-        <div class="rcl-finale-aura overflow-hidden rounded-xl border-2 border-amber-400/90 bg-gradient-to-b from-amber-500/20 via-[#1c0f06] to-black flex flex-col justify-between">
-          <div class="h-[3px] w-full bg-gradient-to-r from-yellow-200 via-amber-400 to-orange-500"></div>
+        <div class="rcl-studio-card-3d rcl-finale-aura overflow-hidden rounded-xl border-2 border-amber-400/90 bg-gradient-to-b from-amber-500/24 via-[#1c1106] to-[#070502] flex flex-col justify-between">
+          <div class="h-[3.5px] w-full bg-gradient-to-r from-yellow-200 via-amber-400 to-orange-500"></div>
           <div class="p-3 sm:p-4 flex flex-1 flex-col justify-between space-y-2.5 sm:space-y-3">
             <div>
               <div class="flex items-baseline justify-between border-b border-amber-400/40 pb-2">
                 <h5 class="font-royal text-[11px] font-extrabold tracking-wide bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-400 bg-clip-text text-transparent sm:text-sm">Grand Finale</h5>
                 <span class="text-[10px] font-semibold text-amber-300 sm:text-[11px]">Championship</span>
               </div>
-              <div class="rcl-stage-active-sheen mt-2.5 rounded-xl border-2 border-yellow-400/65 bg-gradient-to-b from-amber-500/18 via-orange-950/25 to-black/95 p-3 text-center shadow-[inset_0_1px_0_rgba(254,240,138,0.28)] sm:mt-3 sm:p-4">
-                <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-yellow-300/70 bg-gradient-to-br from-yellow-400/25 to-orange-500/20 text-yellow-200 shadow-[0_0_20px_-4px_rgba(250,204,21,0.65)] rcl-trophy-float sm:mb-2.5 sm:h-11 sm:w-11" aria-hidden="true">
+              <div class="rcl-stage-active-sheen mt-2.5 rounded-xl border-2 border-yellow-400/65 bg-gradient-to-b from-amber-500/22 via-[#231407]/90 to-[#0a0704] p-3 text-center shadow-[0_6px_18px_-4px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(254,240,138,0.32)] sm:mt-3 sm:p-4">
+                <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-yellow-300/75 bg-gradient-to-br from-yellow-400/30 to-orange-500/25 text-yellow-200 shadow-[0_0_22px_-3px_rgba(250,204,21,0.7)] rcl-trophy-float sm:mb-2.5 sm:h-11 sm:w-11" aria-hidden="true">
                   <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
                     <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
@@ -9993,7 +9995,7 @@
                 <p class="mt-1.5 text-[10.5px] font-bold text-yellow-200 sm:mt-2 sm:text-xs">Champions Trophy &amp; ₹1,11,111/-</p>
               </div>
             </div>
-            <p class="text-[10px] leading-relaxed text-amber-100/70 sm:text-[11px]">Final knockout dates and ground timings will be confirmed by Reddy's Association after the 24 league matches conclude.</p>
+            <p class="text-[10px] leading-relaxed text-amber-100/75 sm:text-[11px]">Final knockout dates and ground timings will be confirmed by Reddy's Association after the 24 league matches conclude.</p>
           </div>
         </div>
       `;
@@ -10017,8 +10019,8 @@
 
       if (stageEl) {
         stageEl.className = isHighlightingStage
-          ? `flex flex-col items-start justify-between gap-3 rounded-xl border border-amber-400 bg-amber-500/15 px-3.5 py-2.5 shadow-[0_0_18px_-4px_rgba(245,158,11,0.45)] transition sm:flex-row sm:items-center sm:px-4 sm:py-3 ${isOnStage ? "rcl-stage-active-sheen" : ""}`
-          : "flex flex-col items-start justify-between gap-3 rounded-xl border border-amber-500/35 bg-gradient-to-r from-slate-900 via-[#0e1424] to-slate-900 px-3.5 py-2.5 transition sm:flex-row sm:items-center sm:px-4 sm:py-3";
+          ? `rcl-studio-podium-3d flex flex-col items-start justify-between gap-3 rounded-xl border border-amber-400 bg-gradient-to-r from-amber-500/20 via-[#1a1829] to-amber-500/15 px-3.5 py-2.5 shadow-[0_0_22px_-4px_rgba(245,158,11,0.5)] transition sm:flex-row sm:items-center sm:px-4 sm:py-3 ${isOnStage ? "rcl-stage-active-sheen" : ""}`
+          : "rcl-studio-podium-3d flex flex-col items-start justify-between gap-3 rounded-xl border border-amber-400/45 bg-gradient-to-r from-[#0e172a] via-[#16223b] to-[#0e172a] px-3.5 py-2.5 transition sm:flex-row sm:items-center sm:px-4 sm:py-3";
       }
       if (avatarEl) {
         avatarEl.className = isHighlightingStage
@@ -10118,7 +10120,7 @@
             : `<img src="./images/RCL_Logo.jpeg" alt="RCL Team Slot" referrerpolicy="no-referrer" class="h-5 w-5 shrink-0 rounded-md border border-slate-700 bg-slate-950 object-contain opacity-80 shadow-sm sm:h-9 sm:w-9 sm:rounded-lg" />`;
         return `
           <button type="button" data-select-captain-slot="${p.slotNumber}"
-                  class="flex min-w-0 items-center gap-1.5 rounded-lg border px-1.5 py-1.5 text-left transition duration-150 sm:gap-2.5 sm:px-2.5 sm:py-2 ${isSelected ? "border-amber-400 bg-amber-500/15 shadow-[0_0_16px_-4px_rgba(245,158,11,0.4)]" : "border-slate-800 bg-slate-900/75 hover:-translate-y-0.5 hover:border-amber-500/50 hover:bg-slate-900 hover:shadow-[0_8px_18px_-10px_rgba(245,158,11,0.45)]"}">
+                  class="rcl-waiting-card-3d flex min-w-0 items-center gap-1.5 rounded-lg border px-1.5 py-1.5 text-left sm:gap-2.5 sm:px-2.5 sm:py-2 ${isSelected ? "border-amber-400 bg-amber-500/15 shadow-[0_0_16px_-4px_rgba(245,158,11,0.45)]" : "border-slate-700/80 bg-gradient-to-b from-slate-800/85 to-slate-950/95 hover:border-amber-400/60"}">
             ${avatarHtml}
             <div class="min-w-0 flex-1">
               <p class="text-[8.5px] min-[390px]:text-[9.5px] font-bold leading-tight tracking-tight text-white break-words sm:truncate sm:text-xs sm:tracking-normal">${escapeDrawHtml(p.teamName)}</p>
@@ -10347,6 +10349,10 @@
       if (panel3Meta) panel3Meta.textContent = `${completeGroups} / 8 Complete`;
 
       const showStudioExports = Boolean(drawStudioState.published && completeGroups === DRAW_GROUPS.length);
+      const studioExportBar = document.getElementById("studio-schedule-export-bar");
+      if (studioExportBar) {
+        studioExportBar.classList.toggle("hidden", !showStudioExports);
+      }
       syncExportButtonVisibility(
         document.getElementById("export-studio-groups-pdf-btn"),
         showStudioExports,
@@ -10408,6 +10414,10 @@
       const publicCompleteGroups = renderGroupCardsInto(document.getElementById("public-groups-grid"), assignments, "");
 
       const showPublicExports = Boolean(isLive && publicCompleteGroups === DRAW_GROUPS.length);
+      const publicExportBar = document.getElementById("public-schedule-export-bar");
+      if (publicExportBar) {
+        publicExportBar.classList.toggle("hidden", !showPublicExports);
+      }
       syncExportButtonVisibility(
         document.getElementById("export-public-groups-pdf-btn"),
         showPublicExports,
@@ -10533,6 +10543,7 @@
 
         await setDoc(doc(firebaseDb, "drawState", "published"), publishedPayload);
 
+        drawLastLocalPublishAtMs = Date.now();
         drawStudioState.published = true;
         drawStudioForceOpen = false;
         publicPublishedState = {
@@ -10541,11 +10552,12 @@
           assignments: cleanAssignments,
           matches,
           cricHeroesUrl: safeUrl,
-          publishedBy: verifiedAdminEmail
+          publishedBy: verifiedAdminEmail,
+          publishedAt: drawLastLocalPublishAtMs
         };
         await persistDrawStudioState();
         playDrawSound("publish");
-        setDrawStudioStatus(`Published live! ${drawnCount}/24 teams, 8 groups & 24 league matches are now visible to everyone.`, false);
+        setDrawStudioStatus(`Published live! ${drawnCount}/24 teams, 8 groups & 24 league matches are now visible to everyone. Edit Draw remains available to admins for 10 minutes.`, false);
         renderPublicPublishedSchedule();
         updateCaptainsDrawStudioDisplay();
         setTimeout(() => {
@@ -10750,6 +10762,7 @@
       drawStudioState.selectedSlot = 0;
       drawStudioState.published = false;
       publicPublishedState = null;
+      drawLastLocalPublishAtMs = 0;
       drawStudioForceOpen = false;
       drawStudioMatchFilter = "ALL";
       drawPublicMatchFilter = "ALL";
@@ -10830,6 +10843,53 @@
       });
     }
 
+    function getPublishedAtMillis(state) {
+      if (!state || state.published !== true) return 0;
+      const ts = state.publishedAt;
+      if (ts && typeof ts.toMillis === "function") {
+        const ms = ts.toMillis();
+        return Number.isFinite(ms) ? ms : 0;
+      }
+      if (ts && typeof ts.seconds === "number") {
+        return ts.seconds * 1000 + Math.floor((Number(ts.nanoseconds) || 0) / 1e6);
+      }
+      if (ts instanceof Date) {
+        const ms = ts.getTime();
+        return Number.isFinite(ms) ? ms : 0;
+      }
+      if (typeof ts === "number" && Number.isFinite(ts) && ts > 0) {
+        return ts;
+      }
+      if (typeof ts === "string") {
+        const ms = Date.parse(ts);
+        return Number.isFinite(ms) ? ms : 0;
+      }
+      if (drawLastLocalPublishAtMs > 0) {
+        return drawLastLocalPublishAtMs;
+      }
+      return 0;
+    }
+
+    function getPostPublishEditRemainingMs() {
+      if (!publicPublishedState || publicPublishedState.published !== true) return 0;
+      const publishedAtMs = getPublishedAtMillis(publicPublishedState);
+      if (!publishedAtMs) return 0;
+      const elapsed = Date.now() - publishedAtMs;
+      if (elapsed >= POST_PUBLISH_EDIT_WINDOW_MS) return 0;
+      return Math.min(POST_PUBLISH_EDIT_WINDOW_MS, POST_PUBLISH_EDIT_WINDOW_MS - elapsed);
+    }
+
+    function isWithinPostPublishEditWindow() {
+      return getPostPublishEditRemainingMs() > 0;
+    }
+
+    function formatEditWindowCountdown(remainingMs) {
+      const totalSeconds = Math.max(0, Math.ceil(remainingMs / 1000));
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${mins}:${String(secs).padStart(2, "0")}`;
+    }
+
     function isSchedulePublishedLive() {
       return Boolean(drawStudioState.published || (publicPublishedState && publicPublishedState.published === true));
     }
@@ -10839,18 +10899,45 @@
       const openBtn = document.getElementById("public-open-draw-studio-btn");
       const openLabel = document.getElementById("public-open-draw-studio-label");
       const publishedLive = isSchedulePublishedLive();
-      const shouldShowStudio = Boolean(isOrganiserAdmin && (!publishedLive || drawStudioForceOpen));
+      const editRemainingMs = getPostPublishEditRemainingMs();
+      const canEditAfterPublish = Boolean(
+        isOrganiserAdmin
+        && publicPublishedState
+        && publicPublishedState.published === true
+        && editRemainingMs > 0
+      );
+
+      if (publishedLive && !canEditAfterPublish) {
+        drawStudioForceOpen = false;
+      }
+
+      const shouldShowStudio = Boolean(
+        isOrganiserAdmin && (!publishedLive || (canEditAfterPublish && drawStudioForceOpen))
+      );
 
       if (studioEl) {
         studioEl.classList.toggle("hidden", !shouldShowStudio);
       }
       if (openBtn) {
-        const showToggleBtn = Boolean(isOrganiserAdmin && publicPublishedState && publicPublishedState.published === true);
-        openBtn.classList.toggle("hidden", !showToggleBtn);
-        openBtn.classList.toggle("inline-flex", showToggleBtn);
-        if (openLabel) {
-          openLabel.textContent = shouldShowStudio ? "Hide Draw Studio" : "Edit Draw Studio";
+        openBtn.classList.toggle("hidden", !canEditAfterPublish);
+        openBtn.classList.toggle("inline-flex", canEditAfterPublish);
+        if (openLabel && canEditAfterPublish) {
+          const countdown = formatEditWindowCountdown(editRemainingMs);
+          openLabel.textContent = shouldShowStudio
+            ? `Hide Draw Studio (${countdown})`
+            : `Edit Draw Studio (${countdown})`;
         }
+      }
+
+      if (canEditAfterPublish) {
+        if (!drawEditWindowTimer) {
+          drawEditWindowTimer = setInterval(() => {
+            updateCaptainsDrawStudioDisplay();
+          }, 1000);
+        }
+      } else if (drawEditWindowTimer) {
+        clearInterval(drawEditWindowTimer);
+        drawEditWindowTimer = null;
       }
     }
 
@@ -10994,7 +11081,11 @@
     });
 
     document.getElementById("public-open-draw-studio-btn")?.addEventListener("click", () => {
-      if (!isOrganiserAdmin) return;
+      if (!isOrganiserAdmin || !isWithinPostPublishEditWindow()) {
+        drawStudioForceOpen = false;
+        updateCaptainsDrawStudioDisplay();
+        return;
+      }
       drawStudioForceOpen = !drawStudioForceOpen;
       updateCaptainsDrawStudioDisplay();
       if (drawStudioForceOpen) {
