@@ -48,6 +48,7 @@
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./images/RCL_Logo_share.jpg" fetchpriority="high" />
 
   <style>
     html, body {
@@ -241,10 +242,13 @@
       color: #020617 !important;
     }
     .organisers-slider-viewport {
-      --org-gap: 10px;
+      --org-gap: 14px;
       container-type: inline-size;
       overflow: hidden;
       width: 100%;
+      padding: 18px 0 28px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
     }
     .organisers-slider-track {
       display: flex;
@@ -265,15 +269,93 @@
     }
     .organiser-smart-card {
       flex: 0 0 auto;
-      width: min(150px, calc((100vw - 42px) / 2));
-      width: min(150px, calc((100cqi - var(--org-gap)) / 2));
+      width: min(156px, calc((100vw - 44px) / 2));
+      width: min(156px, calc((100cqi - var(--org-gap)) / 2));
+      position: relative;
+      --mx: 50%;
+      --my: 30%;
+      --rx: 6deg;
+      --ry: -5deg;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.2), transparent 58%),
+        linear-gradient(155deg, rgba(26, 36, 62, 0.96) 0%, rgba(11, 16, 30, 0.98) 58%, rgba(5, 8, 17, 1) 100%) !important;
+      border: 1px solid rgba(251, 191, 36, 0.44) !important;
+      transform: perspective(900px) rotateX(var(--rx, 6deg)) rotateY(var(--ry, -5deg)) translateY(0);
+      box-shadow:
+        0 6px 0 #1f1406,
+        0 7px 0 rgba(251, 191, 36, 0.4),
+        0 18px 32px -10px rgba(0, 0, 0, 0.92),
+        0 0 24px -8px rgba(245, 158, 11, 0.3),
+        inset 0 1px 0 rgba(254, 249, 195, 0.4),
+        inset 0 -1px 0 rgba(245, 158, 11, 0.16);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.2s ease;
+      will-change: transform;
+    }
+    .organiser-smart-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(140px circle at var(--mx) var(--my), rgba(254, 240, 138, 0.28), transparent 65%);
+      opacity: 0.45;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .organiser-smart-card::after {
+      content: "";
+      position: absolute;
+      top: -35%;
+      left: -80%;
+      width: 52%;
+      height: 175%;
+      background: linear-gradient(90deg, transparent, rgba(254, 249, 195, 0.24), transparent);
+      transform: skewX(-24deg) translateX(0);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .organiser-smart-card:hover,
+    .organiser-smart-card:focus-within {
+      border-color: rgba(253, 224, 71, 0.9) !important;
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px) scale(1.04);
+      box-shadow:
+        0 10px 0 #1f1406,
+        0 11px 0 rgba(253, 224, 71, 0.65),
+        0 26px 42px -10px rgba(0, 0, 0, 0.96),
+        0 0 34px -4px rgba(251, 191, 36, 0.52),
+        inset 0 1px 0 rgba(254, 249, 195, 0.65);
+      z-index: 15;
+    }
+    .organiser-smart-card:hover::before,
+    .organiser-smart-card:focus-within::before {
+      opacity: 1;
+    }
+    .organiser-smart-card:hover::after,
+    .organiser-smart-card:focus-within::after {
+      transform: skewX(-24deg) translateX(420%);
+    }
+    .organiser-smart-card .gold-gradient {
+      box-shadow:
+        0 3px 0 #78350f,
+        0 6px 12px -2px rgba(245, 158, 11, 0.5),
+        inset 0 1px 1px rgba(254, 249, 195, 0.85);
+    }
+    .organiser-smart-card a {
+      box-shadow:
+        0 3px 0 rgba(2, 6, 23, 0.9),
+        0 6px 12px -4px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .organiser-smart-card a:active {
+      transform: translateY(2px) scale(0.96);
     }
     @media (min-width: 640px) {
       .organisers-slider-viewport {
-        --org-gap: 12px;
+        --org-gap: 18px;
       }
       .organiser-smart-card {
-        width: 170px;
+        width: 178px;
       }
     }
     @keyframes organisersSlideRTL {
@@ -469,24 +551,24 @@
       transform-style: preserve-3d;
       background: linear-gradient(160deg, rgba(30, 41, 59, 0.96), rgba(11, 16, 30, 0.98));
       box-shadow:
-        0 4px 0 rgba(15, 23, 42, 0.98),
+        0 3px 0 rgba(15, 23, 42, 0.98),
         0 8px 18px -4px rgba(0, 0, 0, 0.78),
         inset 0 1px 0 rgba(251, 191, 36, 0.36),
         inset 0 -1px 0 rgba(0, 0, 0, 0.45);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.22s ease,
-                  color 0.22s ease;
+      transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.14s ease,
+                  color 0.14s ease;
     }
     .rcl-nav-3d-btn:hover {
-      transform: perspective(500px) translateY(-2px) rotateX(10deg) scale(1.05);
+      transform: perspective(500px) translateY(-1.5px) rotateX(8deg) scale(1.04);
       box-shadow:
-        0 6px 0 rgba(15, 23, 42, 0.98),
-        0 12px 24px -4px rgba(245, 158, 11, 0.32),
-        inset 0 1px 0 rgba(254, 240, 138, 0.6);
+        0 5px 0 rgba(15, 23, 42, 0.98),
+        0 12px 24px -4px rgba(245, 158, 11, 0.34),
+        inset 0 1px 0 rgba(254, 240, 138, 0.65);
     }
     .rcl-nav-3d-btn:active {
-      transform: translateY(2px) scale(0.95);
+      transform: translateY(1.5px) scale(0.95);
       box-shadow:
         0 1px 0 rgba(15, 23, 42, 0.98),
         0 3px 8px -2px rgba(0, 0, 0, 0.75),
@@ -494,42 +576,38 @@
     }
     #mobile-menu-icon {
       display: inline-block;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #mobile-menu-btn[aria-expanded="true"] {
-      border-color: rgba(251, 191, 36, 0.85);
-      background: linear-gradient(160deg, rgba(120, 53, 15, 0.55), rgba(15, 23, 42, 0.98));
+      border-color: rgba(253, 224, 71, 0.85);
+      background: linear-gradient(160deg, rgba(146, 64, 14, 0.62), rgba(15, 23, 42, 0.98));
       box-shadow:
-        0 4px 0 rgba(69, 26, 3, 0.9),
-        0 0 22px -2px rgba(251, 191, 36, 0.45),
-        inset 0 1px 0 rgba(254, 240, 138, 0.55);
+        0 3px 0 rgba(69, 26, 3, 0.9),
+        0 0 22px -2px rgba(251, 191, 36, 0.5),
+        inset 0 1px 0 rgba(254, 240, 138, 0.65);
     }
     #mobile-menu-btn[aria-expanded="true"] #mobile-menu-icon {
-      transform: rotate(90deg) scale(1.1);
+      transform: rotate(90deg) scale(1.08);
     }
 
     @keyframes rclMenu3dOpen {
       0% {
         opacity: 0;
-        transform: perspective(1200px) rotateX(-18deg) rotateY(8deg) translateY(-12px) scale(0.93);
-      }
-      65% {
-        opacity: 1;
-        transform: perspective(1200px) rotateX(2.5deg) rotateY(-1deg) translateY(2px) scale(1.008);
+        transform: perspective(1000px) rotateX(-7deg) translateY(-8px) scale(0.965);
       }
       100% {
         opacity: 1;
-        transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1);
+        transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
       }
     }
     @keyframes rclMenuItem3dIn {
       0% {
         opacity: 0;
-        transform: perspective(850px) rotateX(-34deg) rotateY(7deg) translateY(14px) translateZ(-26px) scale(0.94);
+        transform: translate3d(0, 7px, 0) scale(0.975);
       }
       100% {
         opacity: 1;
-        transform: perspective(850px) rotateX(0deg) rotateY(0deg) translateY(0) translateZ(0) scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
       }
     }
     @keyframes rclMenuTopBeam {
@@ -540,47 +618,48 @@
 
     .rcl-menu-3d-panel {
       transform-origin: top right;
-      perspective: 1100px;
       background:
-        radial-gradient(circle at 85% 0%, rgba(251, 191, 36, 0.14), transparent 46%),
-        radial-gradient(circle at 12% 100%, rgba(56, 189, 248, 0.1), transparent 48%),
-        linear-gradient(165deg, rgba(11, 16, 30, 0.97), rgba(5, 8, 17, 0.985));
+        radial-gradient(ellipse 75% 42% at 92% 0%, rgba(251, 191, 36, 0.18), transparent 62%),
+        radial-gradient(ellipse 65% 45% at 8% 100%, rgba(56, 189, 248, 0.12), transparent 62%),
+        linear-gradient(168deg, rgba(13, 19, 36, 0.96) 0%, rgba(6, 10, 22, 0.985) 55%, rgba(3, 5, 13, 0.99) 100%);
       box-shadow:
-        0 28px 64px -12px rgba(0, 0, 0, 0.94),
-        0 10px 28px -8px rgba(245, 158, 11, 0.18),
-        0 0 0 1px rgba(251, 191, 36, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      animation: rclMenu3dOpen 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        0 26px 60px -12px rgba(0, 0, 0, 0.95),
+        0 12px 32px -10px rgba(245, 158, 11, 0.24),
+        0 0 0 1px rgba(251, 191, 36, 0.34),
+        inset 0 1px 0 rgba(254, 240, 138, 0.26),
+        inset 0 -1px 0 rgba(56, 189, 248, 0.08);
+      animation: rclMenu3dOpen 0.17s cubic-bezier(0.16, 1, 0.3, 1) both;
       will-change: transform, opacity;
+      contain: layout style;
     }
     .rcl-menu-3d-beam {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), rgba(254, 240, 138, 0.95), rgba(56, 189, 248, 0.8), rgba(245, 158, 11, 0.15));
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(254, 249, 195, 0.98), rgba(251, 191, 36, 0.92), rgba(56, 189, 248, 0.78), rgba(245, 158, 11, 0.12));
       background-size: 220% 100%;
-      animation: rclMenuTopBeam 5s ease infinite;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.65);
+      animation: rclMenuTopBeam 3.8s ease infinite;
     }
 
     .rcl-menu-3d-item {
       position: relative;
       overflow: hidden;
-      transform-style: preserve-3d;
       --mx: 50%;
       --my: 50%;
       --rx: 0deg;
       --ry: 0deg;
-      background: linear-gradient(155deg, rgba(22, 31, 52, 0.9), rgba(10, 14, 26, 0.96));
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: linear-gradient(145deg, rgba(24, 34, 58, 0.86) 0%, rgba(11, 16, 30, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.085);
       box-shadow:
-        0 4px 0 rgba(3, 6, 14, 0.96),
-        0 8px 16px -6px rgba(0, 0, 0, 0.68),
-        inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      animation: rclMenuItem3dIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-      animation-delay: calc(var(--menu-i, 0) * 38ms + 45ms);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.22s ease,
-                  background 0.22s ease,
-                  color 0.2s ease;
-      will-change: transform;
+        0 3px 0 rgba(2, 5, 12, 0.92),
+        0 6px 14px -6px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: rclMenuItem3dIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: calc(var(--menu-i, 0) * 12ms + 10ms);
+      transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.15s ease,
+                  background 0.15s ease,
+                  color 0.14s ease;
+      will-change: transform, opacity;
     }
     .rcl-menu-3d-item.hidden {
       display: none !important;
@@ -589,33 +668,33 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(140px circle at var(--mx) var(--my), rgba(251, 191, 36, 0.22), transparent 65%);
+      background: radial-gradient(150px circle at var(--mx) var(--my), rgba(253, 224, 71, 0.2), rgba(245, 158, 11, 0.07) 42%, transparent 70%);
       opacity: 0;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.16s ease;
       pointer-events: none;
     }
     .rcl-menu-3d-item::after {
       content: "";
       position: absolute;
-      top: -40%;
-      left: -65%;
-      width: 48%;
-      height: 180%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      top: -45%;
+      left: -68%;
+      width: 46%;
+      height: 190%;
+      background: linear-gradient(90deg, transparent, rgba(254, 249, 195, 0.2), transparent);
       transform: skewX(-24deg) translateX(0);
-      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
       pointer-events: none;
     }
     .rcl-menu-3d-item:hover,
     .rcl-menu-3d-item:focus-visible {
-      border-color: rgba(251, 191, 36, 0.58);
-      background: linear-gradient(155deg, rgba(34, 45, 74, 0.96), rgba(14, 20, 38, 0.98));
-      transform: perspective(750px) translateY(-2.5px) translateX(3px) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -4deg)) scale(1.018);
+      border-color: rgba(253, 224, 71, 0.58);
+      background: linear-gradient(145deg, rgba(36, 49, 82, 0.96) 0%, rgba(15, 22, 42, 0.98) 100%);
+      transform: perspective(750px) translateY(-1.5px) translateX(2px) rotateX(var(--rx, 3deg)) rotateY(var(--ry, -3deg)) scale(1.012);
       box-shadow:
-        0 6px 0 rgba(5, 8, 18, 0.98),
-        0 14px 24px -8px rgba(245, 158, 11, 0.32),
-        inset 0 1px 0 rgba(254, 240, 138, 0.34);
-      color: #fde68a;
+        0 5px 0 rgba(4, 7, 16, 0.96),
+        0 12px 22px -8px rgba(245, 158, 11, 0.36),
+        inset 0 1px 0 rgba(254, 249, 195, 0.38);
+      color: #fef08a;
       outline: none;
     }
     .rcl-menu-3d-item:hover::before,
@@ -624,10 +703,10 @@
     }
     .rcl-menu-3d-item:hover::after,
     .rcl-menu-3d-item:focus-visible::after {
-      transform: skewX(-24deg) translateX(420%);
+      transform: skewX(-24deg) translateX(440%);
     }
     .rcl-menu-3d-item:active {
-      transform: perspective(750px) translateY(2px) scale(0.985);
+      transform: translateY(1.5px) scale(0.985);
       box-shadow:
         0 1px 0 rgba(3, 6, 14, 0.98),
         0 4px 10px -4px rgba(0, 0, 0, 0.78),
@@ -635,76 +714,739 @@
     }
 
     .rcl-menu-3d-icon {
-      transform: translateZ(10px);
       box-shadow:
-        0 3px 0 rgba(2, 6, 23, 0.75),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.26s ease;
+        0 2px 6px rgba(2, 6, 23, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.16s ease,
+                  filter 0.16s ease;
     }
     .rcl-menu-3d-item:hover .rcl-menu-3d-icon,
     .rcl-menu-3d-item:focus-visible .rcl-menu-3d-icon {
-      transform: translateZ(20px) scale(1.12) rotate(-6deg);
+      transform: scale(1.1) rotate(-5deg);
+      filter: brightness(1.16);
       box-shadow:
-        0 5px 12px -2px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        0 4px 12px -2px rgba(0, 0, 0, 0.65),
+        0 0 12px -3px rgba(251, 191, 36, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
     .rcl-menu-3d-label {
-      transform: translateZ(8px);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .rcl-menu-3d-item:hover .rcl-menu-3d-label,
     .rcl-menu-3d-item:focus-visible .rcl-menu-3d-label {
-      transform: translateZ(14px) translateX(2px);
+      transform: translateX(2.5px);
     }
     .rcl-menu-3d-arrow {
       opacity: 0.45;
-      transform: translateZ(6px);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, color 0.22s ease;
+      transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.14s ease, color 0.14s ease;
     }
     .rcl-menu-3d-item:hover .rcl-menu-3d-arrow,
     .rcl-menu-3d-item:focus-visible .rcl-menu-3d-arrow {
       opacity: 1;
-      transform: translateZ(12px) translateX(4px);
-      color: #fcd34d;
+      transform: translateX(4px);
+      color: #fde047;
     }
 
     .rcl-menu-3d-admin-emerald {
-      background: linear-gradient(155deg, rgba(6, 78, 59, 0.55), rgba(6, 36, 32, 0.92));
-      border-color: rgba(52, 211, 153, 0.32);
+      background: linear-gradient(145deg, rgba(6, 95, 70, 0.52) 0%, rgba(5, 34, 30, 0.95) 100%);
+      border-color: rgba(52, 211, 153, 0.36);
       box-shadow:
-        0 4px 0 rgba(2, 30, 24, 0.96),
-        0 8px 16px -6px rgba(16, 185, 129, 0.22),
-        inset 0 1px 0 rgba(110, 231, 183, 0.28);
+        0 3px 0 rgba(2, 28, 22, 0.96),
+        0 6px 14px -6px rgba(16, 185, 129, 0.25),
+        inset 0 1px 0 rgba(167, 243, 208, 0.3);
     }
     .rcl-menu-3d-admin-emerald:hover,
     .rcl-menu-3d-admin-emerald:focus-visible {
-      border-color: rgba(52, 211, 153, 0.72);
-      background: linear-gradient(155deg, rgba(6, 95, 70, 0.78), rgba(6, 48, 42, 0.96));
+      border-color: rgba(52, 211, 153, 0.78);
+      background: linear-gradient(145deg, rgba(6, 112, 82, 0.78) 0%, rgba(6, 48, 42, 0.98) 100%);
       box-shadow:
-        0 6px 0 rgba(2, 30, 24, 0.98),
-        0 14px 24px -8px rgba(16, 185, 129, 0.38),
-        inset 0 1px 0 rgba(167, 243, 208, 0.42);
+        0 5px 0 rgba(2, 28, 22, 0.98),
+        0 12px 22px -8px rgba(16, 185, 129, 0.42),
+        inset 0 1px 0 rgba(167, 243, 208, 0.48);
       color: #a7f3d0;
     }
 
     .rcl-menu-3d-admin-gold {
-      background: linear-gradient(155deg, rgba(120, 53, 15, 0.45), rgba(28, 19, 10, 0.94));
-      border-color: rgba(251, 191, 36, 0.38);
+      background: linear-gradient(145deg, rgba(146, 64, 14, 0.48) 0%, rgba(28, 17, 8, 0.96) 100%);
+      border-color: rgba(251, 191, 36, 0.42);
       box-shadow:
-        0 4px 0 rgba(36, 18, 4, 0.96),
-        0 8px 16px -6px rgba(245, 158, 11, 0.25),
-        inset 0 1px 0 rgba(253, 224, 71, 0.32);
+        0 3px 0 rgba(36, 18, 4, 0.96),
+        0 6px 14px -6px rgba(245, 158, 11, 0.28),
+        inset 0 1px 0 rgba(254, 240, 138, 0.36);
     }
     .rcl-menu-3d-admin-gold:hover,
     .rcl-menu-3d-admin-gold:focus-visible {
-      border-color: rgba(251, 191, 36, 0.8);
-      background: linear-gradient(155deg, rgba(146, 64, 14, 0.65), rgba(45, 25, 8, 0.96));
+      border-color: rgba(253, 224, 71, 0.85);
+      background: linear-gradient(145deg, rgba(180, 83, 9, 0.65) 0%, rgba(45, 25, 8, 0.98) 100%);
       box-shadow:
-        0 6px 0 rgba(36, 18, 4, 0.98),
-        0 14px 24px -8px rgba(245, 158, 11, 0.42),
-        inset 0 1px 0 rgba(254, 240, 138, 0.5);
+        0 5px 0 rgba(36, 18, 4, 0.98),
+        0 12px 22px -8px rgba(245, 158, 11, 0.48),
+        inset 0 1px 0 rgba(254, 249, 195, 0.55);
+      color: #fef9c3;
+    }
+
+    /* ==================== 3D HEADER BRAND & SHOWCASE SECTIONS ==================== */
+    .rcl-brand-3d {
+      perspective: 750px;
+      transform-style: preserve-3d;
+    }
+    .rcl-brand-crest-3d {
+      position: relative;
+      transform: perspective(600px) rotateY(-10deg) rotateX(6deg);
+      border-radius: 9999px;
+      padding: 2px;
+      background: linear-gradient(135deg, #fef9c3 0%, #f59e0b 50%, #78350f 100%);
+      box-shadow:
+        0 3px 0 #78350f,
+        0 8px 18px -4px rgba(0, 0, 0, 0.88),
+        0 0 18px -2px rgba(251, 191, 36, 0.55);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .rcl-brand-crest-3d::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(254, 240, 138, 0.85) 60deg, transparent 130deg, rgba(245, 158, 11, 0.6) 240deg, transparent 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      animation: rclGoldOrbit 4.2s linear infinite;
+      pointer-events: none;
+    }
+    .rcl-brand-3d:hover .rcl-brand-crest-3d,
+    .rcl-brand-3d:focus-visible .rcl-brand-crest-3d {
+      transform: perspective(600px) rotateY(0deg) rotateX(0deg) translateY(-1.5px) scale(1.07);
+      box-shadow:
+        0 5px 0 #78350f,
+        0 12px 24px -4px rgba(245, 158, 11, 0.5),
+        0 0 24px rgba(253, 224, 71, 0.65);
+    }
+    .rcl-brand-stack-3d {
+      transform: perspective(700px) rotateX(5deg) rotateY(-2.5deg);
+      transform-origin: left center;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .rcl-brand-3d:hover .rcl-brand-stack-3d,
+    .rcl-brand-3d:focus-visible .rcl-brand-stack-3d {
+      transform: perspective(700px) rotateX(0deg) rotateY(0deg) translateY(-1px);
+    }
+    .rcl-brand-title-3d {
       color: #fef08a;
+      text-shadow:
+        0 1px 0 #eab308,
+        0 2px 0 #b45309,
+        0 3px 0 #451a03,
+        0 5px 12px rgba(245, 158, 11, 0.45),
+        0 8px 16px rgba(0, 0, 0, 0.9);
+    }
+    .rcl-brand-sub-3d {
+      color: #f1f5f9;
+      text-shadow:
+        0 1px 0 #334155,
+        0 2px 0 #090d16,
+        0 4px 10px rgba(0, 0, 0, 0.92);
+    }
+
+    .rcl-3d-stage-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(251, 191, 36, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(251, 191, 36, 0.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      transform: perspective(650px) rotateX(58deg) translateY(-10%) scale(1.45);
+      transform-origin: center top;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 0%, transparent 78%);
+      opacity: 0.72;
+    }
+    .rcl-heading-3d {
+      text-shadow:
+        0 1px 0 #cbd5e1,
+        0 2px 0 #64748b,
+        0 3px 0 #1e293b,
+        0 4px 0 #090d16,
+        0 10px 24px rgba(0, 0, 0, 0.92);
+    }
+    .rcl-heading-gold-3d {
+      color: #fef08a;
+      -webkit-text-fill-color: #fef08a;
+      background: none;
+      text-shadow:
+        0 1px 0 #facc15,
+        0 2px 0 #d97706,
+        0 3px 0 #92400e,
+        0 4px 0 #451a03,
+        0 8px 20px rgba(245, 158, 11, 0.55),
+        0 14px 28px rgba(0, 0, 0, 0.92);
+    }
+    .rcl-3d-header-plaque {
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(251, 191, 36, 0.16), transparent 65%),
+        linear-gradient(168deg, rgba(18, 25, 44, 0.9) 0%, rgba(8, 12, 24, 0.95) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      transform: perspective(1000px) rotateX(4deg);
+      box-shadow:
+        0 8px 0 #181005,
+        0 9px 0 rgba(251, 191, 36, 0.34),
+        0 26px 50px -14px rgba(0, 0, 0, 0.92),
+        0 0 38px -12px rgba(245, 158, 11, 0.32),
+        inset 0 1px 0 rgba(254, 249, 195, 0.34);
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rcl-3d-header-plaque:hover {
+      transform: perspective(1000px) rotateX(0deg) translateY(-3px);
+      box-shadow:
+        0 11px 0 #181005,
+        0 12px 0 rgba(253, 224, 71, 0.48),
+        0 32px 60px -14px rgba(0, 0, 0, 0.96),
+        0 0 46px -10px rgba(251, 191, 36, 0.44),
+        inset 0 1px 0 rgba(254, 249, 195, 0.5);
+    }
+    .rcl-3d-ribbon-bar {
+      background: linear-gradient(145deg, rgba(146, 64, 14, 0.32), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow:
+        0 4px 0 #1c1205,
+        0 10px 20px -6px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(254, 249, 195, 0.35);
+    }
+
+    .rcl-sponsor-stage-3d {
+      perspective: 1200px;
+    }
+    @keyframes rclSponsorFloat3d {
+      0%, 100% {
+        transform: perspective(1200px) rotateX(3.5deg) rotateY(-2deg) translateY(0px);
+      }
+      50% {
+        transform: perspective(1200px) rotateX(1deg) rotateY(2deg) translateY(-5px);
+      }
+    }
+    @keyframes rclCrestFloat3d {
+      0%, 100% {
+        transform: translateY(0px) rotateY(-6deg) rotateX(4deg);
+      }
+      50% {
+        transform: translateY(-6px) rotateY(6deg) rotateX(-2deg);
+      }
+    }
+    .rcl-sponsor-card-3d {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 28%;
+      --rx: 3.5deg;
+      --ry: -2deg;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(251, 191, 36, 0.2), transparent 64%),
+        radial-gradient(ellipse 60% 45% at 50% 100%, rgba(220, 38, 38, 0.14), transparent 68%),
+        linear-gradient(166deg, rgba(17, 24, 42, 0.95) 0%, rgba(8, 12, 23, 0.98) 54%, rgba(4, 6, 12, 0.99) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow:
+        0 10px 0 #1a1105,
+        0 11px 0 rgba(251, 191, 36, 0.42),
+        0 34px 72px -14px rgba(0, 0, 0, 0.96),
+        0 0 56px -14px rgba(245, 158, 11, 0.36),
+        inset 0 1px 0 rgba(254, 249, 195, 0.4),
+        inset 0 -1px 0 rgba(245, 158, 11, 0.18);
+      animation: rclSponsorFloat3d 7.5s ease-in-out infinite;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.24s ease;
+      will-change: transform;
+    }
+    .rcl-sponsor-card-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(254, 240, 138, 0.16), transparent 62%);
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .rcl-sponsor-card-3d:hover {
+      animation: none;
+      border-color: rgba(253, 224, 71, 0.78);
+      transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+      box-shadow:
+        0 14px 0 #1a1105,
+        0 15px 0 rgba(253, 224, 71, 0.6),
+        0 42px 84px -14px rgba(0, 0, 0, 0.98),
+        0 0 70px -12px rgba(251, 191, 36, 0.5),
+        inset 0 1px 0 rgba(254, 249, 195, 0.55);
+    }
+    .rcl-sponsor-crest-3d {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #fef9c3 0%, #f59e0b 48%, #78350f 100%);
+      box-shadow:
+        0 6px 0 #451a03,
+        0 16px 32px -6px rgba(0, 0, 0, 0.92),
+        0 0 32px rgba(251, 191, 36, 0.5);
+      animation: rclCrestFloat3d 4.4s ease-in-out infinite;
+      will-change: transform;
+    }
+    .rcl-sponsor-crest-3d::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(254, 249, 195, 0.95) 65deg, rgba(245, 158, 11, 0.4) 130deg, transparent 190deg, rgba(251, 191, 36, 0.7) 295deg, transparent 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      animation: rclGoldOrbit 3.4s linear infinite;
+      pointer-events: none;
+    }
+    .rcl-sponsor-crest-shadow {
+      width: 68px;
+      height: 12px;
+      margin: 10px auto 0;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.42) 0%, rgba(0, 0, 0, 0.72) 55%, transparent 78%);
+      filter: blur(4px);
+    }
+    .rcl-credit-plaque-3d {
+      background: linear-gradient(145deg, rgba(146, 64, 14, 0.36), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(253, 224, 71, 0.52);
+      box-shadow:
+        0 4px 0 #1c1205,
+        0 10px 24px -6px rgba(245, 158, 11, 0.36),
+        inset 0 1px 0 rgba(254, 249, 195, 0.42);
+    }
+
+    /* ==================== 3D ANIMATED SECTIONS: FORMAT, TEAMS, SCHEDULE, GALLERY ==================== */
+    @keyframes rclCardFloatWave3d {
+      0%, 100% {
+        transform: perspective(950px) rotateX(4.5deg) rotateY(-2deg) translateY(0px);
+      }
+      50% {
+        transform: perspective(950px) rotateX(1.5deg) rotateY(2deg) translateY(-5px);
+      }
+    }
+    @keyframes rclBadgeLevitate3d {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-4px) scale(1.05);
+      }
+    }
+
+    /* 1. RCL-2027 Tournament Battle Format 3D Cards */
+    .rcl-format-card-3d {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 26%;
+      --rx: 4.5deg;
+      --ry: -2deg;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(251, 191, 36, 0.2), transparent 64%),
+        linear-gradient(162deg, rgba(22, 31, 54, 0.95) 0%, rgba(10, 15, 28, 0.98) 60%, rgba(5, 8, 16, 1) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow:
+        0 7px 0 #1b1105,
+        0 8px 0 rgba(251, 191, 36, 0.4),
+        0 22px 42px -12px rgba(0, 0, 0, 0.92),
+        0 0 28px -10px rgba(245, 158, 11, 0.3),
+        inset 0 1px 0 rgba(254, 249, 195, 0.38);
+      animation: rclCardFloatWave3d 6.4s ease-in-out infinite;
+      animation-delay: calc(var(--card-i, 0) * 0.55s);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.22s ease;
+      will-change: transform;
+    }
+    .rcl-format-card-crimson {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(239, 68, 68, 0.22), transparent 64%),
+        linear-gradient(162deg, rgba(34, 20, 32, 0.95) 0%, rgba(13, 15, 28, 0.98) 60%, rgba(5, 8, 16, 1) 100%);
+      border-color: rgba(248, 113, 113, 0.45);
+      box-shadow:
+        0 7px 0 #24090c,
+        0 8px 0 rgba(248, 113, 113, 0.42),
+        0 22px 42px -12px rgba(0, 0, 0, 0.92),
+        0 0 28px -10px rgba(239, 68, 68, 0.32),
+        inset 0 1px 0 rgba(254, 202, 202, 0.35);
+    }
+    .rcl-format-card-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(200px circle at var(--mx) var(--my), rgba(254, 240, 138, 0.24), transparent 65%);
+      opacity: 0.4;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .rcl-format-card-3d::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -82%;
+      width: 52%;
+      height: 185%;
+      background: linear-gradient(90deg, transparent, rgba(254, 249, 195, 0.24), transparent);
+      transform: skewX(-24deg) translateX(0);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .rcl-format-card-3d:hover {
+      animation: none;
+      border-color: rgba(253, 224, 71, 0.88);
+      transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px) scale(1.03);
+      box-shadow:
+        0 11px 0 #1b1105,
+        0 12px 0 rgba(253, 224, 71, 0.65),
+        0 30px 54px -12px rgba(0, 0, 0, 0.96),
+        0 0 42px -6px rgba(251, 191, 36, 0.5),
+        inset 0 1px 0 rgba(254, 249, 195, 0.6);
+      z-index: 10;
+    }
+    .rcl-format-card-crimson:hover {
+      border-color: rgba(252, 165, 165, 0.9);
+      box-shadow:
+        0 11px 0 #24090c,
+        0 12px 0 rgba(248, 113, 113, 0.65),
+        0 30px 54px -12px rgba(0, 0, 0, 0.96),
+        0 0 42px -6px rgba(239, 68, 68, 0.5),
+        inset 0 1px 0 rgba(254, 202, 202, 0.55);
+    }
+    .rcl-format-card-3d:hover::before { opacity: 1; }
+    .rcl-format-card-3d:hover::after { transform: skewX(-24deg) translateX(440%); }
+    .rcl-format-icon-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.35rem;
+      height: 3.35rem;
+      border-radius: 1rem;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.22), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      box-shadow:
+        0 4px 0 #1c1205,
+        0 10px 20px -4px rgba(245, 158, 11, 0.4),
+        inset 0 1px 0 rgba(254, 249, 195, 0.48);
+      animation: rclBadgeLevitate3d 3.4s ease-in-out infinite;
+      animation-delay: calc(var(--card-i, 0) * 0.45s);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rcl-format-card-3d:hover .rcl-format-icon-3d {
+      animation: none;
+      transform: translateY(-4px) scale(1.12) rotate(-4deg);
+    }
+
+    /* 2. RCL 2027 Registered Teams 3D Arena & Slot Cards */
+    .rcl-teams-arena-3d {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 30% at 50% 0%, rgba(251, 191, 36, 0.16), transparent 62%),
+        radial-gradient(ellipse 55% 30% at 10% 100%, rgba(220, 38, 38, 0.14), transparent 64%),
+        linear-gradient(166deg, rgba(16, 22, 38, 0.96) 0%, rgba(8, 11, 21, 0.985) 55%, rgba(4, 6, 13, 0.99) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow:
+        0 10px 0 #181005,
+        0 11px 0 rgba(251, 191, 36, 0.36),
+        0 34px 72px -16px rgba(0, 0, 0, 0.96),
+        0 0 56px -18px rgba(245, 158, 11, 0.32),
+        inset 0 1px 0 rgba(254, 249, 195, 0.34);
+    }
+    .rcl-progress-stage-3d {
+      background: linear-gradient(155deg, rgba(20, 29, 49, 0.92), rgba(9, 13, 25, 0.96));
+      border: 1px solid rgba(251, 191, 36, 0.26);
+      box-shadow:
+        0 5px 0 #070a14,
+        0 14px 28px -10px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .rcl-control-3d {
+      box-shadow:
+        0 3px 0 rgba(3, 6, 14, 0.95),
+        0 8px 16px -6px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.16s ease;
+    }
+    .rcl-control-3d:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 5px 0 rgba(3, 6, 14, 0.95),
+        0 12px 22px -6px rgba(245, 158, 11, 0.34),
+        inset 0 1px 0 rgba(254, 249, 195, 0.38);
+    }
+    .rcl-control-3d:active {
+      transform: translateY(1.5px) scale(0.98);
+      box-shadow: 0 1px 0 rgba(3, 6, 14, 0.98);
+    }
+    #teams-grid > article,
+    #teams-grid > button {
+      position: relative;
+      --mx: 50%;
+      --my: 25%;
+      --rx: 0deg;
+      --ry: 0deg;
+      transform: perspective(850px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+      box-shadow:
+        0 5px 0 #080c18,
+        0 14px 24px -10px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.18s ease;
+      will-change: transform;
+    }
+    #teams-grid > article::before,
+    #teams-grid > button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(150px circle at var(--mx) var(--my), rgba(254, 240, 138, 0.18), transparent 68%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    #teams-grid > article:hover,
+    #teams-grid > button:hover {
+      transform: perspective(850px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.025);
+      box-shadow:
+        0 9px 0 #080c18,
+        0 22px 34px -10px rgba(0, 0, 0, 0.94),
+        0 0 24px -6px rgba(251, 191, 36, 0.38),
+        inset 0 1px 0 rgba(254, 249, 195, 0.38);
+      z-index: 12;
+    }
+    #teams-grid > article:hover::before,
+    #teams-grid > button:hover::before {
+      opacity: 1;
+    }
+    #teams-grid > button:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* 3. Match Schedule & Live Scores 3D Cards */
+    .rcl-schedule-card-3d {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 30%;
+      --rx: 2deg;
+      --ry: 0deg;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 0%, rgba(251, 191, 36, 0.15), transparent 62%),
+        linear-gradient(164deg, rgba(17, 25, 45, 0.95) 0%, rgba(9, 13, 25, 0.98) 60%, rgba(5, 8, 16, 1) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      transform: perspective(1100px) rotateX(var(--rx, 2deg)) rotateY(var(--ry, 0deg));
+      box-shadow:
+        0 7px 0 #171006,
+        0 8px 0 rgba(251, 191, 36, 0.32),
+        0 24px 46px -14px rgba(0, 0, 0, 0.94),
+        0 0 32px -12px rgba(245, 158, 11, 0.26),
+        inset 0 1px 0 rgba(254, 249, 195, 0.34);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.22s ease;
+      will-change: transform;
+    }
+    .rcl-schedule-card-sky {
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 0%, rgba(56, 189, 248, 0.16), transparent 62%),
+        linear-gradient(164deg, rgba(16, 26, 48, 0.95) 0%, rgba(9, 14, 27, 0.98) 60%, rgba(5, 8, 16, 1) 100%);
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow:
+        0 7px 0 #071422,
+        0 8px 0 rgba(56, 189, 248, 0.34),
+        0 24px 46px -14px rgba(0, 0, 0, 0.94),
+        0 0 32px -12px rgba(56, 189, 248, 0.28),
+        inset 0 1px 0 rgba(186, 230, 253, 0.34);
+    }
+    .rcl-schedule-card-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(254, 240, 138, 0.16), transparent 65%);
+      opacity: 0.4;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .rcl-schedule-card-3d:hover {
+      border-color: rgba(253, 224, 71, 0.78);
+      transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+      box-shadow:
+        0 10px 0 #171006,
+        0 11px 0 rgba(253, 224, 71, 0.55),
+        0 32px 58px -14px rgba(0, 0, 0, 0.96),
+        0 0 42px -10px rgba(251, 191, 36, 0.42),
+        inset 0 1px 0 rgba(254, 249, 195, 0.52);
+    }
+    .rcl-schedule-card-sky:hover {
+      border-color: rgba(125, 211, 252, 0.8);
+      box-shadow:
+        0 10px 0 #071422,
+        0 11px 0 rgba(125, 211, 252, 0.55),
+        0 32px 58px -14px rgba(0, 0, 0, 0.96),
+        0 0 42px -10px rgba(56, 189, 248, 0.45),
+        inset 0 1px 0 rgba(224, 242, 254, 0.52);
+    }
+    .rcl-schedule-card-3d:hover::before { opacity: 1; }
+    .rcl-schedule-badge-3d {
+      box-shadow:
+        0 4px 0 rgba(6, 10, 22, 0.92),
+        0 10px 20px -6px rgba(245, 158, 11, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      animation: rclBadgeLevitate3d 3.8s ease-in-out infinite;
+    }
+    #schedule .rcl-step-panel {
+      box-shadow:
+        0 6px 0 #060913,
+        0 18px 34px -14px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* 4. RCL 2027 Gallery & Ground Location 3D Showcase */
+    #gallery-carousel-track {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y;
+      scroll-snap-type: x mandatory;
+    }
+    #gallery .media-card {
+      position: relative;
+      --mx: 50%;
+      --my: 28%;
+      --rx: 3.5deg;
+      --ry: -2.5deg;
+      background: linear-gradient(160deg, rgba(20, 28, 48, 0.96), rgba(8, 12, 24, 0.99));
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      box-shadow:
+        0 6px 0 #160f05,
+        0 7px 0 rgba(251, 191, 36, 0.3),
+        0 18px 34px -10px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(254, 249, 195, 0.28);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.2s ease;
+    }
+    #gallery .media-card img {
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+    #gallery .media-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(180px circle at var(--mx) var(--my), rgba(254, 240, 138, 0.22), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 4;
+    }
+    #gallery .media-card::after {
+      content: "";
+      position: absolute;
+      top: -35%;
+      left: -82%;
+      width: 50%;
+      height: 175%;
+      background: linear-gradient(90deg, transparent, rgba(254, 249, 195, 0.22), transparent);
+      transform: skewX(-24deg) translateX(0);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 5;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #gallery .media-card {
+        transform: perspective(950px) rotateX(var(--rx, 3.5deg)) rotateY(var(--ry, -2.5deg)) translateY(0);
+        will-change: transform;
+      }
+      #gallery .media-card:hover {
+        border-color: rgba(253, 224, 71, 0.85);
+        transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-7px) scale(1.028);
+        box-shadow:
+          0 10px 0 #160f05,
+          0 11px 0 rgba(253, 224, 71, 0.58),
+          0 26px 44px -10px rgba(0, 0, 0, 0.96),
+          0 0 32px -6px rgba(251, 191, 36, 0.45),
+          inset 0 1px 0 rgba(254, 249, 195, 0.5);
+        z-index: 12;
+      }
+      #gallery .media-card:hover::before { opacity: 1; }
+      #gallery .media-card:hover::after { transform: skewX(-24deg) translateX(440%); }
+    }
+
+    .rcl-venue-card-3d {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 30%;
+      --rx: 2deg;
+      --ry: 0deg;
+      background:
+        radial-gradient(ellipse 75% 50% at 20% 0%, rgba(251, 191, 36, 0.18), transparent 62%),
+        radial-gradient(ellipse 65% 50% at 90% 100%, rgba(16, 185, 129, 0.14), transparent 64%),
+        linear-gradient(164deg, rgba(16, 24, 44, 0.96) 0%, rgba(8, 12, 24, 0.99) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.44);
+      transform: perspective(1200px) rotateX(var(--rx, 2deg)) rotateY(var(--ry, 0deg));
+      box-shadow:
+        0 8px 0 #181005,
+        0 9px 0 rgba(251, 191, 36, 0.36),
+        0 28px 56px -14px rgba(0, 0, 0, 0.95),
+        0 0 42px -12px rgba(245, 158, 11, 0.32),
+        inset 0 1px 0 rgba(254, 249, 195, 0.36);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.22s ease;
+      will-change: transform;
+    }
+    .rcl-venue-card-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(254, 240, 138, 0.15), transparent 65%);
+      pointer-events: none;
+    }
+    .rcl-venue-card-3d:hover {
+      border-color: rgba(253, 224, 71, 0.8);
+      transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+      box-shadow:
+        0 11px 0 #181005,
+        0 12px 0 rgba(253, 224, 71, 0.56),
+        0 34px 64px -14px rgba(0, 0, 0, 0.97),
+        0 0 50px -10px rgba(251, 191, 36, 0.44),
+        inset 0 1px 0 rgba(254, 249, 195, 0.5);
+    }
+    .rcl-venue-pin-3d {
+      box-shadow:
+        0 4px 0 #451a03,
+        0 10px 22px -4px rgba(245, 158, 11, 0.48),
+        inset 0 1px 0 rgba(254, 249, 195, 0.5);
+      animation: rclBadgeLevitate3d 3.2s ease-in-out infinite;
+    }
+    .rcl-map-bezel-3d {
+      box-shadow:
+        0 6px 0 #050812,
+        0 16px 30px -10px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(251, 191, 36, 0.28),
+        inset 0 2px 6px rgba(0, 0, 0, 0.7);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -716,17 +1458,47 @@
       .rcl-stage-active-sheen::before,
       .rcl-menu-3d-panel,
       .rcl-menu-3d-item,
-      .rcl-menu-3d-beam {
+      .rcl-menu-3d-beam,
+      .rcl-brand-crest-3d::before,
+      .rcl-sponsor-card-3d,
+      .rcl-sponsor-crest-3d,
+      .rcl-sponsor-crest-3d::before,
+      .rcl-format-card-3d,
+      .rcl-format-icon-3d,
+      .rcl-schedule-badge-3d,
+      .rcl-venue-pin-3d {
         animation: none !important;
       }
       .rcl-nav-3d-btn:hover,
       .rcl-menu-3d-item:hover,
       .rcl-menu-3d-item:focus-visible,
-      .rcl-menu-3d-item:hover .rcl-menu-3d-icon {
+      .rcl-menu-3d-item:hover .rcl-menu-3d-icon,
+      .rcl-brand-crest-3d,
+      .rcl-brand-stack-3d,
+      .rcl-3d-header-plaque,
+      .organiser-smart-card,
+      .organiser-smart-card:hover,
+      .rcl-sponsor-card-3d,
+      .rcl-sponsor-card-3d:hover,
+      .rcl-format-card-3d,
+      .rcl-format-card-3d:hover,
+      #teams-grid > article,
+      #teams-grid > article:hover,
+      #teams-grid > button,
+      #teams-grid > button:hover,
+      .rcl-schedule-card-3d,
+      .rcl-schedule-card-3d:hover,
+      #gallery .media-card,
+      #gallery .media-card:hover,
+      .rcl-venue-card-3d,
+      .rcl-venue-card-3d:hover {
         transform: none !important;
       }
       .rcl-step-header::after,
-      .rcl-menu-3d-item::after {
+      .rcl-menu-3d-item::after,
+      .organiser-smart-card::after,
+      .rcl-format-card-3d::after,
+      #gallery .media-card::after {
         display: none;
       }
     }
@@ -777,6 +1549,233 @@
     .cricbuzz-live-dot {
       animation: cricbuzzLiveDotBlink 1.05s ease-in-out infinite;
     }
+    /* ==================== RCL CIRCULAR GOLDEN LOADING MASK ==================== */
+    html.rcl-mask-lock,
+    body.rcl-mask-lock {
+      overflow: hidden !important;
+    }
+    body.rcl-mask-active > :not(#rcl-loading-mask) {
+      filter: blur(9px) brightness(0.42) saturate(0.85);
+      pointer-events: none;
+      user-select: none;
+    }
+    body.rcl-mask-releasing > :not(#rcl-loading-mask) {
+      filter: blur(0px) brightness(1) saturate(1);
+      transition: filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #rcl-loading-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background:
+        radial-gradient(circle at 50% 46%, rgba(245, 158, 11, 0.14) 0%, rgba(7, 10, 20, 0.78) 38%, rgba(3, 5, 11, 0.92) 100%);
+      backdrop-filter: blur(12px) saturate(1.1);
+      -webkit-backdrop-filter: blur(12px) saturate(1.1);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #rcl-loading-mask.rcl-mask-exit {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #rcl-loading-mask.rcl-mask-exit .rcl-loader-core {
+      transform: scale(1.06);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease-out;
+    }
+    .rcl-loader-core {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      animation: rclLoaderPopIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+    .rcl-loader-stage {
+      position: relative;
+      width: clamp(200px, 54vw, 272px);
+      height: clamp(200px, 54vw, 272px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rcl-loader-aura {
+      position: absolute;
+      inset: -34px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.44) 0%, rgba(245, 158, 11, 0.22) 38%, rgba(180, 83, 9, 0.06) 64%, transparent 76%);
+      filter: blur(18px);
+      animation: rclLoaderAuraPulse 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .rcl-loader-outer-orbit {
+      position: absolute;
+      inset: -16px;
+      border-radius: 9999px;
+      background: conic-gradient(
+        from 180deg,
+        transparent 0deg,
+        rgba(251, 191, 36, 0.08) 70deg,
+        rgba(253, 224, 71, 0.55) 140deg,
+        rgba(254, 249, 195, 0.92) 168deg,
+        transparent 185deg,
+        transparent 275deg,
+        rgba(245, 158, 11, 0.42) 338deg,
+        transparent 360deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      animation: rclGoldOrbitReverse 3.2s linear infinite;
+      opacity: 0.82;
+      pointer-events: none;
+    }
+    .rcl-loader-gold-beam-glow {
+      position: absolute;
+      inset: -9px;
+      border-radius: 9999px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(217, 119, 6, 0.08) 120deg,
+        rgba(245, 158, 11, 0.55) 230deg,
+        rgba(253, 224, 71, 0.95) 315deg,
+        #ffffff 348deg,
+        rgba(254, 240, 138, 0.65) 356deg,
+        transparent 360deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 2px));
+      filter: blur(8px);
+      animation: rclGoldOrbit 1.75s linear infinite;
+      pointer-events: none;
+    }
+    .rcl-loader-gold-beam {
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      background: conic-gradient(
+        from 0deg,
+        rgba(245, 158, 11, 0.14) 0deg,
+        rgba(245, 158, 11, 0.18) 150deg,
+        rgba(245, 158, 11, 0.68) 250deg,
+        #fde047 320deg,
+        #ffffff 348deg,
+        #fef08a 355deg,
+        rgba(245, 158, 11, 0.14) 360deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5.5px), #000 calc(100% - 4.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 5.5px), #000 calc(100% - 4.5px));
+      animation: rclGoldOrbit 1.75s linear infinite;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .rcl-loader-spark-track {
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      animation: rclGoldOrbit 1.75s linear infinite;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .rcl-loader-spark-dot {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 11px;
+      height: 11px;
+      transform: translate(-50%, -36%);
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffffff 0%, #fef08a 45%, #f59e0b 80%, transparent 100%);
+      box-shadow: 0 0 12px 3px rgba(254, 240, 138, 0.95), 0 0 24px 6px rgba(245, 158, 11, 0.75);
+    }
+    .rcl-loader-progress-svg {
+      position: absolute;
+      inset: -12px;
+      width: calc(100% + 24px);
+      height: calc(100% + 24px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+      overflow: visible;
+    }
+    .rcl-loader-progress-arc {
+      stroke-dasharray: 691.15;
+      stroke-dashoffset: 691.15;
+      animation: rclLoaderArcFill 2.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.85));
+    }
+    .rcl-loader-emblem {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #0c1934 0%, #050814 100%);
+      box-shadow:
+        0 0 0 2px rgba(253, 224, 71, 0.5),
+        0 20px 55px -10px rgba(0, 0, 0, 0.92),
+        0 0 36px -4px rgba(245, 158, 11, 0.45);
+    }
+    .rcl-loader-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      display: block;
+    }
+    .rcl-loader-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: linear-gradient(115deg, transparent 32%, rgba(254, 249, 195, 0.28) 50%, transparent 68%);
+      transform: translateX(-135%);
+      animation: rclLoaderSheenSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s infinite;
+      pointer-events: none;
+    }
+    @keyframes rclLoaderPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.88);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    @keyframes rclLoaderAuraPulse {
+      0%, 100% {
+        opacity: 0.72;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+    }
+    @keyframes rclGoldOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes rclGoldOrbitReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes rclLoaderArcFill {
+      0% { stroke-dashoffset: 691.15; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes rclLoaderSheenSweep {
+      0%, 20% { transform: translateX(-135%); opacity: 0; }
+      45% { opacity: 0.9; }
+      75%, 100% { transform: translateX(135%); opacity: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .hero-3d-banner,
       .hero-3d-sheen,
@@ -786,8 +1785,18 @@
       .rcl-card-shuffling,
       .rcl-slot-spotlight,
       .cricbuzz-live-btn,
-      .cricbuzz-live-dot {
+      .cricbuzz-live-dot,
+      .rcl-loader-aura,
+      .rcl-loader-outer-orbit,
+      .rcl-loader-gold-beam-glow,
+      .rcl-loader-gold-beam,
+      .rcl-loader-spark-track,
+      .rcl-loader-sheen {
         animation: none;
+      }
+      .rcl-loader-progress-arc {
+        animation: none;
+        stroke-dashoffset: 0;
       }
       .rcl-draw-card-inner,
       .draw-panel-chevron {
@@ -844,6 +1853,107 @@
 </head>
 <body class="antialiased selection:bg-amber-400 selection:text-slate-950">
 
+  <!-- ==================== 0. RCL CIRCULAR GOLDEN LOADING MASK ==================== -->
+  <div id="rcl-loading-mask" role="status" aria-live="polite" aria-label="Loading Reddy's Cricket League RCL-2027">
+    <div class="rcl-loader-core">
+      <div class="rcl-loader-stage">
+        <div class="rcl-loader-aura" aria-hidden="true"></div>
+        <div class="rcl-loader-outer-orbit" aria-hidden="true"></div>
+        <div class="rcl-loader-gold-beam-glow" aria-hidden="true"></div>
+        <div class="rcl-loader-gold-beam" aria-hidden="true"></div>
+        <div class="rcl-loader-spark-track" aria-hidden="true">
+          <span class="rcl-loader-spark-dot"></span>
+        </div>
+        <svg class="rcl-loader-progress-svg" viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="rclLoaderGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="45%" stop-color="#facc15" />
+              <stop offset="80%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#b45309" />
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="110" fill="none" stroke="rgba(251, 191, 36, 0.16)" stroke-width="2.5" />
+          <circle class="rcl-loader-progress-arc" cx="120" cy="120" r="110" fill="none" stroke="url(#rclLoaderGoldGrad)" stroke-width="3.2" stroke-linecap="round" />
+        </svg>
+        <div class="rcl-loader-emblem">
+          <img src="./images/RCL_Logo_share.jpg"
+               alt="RCL-2027 Reddy's Cricket League Official Crest"
+               fetchpriority="high"
+               decoding="sync"
+               referrerpolicy="no-referrer"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/RCL_Logo.jpeg';}" />
+          <div class="rcl-loader-sheen" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="text-center">
+        <p class="font-royal gold-text text-lg font-extrabold tracking-[0.2em] sm:text-2xl">
+          REDDY'S CRICKET LEAGUE
+        </p>
+        <p class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-amber-200/80 sm:text-xs">
+          RCL-2027 · Reddy's Association
+        </p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var mask = document.getElementById("rcl-loading-mask");
+      if (!mask) return;
+      var rootEl = document.documentElement;
+      var bodyEl = document.body;
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var MIN_DISPLAY_MS = prefersReduced ? 1200 : 2550;
+      var MAX_DISPLAY_MS = prefersReduced ? 1600 : 3000;
+      var startTime = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+      var pageLoaded = document.readyState === "complete";
+      var dismissed = false;
+      var releaseTimer = null;
+
+      rootEl.classList.add("rcl-mask-lock");
+      bodyEl.classList.add("rcl-mask-lock", "rcl-mask-active");
+
+      function dismissMask() {
+        if (dismissed) return;
+        dismissed = true;
+        if (releaseTimer) clearTimeout(releaseTimer);
+        mask.classList.add("rcl-mask-exit");
+        mask.setAttribute("aria-hidden", "true");
+        rootEl.classList.remove("rcl-mask-lock");
+        bodyEl.classList.remove("rcl-mask-lock", "rcl-mask-active");
+        bodyEl.classList.add("rcl-mask-releasing");
+        setTimeout(function () {
+          mask.hidden = true;
+          mask.style.display = "none";
+          bodyEl.classList.remove("rcl-mask-releasing");
+        }, 480);
+      }
+
+      function tryDismiss() {
+        if (dismissed) return;
+        var now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+        var elapsed = now - startTime;
+        if (pageLoaded && elapsed >= MIN_DISPLAY_MS) {
+          dismissMask();
+        } else if (pageLoaded) {
+          if (releaseTimer) clearTimeout(releaseTimer);
+          releaseTimer = setTimeout(dismissMask, Math.max(0, MIN_DISPLAY_MS - elapsed));
+        }
+      }
+
+      if (pageLoaded) {
+        releaseTimer = setTimeout(dismissMask, MIN_DISPLAY_MS);
+      } else {
+        window.addEventListener("load", function () {
+          pageLoaded = true;
+          tryDismiss();
+        }, { once: true });
+      }
+
+      setTimeout(dismissMask, MAX_DISPLAY_MS);
+    })();
+  </script>
+
   <!-- ==================== 1. TOP URGENT REGISTRATION TICKER ==================== -->
   <div id="top-registration-alert" class="crimson-gradient border-b border-amber-500/40 px-3 py-2 text-center text-[11px] font-bold leading-snug text-white sm:px-4 sm:text-sm">
     🔥 <span id="registered-count-ticker">0</span>/24 Teams Registered! Only <span class="font-extrabold text-amber-300"><span id="open-count-ticker">24</span> Slots Left</span> (First Come, First Served) •
@@ -861,7 +1971,7 @@
              onerror="handleNamedLogoError(this, raLogoSvgFallback)"
              class="h-10 w-10 shrink-0 rounded-full border border-amber-400 bg-[#061224] object-cover shadow-md sm:h-11 sm:w-11" />
         <div class="min-w-0 pl-1">
-          <span class="font-royal block truncate text-xs font-extrabold leading-none tracking-wider text-amber-400 sm:text-sm">
+          <span class="font-royal gold-text block truncate text-xs font-extrabold leading-tight tracking-wider sm:text-sm">
             REDDY'S ASSOCIATION
           </span>
           <span class="block truncate text-[10px] font-bold uppercase tracking-widest text-slate-200 sm:text-[11px]">
@@ -888,12 +1998,12 @@
       </div>
 
       <!-- Smart 3D Animated Navigation Menu -->
-      <div id="mobile-menu" class="rcl-menu-3d-panel hidden absolute right-3 top-full mt-2.5 max-h-[calc(100vh-5.25rem)] w-[calc(100%-1.5rem)] flex-col gap-1.5 overflow-y-auto overflow-x-hidden rounded-2xl border border-amber-500/35 p-3 text-sm font-medium text-slate-100 backdrop-blur-2xl rcl-no-scrollbar sm:right-6 sm:w-[21rem] lg:right-8">
+      <div id="mobile-menu" class="rcl-menu-3d-panel hidden absolute right-3 top-full mt-2.5 max-h-[calc(100vh-5.25rem)] w-[calc(100%-1.5rem)] flex-col gap-1.5 overflow-y-auto overflow-x-hidden rounded-2xl border border-amber-400/35 p-3 text-sm font-medium text-slate-100 backdrop-blur-xl rcl-no-scrollbar sm:right-6 sm:w-[21rem] lg:right-8">
         <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
 
-        <div class="mb-0.5 flex items-center justify-between px-1.5 pb-1.5 pt-0.5 border-b border-amber-500/15">
-          <span class="font-royal text-[10px] font-extrabold uppercase tracking-[0.2em] text-amber-300/90">RCL-2027 Quick Nav</span>
-          <span class="text-[9px] font-bold uppercase tracking-widest text-slate-400">Reddy's League</span>
+        <div class="mb-0.5 flex items-center justify-between border-b border-amber-400/20 px-1.5 pb-1.5 pt-0.5">
+          <span class="font-royal gold-text text-[10px] font-extrabold uppercase tracking-[0.22em]">RCL-2027 Quick Nav</span>
+          <span class="text-[9px] font-bold uppercase tracking-widest text-amber-200/70">Reddy's League</span>
         </div>
 
         <a href="#banner" onclick="toggleMobileMenu()" style="--menu-i: 0;"
@@ -974,7 +2084,7 @@
               <path d="M16 14h.01" />
             </svg>
           </span>
-          <span class="rcl-menu-3d-label min-w-0 flex-1 truncate text-[13px] font-semibold tracking-wide">Match Schedule</span>
+          <span class="rcl-menu-3d-label min-w-0 flex-1 truncate text-[13px] font-semibold tracking-wide">Match Schedule &amp; Live</span>
           <svg viewBox="0 0 24 24" class="rcl-menu-3d-arrow h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9 18 15 12 9 6" />
           </svg>
@@ -1109,45 +2219,56 @@
   </header>
 
   <!-- ==================== 4. RCL 2027 BATTLE FORMAT & ENTRY FEE ==================== -->
-  <section id="format" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-    <div class="mb-10 text-center">
-      <span class="text-xs font-bold uppercase tracking-widest text-red-400">Tournament Specifications</span>
-      <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">RCL-2027 TOURNAMENT BATTLE FORMAT</h2>
+  <section id="format" class="relative scroll-mt-20 overflow-hidden py-16 sm:py-20">
+    <div class="rcl-3d-stage-grid" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-24 top-12 h-72 w-72 rounded-full bg-amber-500/15 blur-[120px]"></div>
+    <div class="pointer-events-none absolute -right-24 bottom-8 h-72 w-72 rounded-full bg-red-600/15 blur-[120px]"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 text-center">
+        <span class="text-xs font-extrabold uppercase tracking-[0.26em] text-red-400">Tournament Specifications</span>
+        <h2 class="font-display rcl-heading-3d mt-1.5 text-3xl tracking-wider text-white sm:text-5xl">
+          RCL-2027 TOURNAMENT <span class="rcl-heading-gold-3d">BATTLE FORMAT</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 min-[420px]:grid-cols-2 lg:grid-cols-4">
+        <div style="--card-i: 0;" class="rcl-format-card-3d rounded-2xl p-5 text-center">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+          <span class="rcl-format-icon-3d mb-3 text-2xl" aria-hidden="true">👥</span>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-slate-300">Teams Status</p>
+          <p class="font-display rcl-heading-gold-3d mt-1.5 text-4xl"><span id="format-booked-count">0</span> / 24 BOOKED</p>
+          <p class="mt-1.5 text-xs text-slate-300"><span id="format-open-count">24</span> Slots Remaining</p>
+        </div>
+
+        <div style="--card-i: 1;" class="rcl-format-card-3d rcl-format-card-crimson rounded-2xl p-5 text-center">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+          <span class="rcl-format-icon-3d mb-3 border-red-400/50 bg-gradient-to-br from-red-500/25 to-slate-950 text-2xl" aria-hidden="true">🏏</span>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-red-200">Match Overs</p>
+          <p class="font-display rcl-heading-3d mt-1.5 text-4xl text-white">10 OVERS</p>
+          <p class="mt-1.5 text-xs text-slate-300">Per Innings • Fast-Paced</p>
+        </div>
+
+        <div style="--card-i: 2;" class="rcl-format-card-3d rcl-format-card-crimson rounded-2xl p-5 text-center">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+          <span class="rcl-format-icon-3d mb-3 border-red-400/50 bg-gradient-to-br from-red-500/25 to-slate-950 text-2xl" aria-hidden="true">💰</span>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-red-200">Entry Fee</p>
+          <p class="font-display rcl-heading-3d mt-1.5 text-4xl text-white">₹22,222/-</p>
+          <p class="mt-1.5 text-xs text-slate-300">Pay and confirm your team in RCL-2027</p>
+        </div>
+
+        <div style="--card-i: 3;" class="rcl-format-card-3d rounded-2xl p-5 text-center">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+          <span class="rcl-format-icon-3d mb-3 text-2xl" aria-hidden="true">🏆</span>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Total Prize Pool</p>
+          <p class="font-display rcl-heading-gold-3d mt-1.5 text-3xl sm:text-4xl">₹2,22,222/-</p>
+          <p class="mt-2 text-xs font-bold text-white">Winner ₹1,11,111 • Runner-up ₹66,666</p>
+          <p class="mt-2 text-[10px] leading-relaxed text-slate-300">Best Batsman &amp; Best Bowler: ₹11,111 each</p>
+          <p class="mt-1 text-[10px] leading-relaxed text-slate-400">5 Wickets &amp; Century: ₹2,222 each</p>
+          <p class="mt-1 text-[10px] leading-relaxed text-slate-400">Man of the Match: ₹555</p>
+        </div>
+      </div>
     </div>
-
-    <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-2xl border border-amber-500/30 bg-slate-900/90 p-5 text-center shadow-lg">
-        <span class="mb-2 block text-3xl">👥</span>
-        <p class="text-[11px] uppercase tracking-wider text-slate-400">Teams Status</p>
-        <p class="font-display mt-1 text-4xl text-amber-400"><span id="format-booked-count">0</span> / 24 BOOKED</p>
-        <p class="mt-1 text-xs text-slate-400"><span id="format-open-count">24</span> Slots Remaining</p>
-      </div>
-
-      <div class="rounded-2xl border border-red-500/30 bg-slate-900/90 p-5 text-center shadow-lg">
-        <span class="mb-2 block text-3xl">🏏</span>
-        <p class="text-[11px] uppercase tracking-wider text-slate-400">Match Overs</p>
-        <p class="font-display mt-1 text-4xl text-white">10 OVERS</p>
-        <p class="mt-1 text-xs text-slate-400">Per Innings • Fast-Paced</p>
-      </div>
-
-      <div class="rounded-2xl border border-amber-500/50 bg-gradient-to-b from-amber-500/15 to-slate-900 p-5 text-center shadow-lg">
-        <span class="mb-2 block text-3xl">💰</span>
-        <p class="text-[11px] uppercase tracking-wider text-amber-300">Entry Fee</p>
-        <p class="font-display mt-1 text-4xl text-amber-400">₹22,222/-</p>
-        <p class="mt-1 text-xs text-slate-300">Pay and confirm your team in RCL-2027</p>
-      </div>
-
-      <div class="rounded-2xl border border-amber-500/40 bg-gradient-to-b from-amber-500/15 to-slate-900 p-5 text-center shadow-lg">
-        <span class="mb-2 block text-3xl">🏆</span>
-        <p class="text-[11px] uppercase tracking-wider text-amber-300">Total Prize Pool</p>
-        <p class="font-display mt-1 text-3xl text-amber-400 sm:text-4xl">₹2,22,222/-</p>
-        <p class="mt-2 text-xs font-bold text-white">Winner ₹1,11,111 • Runner-up ₹66,666</p>
-        <p class="mt-2 text-[10px] leading-relaxed text-slate-300">Best Batsman &amp; Best Bowler: ₹11,111 each</p>
-        <p class="mt-1 text-[10px] leading-relaxed text-slate-400">5 Wickets &amp; Century: ₹2,222 each</p>
-        <p class="mt-1 text-[10px] leading-relaxed text-slate-400">Man of the Match: ₹555</p>
-      </div>
-    </div>
-
   </section>
 
   <!-- ==================== 5. REGISTRATION RULES & IMPORTANT DATES ==================== -->
@@ -1209,109 +2330,141 @@
   </section>
 
   <!-- ==================== 6. DYNAMIC REGISTERED TEAMS ==================== -->
-  <section id="teams" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-    <div class="rounded-3xl border border-amber-500/40 bg-gradient-to-br from-red-950/30 via-slate-950 to-amber-950/20 p-4 shadow-2xl sm:p-8 lg:p-10">
-    <div id="register" class="mb-8 scroll-mt-20 border-b border-amber-500/20 pb-8 text-center sm:mb-10 sm:pb-10">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-400"><span id="register-open-count">24</span> Slots Remaining • First Come, First Served</span>
-      <h2 class="font-display mt-2 text-4xl text-white sm:text-5xl">BOOK YOUR TEAM SLOT NOW</h2>
-      <p class="mx-auto mt-2 max-w-xl text-xs text-slate-300 sm:text-sm">
-        Entry Fee: <strong class="text-amber-400">₹22,222/-</strong> • Confirmed on receipt of first payment •
-        Last Date: <strong class="text-red-400">DEC 10, 2026</strong>.
-      </p>
-      <p class="mt-5 text-sm font-bold text-amber-300">Choose any open slot below to register your team.</p>
-    </div>
+  <section id="teams" class="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="rcl-teams-arena-3d rounded-3xl p-4 sm:p-8 lg:p-10">
+      <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2.5px]"></div>
+      <div class="rcl-3d-stage-grid opacity-45" aria-hidden="true"></div>
 
-    <div class="mb-6 flex flex-col gap-4">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">First Come, First Served</span>
-          <h2 class="font-display mt-1 whitespace-nowrap text-[clamp(1rem,4.2vw,2.25rem)] leading-tight text-white">RCL 2027 REGISTERED TEAMS (<span id="teams-booked-count">0</span> / 24)</h2>
-          <p class="mt-1 text-xs text-slate-400"><span id="teams-open-count">24</span> slots remain open for registration until Dec 10, 2026</p>
+      <div class="relative">
+        <div id="register" class="mb-8 scroll-mt-20 border-b border-amber-500/20 pb-8 text-center sm:mb-10 sm:pb-10">
+          <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-400"><span id="register-open-count">24</span> Slots Remaining • First Come, First Served</span>
+          <h2 class="font-display rcl-heading-3d mt-2 text-4xl tracking-wider text-white sm:text-5xl">BOOK YOUR <span class="rcl-heading-gold-3d">TEAM SLOT NOW</span></h2>
+          <p class="mx-auto mt-2 max-w-xl text-xs text-slate-200 sm:text-sm">
+            Entry Fee: <strong class="text-amber-300">₹22,222/-</strong> • Confirmed on receipt of first payment •
+            Last Date: <strong class="text-red-400">DEC 10, 2026</strong>.
+          </p>
+          <p class="mt-4 text-sm font-bold text-amber-300">Choose any open slot below to register your team.</p>
         </div>
-        <button type="button" id="open-export-teams-btn"
-                class="gold-gradient inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-amber-300/60 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-slate-950 shadow-lg shadow-amber-500/20 transition hover:scale-[1.02] hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-300 sm:self-auto sm:text-xs">
-          <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span id="export-teams-btn-label">Export All Teams</span>
-          <span id="export-teams-btn-count" class="rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">0</span>
-        </button>
-      </div>
 
-      <div class="flex w-full flex-col gap-2.5">
-        <div class="w-full">
-          <label for="team-search" class="sr-only">Search your team</label>
-          <input type="text" id="team-search" oninput="applyTeamFilters()"
-                 placeholder="🔍 Search your team"
-                 class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none sm:px-4 sm:text-sm" />
-        </div>
-        <div class="flex w-full flex-wrap gap-1.5 sm:w-auto sm:flex-nowrap sm:gap-2">
-          <button type="button" data-filter-type="all" data-active="true" aria-pressed="true" onclick="setTeamTab('all', this)" class="team-filter-btn inline-flex flex-auto items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2.5 py-2 text-[11px] font-bold text-slate-950 transition sm:flex-none sm:px-4 sm:text-xs">All Registered (<span id="filter-booked-count">0</span>)</button>
-          <button type="button" data-filter-type="paid" data-active="false" aria-pressed="false" onclick="setTeamTab('paid', this)" class="team-filter-btn inline-flex flex-auto items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2.5 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:flex-none sm:px-4 sm:text-xs">Paid (<span id="filter-paid-count">0</span>)</button>
-          <button type="button" data-filter-type="pending" data-active="false" aria-pressed="false" onclick="setTeamTab('pending', this)" class="team-filter-btn inline-flex flex-auto items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2.5 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:flex-none sm:px-4 sm:text-xs">Pending (<span id="filter-pending-count">0</span>)</button>
-        </div>
-      </div>
-    </div>
+        <div class="mb-6 flex flex-col gap-4">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-400">First Come, First Served</span>
+              <h2 class="font-display rcl-heading-3d mt-1 whitespace-nowrap text-[clamp(1rem,4.2vw,2.25rem)] leading-tight text-white">RCL 2027 REGISTERED TEAMS (<span id="teams-booked-count" class="rcl-heading-gold-3d">0</span> / 24)</h2>
+              <p class="mt-1 text-xs text-slate-300"><span id="teams-open-count">24</span> slots remain open for registration until Dec 10, 2026</p>
+            </div>
+            <button type="button" id="open-export-teams-btn"
+                    class="gold-gradient rcl-control-3d inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-amber-300/75 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-300 sm:self-auto sm:text-xs">
+              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="export-teams-btn-label">Export All Teams</span>
+              <span id="export-teams-btn-count" class="rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">0</span>
+            </button>
+          </div>
 
-    <!-- Visual Slot Progress Bar -->
-    <div class="mb-8 rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
-      <div class="mb-2 flex items-center justify-between text-xs font-bold">
-        <span class="text-emerald-400">✅ <span id="progress-booked-count">0</span> Teams Registered</span>
-        <span class="text-amber-400">⏳ <span id="progress-open-count">24</span> Slots Remaining</span>
-      </div>
-      <div class="relative mt-2 h-3 w-full rounded-full bg-slate-800">
-        <div class="h-full w-full overflow-hidden rounded-full">
-          <div id="team-progress-bar" class="gold-gradient h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+          <div class="flex w-full flex-col gap-2.5">
+            <div class="w-full">
+              <label for="team-search" class="sr-only">Search your team</label>
+              <input type="text" id="team-search" oninput="applyTeamFilters()"
+                     placeholder="🔍 Search your team"
+                     class="w-full rounded-xl border border-slate-700/90 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 shadow-[inset_0_2px_6px_rgba(0,0,0,0.65)] focus:border-amber-400 focus:outline-none sm:px-4 sm:text-sm" />
+            </div>
+            <div class="flex w-full flex-wrap gap-1.5 sm:w-auto sm:flex-nowrap sm:gap-2">
+              <button type="button" data-filter-type="all" data-active="true" aria-pressed="true" onclick="setTeamTab('all', this)" class="team-filter-btn rcl-control-3d inline-flex flex-auto items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2.5 py-2 text-[11px] font-bold text-slate-950 sm:flex-none sm:px-4 sm:text-xs">All Registered (<span id="filter-booked-count">0</span>)</button>
+              <button type="button" data-filter-type="paid" data-active="false" aria-pressed="false" onclick="setTeamTab('paid', this)" class="team-filter-btn rcl-control-3d inline-flex flex-auto items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2.5 py-2 text-[11px] font-bold text-slate-200 hover:bg-slate-700 sm:flex-none sm:px-4 sm:text-xs">Paid (<span id="filter-paid-count">0</span>)</button>
+              <button type="button" data-filter-type="pending" data-active="false" aria-pressed="false" onclick="setTeamTab('pending', this)" class="team-filter-btn rcl-control-3d inline-flex flex-auto items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2.5 py-2 text-[11px] font-bold text-slate-200 hover:bg-slate-700 sm:flex-none sm:px-4 sm:text-xs">Pending (<span id="filter-pending-count">0</span>)</button>
+            </div>
+          </div>
         </div>
-        <span
-          id="team-progress-fire"
-          aria-hidden="true"
-          class="progress-fire-flicker pointer-events-none absolute top-1/2 z-10 flex h-7 w-7 items-center justify-center transition-all duration-500"
-          style="left: clamp(12px, 0%, calc(100% - 12px));"
-        >
-          <span class="absolute inset-0 rounded-full bg-orange-500/25 blur-xs"></span>
-          <svg viewBox="0 0 24 24" class="relative h-6 w-6" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="progress-flame-outer" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fde047" />
-                <stop offset="45%" stop-color="#f97316" />
-                <stop offset="100%" stop-color="#dc2626" />
-              </linearGradient>
-              <linearGradient id="progress-flame-inner" x1="12" y1="9" x2="12" y2="20" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fef9c3" />
-                <stop offset="100%" stop-color="#facc15" />
-              </linearGradient>
-            </defs>
-            <path d="M12.6 2.1c.4 2.5-.7 4.4-2.1 5.9-1.2 1.3-2.5 2.5-2.5 4.7 0 1.2.5 2.2 1.2 2.9-.3-1 .1-2.2 1-2.9.2 1.4 1.1 2.2 2 3.1.9.8 1.8 1.6 1.8 3.2 0 .5-.1 1-.3 1.4 2.8-.9 4.8-3.4 4.8-6.6 0-3.4-2.1-5.8-3.8-7.8-.8-1-1.6-2-2.1-3.9Z" fill="url(#progress-flame-outer)"/>
-            <path d="M12.3 2.1C9.5 4.6 6.2 8.2 6.2 13.5c0 4.2 2.9 7.6 6.8 7.9 3.6-.3 6.3-3.2 6.3-7.1 0-3.2-1.8-5.5-3.4-7.4-1.3-1.5-2.7-3-3.6-4.8Z" fill="url(#progress-flame-outer)"/>
-            <path d="M12.2 10.2c-.8 1.2-2.3 2.5-2.3 4.8 0 2 1.3 3.7 3.1 4 1.6-.3 2.8-1.6 2.8-3.4 0-1.9-1.3-3.3-2.4-4.5-.5-.5-.9-.8-1.2-.9Z" fill="url(#progress-flame-inner)"/>
-          </svg>
-        </span>
-      </div>
-    </div>
 
-    <p id="team-sync-status" class="hidden mb-4 text-sm text-slate-400" role="status" aria-live="polite"></p>
-    <div id="teams-grid" class="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"></div>
+        <!-- Visual Slot Progress Bar -->
+        <div class="rcl-progress-stage-3d mb-8 rounded-2xl p-4">
+          <div class="mb-2 flex items-center justify-between text-xs font-bold">
+            <span class="text-emerald-400">✅ <span id="progress-booked-count">0</span> Teams Registered</span>
+            <span class="text-amber-400">⏳ <span id="progress-open-count">24</span> Slots Remaining</span>
+          </div>
+          <div class="relative mt-2 h-3 w-full rounded-full bg-slate-800 shadow-inner">
+            <div class="h-full w-full overflow-hidden rounded-full">
+              <div id="team-progress-bar" class="gold-gradient h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <span
+              id="team-progress-fire"
+              aria-hidden="true"
+              class="progress-fire-flicker pointer-events-none absolute top-1/2 z-10 flex h-7 w-7 items-center justify-center transition-all duration-500"
+              style="left: clamp(12px, 0%, calc(100% - 12px));"
+            >
+              <span class="absolute inset-0 rounded-full bg-orange-500/25 blur-xs"></span>
+              <svg viewBox="0 0 24 24" class="relative h-6 w-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="progress-flame-outer" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fde047" />
+                    <stop offset="45%" stop-color="#f97316" />
+                    <stop offset="100%" stop-color="#dc2626" />
+                  </linearGradient>
+                  <linearGradient id="progress-flame-inner" x1="12" y1="9" x2="12" y2="20" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fef9c3" />
+                    <stop offset="100%" stop-color="#facc15" />
+                  </linearGradient>
+                </defs>
+                <path d="M12.6 2.1c.4 2.5-.7 4.4-2.1 5.9-1.2 1.3-2.5 2.5-2.5 4.7 0 1.2.5 2.2 1.2 2.9-.3-1 .1-2.2 1-2.9.2 1.4 1.1 2.2 2 3.1.9.8 1.8 1.6 1.8 3.2 0 .5-.1 1-.3 1.4 2.8-.9 4.8-3.4 4.8-6.6 0-3.4-2.1-5.8-3.8-7.8-.8-1-1.6-2-2.1-3.9Z" fill="url(#progress-flame-outer)"/>
+                <path d="M12.3 2.1C9.5 4.6 6.2 8.2 6.2 13.5c0 4.2 2.9 7.6 6.8 7.9 3.6-.3 6.3-3.2 6.3-7.1 0-3.2-1.8-5.5-3.4-7.4-1.3-1.5-2.7-3-3.6-4.8Z" fill="url(#progress-flame-outer)"/>
+                <path d="M12.2 10.2c-.8 1.2-2.3 2.5-2.3 4.8 0 2 1.3 3.7 3.1 4 1.6-.3 2.8-1.6 2.8-3.4 0-1.9-1.3-3.3-2.4-4.5-.5-.5-.9-.8-1.2-.9Z" fill="url(#progress-flame-inner)"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <p id="team-sync-status" class="hidden mb-4 text-sm text-slate-400" role="status" aria-live="polite"></p>
+        <div id="teams-grid" class="grid grid-cols-1 gap-3.5 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"></div>
+      </div>
     </div>
   </section>
 
   <!-- ==================== 7. MATCH SCHEDULE & CRICHEROES ==================== -->
-  <section id="schedule" class="scroll-mt-20 border-y border-slate-800/80 bg-slate-900/40 py-16 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+  <section id="schedule" class="relative scroll-mt-20 overflow-hidden border-y border-amber-500/20 bg-gradient-to-b from-[#070b16] via-[#0a1020] to-[#060912] py-16 sm:py-20">
+    <div class="rcl-3d-stage-grid" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-24 top-12 h-72 w-72 rounded-full bg-emerald-500/12 blur-[120px]"></div>
+    <div class="pointer-events-none absolute -right-24 bottom-12 h-72 w-72 rounded-full bg-amber-500/14 blur-[120px]"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="mb-8">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-red-400">RCL-2027 Match Center · Official Fixtures &amp; Live Updates</span>
-          <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">MATCH SCHEDULE &amp; LIVE SCORES</h2>
+          <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-red-400">RCL-2027 Match Center · Official Fixtures &amp; Live Updates</span>
+          <h2 class="font-display rcl-heading-3d mt-1.5 text-3xl tracking-wider text-white sm:text-5xl">MATCH SCHEDULE &amp; <span class="rcl-heading-gold-3d">LIVE SCORES</span></h2>
           <p class="mt-1.5 text-xs text-amber-300/95 sm:text-sm">Official match fixtures and schedule will be released soon!</p>
         </div>
       </div>
 
+      <!-- ==================== 7A-0. RCL-2027 TOURNAMENT RULES & REGULATIONS ==================== -->
+      <div id="tournament-rules-card" class="rcl-schedule-card-3d rcl-schedule-card-sky mb-5 rounded-2xl p-4 sm:p-5">
+        <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+        <div class="relative flex items-center gap-3.5 sm:gap-4">
+          <div class="rcl-schedule-badge-3d flex min-w-[74px] shrink-0 flex-col items-center justify-center rounded-xl border border-sky-400/55 bg-gradient-to-b from-sky-500/25 via-slate-900 to-slate-950 px-2.5 py-2 text-center sm:min-w-[82px] sm:px-3 sm:py-2.5" aria-hidden="true">
+            <svg class="h-6 w-6 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="13" y2="13" />
+              <line x1="8" y1="17" x2="11" y2="17" />
+              <path d="m14.5 16.5 1.5 1.5 3-3" class="stroke-amber-300" />
+            </svg>
+            <span class="mt-1 block text-[9px] font-extrabold leading-none tracking-wider text-sky-300">RULEBOOK</span>
+          </div>
+          <div class="min-w-0">
+            <span class="text-[11px] font-bold tracking-wide text-sky-400">Official Rulebook · Reddy's Association</span>
+            <h4 class="mt-0.5 text-sm font-bold text-white sm:text-lg">RCL-2027 Tournament Rules &amp; Regulations</h4>
+            <p class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">Official document released soon! Playing conditions, match rules, tie-breakers &amp; code of conduct for all 24 teams.</p>
+          </div>
+        </div>
+      </div>
+
       <div id="default-fixtures-cards" class="space-y-4">
-        <div class="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-slate-950 via-[#0c1324] to-slate-950 p-5 shadow-lg">
-          <div class="flex items-center gap-4">
-            <div class="flex min-w-[82px] shrink-0 flex-col items-center justify-center rounded-xl border border-amber-400/45 bg-gradient-to-b from-amber-500/20 via-slate-900 to-slate-950 px-3 py-2.5 text-center shadow-[0_6px_18px_-6px_rgba(245,158,11,0.35)]" aria-hidden="true">
+        <div class="rcl-schedule-card-3d rounded-2xl p-4 sm:p-5">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+          <div class="relative flex items-center gap-4">
+            <div class="rcl-schedule-badge-3d flex min-w-[82px] shrink-0 flex-col items-center justify-center rounded-xl border border-amber-400/55 bg-gradient-to-b from-amber-500/25 via-slate-900 to-slate-950 px-3 py-2.5 text-center" aria-hidden="true">
               <svg class="h-6 w-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="14" height="14" rx="2.5" />
                 <path d="M7 2v3M13 2v3M3 9h14" />
@@ -1323,7 +2476,7 @@
             <div class="min-w-0">
               <span class="text-[11px] font-bold tracking-wide text-emerald-400">Grand Event with Captains &amp; Organisers</span>
               <h4 class="mt-0.5 text-base font-bold text-white sm:text-lg">Captains Meet, Group Fixtures &amp; Location is Tentative</h4>
-              <p class="mt-0.5 text-xs text-slate-400">Official captains meet date, venue &amp; schedule will be confirmed soon · Ball-by-ball live scorecard on CricHeroes</p>
+              <p class="mt-0.5 text-xs text-slate-300">Official captains meet date, venue &amp; schedule will be confirmed soon · Ball-by-ball live scorecard on CricHeroes</p>
             </div>
           </div>
         </div>
@@ -1331,7 +2484,8 @@
 
       <!-- ==================== 7A. PUBLIC PUBLISHED DRAW & MATCH SCHEDULE ==================== -->
       <div id="public-published-schedule" class="hidden space-y-4">
-        <div class="overflow-hidden rounded-2xl border border-amber-500/40 bg-[#070a12] shadow-2xl">
+        <div class="rcl-teams-arena-3d overflow-hidden rounded-2xl">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
           <div class="flex flex-col justify-between gap-3 border-b border-slate-800/90 bg-gradient-to-r from-slate-950 via-slate-900/95 to-slate-950 px-3.5 py-3.5 sm:flex-row sm:items-center sm:px-6 sm:py-4">
             <div class="min-w-0">
               <p class="text-[11px] font-semibold text-emerald-400 sm:text-xs">Official Published Schedule · 10 Overs League</p>
@@ -1387,8 +2541,8 @@
                   </span>
                 </button>
               </div>
-              <div id="public-panel-1-body" class="border-t border-slate-800/80 p-2.5 sm:p-4">
-                <div id="public-groups-grid" class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"></div>
+              <div id="public-panel-1-body" class="border-t border-slate-800/80 p-2 sm:p-4">
+                <div id="public-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3 lg:grid-cols-4"></div>
               </div>
             </div>
 
@@ -1425,9 +2579,9 @@
                   </span>
                 </button>
               </div>
-              <div id="public-panel-2-body" class="border-t border-slate-800/80 p-3.5 sm:p-4 space-y-3.5">
+              <div id="public-panel-2-body" class="border-t border-slate-800/80 p-2.5 sm:p-4 space-y-3 sm:space-y-3.5">
                 <div id="public-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-9"></div>
-                <div id="public-matches-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
+                <div id="public-matches-grid" class="grid grid-cols-1 gap-2 sm:gap-2.5 md:grid-cols-2"></div>
               </div>
             </div>
 
@@ -1467,9 +2621,9 @@
                   </span>
                 </button>
               </div>
-              <div id="public-panel-3-body" class="border-t border-slate-800/80 p-3.5 sm:p-4 space-y-3.5">
-                <p class="text-xs leading-relaxed text-slate-400">Top team from each of the 8 groups advances to Quarter-Finals. Final dates, timings, and knockout tie-breakers will be decided by the RCL Organising Committee after the league stage.</p>
-                <div id="public-knockout-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-3"></div>
+              <div id="public-panel-3-body" class="border-t border-slate-800/80 p-2.5 sm:p-4 space-y-3 sm:space-y-3.5">
+                <p class="text-[11px] leading-relaxed text-slate-400 sm:text-xs">Top team from each of the 8 groups advances to Quarter-Finals. Final dates, timings, and knockout tie-breakers will be decided by the RCL Organising Committee after the league stage.</p>
+                <div id="public-knockout-grid" class="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3"></div>
               </div>
             </div>
 
@@ -1521,27 +2675,6 @@
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== 7A-2. RCL-2027 TOURNAMENT RULES & REGULATIONS ==================== -->
-      <div id="tournament-rules-card" class="mt-4 rounded-2xl border border-sky-400/35 bg-gradient-to-r from-slate-950 via-[#0c1428] to-slate-950 p-5 shadow-lg">
-        <div class="flex items-center gap-4">
-          <div class="flex min-w-[82px] shrink-0 flex-col items-center justify-center rounded-xl border border-sky-400/45 bg-gradient-to-b from-sky-500/20 via-slate-900 to-slate-950 px-3 py-2.5 text-center shadow-[0_6px_18px_-6px_rgba(56,189,248,0.35)]" aria-hidden="true">
-            <svg class="h-6 w-6 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="8" y1="13" x2="13" y2="13" />
-              <line x1="8" y1="17" x2="11" y2="17" />
-              <path d="m14.5 16.5 1.5 1.5 3-3" class="stroke-amber-300" />
-            </svg>
-            <span class="mt-1 block text-[9px] font-extrabold leading-none tracking-wider text-sky-300">RULEBOOK</span>
-          </div>
-          <div class="min-w-0">
-            <span class="text-[11px] font-bold tracking-wide text-sky-400">Official Rulebook · Reddy's Association</span>
-            <h4 class="mt-0.5 text-base font-bold text-white sm:text-lg">RCL-2027 Tournament Rules &amp; Regulations</h4>
-            <p class="mt-0.5 text-xs text-slate-400">Official document released soon! Playing conditions, match rules, tie-breakers &amp; code of conduct for all 24 teams.</p>
           </div>
         </div>
       </div>
@@ -1703,15 +2836,15 @@
                   <div class="min-w-0 flex-1">
                     <p id="draw-active-captain-kicker" class="text-[11px] font-semibold leading-tight text-amber-300">Awaiting Next Captain</p>
                     <div class="flex flex-wrap items-center gap-2">
-                      <h5 id="draw-active-team-name" class="font-display min-w-0 truncate text-[20px] leading-tight tracking-wide text-white sm:text-[24px]">Tap "Pick Random Captain"</h5>
-                      <span id="draw-active-on-stage-badge" class="hidden shrink-0 rounded border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold leading-none tracking-wider text-amber-300">ON STAGE</span>
+                      <h5 id="draw-active-team-name" class="font-display min-w-0 truncate text-[15px] min-[390px]:text-[17px] leading-tight tracking-wide text-white sm:text-[24px]">Tap "Pick Random Captain"</h5>
+                      <span id="draw-active-on-stage-badge" class="hidden shrink-0 rounded border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-extrabold leading-none tracking-wider text-amber-300 sm:text-[10px]">ON STAGE</span>
                     </div>
-                    <p id="draw-active-captain-sub" class="mt-0.5 text-[11px] leading-snug text-slate-400">Or select any waiting team captain below to step up and draw a sealed RCL card.</p>
+                    <p id="draw-active-captain-sub" class="mt-0.5 text-[9.5px] leading-snug text-slate-400 sm:text-[11px]">Or select any waiting team captain below to step up and draw a sealed RCL card.</p>
                   </div>
                 </div>
                 <div id="draw-last-reveal-box" class="hidden w-full shrink-0 rounded-lg border border-emerald-500/40 bg-emerald-950/35 px-3 py-1.5 text-left sm:w-auto sm:text-right">
-                  <p class="text-[10px] font-semibold text-emerald-300">Latest Card Revealed</p>
-                  <p id="draw-last-reveal-text" class="mt-0.5 text-[11px] font-bold text-white"></p>
+                  <p class="text-[9.5px] font-semibold text-emerald-300 sm:text-[10px]">Latest Card Revealed</p>
+                  <p id="draw-last-reveal-text" class="mt-0.5 text-[9.5px] font-bold text-white sm:text-[11px]"></p>
                 </div>
               </div>
 
@@ -1795,8 +2928,8 @@
               </button>
             </div>
 
-            <div id="draw-panel-3-body" class="border-t border-slate-800/80 p-2.5 sm:p-4">
-              <div id="draw-league-groups-grid" class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"></div>
+            <div id="draw-panel-3-body" class="border-t border-slate-800/80 p-2 sm:p-4">
+              <div id="draw-league-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3 lg:grid-cols-4"></div>
             </div>
           </div>
 
@@ -1835,9 +2968,9 @@
               </button>
             </div>
 
-            <div id="draw-panel-4-body" class="border-t border-slate-800/80 p-3.5 sm:p-4 space-y-3.5">
+            <div id="draw-panel-4-body" class="border-t border-slate-800/80 p-2.5 sm:p-4 space-y-3 sm:space-y-3.5">
               <div id="studio-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-9"></div>
-              <div id="draw-league-matches-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2"></div>
+              <div id="draw-league-matches-grid" class="grid grid-cols-1 gap-2 sm:gap-2.5 md:grid-cols-2"></div>
             </div>
           </div>
 
@@ -1879,9 +3012,9 @@
               </button>
             </div>
 
-            <div id="draw-panel-5-body" class="border-t border-slate-800/80 p-3.5 sm:p-4 space-y-3.5">
-              <p class="text-xs leading-relaxed text-slate-400">Top team from each of the 8 groups advances to Quarter-Finals. Final dates, timings, and knockout tie-breakers will be decided by the RCL Organising Committee after the league stage.</p>
-              <div id="draw-knockout-stage-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-3"></div>
+            <div id="draw-panel-5-body" class="border-t border-slate-800/80 p-2.5 sm:p-4 space-y-3 sm:space-y-3.5">
+              <p class="text-[11px] leading-relaxed text-slate-400 sm:text-xs">Top team from each of the 8 groups advances to Quarter-Finals. Final dates, timings, and knockout tie-breakers will be decided by the RCL Organising Committee after the league stage.</p>
+              <div id="draw-knockout-stage-grid" class="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3"></div>
             </div>
           </div>
 
@@ -1942,50 +3075,29 @@
   </section>
 
   <!-- ==================== 8. RCL POSTER GALLERY & GROUND MAP ==================== -->
-  <section id="gallery" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-    <div class="mb-6 flex flex-col items-start gap-3.5 text-left sm:mb-7">
-      <div class="w-full">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Official Flyers &amp; Venue</span>
-        <h2 class="font-display mt-1 whitespace-nowrap text-[clamp(0.92rem,4.1vw,2.75rem)] leading-tight text-white">RCL 2027 GALLERY &amp; GROUND LOCATION</h2>
-      </div>
+  <section id="gallery" class="relative scroll-mt-20 overflow-x-clip py-16 sm:py-20">
+    <div class="rcl-3d-stage-grid" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-amber-500/14 blur-[120px]"></div>
+    <div class="pointer-events-none absolute -right-24 bottom-12 h-72 w-72 rounded-full bg-sky-500/12 blur-[120px]"></div>
 
-      <div class="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-5 flex flex-col items-start gap-3.5 text-left sm:mb-6">
+        <div class="w-full">
+          <span class="text-xs font-extrabold uppercase tracking-[0.24em] text-amber-400">Official Flyers &amp; Venue</span>
+          <h2 class="font-display rcl-heading-3d mt-1 whitespace-nowrap text-[clamp(0.92rem,4.1vw,2.75rem)] leading-tight text-white">RCL 2027 GALLERY &amp; <span class="rcl-heading-gold-3d">GROUND LOCATION</span></h2>
+        </div>
+
         <div class="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto">
-          <button type="button" data-media-type="all" data-active="true" aria-pressed="true" onclick="filterMedia('all', this)" class="media-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:px-4 sm:text-xs">All Media</button>
-          <button type="button" data-media-type="image" data-active="false" aria-pressed="false" onclick="filterMedia('image', this)" class="media-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:px-4 sm:text-xs">📸 Posters</button>
-          <button type="button" data-media-type="video" data-active="false" aria-pressed="false" onclick="filterMedia('video', this)" class="media-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:px-4 sm:text-xs">🎬 Videos</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 sm:justify-end">
-          <span id="gallery-carousel-status" class="font-mono text-[11px] font-semibold tabular-nums text-slate-400">1–4 of 6</span>
-          <div class="flex items-center gap-1.5">
-            <button type="button" id="gallery-prev-btn" aria-label="Previous gallery slide"
-                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-amber-400/45 bg-slate-900/95 text-amber-300 shadow-sm transition hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-35 sm:h-9 sm:w-9">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <button type="button" id="gallery-next-btn" aria-label="Next gallery slide"
-                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-amber-400/45 bg-slate-900/95 text-amber-300 shadow-sm transition hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-35 sm:h-9 sm:w-9">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
+          <button type="button" data-media-type="all" data-active="true" aria-pressed="true" onclick="filterMedia('all', this)" class="media-filter-btn rcl-control-3d inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 sm:px-4 sm:text-xs">All Media</button>
+          <button type="button" data-media-type="image" data-active="false" aria-pressed="false" onclick="filterMedia('image', this)" class="media-filter-btn rcl-control-3d inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 hover:bg-slate-700 sm:px-4 sm:text-xs">📸 Posters</button>
+          <button type="button" data-media-type="video" data-active="false" aria-pressed="false" onclick="filterMedia('video', this)" class="media-filter-btn rcl-control-3d inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 hover:bg-slate-700 sm:px-4 sm:text-xs">🎬 Videos</button>
         </div>
       </div>
-    </div>
 
-    <div class="space-y-6">
-      <!-- RCL Posters, Logos & Video Single-Line Carousel (2 on Mobile, 4 on Laptop/Desktop) -->
-      <div class="relative">
-        <button type="button" id="gallery-edge-prev-btn" aria-label="Slide gallery left"
-                class="hidden sm:inline-flex absolute -left-3 top-[44%] z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-amber-400/60 bg-slate-950/90 text-amber-300 shadow-[0_8px_20px_-4px_rgba(0,0,0,0.85)] backdrop-blur-sm transition hover:scale-105 hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:pointer-events-none disabled:opacity-0">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-
-        <button type="button" id="gallery-edge-next-btn" aria-label="Slide gallery right"
-                class="hidden sm:inline-flex absolute -right-3 top-[44%] z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-amber-400/60 bg-slate-950/90 text-amber-300 shadow-[0_8px_20px_-4px_rgba(0,0,0,0.85)] backdrop-blur-sm transition hover:scale-105 hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:pointer-events-none disabled:opacity-0">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-
-        <div id="gallery-carousel-track" class="rcl-no-scrollbar flex flex-nowrap gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-1 lg:gap-4">
+      <div class="space-y-7">
+        <!-- RCL Posters, Logos & Video Single-Line Carousel (2 on Mobile, 4 on Laptop/Desktop) -->
+        <div class="relative">
+          <div id="gallery-carousel-track" class="rcl-no-scrollbar flex flex-nowrap gap-3 overflow-x-auto snap-x snap-mandatory py-3 pb-5 lg:gap-4">
           <div class="media-card group w-[calc((100%-0.75rem)/2)] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-xl transition hover:border-amber-500/50 lg:w-[calc((100%-3rem)/4)]" data-type="image">
             <div class="relative cursor-pointer overflow-hidden" onclick="openCardLightbox(this, 'RCL 2027 — Registrations Open! Call 9790930072')">
               <img id="rcl-img-1"
@@ -2112,38 +3224,56 @@
           </div>
         </div>
 
-        <div id="gallery-carousel-dots" class="mt-3 flex items-center justify-center gap-1.5" aria-label="Gallery slide indicators"></div>
+        <div id="gallery-bottom-nav" class="mt-3 flex items-center justify-between gap-3 rounded-xl border border-amber-400/25 bg-slate-950/85 px-3 py-2 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.92)] backdrop-blur-sm sm:mx-auto sm:max-w-md sm:px-4">
+          <button type="button" id="gallery-prev-btn" aria-label="Previous gallery item"
+                  class="rcl-control-3d inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-slate-900/95 px-3 text-xs font-bold text-amber-300 hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-35">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Prev</span>
+          </button>
+
+          <div class="flex min-w-0 flex-col items-center gap-1.5">
+            <div id="gallery-carousel-dots" class="flex items-center justify-center gap-1.5" aria-label="Gallery slide indicators"></div>
+            <span id="gallery-carousel-status" class="font-mono text-[11px] font-semibold tabular-nums text-slate-300">1–4 of 6</span>
+          </div>
+
+          <button type="button" id="gallery-next-btn" aria-label="Next gallery item"
+                  class="rcl-control-3d inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-slate-900/95 px-3 text-xs font-bold text-amber-300 hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-35">
+            <span>Next</span>
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
       </div>
 
-      <!-- Ground Location Map (Compact Smart Navigation Card) -->
-      <div id="ground-location-card" class="overflow-hidden rounded-2xl border border-amber-500/35 bg-gradient-to-r from-slate-950 via-[#0c1324] to-slate-950 p-3.5 shadow-xl sm:p-4">
-        <div id="ground-location-layout" class="grid grid-cols-1 items-center gap-3.5 md:grid-cols-[minmax(0,1fr)_minmax(290px,44%)] md:gap-4">
-          <div class="flex min-w-0 flex-col justify-between gap-3">
+      <!-- Ground Location Map (3D Smart Navigation Card) -->
+      <div id="ground-location-card" class="rcl-venue-card-3d rounded-2xl p-4 sm:p-5">
+        <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+        <div id="ground-location-layout" class="relative grid grid-cols-1 items-center gap-4 md:grid-cols-[minmax(0,1fr)_minmax(290px,44%)] md:gap-5">
+          <div class="flex min-w-0 flex-col justify-between gap-3.5">
             <div class="flex items-start gap-3">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-400/45 bg-gradient-to-b from-amber-500/20 via-slate-900 to-slate-950 text-amber-300 shadow-[0_6px_16px_-6px_rgba(245,158,11,0.4)]" aria-hidden="true">
+              <div class="rcl-venue-pin-3d flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-400/55 bg-gradient-to-b from-amber-500/25 via-slate-900 to-slate-950 text-amber-300" aria-hidden="true">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
               </div>
               <div class="min-w-0">
-                <span class="block text-[10.5px] font-bold uppercase tracking-wider text-emerald-400">Official Tournament Venue</span>
+                <span class="block text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-emerald-400">Official Tournament Venue</span>
                 <h3 class="mt-0.5 text-base font-extrabold text-white sm:text-lg">Reddy's Cricket Grounds</h3>
-                <p class="mt-0.5 text-xs text-slate-400">Menatam Palli Road · <span class="font-mono text-[11px] tabular-nums text-slate-300">13.2531° N, 79.2781° E</span></p>
+                <p class="mt-0.5 text-xs text-slate-300">Menatam Palli Road · <span class="font-mono text-[11px] tabular-nums text-amber-200/90">13.2531° N, 79.2781° E</span></p>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
               <a href="https://www.google.com/maps/place/Reddy's+Cricket+Grounds/@13.254922,79.2748972,17z/data=!4m14!1m7!3m6!1s0x3bad579269b0abdd:0x48319b64feb3583a!2sMenatam+Palli+Road!8m2!3d13.2549168!4d79.2774721!16s%2Fg%2F11pl78wnyd!3m5!1s0x3bad57f6a7925bed:0xb21b772dbd143703!8m2!3d13.2531443!4d79.2781451!16s%2Fg%2F11ffv3qnb9?entry=ttu&amp;g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
                  target="_blank" rel="noopener noreferrer"
-                 class="gold-gradient inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/75 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-sm transition hover:brightness-110 sm:flex-none">
+                 class="gold-gradient rcl-control-3d inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/75 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:brightness-110 sm:flex-none">
                 <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="3 11 22 2 13 21 11 13 3 11" />
                 </svg>
                 <span>Navigate ↗</span>
               </a>
               <button type="button" id="ground-copy-location-btn"
-                      class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">
+                      class="rcl-control-3d inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/95 px-3 py-2 text-xs font-bold text-slate-200 hover:border-amber-400/60 hover:text-amber-300">
                 <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -2151,13 +3281,13 @@
                 <span id="ground-copy-location-label">Copy Link</span>
               </button>
               <button type="button" id="ground-toggle-map-size-btn" aria-expanded="false" aria-controls="ground-map-frame"
-                      class="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs font-bold text-slate-300 transition hover:border-sky-400/60 hover:text-sky-300">
+                      class="rcl-control-3d inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/95 px-3 py-2 text-xs font-bold text-slate-200 hover:border-sky-400/60 hover:text-sky-300">
                 <span id="ground-toggle-map-size-label">Expand Map</span>
               </button>
             </div>
           </div>
 
-          <div id="ground-map-frame" class="relative h-[165px] overflow-hidden rounded-xl border border-slate-700/80 bg-slate-950 shadow-inner transition-all duration-300 sm:h-[185px] md:h-[190px]">
+          <div id="ground-map-frame" class="rcl-map-bezel-3d relative h-[165px] overflow-hidden rounded-xl border border-amber-400/35 bg-slate-950 transition-all duration-300 sm:h-[185px] md:h-[190px]">
             <iframe title="Reddy's Cricket Grounds Map"
                     src="https://www.google.com/maps?q=13.2531443,79.2781451&z=16&output=embed"
                     width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
@@ -2165,33 +3295,35 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
   <!-- ==================== 10B. RA FOUNDERS & ORGANISERS ==================== -->
-  <section id="organisers" class="relative scroll-mt-20 overflow-hidden border-t border-amber-500/20 bg-gradient-to-b from-[#070911] via-[#0b0f1b] to-black py-14 sm:py-20">
-    <div class="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-amber-500/10 blur-[110px]"></div>
-    <div class="pointer-events-none absolute -right-20 bottom-10 h-64 w-64 rounded-full bg-red-600/10 blur-[110px]"></div>
+  <section id="organisers" class="relative scroll-mt-20 overflow-hidden border-t border-amber-500/25 bg-gradient-to-b from-[#070a14] via-[#0c1122] to-black py-14 sm:py-20">
+    <div class="rcl-3d-stage-grid" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-amber-500/15 blur-[120px]"></div>
+    <div class="pointer-events-none absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-red-600/15 blur-[120px]"></div>
 
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-3xl text-center">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/10 px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-widest text-amber-300 sm:text-xs">
-          <span>👑</span>
-          <span>Pillars of Reddy's Association</span>
-        </span>
-        <h2 class="font-display mt-3 text-3xl text-white sm:text-5xl">
-          RA FOUNDERS &amp; <span class="gold-text">ORGANISERS</span>
-        </h2>
-        <p class="mt-3 text-xs leading-relaxed text-slate-300 sm:text-base">
-          We proudly appreciate and salute the visionary <strong class="text-white">RA Founders &amp; Organisers</strong>
-          for building, shaping, and relentlessly evolving this <strong class="text-amber-400">RCL Tournament</strong> into a grand cricketing legacy.
+      <div class="rcl-3d-header-plaque mx-auto max-w-3xl overflow-hidden rounded-3xl px-5 py-7 text-center sm:px-8 sm:py-9">
+        <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+        <p class="text-[10px] font-extrabold uppercase tracking-[0.26em] text-amber-300 sm:text-xs">
+          Pillars of Reddy's Association
         </p>
-        <p class="font-royal mt-3 inline-block border-y border-amber-500/30 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-300 sm:text-xs">
+        <h2 class="font-display rcl-heading-3d mt-2.5 text-3xl tracking-wider text-white sm:text-5xl">
+          RA FOUNDERS &amp; <span class="rcl-heading-gold-3d">ORGANISERS</span>
+        </h2>
+        <p class="mt-3 text-xs leading-relaxed text-slate-200 sm:text-base">
+          We proudly appreciate and salute the visionary <strong class="text-white">RA Founders &amp; Organisers</strong>
+          for building, shaping, and relentlessly evolving this <strong class="text-amber-300">RCL Tournament</strong> into a grand cricketing legacy.
+        </p>
+        <p class="font-royal rcl-3d-ribbon-bar mt-4 inline-block rounded-xl px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-200 sm:text-xs">
           Built with Passion • Driven by Pride
         </p>
       </div>
 
-      <div class="mt-8 organisers-slider-viewport" aria-label="RA Founders and Organisers slider">
+      <div class="mt-6 organisers-slider-viewport" aria-label="RA Founders and Organisers slider">
         <div class="organisers-slider-track">
           <!-- Group 1 -->
           <div class="organisers-slider-group">
@@ -2492,33 +3624,42 @@
   </section>
 
   <!-- ==================== 11. SPONSORS GRATITUDE FOOTER ==================== -->
-  <footer id="sponsors" class="scroll-mt-20 border-t border-amber-500/20 bg-black py-14 text-center sm:py-16">
-    <div class="mx-auto flex max-w-6xl flex-col items-center px-4 sm:px-6 lg:px-8">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-400">With Deep Gratitude</span>
-      <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">
-        SPECIAL THANKS TO OUR <span class="gold-text">SPONSORS &amp; SUPPORTERS</span>
-      </h2>
-      <p class="mx-auto mt-4 max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-base">
-        We extend our sincere and heartfelt gratitude to all our esteemed sponsors, team owners,
-        and passionate cricket supporters for making <strong class="text-white">RCL 2027 — Reddy's Cricket League</strong>
-        a grand success under the banner of <strong class="text-amber-400">Reddy's Association</strong>.
-      </p>
+  <footer id="sponsors" class="relative scroll-mt-20 overflow-hidden border-t border-amber-500/25 bg-gradient-to-b from-[#060913] via-[#04060d] to-black py-16 text-center sm:py-20">
+    <div class="rcl-3d-stage-grid" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute left-1/2 top-8 h-72 w-72 -translate-x-1/2 rounded-full bg-amber-500/15 blur-[130px]"></div>
 
-      <div class="my-8 h-px w-full max-w-md bg-gradient-to-r from-transparent via-amber-500/40 to-transparent sm:my-10"></div>
+    <div class="rcl-sponsor-stage-3d relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="rcl-sponsor-card-3d flex flex-col items-center rounded-3xl px-5 py-10 sm:px-10 sm:py-12">
+        <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2.5px]"></div>
 
-      <div class="mb-4 flex items-center justify-center gap-4">
-        <img src="./images/RA_Logo.jpeg"
-             alt="RA Reddy's Association Logo"
-             onerror="handleNamedLogoError(this, raLogoSvgFallback)"
-             class="h-16 w-16 rounded-full border-2 border-amber-400 bg-black p-0.5 shadow-lg sm:h-20 sm:w-20" />
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.28em] text-amber-300">With Deep Gratitude</span>
+        <h2 class="font-display rcl-heading-3d mt-2 text-3xl tracking-wider text-white sm:text-5xl">
+          SPECIAL THANKS TO OUR <span class="rcl-heading-gold-3d">SPONSORS &amp; SUPPORTERS</span>
+        </h2>
+        <p class="mx-auto mt-4 max-w-3xl text-xs leading-relaxed text-slate-200 sm:text-base">
+          We extend our sincere and heartfelt gratitude to all our esteemed sponsors, team owners,
+          and passionate cricket supporters for making <strong class="text-white">RCL 2027 — Reddy's Cricket League</strong>
+          a grand success under the banner of <strong class="text-amber-300">Reddy's Association</strong>.
+        </p>
+
+        <div class="my-8 h-px w-full max-w-md bg-gradient-to-r from-transparent via-amber-400/55 to-transparent sm:my-9"></div>
+
+        <div class="mb-4 flex flex-col items-center justify-center">
+          <div class="rcl-sponsor-crest-3d">
+            <img src="./images/RA_Logo.jpeg"
+                 alt="RA Reddy's Association Logo"
+                 onerror="handleNamedLogoError(this, raLogoSvgFallback)"
+                 class="h-16 w-16 rounded-full bg-black object-cover sm:h-20 sm:w-20" />
+          </div>
+          <div class="rcl-sponsor-crest-shadow" aria-hidden="true"></div>
+        </div>
+
+        <p class="font-royal rcl-brand-title-3d text-lg font-black tracking-wider sm:text-xl">REDDY'S ASSOCIATION • RCL-2027</p>
+        <p class="rcl-brand-sub-3d mt-1.5 text-xs text-slate-300">Reddy's Cricket League • The Biggest Cricket Battle!</p>
+        <p class="rcl-credit-plaque-3d mt-6 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-xl px-4 py-1.5 text-[10px] font-extrabold tracking-wide text-amber-100 sm:text-xs">
+          <span>Website powered by <span class="font-royal rcl-brand-title-3d tracking-wider">N MAHESH REDDY</span> from GDP</span>
+        </p>
       </div>
-
-      <p class="font-royal text-lg font-extrabold tracking-wider text-amber-400 sm:text-xl">REDDY'S ASSOCIATION • RCL-2027</p>
-      <p class="mt-1 text-xs text-slate-400">Reddy's Cricket League • The Biggest Cricket Battle!</p>
-      <p class="mt-5 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-500/15 px-3 py-1 text-[10px] font-extrabold tracking-wide text-amber-200 shadow-[0_0_18px_rgba(245,158,11,0.28)] sm:text-xs">
-        <span aria-hidden="true">✨</span>
-        <span>Website powered by <span class="gold-text font-royal tracking-wider">N MAHESH REDDY</span> from GDP</span>
-      </p>
     </div>
   </footer>
 
@@ -2843,12 +3984,25 @@
 
   <!-- ==================== LIGHTBOX MODAL ==================== -->
   <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-3 backdrop-blur-sm sm:p-6">
-    <div class="relative w-full max-w-4xl text-center" onclick="event.stopPropagation()">
+    <div id="lightbox-stage" class="relative w-full max-w-4xl text-center" onclick="event.stopPropagation()">
       <div class="mb-2 flex justify-end">
-        <button onclick="closeLightbox()" class="rounded-full bg-slate-800 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-red-600 sm:text-sm">✕ Close</button>
+        <button type="button" onclick="closeLightbox()" class="inline-flex min-h-[40px] items-center rounded-full bg-slate-800 px-4 py-1.5 text-xs font-bold text-white transition hover:bg-red-600 sm:text-sm">✕ Close</button>
       </div>
-      <img id="lightbox-img" src="" alt="" class="mx-auto max-h-[78vh] max-w-full rounded-xl border border-amber-500/40 shadow-2xl" />
+      <img id="lightbox-img" src="" alt="" draggable="false" class="mx-auto max-h-[72vh] max-w-full select-none rounded-xl border border-amber-500/40 shadow-2xl" />
       <p id="lightbox-caption" class="mt-3 text-xs text-slate-300 sm:text-sm"></p>
+      <div id="lightbox-nav" class="mt-3 hidden items-center justify-center gap-3">
+        <button type="button" id="lightbox-prev-btn" aria-label="Previous image"
+                class="rcl-control-3d inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-slate-900/95 px-3.5 text-xs font-bold text-amber-300 hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Prev</span>
+        </button>
+        <span id="lightbox-counter" class="font-mono text-xs font-semibold tabular-nums text-slate-300">1 / 5</span>
+        <button type="button" id="lightbox-next-btn" aria-label="Next image"
+                class="rcl-control-3d inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-slate-900/95 px-3.5 text-xs font-bold text-amber-300 hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950">
+          <span>Next</span>
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -2971,31 +4125,44 @@
       }
     });
 
-    (function bindMenu3dPointerTilt() {
-      const menu = document.getElementById("mobile-menu");
-      if (!menu || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
-      menu.addEventListener("pointermove", (event) => {
-        if (event.pointerType === "touch") return;
-        const item = event.target.closest(".rcl-menu-3d-item");
-        if (!item) return;
-        const rect = item.getBoundingClientRect();
-        const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-        const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-        const rotateY = (px - 0.5) * 14;
-        const rotateX = (0.5 - py) * 12;
-        item.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-        item.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-        item.style.setProperty("--rx", `${rotateX.toFixed(2)}deg`);
-        item.style.setProperty("--ry", `${rotateY.toFixed(2)}deg`);
-      });
-      menu.addEventListener("pointerout", (event) => {
-        const item = event.target.closest(".rcl-menu-3d-item");
-        if (!item || item.contains(event.relatedTarget)) return;
-        item.style.removeProperty("--rx");
-        item.style.removeProperty("--ry");
-        item.style.removeProperty("--mx");
-        item.style.removeProperty("--my");
-      });
+    (function bindInteractive3dSurfaces() {
+      if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+
+      function attachTilt(container, selector, maxX, maxY, ignoreSelector) {
+        if (!container) return;
+        container.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "touch") return;
+          if (ignoreSelector && event.target.closest(ignoreSelector)) return;
+          const item = event.target.closest(selector);
+          if (!item) return;
+          const rect = item.getBoundingClientRect();
+          const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+          const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+          const rotateY = (px - 0.5) * maxY;
+          const rotateX = (0.5 - py) * maxX;
+          item.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+          item.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+          item.style.setProperty("--rx", `${rotateX.toFixed(2)}deg`);
+          item.style.setProperty("--ry", `${rotateY.toFixed(2)}deg`);
+        });
+        container.addEventListener("pointerout", (event) => {
+          const item = event.target.closest(selector);
+          if (!item || item.contains(event.relatedTarget)) return;
+          item.style.removeProperty("--rx");
+          item.style.removeProperty("--ry");
+          item.style.removeProperty("--mx");
+          item.style.removeProperty("--my");
+        });
+      }
+
+      attachTilt(document.getElementById("mobile-menu"), ".rcl-menu-3d-item", 12, 14);
+      attachTilt(document.getElementById("format"), ".rcl-format-card-3d", 14, 16);
+      attachTilt(document.getElementById("teams-grid"), "article, button", 12, 14);
+      attachTilt(document.getElementById("schedule"), ".rcl-schedule-card-3d", 7, 9);
+      attachTilt(document.getElementById("gallery"), ".media-card", 12, 14, "video");
+      attachTilt(document.getElementById("gallery"), ".rcl-venue-card-3d", 6, 8, "#ground-map-frame");
+      attachTilt(document.getElementById("organisers"), ".organiser-smart-card", 16, 18);
+      attachTilt(document.getElementById("sponsors"), ".rcl-sponsor-card-3d", 8, 10);
     })();
 
     const rclTeamSlots = Array.from({ length: 24 }, (_, idx) => {
@@ -3185,6 +4352,9 @@
 
     function openImageInLightbox(src, caption) {
       if (!src) return;
+      if (typeof window.__rclResetLightboxGallery === "function") {
+        window.__rclResetLightboxGallery();
+      }
       document.getElementById("lightbox-img").src = src;
       document.getElementById("lightbox-caption").innerText = caption || "";
       const modal = document.getElementById("lightbox");
@@ -3337,7 +4507,7 @@
         teamHeading.textContent = "TEAM CARD:";
         card.append(teamHeading);
 
-        const detailRowClass = `w-full min-w-0 truncate text-[9.5px] min-[400px]:text-[10px] sm:text-[11.5px] leading-snug tracking-tight ${isBooked ? "text-slate-100" : "text-slate-300"}`;
+        const detailRowClass = `w-full min-w-0 truncate text-[8.5px] min-[400px]:text-[9.5px] sm:text-[11.5px] leading-snug tracking-tight ${isBooked ? "text-slate-100" : "text-slate-300"}`;
         const detailLabelClass = "font-semibold";
         const detailValueClass = "font-normal text-[7.5px] min-[400px]:text-[8px] sm:text-[9.5px]";
 
@@ -5876,8 +7046,8 @@
         btn.dataset.active = isActive ? "true" : "false";
         btn.setAttribute("aria-pressed", isActive ? "true" : "false");
         btn.className = isActive
-          ? "media-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:px-4 sm:text-xs"
-          : "media-filter-btn inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-slate-800 px-2 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 sm:px-4 sm:text-xs";
+          ? "media-filter-btn rcl-control-3d inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:px-4 sm:text-xs"
+          : "media-filter-btn rcl-control-3d inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700 sm:px-4 sm:text-xs";
       });
 
       document.querySelectorAll(".media-card").forEach((card) => {
@@ -5897,8 +7067,6 @@
       const track = document.getElementById("gallery-carousel-track");
       const prevBtn = document.getElementById("gallery-prev-btn");
       const nextBtn = document.getElementById("gallery-next-btn");
-      const edgePrevBtn = document.getElementById("gallery-edge-prev-btn");
-      const edgeNextBtn = document.getElementById("gallery-edge-next-btn");
       const statusEl = document.getElementById("gallery-carousel-status");
       const dotsEl = document.getElementById("gallery-carousel-dots");
       if (!track) return;
@@ -5942,12 +7110,8 @@
           }
         }
 
-        [prevBtn, edgePrevBtn].forEach((btn) => {
-          if (btn) btn.disabled = !hasOverflow;
-        });
-        [nextBtn, edgeNextBtn].forEach((btn) => {
-          if (btn) btn.disabled = !hasOverflow;
-        });
+        if (prevBtn) prevBtn.disabled = !hasOverflow;
+        if (nextBtn) nextBtn.disabled = !hasOverflow;
 
         if (dotsEl) {
           if (!hasOverflow) {
@@ -5956,7 +7120,7 @@
             const totalPositions = maxIndex + 1;
             dotsEl.innerHTML = Array.from({ length: totalPositions }, (_, idx) => {
               const active = idx === currentIndex;
-              return `<button type="button" data-slide-idx="${idx}" aria-label="Show gallery slide ${idx + 1}" class="h-1.5 rounded-full transition-all duration-200 ${active ? "w-5 bg-amber-400" : "w-1.5 bg-slate-700 hover:bg-slate-500"}"></button>`;
+              return `<button type="button" data-slide-idx="${idx}" aria-label="Show gallery slide ${idx + 1}" class="h-2 rounded-full transition-all duration-200 ${active ? "w-5 bg-amber-400" : "w-2 bg-slate-700 hover:bg-slate-500"}"></button>`;
             }).join("");
             dotsEl.querySelectorAll("button[data-slide-idx]").forEach((dotBtn) => {
               dotBtn.addEventListener("click", () => {
@@ -5982,8 +7146,54 @@
         track.scrollTo({ left: targetIndex * step, behavior: "smooth" });
       };
 
-      [prevBtn, edgePrevBtn].forEach((btn) => btn?.addEventListener("click", () => slideBy(-1)));
-      [nextBtn, edgeNextBtn].forEach((btn) => btn?.addEventListener("click", () => slideBy(1)));
+      prevBtn?.addEventListener("click", () => slideBy(-1));
+      nextBtn?.addEventListener("click", () => slideBy(1));
+
+      // Mobile touch swipe support & accidental lightbox-tap guard
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchStartScrollLeft = 0;
+      let touchMovedHorizontally = false;
+
+      track.addEventListener("touchstart", (event) => {
+        if (event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        touchStartScrollLeft = track.scrollLeft;
+        touchMovedHorizontally = false;
+      }, { passive: true });
+
+      track.addEventListener("touchmove", (event) => {
+        if (event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+          touchMovedHorizontally = true;
+          window.__rclGallerySuppressClickUntil = Date.now() + 350;
+        }
+      }, { passive: true });
+
+      track.addEventListener("touchend", (event) => {
+        const touch = event.changedTouches && event.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        const isHorizontalSwipe = Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy) * 1.15;
+        if (touchMovedHorizontally || isHorizontalSwipe) {
+          window.__rclGallerySuppressClickUntil = Date.now() + 350;
+        }
+        if (isHorizontalSwipe) {
+          const cards = getVisibleCards();
+          const step = getStepWidth(cards);
+          const scrollDelta = Math.abs(track.scrollLeft - touchStartScrollLeft);
+          // Fallback programmatic slide when native touch-scroll did not advance far enough
+          if (step > 0 && scrollDelta < step * 0.28) {
+            slideBy(dx < 0 ? 1 : -1);
+          }
+        }
+      }, { passive: true });
 
       let scrollRaf = null;
       track.addEventListener("scroll", () => {
@@ -6062,11 +7272,81 @@
       }
     };
 
+    let lightboxGalleryItems = [];
+    let lightboxCurrentIndex = -1;
+    window.__rclResetLightboxGallery = () => {
+      lightboxGalleryItems = [];
+      lightboxCurrentIndex = -1;
+      const navEl = document.getElementById("lightbox-nav");
+      if (navEl) {
+        navEl.classList.add("hidden");
+        navEl.classList.remove("flex");
+      }
+    };
+
+    const renderLightboxItem = (index) => {
+      if (!lightboxGalleryItems.length) return;
+      const total = lightboxGalleryItems.length;
+      lightboxCurrentIndex = ((index % total) + total) % total;
+      const item = lightboxGalleryItems[lightboxCurrentIndex];
+      const imgEl = document.getElementById("lightbox-img");
+      const capEl = document.getElementById("lightbox-caption");
+      const counterEl = document.getElementById("lightbox-counter");
+      const navEl = document.getElementById("lightbox-nav");
+      if (imgEl) imgEl.src = item.src;
+      if (capEl) capEl.innerText = item.caption || "";
+      if (counterEl) counterEl.textContent = `${lightboxCurrentIndex + 1} / ${total}`;
+      if (navEl) {
+        navEl.classList.toggle("hidden", total <= 1);
+        navEl.classList.toggle("flex", total > 1);
+      }
+    };
+
     window.openCardLightbox = function openCardLightbox(cardEl, caption) {
+      if (Date.now() < (window.__rclGallerySuppressClickUntil || 0)) return;
       const img = cardEl.querySelector("img");
       if (!img || img.style.display === "none") return;
-      document.getElementById("lightbox-img").src = img.currentSrc || img.src;
-      document.getElementById("lightbox-caption").innerText = caption;
+
+      const galleryCard = cardEl.closest("#gallery .media-card[data-type='image']");
+      const navEl = document.getElementById("lightbox-nav");
+      if (galleryCard) {
+        const visibleImageCards = Array.from(document.querySelectorAll("#gallery .media-card[data-type='image']"))
+          .filter((el) => el.style.display !== "none");
+        lightboxGalleryItems = visibleImageCards
+          .map((el) => {
+            const cardImg = el.querySelector("img");
+            if (!cardImg || cardImg.style.display === "none") return null;
+            const clickEl = el.querySelector("[onclick*='openCardLightbox']");
+            const rawOnclick = clickEl?.getAttribute("onclick") || "";
+            const capMatch = rawOnclick.match(/openCardLightbox\(this,\s*'((?:\\'|[^'])*)'\)/);
+            const parsedCaption = capMatch ? capMatch[1].replace(/\\'/g, "'") : (cardImg.alt || "");
+            return { el, src: cardImg.currentSrc || cardImg.src, caption: parsedCaption };
+          })
+          .filter(Boolean);
+        const matchedIdx = lightboxGalleryItems.findIndex((item) => item.el === galleryCard);
+        if (matchedIdx >= 0) {
+          renderLightboxItem(matchedIdx);
+        } else {
+          lightboxGalleryItems = [];
+          lightboxCurrentIndex = -1;
+          document.getElementById("lightbox-img").src = img.currentSrc || img.src;
+          document.getElementById("lightbox-caption").innerText = caption;
+          if (navEl) {
+            navEl.classList.add("hidden");
+            navEl.classList.remove("flex");
+          }
+        }
+      } else {
+        lightboxGalleryItems = [];
+        lightboxCurrentIndex = -1;
+        document.getElementById("lightbox-img").src = img.currentSrc || img.src;
+        document.getElementById("lightbox-caption").innerText = caption;
+        if (navEl) {
+          navEl.classList.add("hidden");
+          navEl.classList.remove("flex");
+        }
+      }
+
       const modal = document.getElementById("lightbox");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -6077,9 +7357,46 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     };
+
+    (() => {
+      const lbStage = document.getElementById("lightbox-stage");
+      const lbPrev = document.getElementById("lightbox-prev-btn");
+      const lbNext = document.getElementById("lightbox-next-btn");
+      lbPrev?.addEventListener("click", () => {
+        if (lightboxGalleryItems.length > 1) renderLightboxItem(lightboxCurrentIndex - 1);
+      });
+      lbNext?.addEventListener("click", () => {
+        if (lightboxGalleryItems.length > 1) renderLightboxItem(lightboxCurrentIndex + 1);
+      });
+
+      let lbTouchStartX = 0;
+      let lbTouchStartY = 0;
+      lbStage?.addEventListener("touchstart", (event) => {
+        if (event.touches.length !== 1) return;
+        lbTouchStartX = event.touches[0].clientX;
+        lbTouchStartY = event.touches[0].clientY;
+      }, { passive: true });
+      lbStage?.addEventListener("touchend", (event) => {
+        if (lightboxGalleryItems.length <= 1) return;
+        const touch = event.changedTouches && event.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - lbTouchStartX;
+        const dy = touch.clientY - lbTouchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          renderLightboxItem(lightboxCurrentIndex + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+    })();
+
     document.addEventListener("keydown", (event) => {
+      const modal = document.getElementById("lightbox");
+      const isOpen = modal && !modal.classList.contains("hidden");
       if (event.key === "Escape") {
         window.closeLightbox();
+      } else if (isOpen && lightboxGalleryItems.length > 1 && event.key === "ArrowLeft") {
+        renderLightboxItem(lightboxCurrentIndex - 1);
+      } else if (isOpen && lightboxGalleryItems.length > 1 && event.key === "ArrowRight") {
+        renderLightboxItem(lightboxCurrentIndex + 1);
       }
     });
 
@@ -8410,23 +9727,23 @@
           const isHighlight = highlightCode && highlightCode === code;
           if (entry) {
             const avatar = entry.logoUrl
-              ? `<img src="${escapeDrawHtml(entry.logoUrl)}" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-5 w-5 shrink-0 rounded-md border ${borderAccent} bg-slate-950 object-contain sm:h-7 sm:w-7" />`
-              : `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" class="h-5 w-5 shrink-0 rounded-md border ${borderAccent} bg-slate-950 object-contain opacity-90 sm:h-7 sm:w-7" />`;
+              ? `<img src="${escapeDrawHtml(entry.logoUrl)}" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-4 w-4 shrink-0 rounded border ${borderAccent} bg-slate-950 object-contain sm:h-7 sm:w-7 sm:rounded-md" />`
+              : `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" class="h-4 w-4 shrink-0 rounded border ${borderAccent} bg-slate-950 object-contain opacity-90 sm:h-7 sm:w-7 sm:rounded-md" />`;
             return `
-              <div class="flex items-center gap-1.5 rounded-lg border ${isHighlight ? "border-amber-400 bg-amber-500/15 rcl-slot-spotlight" : "border-slate-800/90 bg-slate-900/90"} px-1.5 py-1.5 sm:gap-2 sm:px-2.5 sm:py-2">
-                <span class="font-mono text-[10px] font-extrabold tabular-nums ${textAccent} w-4 shrink-0 sm:w-6 sm:text-xs">${code}</span>
+              <div class="flex items-center gap-1 rounded-lg border ${isHighlight ? "border-amber-400 bg-amber-500/15 rcl-slot-spotlight" : "border-slate-800/90 bg-slate-900/90"} px-1 py-1 sm:gap-2 sm:px-2.5 sm:py-2">
+                <span class="font-mono text-[8.5px] font-extrabold tabular-nums ${textAccent} w-3.5 shrink-0 sm:w-6 sm:text-xs">${code}</span>
                 ${avatar}
                 <div class="min-w-0 flex-1">
-                  <p class="truncate text-[10.5px] font-bold leading-tight text-white sm:text-xs" title="${escapeDrawHtml(entry.teamName)}">${escapeDrawHtml(entry.teamName)}</p>
-                  <p class="truncate text-[9px] leading-tight text-slate-400 sm:text-[11px]" title="${escapeDrawHtml(entry.captainName)}">${escapeDrawHtml(entry.captainName)}</p>
+                  <p class="text-[8px] min-[390px]:text-[9px] font-bold leading-[1.15] tracking-tight text-white break-words sm:truncate sm:text-xs sm:tracking-normal" title="${escapeDrawHtml(entry.teamName)}">${escapeDrawHtml(entry.teamName)}</p>
+                  <p class="text-[7px] min-[390px]:text-[8px] leading-[1.15] tracking-tight text-slate-400 break-words sm:truncate sm:text-[11px] sm:tracking-normal" title="${escapeDrawHtml(entry.captainName)}">${escapeDrawHtml(entry.captainName)}</p>
                 </div>
               </div>
             `;
           }
           return `
-            <div class="flex items-center gap-1.5 rounded-lg border border-dashed border-slate-800 bg-slate-950/60 px-1.5 py-1.5 sm:gap-2 sm:px-2.5 sm:py-2">
-              <span class="font-mono text-[10px] font-bold tabular-nums ${textAccent} opacity-70 w-4 shrink-0 sm:w-6 sm:text-xs">${code}</span>
-              <span class="truncate text-[10px] text-slate-500 sm:text-xs">Awaiting draw…</span>
+            <div class="flex items-center gap-1 rounded-lg border border-dashed border-slate-800 bg-slate-950/60 px-1 py-1 sm:gap-2 sm:px-2.5 sm:py-2">
+              <span class="font-mono text-[8.5px] font-bold tabular-nums ${textAccent} opacity-70 w-3.5 shrink-0 sm:w-6 sm:text-xs">${code}</span>
+              <span class="truncate text-[8.5px] text-slate-500 sm:text-xs">Awaiting draw…</span>
             </div>
           `;
         }).join("");
@@ -8434,12 +9751,12 @@
         return `
           <div class="group min-w-0 overflow-hidden rounded-xl border-[1.5px] ${filledInGroup === 3 ? cardStyle.borderComplete : cardStyle.border} bg-gradient-to-b ${cardStyle.surface} transition-all duration-200 hover:-translate-y-0.5">
             <div class="h-[1px] w-full ${cardStyle.bar}"></div>
-            <div class="p-2 sm:p-3">
-              <div class="mb-2 flex items-baseline justify-between gap-1 border-b ${cardStyle.divider} pb-1.5 sm:mb-2.5 sm:pb-2">
-                <h5 class="font-royal text-xs font-extrabold tracking-wide ${cardStyle.headerText} sm:text-sm">Group ${group}</h5>
-                <span class="font-mono text-[10px] tabular-nums ${filledInGroup === 3 ? `${textAccent} font-extrabold` : "text-slate-400"} sm:text-[11px]">${filledInGroup}/3${filledInGroup === 3 ? " ✓" : ""}</span>
+            <div class="p-1.5 sm:p-3">
+              <div class="mb-1.5 flex items-baseline justify-between gap-1 border-b ${cardStyle.divider} pb-1 sm:mb-2.5 sm:pb-2">
+                <h5 class="font-royal text-[11px] font-extrabold tracking-wide ${cardStyle.headerText} sm:text-sm">Group ${group}</h5>
+                <span class="font-mono text-[9px] tabular-nums ${filledInGroup === 3 ? `${textAccent} font-extrabold` : "text-slate-400"} sm:text-[11px]">${filledInGroup}/3${filledInGroup === 3 ? " ✓" : ""}</span>
               </div>
-              <div class="space-y-1.5 sm:space-y-2">${rowsHtml}</div>
+              <div class="space-y-1 sm:space-y-2">${rowsHtml}</div>
             </div>
           </div>
         `;
@@ -8492,16 +9809,22 @@
         const teamAClass = teamAPending ? "text-slate-500 font-medium" : "text-white font-bold";
         const teamBClass = teamBPending ? "text-slate-500 font-medium" : "text-white font-bold";
         const avatarA = !teamAPending
-          ? `<img src="${escapeDrawHtml(m.logoA || "./images/RCL_Logo.jpeg")}" alt="${escapeDrawHtml(m.teamA)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-6 w-6 shrink-0 rounded-md border ${borderAccent} bg-slate-950 object-contain sm:h-7 sm:w-7" />`
+          ? `<img src="${escapeDrawHtml(m.logoA || "./images/RCL_Logo.jpeg")}" alt="${escapeDrawHtml(m.teamA)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-5 w-5 shrink-0 rounded border ${borderAccent} bg-slate-950 object-contain sm:h-7 sm:w-7 sm:rounded-md" />`
           : "";
         const avatarB = !teamBPending
-          ? `<img src="${escapeDrawHtml(m.logoB || "./images/RCL_Logo.jpeg")}" alt="${escapeDrawHtml(m.teamB)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-6 w-6 shrink-0 rounded-md border ${borderAccent} bg-slate-950 object-contain sm:h-7 sm:w-7" />`
+          ? `<img src="${escapeDrawHtml(m.logoB || "./images/RCL_Logo.jpeg")}" alt="${escapeDrawHtml(m.teamB)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-5 w-5 shrink-0 rounded border ${borderAccent} bg-slate-950 object-contain sm:h-7 sm:w-7 sm:rounded-md" />`
+          : "";
+        const captainAHtml = !teamAPending && m.captainA
+          ? `<span class="block text-[7.5px] min-[390px]:text-[8px] leading-tight tracking-tight text-slate-400 break-words sm:truncate sm:text-[10px] sm:tracking-normal" title="${escapeDrawHtml(m.captainA)}">${escapeDrawHtml(m.captainA)}</span>`
+          : "";
+        const captainBHtml = !teamBPending && m.captainB
+          ? `<span class="block text-[7.5px] min-[390px]:text-[8px] leading-tight tracking-tight text-slate-400 break-words sm:truncate sm:text-[10px] sm:tracking-normal" title="${escapeDrawHtml(m.captainB)}">${escapeDrawHtml(m.captainB)}</span>`
           : "";
         return `
           <div class="group overflow-hidden rounded-xl border-[1.5px] ${cardStyle.matchBorder} ${m.ready ? cardStyle.matchReadyBg : cardStyle.matchPendingBg} transition-all duration-200 hover:-translate-y-0.5">
             <div class="h-[2.5px] w-full ${cardStyle.bar}"></div>
-            <div class="flex flex-col gap-2.5 p-3">
-              <div class="flex items-center justify-between gap-2 border-b ${cardStyle.divider} pb-2 text-[11px]">
+            <div class="flex flex-col gap-2 p-2 sm:gap-2.5 sm:p-3">
+              <div class="flex items-center justify-between gap-2 border-b ${cardStyle.divider} pb-1.5 text-[9.5px] sm:pb-2 sm:text-[11px]">
                 <div class="flex items-center gap-1.5 font-mono tabular-nums">
                   <span class="font-extrabold ${cardStyle.matchCode}">${matchLabel}</span>
                   <span aria-hidden="true" class="text-slate-600">·</span>
@@ -8509,21 +9832,23 @@
                   <span aria-hidden="true" class="text-slate-600">·</span>
                   <span class="text-slate-300/80">Round ${m.round}</span>
                 </div>
-                <span class="font-mono text-[10.5px] font-semibold tabular-nums ${textAccent} opacity-90">10 Overs</span>
+                <span class="font-mono text-[9px] font-semibold tabular-nums ${textAccent} opacity-90 sm:text-[10.5px]">10 Overs</span>
               </div>
-              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs">
-                <div class="flex min-w-0 items-center gap-2">
+              <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2">
+                <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
                   ${avatarA}
-                  <div class="min-w-0">
-                    <span class="block font-mono text-[10px] font-bold tabular-nums ${textAccent} opacity-80">${escapeDrawHtml(m.slotA)}</span>
-                    <span class="block truncate ${teamAClass}" title="${escapeDrawHtml(m.teamA)}">${escapeDrawHtml(m.teamA)}</span>
+                  <div class="min-w-0 flex-1">
+                    <span class="block font-mono text-[8.5px] font-bold tabular-nums ${textAccent} opacity-80 sm:text-[10px]">${escapeDrawHtml(m.slotA)}</span>
+                    <span class="block text-[9px] min-[390px]:text-[10px] leading-[1.15] tracking-tight break-words sm:truncate sm:text-xs sm:tracking-normal ${teamAClass}" title="${escapeDrawHtml(m.teamA)}">${escapeDrawHtml(m.teamA)}</span>
+                    ${captainAHtml}
                   </div>
                 </div>
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${cardStyle.vsBadge} font-display text-xs tracking-wider transition group-hover:scale-110">VS</span>
-                <div class="flex min-w-0 items-center justify-end gap-2 text-right">
-                  <div class="min-w-0">
-                    <span class="block font-mono text-[10px] font-bold tabular-nums ${textAccent} opacity-80">${escapeDrawHtml(m.slotB)}</span>
-                    <span class="block truncate ${teamBClass}" title="${escapeDrawHtml(m.teamB)}">${escapeDrawHtml(m.teamB)}</span>
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${cardStyle.vsBadge} font-display text-[10px] tracking-wider transition group-hover:scale-110 sm:h-7 sm:w-7 sm:text-xs">VS</span>
+                <div class="flex min-w-0 items-center justify-end gap-1.5 text-right sm:gap-2">
+                  <div class="min-w-0 flex-1">
+                    <span class="block font-mono text-[8.5px] font-bold tabular-nums ${textAccent} opacity-80 sm:text-[10px]">${escapeDrawHtml(m.slotB)}</span>
+                    <span class="block text-[9px] min-[390px]:text-[10px] leading-[1.15] tracking-tight break-words sm:truncate sm:text-xs sm:tracking-normal ${teamBClass}" title="${escapeDrawHtml(m.teamB)}">${escapeDrawHtml(m.teamB)}</span>
+                    ${captainBHtml}
                   </div>
                   ${avatarB}
                 </div>
@@ -8607,18 +9932,18 @@
       containerEl.innerHTML = `
         <div class="overflow-hidden rounded-xl border-2 border-cyan-400/75 bg-gradient-to-b from-cyan-950/35 via-slate-950 to-slate-950 shadow-[0_12px_34px_-12px_rgba(34,211,238,0.48)]">
           <div class="h-[3px] w-full bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-500"></div>
-          <div class="p-4 space-y-2.5">
+          <div class="p-3 sm:p-4 space-y-2 sm:space-y-2.5">
             <div class="flex items-baseline justify-between border-b border-cyan-400/35 pb-2">
-              <h5 class="font-royal text-xs font-extrabold tracking-wide bg-gradient-to-r from-cyan-200 via-sky-300 to-indigo-300 bg-clip-text text-transparent sm:text-sm">Quarter-Finals · 4 Matches</h5>
-              <span class="text-[11px] font-semibold text-cyan-300/80">Tentative</span>
+              <h5 class="font-royal text-[11px] font-extrabold tracking-wide bg-gradient-to-r from-cyan-200 via-sky-300 to-indigo-300 bg-clip-text text-transparent sm:text-sm">Quarter-Finals · 4 Matches</h5>
+              <span class="text-[10px] font-semibold text-cyan-300/80 sm:text-[11px]">Tentative</span>
             </div>
             ${qfMatches.map((qf) => `
-              <div class="rounded-lg border-[1.5px] ${qf.cardBorder} ${qf.cardBg} px-3 py-2.5 text-xs transition duration-200 hover:-translate-y-0.5">
+              <div class="rounded-lg border-[1.5px] ${qf.cardBorder} ${qf.cardBg} px-2.5 py-2 text-xs transition duration-200 hover:-translate-y-0.5 sm:px-3 sm:py-2.5">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10.5px] font-extrabold tabular-nums ${qf.codeColor}">${qf.code}</span>
-                  <span class="font-mono text-[10px] tabular-nums text-cyan-200/70">10 Overs</span>
+                  <span class="font-mono text-[9.5px] font-extrabold tabular-nums ${qf.codeColor} sm:text-[10.5px]">${qf.code}</span>
+                  <span class="font-mono text-[9px] tabular-nums text-cyan-200/70 sm:text-[10px]">10 Overs</span>
                 </div>
-                <p class="mt-1 font-bold"><span class="${qf.leftColor}">${qf.left}</span> <span class="px-1 font-display text-sm tracking-wider ${qf.vsColor}">VS</span> <span class="${qf.rightColor}">${qf.right}</span></p>
+                <p class="mt-1 flex items-center justify-between gap-1 text-[9.5px] min-[390px]:text-[10.5px] font-bold leading-tight whitespace-nowrap sm:block sm:text-xs"><span class="truncate ${qf.leftColor}">${qf.left}</span> <span class="shrink-0 px-0.5 font-display text-[11px] tracking-wider ${qf.vsColor} sm:px-1 sm:text-sm">VS</span> <span class="truncate ${qf.rightColor}">${qf.right}</span></p>
               </div>
             `).join("")}
           </div>
@@ -8626,19 +9951,19 @@
 
         <div class="overflow-hidden rounded-xl border-2 border-fuchsia-400/75 bg-gradient-to-b from-fuchsia-950/35 via-[#120926] to-slate-950 shadow-[0_12px_34px_-12px_rgba(232,121,249,0.5)]">
           <div class="h-[3px] w-full bg-gradient-to-r from-fuchsia-400 via-pink-500 to-violet-400"></div>
-          <div class="p-4 space-y-3">
+          <div class="p-3 sm:p-4 space-y-2.5 sm:space-y-3">
             <div class="flex items-baseline justify-between border-b border-fuchsia-400/35 pb-2">
-              <h5 class="font-royal text-xs font-extrabold tracking-wide bg-gradient-to-r from-fuchsia-200 via-pink-300 to-violet-300 bg-clip-text text-transparent sm:text-sm">Semi-Finals · 2 Matches</h5>
-              <span class="text-[11px] font-semibold text-fuchsia-300/80">Tentative</span>
+              <h5 class="font-royal text-[11px] font-extrabold tracking-wide bg-gradient-to-r from-fuchsia-200 via-pink-300 to-violet-300 bg-clip-text text-transparent sm:text-sm">Semi-Finals · 2 Matches</h5>
+              <span class="text-[10px] font-semibold text-fuchsia-300/80 sm:text-[11px]">Tentative</span>
             </div>
             ${sfMatches.map((sf) => `
-              <div class="rounded-lg border-[1.5px] ${sf.cardBorder} ${sf.cardBg} px-3.5 py-3.5 text-xs transition duration-200 hover:-translate-y-0.5">
+              <div class="rounded-lg border-[1.5px] ${sf.cardBorder} ${sf.cardBg} px-2.5 py-2.5 text-xs transition duration-200 hover:-translate-y-0.5 sm:px-3.5 sm:py-3.5">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10.5px] font-extrabold tabular-nums ${sf.codeColor}">${sf.code}</span>
-                  <span class="font-mono text-[10px] font-semibold text-pink-300/80">Knockout</span>
+                  <span class="font-mono text-[9.5px] font-extrabold tabular-nums ${sf.codeColor} sm:text-[10.5px]">${sf.code}</span>
+                  <span class="font-mono text-[9px] font-semibold text-pink-300/80 sm:text-[10px]">Knockout</span>
                 </div>
-                <p class="mt-1.5 text-[13px] font-extrabold text-white">${sf.left} <span class="px-1.5 font-display text-base tracking-wider ${sf.vsColor}">VS</span> ${sf.right}</p>
-                <p class="mt-1.5 text-[11px] text-fuchsia-200/75">10 Overs · Winner advances to Grand Finale</p>
+                <p class="mt-1 text-[10.5px] min-[390px]:text-[11.5px] font-extrabold leading-tight whitespace-nowrap text-white sm:mt-1.5 sm:text-[13px]">${sf.left} <span class="px-1 font-display text-xs tracking-wider ${sf.vsColor} sm:px-1.5 sm:text-base">VS</span> ${sf.right}</p>
+                <p class="mt-1 text-[9.5px] text-fuchsia-200/75 sm:mt-1.5 sm:text-[11px]">10 Overs · Winner advances to Grand Finale</p>
               </div>
             `).join("")}
           </div>
@@ -8646,15 +9971,15 @@
 
         <div class="rcl-finale-aura overflow-hidden rounded-xl border-2 border-amber-400/90 bg-gradient-to-b from-amber-500/20 via-[#1c0f06] to-black flex flex-col justify-between">
           <div class="h-[3px] w-full bg-gradient-to-r from-yellow-200 via-amber-400 to-orange-500"></div>
-          <div class="p-4 flex flex-1 flex-col justify-between space-y-3">
+          <div class="p-3 sm:p-4 flex flex-1 flex-col justify-between space-y-2.5 sm:space-y-3">
             <div>
               <div class="flex items-baseline justify-between border-b border-amber-400/40 pb-2">
-                <h5 class="font-royal text-xs font-extrabold tracking-wide bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-400 bg-clip-text text-transparent sm:text-sm">Grand Finale</h5>
-                <span class="text-[11px] font-semibold text-amber-300">Championship</span>
+                <h5 class="font-royal text-[11px] font-extrabold tracking-wide bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-400 bg-clip-text text-transparent sm:text-sm">Grand Finale</h5>
+                <span class="text-[10px] font-semibold text-amber-300 sm:text-[11px]">Championship</span>
               </div>
-              <div class="rcl-stage-active-sheen mt-3 rounded-xl border-2 border-yellow-400/65 bg-gradient-to-b from-amber-500/18 via-orange-950/25 to-black/95 p-4 text-center shadow-[inset_0_1px_0_rgba(254,240,138,0.28)]">
-                <div class="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-full border-2 border-yellow-300/70 bg-gradient-to-br from-yellow-400/25 to-orange-500/20 text-yellow-200 shadow-[0_0_20px_-4px_rgba(250,204,21,0.65)] rcl-trophy-float" aria-hidden="true">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <div class="rcl-stage-active-sheen mt-2.5 rounded-xl border-2 border-yellow-400/65 bg-gradient-to-b from-amber-500/18 via-orange-950/25 to-black/95 p-3 text-center shadow-[inset_0_1px_0_rgba(254,240,138,0.28)] sm:mt-3 sm:p-4">
+                <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-yellow-300/70 bg-gradient-to-br from-yellow-400/25 to-orange-500/20 text-yellow-200 shadow-[0_0_20px_-4px_rgba(250,204,21,0.65)] rcl-trophy-float sm:mb-2.5 sm:h-11 sm:w-11" aria-hidden="true">
+                  <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
                     <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
                     <path d="M4 22h16" />
@@ -8663,12 +9988,12 @@
                     <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
                   </svg>
                 </div>
-                <p class="font-mono text-[10.5px] font-extrabold tracking-wider bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-400 bg-clip-text text-transparent">RCL-2027 CHAMPIONSHIP FINAL</p>
-                <p class="font-display mt-2 whitespace-nowrap text-[19px] text-white sm:text-[23px]">Winner SF 1 <span class="gold-text">VS</span> Winner SF 2</p>
-                <p class="mt-2 text-xs font-bold text-yellow-200">Champions Trophy &amp; ₹1,11,111/-</p>
+                <p class="font-mono text-[9.5px] font-extrabold tracking-wider bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-400 bg-clip-text text-transparent sm:text-[10.5px]">RCL-2027 CHAMPIONSHIP FINAL</p>
+                <p class="font-display mt-1.5 whitespace-nowrap text-[15px] min-[390px]:text-[17px] text-white sm:mt-2 sm:text-[23px]">Winner SF 1 <span class="gold-text">VS</span> Winner SF 2</p>
+                <p class="mt-1.5 text-[10.5px] font-bold text-yellow-200 sm:mt-2 sm:text-xs">Champions Trophy &amp; ₹1,11,111/-</p>
               </div>
             </div>
-            <p class="text-[11px] leading-relaxed text-amber-100/70">Final knockout dates and ground timings will be confirmed by Reddy's Association after the 24 league matches conclude.</p>
+            <p class="text-[10px] leading-relaxed text-amber-100/70 sm:text-[11px]">Final knockout dates and ground timings will be confirmed by Reddy's Association after the 24 league matches conclude.</p>
           </div>
         </div>
       `;
@@ -8787,19 +10112,19 @@
       listEl.innerHTML = waiting.map((p) => {
         const isSelected = !drawRouletteActive && Number(drawStudioState.selectedSlot) === p.slotNumber;
         const avatarHtml = p.logoUrl
-          ? `<img src="${escapeDrawHtml(p.logoUrl)}" alt="${escapeDrawHtml(p.teamName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-7 w-7 shrink-0 rounded-lg border sm:h-9 sm:w-9 ${isSelected ? "border-amber-300 ring-2 ring-amber-400/40" : "border-amber-400/60"} bg-slate-950 object-contain shadow-sm" />`
+          ? `<img src="${escapeDrawHtml(p.logoUrl)}" alt="${escapeDrawHtml(p.teamName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-5 w-5 shrink-0 rounded-md border sm:h-9 sm:w-9 sm:rounded-lg ${isSelected ? "border-amber-300 ring-2 ring-amber-400/40" : "border-amber-400/60"} bg-slate-950 object-contain shadow-sm" />`
           : p.booked
-            ? `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(p.teamName)}" referrerpolicy="no-referrer" class="h-7 w-7 shrink-0 rounded-lg border sm:h-9 sm:w-9 ${isSelected ? "border-amber-300 ring-2 ring-amber-400/40" : "border-amber-400/60"} bg-slate-950 object-contain opacity-95 shadow-sm" />`
-            : `<img src="./images/RCL_Logo.jpeg" alt="RCL Team Slot" referrerpolicy="no-referrer" class="h-7 w-7 shrink-0 rounded-lg border border-slate-700 bg-slate-950 object-contain opacity-80 shadow-sm sm:h-9 sm:w-9" />`;
+            ? `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(p.teamName)}" referrerpolicy="no-referrer" class="h-5 w-5 shrink-0 rounded-md border sm:h-9 sm:w-9 sm:rounded-lg ${isSelected ? "border-amber-300 ring-2 ring-amber-400/40" : "border-amber-400/60"} bg-slate-950 object-contain opacity-95 shadow-sm" />`
+            : `<img src="./images/RCL_Logo.jpeg" alt="RCL Team Slot" referrerpolicy="no-referrer" class="h-5 w-5 shrink-0 rounded-md border border-slate-700 bg-slate-950 object-contain opacity-80 shadow-sm sm:h-9 sm:w-9 sm:rounded-lg" />`;
         return `
           <button type="button" data-select-captain-slot="${p.slotNumber}"
-                  class="flex min-w-0 items-center gap-1.5 rounded-lg border px-2 py-1.5 text-left transition duration-150 sm:gap-2.5 sm:px-2.5 sm:py-2 ${isSelected ? "border-amber-400 bg-amber-500/15 shadow-[0_0_16px_-4px_rgba(245,158,11,0.4)]" : "border-slate-800 bg-slate-900/75 hover:-translate-y-0.5 hover:border-amber-500/50 hover:bg-slate-900 hover:shadow-[0_8px_18px_-10px_rgba(245,158,11,0.45)]"}">
+                  class="flex min-w-0 items-center gap-1.5 rounded-lg border px-1.5 py-1.5 text-left transition duration-150 sm:gap-2.5 sm:px-2.5 sm:py-2 ${isSelected ? "border-amber-400 bg-amber-500/15 shadow-[0_0_16px_-4px_rgba(245,158,11,0.4)]" : "border-slate-800 bg-slate-900/75 hover:-translate-y-0.5 hover:border-amber-500/50 hover:bg-slate-900 hover:shadow-[0_8px_18px_-10px_rgba(245,158,11,0.45)]"}">
             ${avatarHtml}
             <div class="min-w-0 flex-1">
-              <p class="truncate text-[11px] font-bold text-white sm:text-xs">${escapeDrawHtml(p.teamName)}</p>
-              <p class="truncate text-[10px] text-slate-400 sm:text-[11px]">${escapeDrawHtml(p.captainName)}</p>
+              <p class="text-[8.5px] min-[390px]:text-[9.5px] font-bold leading-tight tracking-tight text-white break-words sm:truncate sm:text-xs sm:tracking-normal">${escapeDrawHtml(p.teamName)}</p>
+              <p class="text-[7.5px] min-[390px]:text-[8.5px] leading-tight tracking-tight text-slate-400 break-words sm:truncate sm:text-[11px] sm:tracking-normal">${escapeDrawHtml(p.captainName)}</p>
             </div>
-            ${isSelected ? '<span class="shrink-0 text-[9px] font-extrabold text-amber-300 sm:text-[10px]">ON STAGE</span>' : ""}
+            ${isSelected ? '<span class="shrink-0 text-[8px] font-extrabold text-amber-300 sm:text-[10px]">ON STAGE</span>' : ""}
           </button>
         `;
       }).join("");
@@ -8850,9 +10175,9 @@
           <span class="font-mono text-[8.5px] font-bold tracking-widest text-slate-400">GROUP ${groupLetter}</span>
           <span class="font-display text-[26px] leading-none tracking-wider ${textAccent} drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">${code}</span>
         </div>
-        <div class="relative z-10 w-full rounded-md border border-slate-800/90 bg-slate-950/90 px-1.5 py-1">
-          <p class="truncate text-[10px] font-extrabold leading-tight text-white">${escapeDrawHtml(assigned.teamName)}</p>
-          <p class="truncate text-[8.5px] leading-tight text-slate-400">${escapeDrawHtml(assigned.captainName)}</p>
+        <div class="relative z-10 w-full rounded-md border border-slate-800/90 bg-slate-950/90 px-1 py-1 sm:px-1.5">
+          <p class="truncate text-[8px] min-[390px]:text-[9px] font-extrabold leading-tight text-white sm:text-[10px]">${escapeDrawHtml(assigned.teamName)}</p>
+          <p class="truncate text-[7px] min-[390px]:text-[7.5px] leading-tight text-slate-400 sm:text-[8.5px]">${escapeDrawHtml(assigned.captainName)}</p>
         </div>
       `;
     }
