@@ -122,9 +122,10 @@
         },
         "captainPhone": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 25,
-          "description": "Captain's private mobile phone number."
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$",
+          "description": "Captain's private 10-digit mobile phone number."
         },
         "ownerUid": {
           "type": "string",
@@ -287,6 +288,132 @@
         }
       },
       "required": ["published", "totalDrawn", "assignments", "matches", "cricHeroesUrl", "publishedBy", "publishedAt", "updatedAt"]
+    },
+    "Organiser": {
+      "title": "Organiser",
+      "description": "Publicly visible RA Founder / RCL Organiser contact entry managed dynamically by verified admins.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Display name of the organiser."
+        },
+        "contactNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$",
+          "description": "Organiser's 10-digit contact mobile number used for Call and WhatsApp actions."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Display sort order from 1 to 1000."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the organiser record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the organiser record was last updated."
+        }
+      },
+      "required": ["name", "contactNumber", "order", "createdAt", "updatedAt"]
+    },
+    "OrganisersSeedMeta": {
+      "title": "OrganisersSeedMeta",
+      "description": "One-time bootstrap marker indicating that the initial 6 founders have been seeded into the organisers collection.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean",
+          "description": "Always true once initial organiser seeding completes."
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the one-time initial seed."
+        }
+      },
+      "required": ["seeded", "seededAt"]
+    },
+    "LiveVisitor": {
+      "title": "LiveVisitor",
+      "description": "Real-time active website visitor presence heartbeat document (zero PII) used to compute live concurrent viewer count.",
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean",
+          "description": "True while the visitor tab is actively viewing the portal."
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the visitor session started."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest active heartbeat."
+        }
+      },
+      "required": ["active", "joinedAt", "lastSeenAt"]
+    },
+    "GalleryMedia": {
+      "title": "GalleryMedia",
+      "description": "Publicly readable RCL 2027 gallery poster, photo, or video uploaded exclusively by verified admins to Firebase Cloud Storage and indexed in Firestore.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display caption or title shown on the gallery card and lightbox."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["image", "video"],
+          "description": "Whether the gallery item is an image/poster or a video."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 300000,
+          "description": "Firebase Cloud Storage HTTPS download URL (or compact compressed image Data URL fallback up to 300KB for images only)."
+        },
+        "storagePath": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "pattern": "^$|^gallery-media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$",
+          "description": "Firebase Cloud Storage object path for cleanup on delete (empty string if stored via fallback or external URL)."
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 80,
+          "description": "Validated MIME type starting with image/ or video/."
+        },
+        "fileSize": {
+          "type": "integer",
+          "description": "Original file size in bytes (0 to 104857600)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the media item was uploaded."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the media item was last updated."
+        }
+      },
+      "required": ["title", "mediaType", "mediaUrl", "storagePath", "mimeType", "fileSize", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -325,6 +452,22 @@
     "/drawState/published": {
       "schema": { "$ref": "#/entities/PublishedDrawSchedule" },
       "description": "Publicly readable published RCL 2027 League Groups (A-H), 24 League Matches, and CricHeroes tournament link."
+    },
+    "/organisers/{organiserId}": {
+      "schema": { "$ref": "#/entities/Organiser" },
+      "description": "Publicly readable RA Founders & Organisers directory (name, 10-digit contactNumber, sort order), writable only by verified admins."
+    },
+    "/organisersMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/OrganisersSeedMeta" },
+      "description": "One-time bootstrap sentinel document at organisersMeta/seed."
+    },
+    "/liveVisitors/{visitorId}": {
+      "schema": { "$ref": "#/entities/LiveVisitor" },
+      "description": "Publicly readable real-time visitor presence records keyed by <authUid>-<tabId> with server-enforced timestamps and zero PII."
+    },
+    "/galleryMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/GalleryMedia" },
+      "description": "Publicly readable RCL 2027 gallery images and videos uploaded strictly by verified admins."
     }
   }
 }

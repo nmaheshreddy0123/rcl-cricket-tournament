@@ -21,6 +21,12 @@ service cloud.firestore {
         && email.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
     }
 
+    function isValidMobileNumber(phone) {
+      return phone is string
+        && phone.size() == 10
+        && phone.matches('^[0-9]{10}$');
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -197,6 +203,59 @@ service cloud.firestore {
         && (url == '' || (url.size() > 8 && url[0:8] == 'https://'));
     }
 
+    function isValidGalleryImageDataUrl(url) {
+      return url is string
+        && url.size() <= 300000
+        && (
+          (url.size() > 23 && url[0:23] == 'data:image/jpeg;base64,')
+          || (url.size() > 22 && url[0:22] == 'data:image/png;base64,')
+          || (url.size() > 23 && url[0:23] == 'data:image/webp;base64,')
+          || (url.size() > 22 && url[0:22] == 'data:image/gif;base64,')
+        );
+    }
+
+    function isValidGalleryMediaUrl(url, mediaType) {
+      return url is string
+        && url.size() > 8
+        && (
+          (url.size() <= 2048 && url[0:8] == 'https://')
+          || (mediaType == 'image' && isValidGalleryImageDataUrl(url))
+        );
+    }
+
+    function isValidGalleryMedia(data) {
+      return data.keys().hasAll([
+          'title', 'mediaType', 'mediaUrl', 'storagePath', 'mimeType', 'fileSize', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'mediaType', 'mediaUrl', 'storagePath', 'mimeType', 'fileSize', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 100
+        && data.mediaType is string
+        && data.mediaType in ['image', 'video']
+        && isValidGalleryMediaUrl(data.mediaUrl, data.mediaType)
+        && data.storagePath is string
+        && data.storagePath.size() <= 300
+        && (
+          data.storagePath == ''
+          || data.storagePath.matches('^gallery-media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$')
+        )
+        && data.mimeType is string
+        && data.mimeType.size() >= 7
+        && data.mimeType.size() <= 80
+        && (
+          (data.mediaType == 'image' && data.mimeType[0:6] == 'image/')
+          || (data.mediaType == 'video' && data.mimeType[0:6] == 'video/')
+        )
+        && data.fileSize is int
+        && data.fileSize >= 0
+        && data.fileSize <= 104857600
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     function isValidTeamSlot(data) {
       return data.keys().hasAll([
           'slot', 'teamName', 'teamNameKey', 'logoUrl', 'captainName', 'registeredAt'
@@ -224,11 +283,7 @@ service cloud.firestore {
         && data.captainName is string
         && data.captainName.size() > 0
         && data.captainName.size() <= 80
-        && (!('captainPhone' in data) || (
-          data.captainPhone is string
-          && data.captainPhone.size() > 0
-          && data.captainPhone.size() <= 25
-        ))
+        && (!('captainPhone' in data) || isValidMobileNumber(data.captainPhone))
         && data.registeredAt is timestamp
         && (!('updatedAt' in data) || data.updatedAt is timestamp)
         && (!('paymentStatus' in data) || data.paymentStatus in ['pending', 'paid'])
@@ -252,9 +307,7 @@ service cloud.firestore {
         && data.captainName is string
         && data.captainName.size() > 0
         && data.captainName.size() <= 80
-        && data.captainPhone is string
-        && data.captainPhone.size() > 0
-        && data.captainPhone.size() <= 25;
+        && isValidMobileNumber(data.captainPhone);
     }
 
     function isValidSequence(data) {
@@ -337,6 +390,50 @@ service cloud.firestore {
         && isValidAdminEmail(data.publishedBy)
         && data.publishedAt is timestamp
         && data.updatedAt is timestamp;
+    }
+
+    function isValidOrganiser(data) {
+      return data.keys().hasAll([
+          'name', 'contactNumber', 'order', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'contactNumber', 'order', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && isValidMobileNumber(data.contactNumber)
+        && data.order is int
+        && data.order >= 1
+        && data.order <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrganisersSeedMeta(data) {
+      return data.keys().hasAll(['seeded', 'seededAt'])
+        && data.keys().hasOnly(['seeded', 'seededAt'])
+        && data.seeded is bool
+        && data.seeded == true
+        && data.seededAt is timestamp;
+    }
+
+    function isOwnVisitorDoc(visitorId) {
+      return isSignedIn()
+        && isValidId(visitorId)
+        && request.auth.uid is string
+        && request.auth.uid.size() > 0
+        && visitorId.size() > request.auth.uid.size() + 1
+        && visitorId[0:request.auth.uid.size()] == request.auth.uid
+        && visitorId[request.auth.uid.size():request.auth.uid.size() + 1] == '-';
+    }
+
+    function isValidLiveVisitor(data) {
+      return data.keys().hasAll(['active', 'joinedAt', 'lastSeenAt'])
+        && data.keys().hasOnly(['active', 'joinedAt', 'lastSeenAt'])
+        && data.active is bool
+        && data.joinedAt is timestamp
+        && data.lastSeenAt is timestamp;
     }
 
     match /test/{docId} {
@@ -447,7 +544,7 @@ service cloud.firestore {
           )
         )
         && 'captainPhone' in incoming()
-        && incoming().captainPhone.matches('^[0-9]{10}$')
+        && isValidMobileNumber(incoming().captainPhone)
         && !('updatedAt' in incoming())
         && 'paymentStatus' in incoming()
         && incoming().paymentStatus == 'pending'
@@ -511,7 +608,7 @@ service cloud.firestore {
                   )
                 )
                 && 'captainPhone' in incoming()
-                && incoming().captainPhone.matches('^[0-9]{10}$')
+                && isValidMobileNumber(incoming().captainPhone)
                 && (
                   ('captainPhone' in existing() && incoming().captainPhone == existing().captainPhone)
                   || (
@@ -589,16 +686,16 @@ service cloud.firestore {
     }
 
     match /captainPhones/{phoneKey} {
-      allow get: if isSignedIn() && isValidId(phoneKey) && phoneKey.matches('^[0-9]{10}$');
+      allow get: if isSignedIn() && isValidId(phoneKey) && isValidMobileNumber(phoneKey);
       allow list: if false;
       allow create: if isSignedIn()
         && isValidId(phoneKey)
-        && phoneKey.matches('^[0-9]{10}$')
+        && isValidMobileNumber(phoneKey)
         && isValidUniqueKeyReservation(incoming())
         && getAfter(/databases/$(database)/documents/teams/$(incoming().teamId)).data.captainPhone == phoneKey;
       allow update: if isSignedIn()
         && isValidId(phoneKey)
-        && phoneKey.matches('^[0-9]{10}$')
+        && isValidMobileNumber(phoneKey)
         && isValidUniqueKeyReservation(incoming())
         && incoming().diff(existing()).affectedKeys().hasOnly(['teamId'])
         && isValidSlotId(existing().teamId)
@@ -609,7 +706,7 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/teams/$(incoming().teamId)).data.captainPhone == phoneKey;
       allow delete: if isSignedIn()
         && isValidId(phoneKey)
-        && phoneKey.matches('^[0-9]{10}$')
+        && isValidMobileNumber(phoneKey)
         && isValidSlotId(existing().teamId)
         && isAdmin()
         && getAfter(/databases/$(database)/documents/teams/$(existing().teamId)).data.captainPhone != phoneKey;
@@ -661,6 +758,83 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly(['nextSlot'])
         && slotExistsAfter(incoming().nextSlot - 1);
       allow delete: if false;
+    }
+
+    match /organisers/{organiserId} {
+      allow get: if isValidId(organiserId);
+      allow list: if true;
+      allow create: if hasVerifiedEmail()
+        && isValidId(organiserId)
+        && isValidOrganiser(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if hasVerifiedEmail()
+        && isValidId(organiserId)
+        && isValidOrganiser(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'contactNumber', 'order', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if hasVerifiedEmail()
+        && isValidId(organiserId)
+        && isAdmin();
+    }
+
+    match /organisersMeta/{metaId} {
+      allow get: if metaId == 'seed';
+      allow list: if false;
+      allow create: if hasVerifiedEmail()
+        && metaId == 'seed'
+        && isValidOrganisersSeedMeta(incoming())
+        && incoming().seededAt == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /liveVisitors/{visitorId} {
+      allow get: if isValidId(visitorId);
+      allow list: if true;
+      allow create: if isOwnVisitorDoc(visitorId)
+        && isValidLiveVisitor(incoming())
+        && incoming().active == true
+        && incoming().joinedAt == request.time
+        && incoming().lastSeenAt == request.time;
+      allow update: if isOwnVisitorDoc(visitorId)
+        && isValidLiveVisitor(incoming())
+        && incoming().joinedAt == existing().joinedAt
+        && incoming().lastSeenAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['active', 'lastSeenAt']);
+      allow delete: if isOwnVisitorDoc(visitorId);
+    }
+
+    match /galleryMedia/{mediaId} {
+      allow get: if isValidId(mediaId);
+      allow list: if true;
+      allow create: if hasVerifiedEmail()
+        && isValidId(mediaId)
+        && isValidGalleryMedia(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if hasVerifiedEmail()
+        && isValidId(mediaId)
+        && isValidGalleryMedia(incoming())
+        && incoming().mediaType == existing().mediaType
+        && incoming().mediaUrl == existing().mediaUrl
+        && incoming().storagePath == existing().storagePath
+        && incoming().mimeType == existing().mimeType
+        && incoming().fileSize == existing().fileSize
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt'])
+        && isAdmin();
+      allow delete: if hasVerifiedEmail()
+        && isValidId(mediaId)
+        && isAdmin();
     }
   }
 }

@@ -23,6 +23,111 @@ app.get('/firebase-config.json', (_req, res) => {
   }
 });
 
+const liveVisitorClients = new Map();
+let liveVisitorPeakCount = 0;
+
+function sanitizeVisitorSid(rawSid) {
+  const cleaned = String(rawSid || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  if (cleaned.length >= 6) return cleaned;
+  return `v-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function broadcastLiveVisitors() {
+  for (const [sid, entry] of liveVisitorClients.entries()) {
+    if (!entry || !entry.res || entry.res.writableEnded || entry.res.destroyed) {
+      if (entry?.keepaliveTimer) clearInterval(entry.keepaliveTimer);
+      liveVisitorClients.delete(sid);
+    }
+  }
+  const liveCount = liveVisitorClients.size;
+  if (liveCount > liveVisitorPeakCount) {
+    liveVisitorPeakCount = liveCount;
+  }
+  const payload = `event: visitors\ndata: ${JSON.stringify({
+    liveCount,
+    peakCount: liveVisitorPeakCount,
+    serverTime: Date.now(),
+  })}\n\n`;
+  for (const [sid, entry] of liveVisitorClients.entries()) {
+    try {
+      entry.res.write(payload);
+    } catch {
+      if (entry.keepaliveTimer) clearInterval(entry.keepaliveTimer);
+      liveVisitorClients.delete(sid);
+    }
+  }
+}
+
+app.get('/api/live-visitors/stream', (req, res) => {
+  const sid = sanitizeVisitorSid(req.query.sid);
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  if (typeof res.flushHeaders === 'function') {
+    res.flushHeaders();
+  }
+
+  const prev = liveVisitorClients.get(sid);
+  if (prev) {
+    if (prev.keepaliveTimer) clearInterval(prev.keepaliveTimer);
+    try {
+      prev.res.end();
+    } catch {
+      // Ignore already closed stream
+    }
+  }
+
+  const keepaliveTimer = setInterval(() => {
+    if (res.writableEnded || res.destroyed) {
+      clearInterval(keepaliveTimer);
+      liveVisitorClients.delete(sid);
+      broadcastLiveVisitors();
+      return;
+    }
+    try {
+      res.write(': keepalive\n\n');
+    } catch {
+      clearInterval(keepaliveTimer);
+      liveVisitorClients.delete(sid);
+      broadcastLiveVisitors();
+    }
+  }, 25000);
+
+  liveVisitorClients.set(sid, { res, keepaliveTimer, connectedAt: Date.now() });
+  broadcastLiveVisitors();
+
+  const cleanup = () => {
+    const current = liveVisitorClients.get(sid);
+    if (current && current.res === res) {
+      if (current.keepaliveTimer) clearInterval(current.keepaliveTimer);
+      liveVisitorClients.delete(sid);
+      broadcastLiveVisitors();
+    } else {
+      clearInterval(keepaliveTimer);
+    }
+  };
+
+  req.on('close', cleanup);
+  res.on('close', cleanup);
+});
+
+app.post('/api/live-visitors/leave', (req, res) => {
+  const sid = sanitizeVisitorSid(req.query.sid);
+  const current = liveVisitorClients.get(sid);
+  if (current) {
+    if (current.keepaliveTimer) clearInterval(current.keepaliveTimer);
+    liveVisitorClients.delete(sid);
+    try {
+      current.res.end();
+    } catch {
+      // Ignore closed stream
+    }
+    broadcastLiveVisitors();
+  }
+  res.status(204).end();
+});
+
 app.use(
   '/images',
   express.static(path.join(__dirname, 'images'), {
