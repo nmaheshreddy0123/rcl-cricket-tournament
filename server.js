@@ -1,24 +1,92 @@
 const express = require('express');
 const fs = require('node:fs');
 const path = require('path');
+const zlib = require('node:zlib');
+const crypto = require('node:crypto');
 const { loadFirebaseConfig } = require('./firebase-config-loader');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 const CANONICAL_ORIGIN = 'https://rcl-cricket-tournament.ai.studio';
+const INDEX_HTML_PATH = path.join(__dirname, 'index.html');
+
+app.disable('x-powered-by');
 
 app.use((_req, res, next) => {
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   next();
 });
 
-app.get('/firebase-config.json', (_req, res) => {
-  res.set('Cache-Control', 'no-store');
-  try {
+function serializeInlineJson(value) {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+function sendCompressedPayload(req, res, entry, contentType, cacheControl) {
+  res.setHeader('Content-Type', contentType);
+  res.setHeader('Cache-Control', cacheControl);
+  res.setHeader('Vary', 'Accept-Encoding');
+  res.setHeader('ETag', entry.etag);
+
+  const ifNoneMatch = req.headers['if-none-match'];
+  if (ifNoneMatch && ifNoneMatch === entry.etag) {
+    return res.status(304).end();
+  }
+
+  const acceptEncoding = String(req.headers['accept-encoding'] || '');
+  if (acceptEncoding.includes('br') && entry.br) {
+    res.setHeader('Content-Encoding', 'br');
+    res.setHeader('Content-Length', String(entry.br.length));
+    return res.status(200).send(entry.br);
+  }
+  if (acceptEncoding.includes('gzip') && entry.gzip) {
+    res.setHeader('Content-Encoding', 'gzip');
+    res.setHeader('Content-Length', String(entry.gzip.length));
+    return res.status(200).send(entry.gzip);
+  }
+
+  res.setHeader('Content-Length', String(entry.raw.length));
+  return res.status(200).send(entry.raw);
+}
+
+function createCompressedEntry(buffer) {
+  const etag = `W/"${crypto.createHash('sha256').update(buffer).digest('hex').slice(0, 16)}"`;
+  const br = zlib.brotliCompressSync(buffer, {
+    params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 },
+  });
+  const gzip = zlib.gzipSync(buffer, { level: 6 });
+  return { raw: buffer, br, gzip, etag };
+}
+
+let cachedFirebaseConfigEntry = null;
+let cachedFirebaseConfigRaw = null;
+function getFirebaseConfigCached() {
+  if (!cachedFirebaseConfigRaw) {
     const firebaseConfig = loadFirebaseConfig(__dirname);
-    res.json(firebaseConfig);
+    const jsonBuffer = Buffer.from(JSON.stringify(firebaseConfig), 'utf8');
+    cachedFirebaseConfigRaw = firebaseConfig;
+    cachedFirebaseConfigEntry = createCompressedEntry(jsonBuffer);
+  }
+  return { config: cachedFirebaseConfigRaw, entry: cachedFirebaseConfigEntry };
+}
+
+app.get('/firebase-config.json', (req, res) => {
+  try {
+    const { entry } = getFirebaseConfigCached();
+    return sendCompressedPayload(
+      req,
+      res,
+      entry,
+      'application/json; charset=utf-8',
+      'public, max-age=60, must-revalidate'
+    );
   } catch (error) {
+    res.set('Cache-Control', 'no-store');
     res.status(500).json({ error: error.message });
   }
 });
@@ -131,41 +199,80 @@ app.post('/api/live-visitors/leave', (req, res) => {
 app.use(
   '/images',
   express.static(path.join(__dirname, 'images'), {
-    maxAge: '1d',
+    maxAge: '7d',
+    etag: true,
+    lastModified: true,
     setHeaders: (res) => {
       res.setHeader('Access-Control-Allow-Origin', '*');
     },
   })
 );
 
+const htmlResponseCache = new Map();
+let cachedHtmlMtimeMs = 0;
+let cachedRawHtmlText = '';
+
+function getHtmlEntryForOrigin(resolvedOrigin) {
+  const stat = fs.statSync(INDEX_HTML_PATH);
+  if (stat.mtimeMs !== cachedHtmlMtimeMs || !cachedRawHtmlText) {
+    cachedRawHtmlText = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+    cachedHtmlMtimeMs = stat.mtimeMs;
+    htmlResponseCache.clear();
+  }
+
+  const cacheKey = resolvedOrigin || CANONICAL_ORIGIN;
+  const cached = htmlResponseCache.get(cacheKey);
+  if (cached) return cached;
+
+  let html = cachedRawHtmlText;
+  const headEnd = html.indexOf('</head>');
+  if (headEnd !== -1) {
+    let headChunk = html.slice(0, headEnd);
+    if (cacheKey !== CANONICAL_ORIGIN) {
+      headChunk = headChunk.replaceAll(CANONICAL_ORIGIN, cacheKey);
+    }
+    let inlineConfigTag = '';
+    try {
+      const { config } = getFirebaseConfigCached();
+      inlineConfigTag = `<script>window.__RCL_FIREBASE_CONFIG__=${serializeInlineJson(config)};</script>`;
+    } catch {
+      // Fallback to runtime /firebase-config.json fetch if config is unavailable
+    }
+    html = headChunk + inlineConfigTag + html.slice(headEnd);
+  }
+
+  const entry = createCompressedEntry(Buffer.from(html, 'utf8'));
+  if (htmlResponseCache.size >= 16) {
+    const oldestKey = htmlResponseCache.keys().next().value;
+    htmlResponseCache.delete(oldestKey);
+  }
+  htmlResponseCache.set(cacheKey, entry);
+  return entry;
+}
+
 function sendHtmlWithResolvedMeta(req, res) {
-  let html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const forwardedHost = (req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
   const isLocalOrPreview =
     !forwardedHost ||
     /^(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?$/i.test(forwardedHost) ||
     /^ais-(dev|pre)-/i.test(forwardedHost);
 
-  if (!isLocalOrPreview) {
-    const resolvedOrigin = `https://${forwardedHost}`;
-    if (resolvedOrigin !== CANONICAL_ORIGIN) {
-      const headEnd = html.indexOf('</head>');
-      if (headEnd !== -1) {
-        const updatedHead = html.slice(0, headEnd).replaceAll(CANONICAL_ORIGIN, resolvedOrigin);
-        html = updatedHead + html.slice(headEnd);
-      }
-    }
-  }
+  const resolvedOrigin = isLocalOrPreview ? CANONICAL_ORIGIN : `https://${forwardedHost}`;
+  const entry = getHtmlEntryForOrigin(resolvedOrigin);
 
-  res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.send(html);
+  return sendCompressedPayload(
+    req,
+    res,
+    entry,
+    'text/html; charset=utf-8',
+    'public, max-age=0, must-revalidate'
+  );
 }
 
 app.get('/', sendHtmlWithResolvedMeta);
 app.get('/index.html', sendHtmlWithResolvedMeta);
 
-app.use(express.static(__dirname, { index: false, dotfiles: 'ignore' }));
+app.use(express.static(__dirname, { index: false, dotfiles: 'ignore', maxAge: '1d', etag: true }));
 
 app.use(sendHtmlWithResolvedMeta);
 

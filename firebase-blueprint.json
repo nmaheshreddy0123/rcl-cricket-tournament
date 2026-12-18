@@ -414,6 +414,60 @@
         }
       },
       "required": ["title", "mediaType", "mediaUrl", "storagePath", "mimeType", "fileSize", "createdAt", "updatedAt"]
+    },
+    "SquadPromoVideo": {
+      "title": "SquadPromoVideo",
+      "description": "Publicly readable promo video for an official RCL 2027 team squad, uploaded, edited, and deleted exclusively by verified admins.",
+      "type": "object",
+      "properties": {
+        "squadId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Canonical team squad identifier matching the document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display title shown on the promo video player modal."
+        },
+        "videoUrl": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 2048,
+          "description": "HTTPS URL to Firebase Cloud Storage video file, YouTube video/Short, or Instagram Reel/Post."
+        },
+        "storagePath": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "pattern": "^$|^squad-promos/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$",
+          "description": "Firebase Cloud Storage object path for cleanup on replace or delete (empty string for YouTube/Instagram links)."
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 80,
+          "description": "Validated video MIME type starting with video/."
+        },
+        "fileSize": {
+          "type": "integer",
+          "description": "Original video file size in bytes (0 to 104857600)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the squad promo video was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the squad promo video was last updated."
+        }
+      },
+      "required": ["squadId", "title", "videoUrl", "storagePath", "mimeType", "fileSize", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -468,6 +522,10 @@
     "/galleryMedia/{mediaId}": {
       "schema": { "$ref": "#/entities/GalleryMedia" },
       "description": "Publicly readable RCL 2027 gallery images and videos uploaded strictly by verified admins."
+    },
+    "/squadPromoVideos/{squadId}": {
+      "schema": { "$ref": "#/entities/SquadPromoVideo" },
+      "description": "Publicly readable promo videos for each RCL 2027 team squad, uploaded, edited, and deleted strictly by verified admins."
     }
   }
 }

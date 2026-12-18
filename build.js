@@ -27,6 +27,16 @@ fs.writeFileSync(path.join(dist, 'firebase-config.json'), `${JSON.stringify(fire
 // Keep source URLs rooted at /images locally while making them deploy-safe.
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
   .replace(/(["'])\/images\//g, '$1./images/');
+const serializedFirebaseConfig = JSON.stringify(firebaseConfig)
+  .replace(/</g, '\\u003c')
+  .replace(/>/g, '\\u003e')
+  .replace(/&/g, '\\u0026')
+  .replace(/\u2028/g, '\\u2028')
+  .replace(/\u2029/g, '\\u2029');
+const headCloseIndex = html.indexOf('</head>');
+if (headCloseIndex !== -1) {
+  html = `${html.slice(0, headCloseIndex)}<script>window.__RCL_FIREBASE_CONFIG__=${serializedFirebaseConfig};</script>${html.slice(headCloseIndex)}`;
+}
 fs.writeFileSync(path.join(dist, 'index.html'), html);
 
 // Catch missing or mis-cased assets during the build rather than after deploy.

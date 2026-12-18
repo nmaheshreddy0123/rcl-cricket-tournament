@@ -77,12 +77,23 @@
     }
   </script>
 
+  <!-- Preconnect & Module Preloads for Faster Mobile Startup -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" />
+  <link rel="preload" as="image" href="./images/RCL_Logo_share.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="./images/RCL_Tournament_Poster.jpeg" fetchpriority="high" />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="./images/RCL_Logo_share.jpg" fetchpriority="high" />
 
   <style>
     html, body {
@@ -94,6 +105,23 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #05060a;
       color: #f8fafc;
+    }
+    #teams,
+    #squads,
+    #schedule,
+    #gallery,
+    #organisers,
+    #sponsors {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 680px;
+    }
+    @media (max-width: 768px) {
+      .blur-\[120px\] {
+        filter: blur(48px) !important;
+      }
+      .hero-3d-banner {
+        will-change: auto !important;
+      }
     }
     dialog {
       color-scheme: dark;
@@ -1999,7 +2027,7 @@
     .rcl-loader-progress-arc {
       stroke-dasharray: 691.15;
       stroke-dashoffset: 691.15;
-      animation: rclLoaderArcFill 2.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      animation: rclLoaderArcFill 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
       filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.85));
     }
     .rcl-loader-emblem {
@@ -2291,10 +2319,10 @@
       var rootEl = document.documentElement;
       var bodyEl = document.body;
       var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var MIN_DISPLAY_MS = prefersReduced ? 1200 : 2550;
-      var MAX_DISPLAY_MS = prefersReduced ? 1600 : 3000;
+      var MIN_DISPLAY_MS = prefersReduced ? 180 : 450;
+      var MAX_DISPLAY_MS = prefersReduced ? 400 : 1100;
       var startTime = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
-      var pageLoaded = document.readyState === "complete";
+      var domReady = document.readyState !== "loading";
       var dismissed = false;
       var releaseTimer = null;
 
@@ -2318,26 +2346,26 @@
           mask.hidden = true;
           mask.style.display = "none";
           bodyEl.classList.remove("rcl-mask-releasing");
-        }, 480);
+        }, 420);
       }
 
       function tryDismiss() {
         if (dismissed) return;
         var now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
         var elapsed = now - startTime;
-        if (pageLoaded && elapsed >= MIN_DISPLAY_MS) {
+        if (domReady && elapsed >= MIN_DISPLAY_MS) {
           dismissMask();
-        } else if (pageLoaded) {
+        } else if (domReady) {
           if (releaseTimer) clearTimeout(releaseTimer);
           releaseTimer = setTimeout(dismissMask, Math.max(0, MIN_DISPLAY_MS - elapsed));
         }
       }
 
-      if (pageLoaded) {
+      if (domReady) {
         releaseTimer = setTimeout(dismissMask, MIN_DISPLAY_MS);
       } else {
-        window.addEventListener("load", function () {
-          pageLoaded = true;
+        document.addEventListener("DOMContentLoaded", function () {
+          domReady = true;
           tryDismiss();
         }, { once: true });
       }
@@ -2360,6 +2388,9 @@
         <!-- RA Crest -->
         <img src="./images/RA_Logo.jpeg"
              alt="Reddy's Association RA Logo"
+             width="44"
+             height="44"
+             decoding="async"
              onerror="handleNamedLogoError(this, raLogoSvgFallback)"
              class="h-10 w-10 shrink-0 rounded-full border border-amber-400 bg-[#061224] object-cover shadow-md sm:h-11 sm:w-11" />
         <div class="min-w-0 pl-1 text-center">
@@ -2649,6 +2680,8 @@
           <div class="hero-3d-sheen pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-amber-200/25 to-transparent"></div>
           <img src="./images/RCL_Tournament_Poster.jpeg"
                alt="RCL-2027 Tournament Poster"
+               fetchpriority="high"
+               decoding="async"
                onclick="openCardLightbox(this, 'RCL 2027 Tournament Poster')"
                class="block h-auto w-full cursor-pointer object-cover" />
           <div class="pointer-events-none absolute inset-0 rounded-[14px] ring-1 ring-inset ring-amber-300/25"></div>
@@ -3658,6 +3691,8 @@
               <img id="rcl-img-1"
                    src="./images/RA%20_registration.jpeg"
                    alt="RCL 2027 Registrations Open"
+                   loading="lazy"
+                   decoding="async"
                    onerror="handlePhotoError(this, 'rcl-fb-1')"
                    class="h-48 w-full bg-black object-cover transition duration-500 group-hover:scale-105 sm:h-56 lg:h-60" />
               <div id="rcl-fb-1" data-flex="true" class="hidden relative h-48 flex-col items-center justify-center bg-gradient-to-b from-blue-950 via-slate-950 to-black p-4 text-center sm:h-56 lg:h-60">
@@ -3685,10 +3720,12 @@
               <img id="rcl-img-2"
                    src="./images/RA_RCL_notification.jpeg"
                    alt="RCL 2027 Tournament Announcement"
+                   loading="lazy"
+                   decoding="async"
                    onerror="handlePhotoError(this, 'rcl-fb-2')"
                    class="h-48 w-full bg-black object-cover transition duration-500 group-hover:scale-105 sm:h-56 lg:h-60" />
               <div id="rcl-fb-2" data-flex="true" class="hidden relative h-48 flex-col items-center justify-center bg-gradient-to-b from-red-950 via-slate-950 to-black p-4 text-center sm:h-56 lg:h-60">
-                <img src="./images/RA_Logo.jpeg" onerror="handleNamedLogoError(this, raLogoSvgFallback)" class="mb-2 h-14 w-14 rounded-full border-2 border-amber-400 bg-black p-0.5" alt="Reddy's Association logo" />
+                <img src="./images/RA_Logo.jpeg" loading="lazy" decoding="async" onerror="handleNamedLogoError(this, raLogoSvgFallback)" class="mb-2 h-14 w-14 rounded-full border-2 border-amber-400 bg-black p-0.5" alt="Reddy's Association logo" />
                 <p class="font-display text-lg text-amber-400">THE BIGGEST CRICKET BATTLE</p>
                 <p class="mt-1 text-[10px] text-white">24 Teams • 10 Overs • ₹22,222/-</p>
                 <p class="mt-1.5 rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white">Last Date: DEC 10, 2026</p>
@@ -3713,6 +3750,8 @@
               <img id="rcl-img-3"
                    src="./images/RCL_prizelist.png"
                    alt="RCL 2027 Official Prize List"
+                   loading="lazy"
+                   decoding="async"
                    onerror="handlePhotoError(this, 'rcl-fb-3')"
                    class="h-48 w-full bg-black object-contain transition duration-500 group-hover:scale-105 sm:h-56 lg:h-60" />
               <div id="rcl-fb-3" data-flex="true" class="hidden relative h-48 flex-col items-center justify-center bg-gradient-to-b from-amber-950/70 via-slate-950 to-black p-4 text-center sm:h-56 lg:h-60">
@@ -3739,6 +3778,8 @@
               <img id="rcl-img-4"
                    src="./images/RA_Logo.jpeg"
                    alt="Reddy's Association Official Logo"
+                   loading="lazy"
+                   decoding="async"
                    onerror="handlePhotoError(this, 'rcl-fb-4')"
                    class="h-48 w-full bg-black object-contain transition duration-500 group-hover:scale-105 sm:h-56 lg:h-60" />
               <div id="rcl-fb-4" data-flex="true" class="hidden relative h-48 flex-col items-center justify-center bg-gradient-to-b from-slate-900 via-amber-950/40 to-black p-4 text-center sm:h-56 lg:h-60">
@@ -3765,6 +3806,8 @@
               <img id="rcl-img-5"
                    src="./images/RCL_Logo.jpeg"
                    alt="RCL 2027 Official League Logo"
+                   loading="lazy"
+                   decoding="async"
                    onerror="handlePhotoError(this, 'rcl-fb-5')"
                    class="h-48 w-full bg-black object-contain transition duration-500 group-hover:scale-105 sm:h-56 lg:h-60" />
               <div id="rcl-fb-5" data-flex="true" class="hidden relative h-48 flex-col items-center justify-center bg-gradient-to-b from-slate-900 via-red-950/60 to-black p-4 text-center sm:h-56 lg:h-60">
@@ -3788,7 +3831,7 @@
 
           <!-- RCL Release Update Video -->
           <div class="media-card w-[calc((100%-0.75rem)/2)] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-xl transition hover:border-amber-500/50 lg:w-[calc((100%-3rem)/4)]" data-type="video">
-            <video controls playsinline preload="metadata" class="h-48 w-full bg-black object-contain sm:h-56 lg:h-60">
+            <video controls playsinline preload="none" poster="./images/RCL_Tournament_Poster.jpeg" class="h-48 w-full bg-black object-contain sm:h-56 lg:h-60">
               <source src="./images/RCL_releaseUpdate.mp4" type="video/mp4" />
               Your browser does not support HTML video.
             </video>
@@ -3823,10 +3866,80 @@
         </div>
       </div>
 
-      <!-- Ground Location Map Card -->
-      <div id="ground-location-card" class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl sm:p-5">
-        <div id="ground-location-layout" class="relative grid grid-cols-1 items-center gap-4 md:grid-cols-[minmax(0,1fr)_minmax(290px,44%)] md:gap-5">
-          <div class="flex min-w-0 flex-col justify-between gap-3.5">
+      <!-- 50/50 Official Instagram Follow Poster & Google Maps Ground Location -->
+      <div class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2">
+        <!-- Left Half: Official Instagram Follow Poster Card -->
+        <div id="instagram-follow-card" class="relative flex flex-col justify-between gap-3.5 overflow-hidden rounded-2xl border border-pink-500/35 bg-gradient-to-br from-slate-900 via-[#160c1f] to-slate-950 p-4 shadow-xl sm:p-5">
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888]"></div>
+
+          <div class="flex items-start gap-3">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] p-[2.5px] shadow-md shadow-pink-950/50">
+              <img src="./images/RCL_Logo.jpeg" loading="lazy" decoding="async" alt="Reddy's Cricket League Instagram profile" class="h-full w-full rounded-full border-2 border-slate-950 bg-black object-cover" />
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-pink-400">Official Instagram Account</span>
+              <h3 class="mt-0.5 truncate text-base font-extrabold text-white sm:text-lg">@reddys_cricketleague</h3>
+              <p class="mt-0.5 text-xs text-slate-300">Match Reels · Squad Posters · Live RCL 2027 Updates</p>
+            </div>
+          </div>
+
+          <a href="https://www.instagram.com/reddys_cricketleague?bqrl=NTVlcTlybmVsOHZ5"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Follow @reddys_cricketleague on Instagram"
+             class="group relative flex h-[185px] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-pink-400/35 bg-slate-950 text-center shadow-inner transition hover:border-pink-300/80 sm:h-[205px]">
+            <img src="./images/RCL_Tournament_Poster.jpeg"
+                 alt="Follow Reddy's Cricket League on Instagram"
+                 loading="lazy"
+                 decoding="async"
+                 class="absolute inset-0 h-full w-full object-cover opacity-30 transition duration-500 group-hover:scale-105 group-hover:opacity-40" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#14071c]/90 via-[#2a0c24]/70 to-[#4a1525]/65"></div>
+
+            <div class="relative z-10 flex flex-col items-center px-4">
+              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-lg shadow-pink-600/35 ring-2 ring-white/25 transition duration-300 group-hover:scale-110">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </span>
+              <p class="font-display mt-2.5 text-xl tracking-wider text-white drop-shadow sm:text-2xl">
+                FOLLOW US ON <span class="bg-gradient-to-r from-amber-300 via-pink-400 to-fuchsia-400 bg-clip-text text-transparent">INSTAGRAM</span>
+              </p>
+              <p class="mt-1 text-xs font-bold tracking-wide text-pink-200">@reddys_cricketleague</p>
+              <span class="mt-2.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-black/55 px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-amber-200 backdrop-blur-sm transition group-hover:border-pink-300 group-hover:bg-pink-600/80 group-hover:text-white">
+                <span>Tap to View Official Page</span>
+                <span aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </a>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://www.instagram.com/reddys_cricketleague?bqrl=NTVlcTlybmVsOHZ5"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] px-3.5 py-2 text-xs font-extrabold text-white shadow-md shadow-pink-950/50 transition hover:brightness-110 sm:flex-none">
+              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              <span>Follow Now ↗</span>
+            </a>
+            <button type="button" id="insta-copy-link-btn"
+                    class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/95 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-pink-400/60 hover:text-pink-300">
+              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="insta-copy-link-label">Copy Link</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Half: Ground Location Map Card -->
+        <div id="ground-location-card" class="relative flex flex-col justify-between gap-3.5 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl sm:p-5">
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-400 via-amber-400 to-sky-400"></div>
+
+          <div id="ground-location-layout" class="flex flex-1 flex-col justify-between gap-3.5">
             <div class="flex items-start gap-3">
               <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/10 text-amber-300" aria-hidden="true">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -3836,9 +3949,16 @@
               </div>
               <div class="min-w-0">
                 <span class="block text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-emerald-400">Official Tournament Venue</span>
-                <h3 class="mt-0.5 text-base font-extrabold text-white sm:text-lg">Reddy's Cricket Grounds</h3>
+                <h3 class="mt-0.5 truncate text-base font-extrabold text-white sm:text-lg">Reddy's Cricket Grounds</h3>
                 <p class="mt-0.5 text-xs text-slate-300">Menatam Palli Road · <span class="font-mono text-[11px] tabular-nums text-amber-200/90">13.2531° N, 79.2781° E</span></p>
               </div>
+            </div>
+
+            <div id="ground-map-frame" class="relative h-[185px] overflow-hidden rounded-xl border border-slate-800 bg-slate-950 shadow-inner transition-all duration-300 sm:h-[205px]">
+              <iframe title="Reddy's Cricket Grounds Map"
+                      src="https://www.google.com/maps?q=13.2531443,79.2781451&z=16&output=embed"
+                      width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -3863,13 +3983,6 @@
                 <span id="ground-toggle-map-size-label">Expand Map</span>
               </button>
             </div>
-          </div>
-
-          <div id="ground-map-frame" class="relative h-[165px] overflow-hidden rounded-xl border border-slate-800 bg-slate-950 transition-all duration-300 sm:h-[185px] md:h-[190px]">
-            <iframe title="Reddy's Cricket Grounds Map"
-                    src="https://www.google.com/maps?q=13.2531443,79.2781451&z=16&output=embed"
-                    width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
       </div>
@@ -3963,6 +4076,8 @@
           <div class="rcl-sponsor-crest-3d">
             <img src="./images/RA_Logo.jpeg"
                  alt="RA Reddy's Association Logo"
+                 loading="lazy"
+                 decoding="async"
                  onerror="handleNamedLogoError(this, raLogoSvgFallback)"
                  class="h-16 w-16 rounded-full bg-black object-cover sm:h-20 sm:w-20" />
           </div>
@@ -4309,7 +4424,7 @@
             </button>
             <button type="button" id="gallery-mode-url-btn" data-active="false"
                     class="rounded-md bg-transparent px-2.5 py-1.5 text-xs font-bold text-slate-300 transition hover:bg-slate-800">
-              🔗 Direct HTTPS URL
+              ▶️ YouTube / Instagram
             </button>
           </div>
 
@@ -4358,22 +4473,32 @@
             </div>
           </div>
 
-          <!-- Direct HTTPS URL Panel -->
+          <!-- YouTube / Instagram Link Panel -->
           <div id="gallery-upload-url-panel" class="hidden space-y-3">
             <div>
-              <label for="gallery-upload-url-type" class="mb-1 block text-xs font-semibold text-slate-200">Media Type</label>
-              <select id="gallery-upload-url-type"
-                      class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none">
-                <option value="image">Image / Poster</option>
-                <option value="video">Video (MP4 / WebM)</option>
-              </select>
+              <label for="gallery-upload-direct-url" class="mb-1 block text-xs font-semibold text-slate-200">
+                YouTube or Instagram Link <span class="text-red-400">*</span>
+              </label>
+              <input type="url" id="gallery-upload-direct-url"
+                     placeholder="https://youtube.com/watch?v=... or https://instagram.com/reel/..."
+                     maxlength="2048"
+                     class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+              <p class="mt-1 text-[11px] text-slate-400">Supports YouTube videos/Shorts and Instagram Posts/Reels.</p>
             </div>
             <div>
-              <label for="gallery-upload-direct-url" class="mb-1 block text-xs font-semibold text-slate-200">
-                Direct HTTPS Media URL <span class="text-red-400">*</span>
-              </label>
-              <input type="url" id="gallery-upload-direct-url" placeholder="https://..." maxlength="2048"
-                     class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+              <label for="gallery-upload-url-type" class="mb-1 block text-xs font-semibold text-slate-200">Show Under Gallery Tab</label>
+              <select id="gallery-upload-url-type"
+                      class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none">
+                <option value="video">🎬 Videos (YouTube / Instagram Reel)</option>
+                <option value="image">📸 Posters / Photos (Instagram Post)</option>
+              </select>
+            </div>
+            <div id="gallery-social-preview-wrap" class="hidden overflow-hidden rounded-xl border border-slate-700/90 bg-slate-950">
+              <img id="gallery-social-preview-thumb" alt="YouTube video preview" class="hidden h-36 w-full bg-black object-cover" />
+              <div class="flex items-center justify-between gap-2 px-3 py-2 text-xs">
+                <span id="gallery-social-preview-badge" class="rounded border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-red-300">YouTube</span>
+                <span id="gallery-social-preview-label" class="min-w-0 flex-1 truncate text-[11px] font-semibold text-slate-300"></span>
+              </div>
             </div>
           </div>
 
@@ -4391,25 +4516,11 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <p id="gallery-upload-status" class="min-h-4 flex-1 text-xs text-slate-400" role="status" aria-live="polite"></p>
             <button type="submit" id="gallery-upload-submit-btn"
-                    class="shrink-0 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60">
-              Upload to Cloud
+                    class="shrink-0 rounded-lg bg-emerald-500 px-5 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60">
+              Upload
             </button>
           </div>
         </form>
-
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Uploaded Cloud Media</h3>
-            <span id="gallery-cloud-admin-count" class="text-[11px] font-semibold text-amber-300">0</span>
-          </div>
-          <ul id="gallery-cloud-admin-list" class="divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-900/60"></ul>
-        </div>
-
-        <div class="flex items-center justify-end pt-1">
-          <button type="button" id="done-gallery-upload-dialog" class="rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
-            Done
-          </button>
-        </div>
       </div>
     </div>
   </dialog>
@@ -4432,6 +4543,159 @@
           Yes, Delete
         </button>
       </div>
+    </div>
+  </dialog>
+
+  <dialog id="squad-promo-upload-dialog" aria-labelledby="squad-promo-dialog-title"
+          class="m-auto w-[min(100%-2rem,36rem)] max-h-[90dvh] overflow-hidden rounded-2xl border border-amber-500/45 bg-slate-950 p-0 text-white shadow-2xl backdrop:bg-black/80">
+    <div class="flex max-h-[90dvh] flex-col">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3.5 sm:px-6">
+        <div class="min-w-0">
+          <h2 id="squad-promo-dialog-title" class="font-display text-base tracking-wide text-white sm:text-lg">UPLOAD SQUAD PROMO VIDEO</h2>
+          <p id="squad-promo-dialog-subtitle" class="mt-0.5 truncate text-xs font-semibold text-amber-300">Admins Only · Team Squad Promo Video</p>
+        </div>
+        <button type="button" id="close-squad-promo-upload-dialog" class="shrink-0 rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-slate-700" aria-label="Close squad promo video dialog">✕</button>
+      </div>
+
+      <div class="space-y-4 overflow-y-auto px-4 py-4 sm:px-6">
+        <form id="squad-promo-upload-form" class="space-y-3.5 rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 sm:p-4">
+          <div id="squad-promo-current-banner" class="hidden rounded-lg border border-amber-400/35 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200">
+            <span class="font-extrabold">Editing existing promo video:</span> You can update the title only, or choose a new video file / YouTube or Instagram link below to replace the video.
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 rounded-lg border border-slate-800 bg-slate-950/80 p-1">
+            <button type="button" id="squad-promo-mode-file-btn" data-active="true"
+                    class="rounded-md bg-amber-500 px-2.5 py-1.5 text-xs font-extrabold text-slate-950 transition">
+              📤 Upload Video File
+            </button>
+            <button type="button" id="squad-promo-mode-url-btn" data-active="false"
+                    class="rounded-md bg-transparent px-2.5 py-1.5 text-xs font-bold text-slate-300 transition hover:bg-slate-800">
+              ▶️ YouTube / Instagram
+            </button>
+          </div>
+
+          <div>
+            <label for="squad-promo-title" class="mb-1 block text-xs font-semibold text-slate-200">
+              Promo Video Title <span class="text-red-400">*</span>
+            </label>
+            <input type="text" id="squad-promo-title" name="promoTitle" required minlength="1" maxlength="100" autocomplete="off"
+                   placeholder="e.g. Official Squad Promo 2027"
+                   class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+          </div>
+
+          <div id="squad-promo-file-panel" class="space-y-3">
+            <label id="squad-promo-dropzone" for="squad-promo-file-input"
+                   class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/70 px-4 py-5 text-center transition hover:border-amber-400/70 hover:bg-slate-900/80">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/35 bg-amber-500/15 text-amber-300">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="23 7 16 12 23 17 23 7" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
+              </span>
+              <span class="text-xs font-bold text-white">Click to select or drop a Squad Promo Video</span>
+              <span class="text-[11px] text-slate-400">Videos: MP4, WebM, MOV (max 100 MB)</span>
+              <input type="file" id="squad-promo-file-input"
+                     accept="video/mp4,video/webm,video/quicktime"
+                     class="sr-only" />
+            </label>
+
+            <div id="squad-promo-preview-wrap" class="hidden overflow-hidden rounded-xl border border-slate-700/90 bg-slate-950">
+              <div class="relative flex max-h-52 items-center justify-center bg-black">
+                <video id="squad-promo-preview-video" controls muted playsinline class="max-h-52 w-full object-contain"></video>
+              </div>
+              <div class="flex items-center justify-between gap-2 border-t border-slate-800 px-3 py-2 text-xs">
+                <div class="flex min-w-0 items-center gap-2">
+                  <span class="shrink-0 rounded border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-amber-300">VIDEO</span>
+                  <span id="squad-promo-preview-name" class="truncate font-semibold text-slate-200"></span>
+                  <span id="squad-promo-preview-size" class="shrink-0 text-[11px] text-slate-400"></span>
+                </div>
+                <button type="button" id="squad-promo-clear-file-btn" class="shrink-0 rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700">
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="squad-promo-url-panel" class="hidden space-y-3">
+            <div>
+              <label for="squad-promo-social-url" class="mb-1 block text-xs font-semibold text-slate-200">
+                YouTube or Instagram Video Link <span class="text-red-400">*</span>
+              </label>
+              <input type="url" id="squad-promo-social-url"
+                     placeholder="https://youtube.com/watch?v=... or https://instagram.com/reel/..."
+                     maxlength="2048"
+                     class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+              <p class="mt-1 text-[11px] text-slate-400">Supports YouTube videos/Shorts and Instagram Reels/Posts.</p>
+            </div>
+            <div id="squad-promo-social-preview-wrap" class="hidden overflow-hidden rounded-xl border border-slate-700/90 bg-slate-950">
+              <img id="squad-promo-social-preview-thumb" alt="Squad promo video preview" class="hidden h-36 w-full bg-black object-cover" />
+              <div class="flex items-center justify-between gap-2 px-3 py-2 text-xs">
+                <span id="squad-promo-social-preview-badge" class="rounded border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-red-300">YouTube</span>
+                <span id="squad-promo-social-preview-label" class="min-w-0 flex-1 truncate text-[11px] font-semibold text-slate-300"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="squad-promo-progress-wrap" class="hidden space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-bold text-amber-300">
+              <span id="squad-promo-progress-label">Uploading promo video...</span>
+              <span id="squad-promo-progress-pct" class="tabular-nums">0%</span>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div id="squad-promo-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400 transition-all duration-200"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <p id="squad-promo-status" class="min-h-4 flex-1 text-xs text-slate-400" role="status" aria-live="polite"></p>
+            <button type="submit" id="squad-promo-submit-btn"
+                    class="shrink-0 rounded-lg bg-emerald-500 px-5 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60">
+              Upload Promo
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="squad-promo-delete-confirm-dialog" role="alertdialog" aria-labelledby="squad-promo-delete-confirm-title" aria-describedby="squad-promo-delete-confirm-message"
+          class="m-auto w-[min(100%-2rem,25rem)] rounded-2xl border border-red-500/60 bg-slate-950 p-0 text-white shadow-2xl backdrop:bg-black/80">
+    <div class="space-y-4 p-5 text-center sm:p-6">
+      <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-red-500/45 bg-red-500/15 text-xl" aria-hidden="true">
+        🗑️
+      </div>
+      <div>
+        <h3 id="squad-promo-delete-confirm-title" class="font-display text-lg tracking-wide text-red-400">DELETE PROMO VIDEO?</h3>
+        <p id="squad-promo-delete-confirm-message" class="mt-2 text-center text-sm leading-relaxed text-slate-200"></p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+        <button type="button" id="squad-promo-delete-cancel-btn" class="rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+          Cancel
+        </button>
+        <button type="button" id="squad-promo-delete-confirm-btn" class="rounded-lg bg-red-600 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60">
+          Yes, Delete
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="squad-promo-player-dialog" aria-labelledby="squad-promo-player-title"
+          class="m-auto w-[min(100%-1.5rem,44rem)] max-h-[92dvh] overflow-hidden rounded-2xl border border-amber-500/50 bg-slate-950 p-0 text-white shadow-2xl backdrop:bg-black/85">
+    <div class="flex max-h-[92dvh] flex-col">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3 sm:px-5">
+        <div class="min-w-0">
+          <p id="squad-promo-player-team" class="truncate text-[11px] font-extrabold uppercase tracking-wider text-amber-300">RCL 2027 SQUAD PROMO</p>
+          <h3 id="squad-promo-player-title" class="mt-0.5 truncate text-sm font-bold text-white sm:text-base">Official Squad Promo Video</h3>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <a id="squad-promo-player-external-link" href="#" target="_blank" rel="noopener noreferrer"
+             class="hidden items-center gap-1 rounded-lg border border-amber-400/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 transition hover:bg-amber-500/20">
+            Open ↗
+          </a>
+          <button type="button" id="close-squad-promo-player-dialog" class="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-slate-700" aria-label="Close promo video player">✕</button>
+        </div>
+      </div>
+      <div id="squad-promo-player-stage" class="flex w-full items-center justify-center bg-black"></div>
     </div>
   </dialog>
 
@@ -4478,6 +4742,8 @@
           <div class="flex justify-center">
             <img src="./images/RCL_Logo_share.jpg"
                  alt="RCL-2027 Official Logo"
+                 loading="lazy"
+                 decoding="async"
                  onerror="this.onerror=null; this.src='./images/RCL_Logo.jpeg';"
                  class="h-20 w-20 rounded-2xl border-2 border-amber-400/80 bg-black object-cover shadow-lg shadow-amber-500/20" />
           </div>
@@ -4998,7 +5264,25 @@
             : rawCaptainDigits.length > 10
               ? rawCaptainDigits
               : "";
-          if (captainWhatsAppNumber) {
+
+          const headerActions = document.createElement("div");
+          headerActions.className = "flex shrink-0 items-center gap-1.5";
+
+          const lockBadge = document.createElement("span");
+          if (isPaidCard) {
+            lockBadge.className = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-emerald-400/70 bg-emerald-500/20 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.4)]";
+            lockBadge.title = "Paid & Locked — Ready to Play";
+            lockBadge.setAttribute("aria-label", `Slot ${slotDigits} paid and locked, ready to play`);
+            lockBadge.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none" /></svg>`;
+          } else {
+            lockBadge.className = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-amber-400/65 bg-orange-500/20 text-amber-300 shadow-[0_0_10px_rgba(249,115,22,0.32)]";
+            lockBadge.title = "Unlocked — Entry Fee Pending";
+            lockBadge.setAttribute("aria-label", `Slot ${slotDigits} unlocked, entry fee pending`);
+            lockBadge.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="13" height="10" rx="2.2" /><path d="M13 11V7.5a3.75 3.75 0 0 1 7.5 0V10" /><circle cx="9.5" cy="16" r="1.1" fill="currentColor" stroke="none" /></svg>`;
+          }
+          headerActions.append(lockBadge);
+
+          if (isOrganiserAdmin && captainWhatsAppNumber) {
             const isPaid = slot.paymentStatus === "paid";
             const captainLabel = slot.captainName ? `Captain ${slot.captainName}` : "Captain";
             const captainMessage = (
@@ -5048,10 +5332,10 @@
             whatsappLink.addEventListener("click", (event) => {
               event.stopPropagation();
             });
-            header.append(slotNumber, whatsappLink);
-          } else {
-            header.append(slotNumber);
+            headerActions.append(whatsappLink);
           }
+
+          header.append(slotNumber, headerActions);
         } else {
           const indicator = document.createElement("span");
           indicator.className = "h-2 w-2 animate-pulse rounded-full bg-red-500";
@@ -5071,6 +5355,8 @@
           logo.src = slot.logoUrl;
           logo.alt = `${slot.teamName || slot.name} logo`;
           logo.title = "Tap to view team logo";
+          logo.loading = "lazy";
+          logo.decoding = "async";
           logo.className = "h-full w-full cursor-pointer object-contain transition hover:scale-105";
           logo.addEventListener("click", (event) => {
             event.stopPropagation();
@@ -5081,6 +5367,8 @@
           const defaultLogo = document.createElement("img");
           defaultLogo.src = "./images/RCL_Logo.jpeg";
           defaultLogo.alt = isBooked ? `${slot.teamName || slot.name} default RCL logo` : "RCL 2027 Logo";
+          defaultLogo.loading = "lazy";
+          defaultLogo.decoding = "async";
           defaultLogo.className = isBooked
             ? "h-full w-full object-contain opacity-95"
             : "h-full w-full object-contain opacity-85";
@@ -5560,22 +5848,97 @@
       });
     }
 
+    const RCL_SWR_CACHE_PREFIX = "rcl2027_swr_v1_";
+
+    function rclReadLocalCache(key) {
+      try {
+        const raw = window.localStorage.getItem(RCL_SWR_CACHE_PREFIX + key);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function rclWriteLocalCache(key, value) {
+      try {
+        const serialized = JSON.stringify(value);
+        if (serialized.length > 180000) return;
+        window.localStorage.setItem(RCL_SWR_CACHE_PREFIX + key, serialized);
+      } catch (_) {
+        // Ignore storage quota or private mode restrictions
+      }
+    }
+
+    function hydrateInitialDataFromLocalCache() {
+      const cachedTeams = rclReadLocalCache("teams");
+      if (Array.isArray(cachedTeams) && cachedTeams.length === 24) {
+        let hasBooked = false;
+        cachedTeams.forEach((slot, idx) => {
+          if (!slot || typeof slot !== "object") return;
+          if (slot.status === "booked") hasBooked = true;
+          rclTeamSlots[idx] = { ...slot, slotNumber: idx + 1 };
+        });
+        if (hasBooked) {
+          updateTeamCounts();
+          window.applyTeamFilters();
+          if (typeof renderTeamSquadsSection === "function") renderTeamSquadsSection();
+          if (typeof renderDrawStudio === "function") renderDrawStudio();
+        }
+      }
+
+      const cachedOrganisers = rclReadLocalCache("organisers");
+      if (Array.isArray(cachedOrganisers) && cachedOrganisers.length > 0) {
+        organisersCache = cachedOrganisers;
+        organisersSeededInFirestore = true;
+        if (typeof renderOrganisersSection === "function") renderOrganisersSection();
+      }
+
+      const cachedDraw = rclReadLocalCache("publishedDraw");
+      if (cachedDraw && typeof cachedDraw === "object") {
+        publicPublishedState = cachedDraw;
+        if (typeof renderPublicPublishedSchedule === "function") renderPublicPublishedSchedule();
+      }
+
+      const cachedGallery = rclReadLocalCache("galleryMedia");
+      if (Array.isArray(cachedGallery) && cachedGallery.length > 0) {
+        cloudGalleryItems = cachedGallery;
+        if (typeof renderCloudGalleryMedia === "function") renderCloudGalleryMedia();
+      }
+
+      const cachedSquadPromos = rclReadLocalCache("squadPromoVideos");
+      if (cachedSquadPromos && typeof cachedSquadPromos === "object" && !Array.isArray(cachedSquadPromos)) {
+        squadPromoVideosMap = cachedSquadPromos;
+        if (typeof renderTeamSquadsSection === "function") renderTeamSquadsSection();
+      }
+    }
+
+    async function loadRuntimeFirebaseConfig() {
+      const inlined = window.__RCL_FIREBASE_CONFIG__;
+      if (inlined && typeof inlined === "object" && inlined.apiKey && inlined.projectId) {
+        return inlined;
+      }
+      const response = await fetch("./firebase-config.json", { cache: "default" });
+      if (!response.ok) {
+        let details = "";
+        try {
+          const errBody = await response.json();
+          if (errBody && errBody.error) {
+            details = `: ${errBody.error}`;
+          }
+        } catch (_) {
+          // Ignore non-JSON error body
+        }
+        throw new Error(`Could not load Firebase configuration${details}`);
+      }
+      return response.json();
+    }
+
     async function startTeamSync() {
       try {
-        const response = await fetch("./firebase-config.json", { cache: "no-store" });
-        if (!response.ok) {
-          let details = "";
-          try {
-            const errBody = await response.json();
-            if (errBody && errBody.error) {
-              details = `: ${errBody.error}`;
-            }
-          } catch (_) {
-            // Ignore non-JSON error body
-          }
-          throw new Error(`Could not load Firebase configuration${details}`);
-        }
-        const firebaseConfig = await response.json();
+        const firebaseConfig = await loadRuntimeFirebaseConfig();
+        // Hydrate UI instantly from local cache after module init while live Firestore streams connect in parallel
+        hydrateInitialDataFromLocalCache();
         if (
           !firebaseConfig.apiKey ||
           !firebaseConfig.authDomain ||
@@ -5588,65 +5951,13 @@
 
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
         firebaseAuth = getAuth(app);
-        try {
-          await setPersistence(firebaseAuth, browserLocalPersistence);
-        } catch (_) {
-          try {
-            await setPersistence(firebaseAuth, browserSessionPersistence);
-          } catch (_) {
-            // Keep default Firebase persistence if storage is restricted (e.g. private browsing)
-          }
-        }
         firebaseDb = firebaseConfig.firestoreDatabaseId
           ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
           : getFirestore(app);
         firebaseStorage = getStorage(app);
         firebaseReady = true;
 
-        try {
-          const redirectResult = await getRedirectResult(firebaseAuth);
-          if (redirectResult?.user) {
-            const { authorized, email } = await verifyAdminAccess(redirectResult.user);
-            if (authorized) {
-              currentUser = redirectResult.user;
-              updateOrganiserAuthUI(redirectResult.user, true, email);
-              ensureBootstrappedAdminEmails(email);
-              ensureInitialOrganisersSeeded();
-              subscribeAdminEmails(redirectResult.user);
-              subscribeOwnedRegistrations(redirectResult.user);
-              setTeamSyncStatus("");
-              showAuthStatusToast("signed-in", email);
-            } else {
-              const attemptedEmail = redirectResult.user?.email || "this account";
-              await signOut(firebaseAuth);
-              updateOrganiserAuthUI(null, false, "");
-              subscribeAdminEmails(null);
-              subscribeOwnedRegistrations(null);
-              setTeamSyncStatus(
-                `Access denied: "${attemptedEmail}" is not authorized for admin access.`,
-                true
-              );
-            }
-          }
-        } catch (redirectError) {
-          if (redirectError?.code === "auth/unauthorized-domain") {
-            setTeamSyncStatus(formatUnauthorizedDomainMessage(window.location.hostname), true);
-          } else if (redirectError?.code && redirectError.code !== "auth/no-auth-event") {
-            setTeamSyncStatus(`Admin login failed: ${redirectError.message || String(redirectError)}`, true);
-          }
-        }
-
-        testConnection();
-        if (firebaseConfig.storageBucket) {
-          fetch(`https://firebasestorage.googleapis.com/v0/b/${encodeURIComponent(firebaseConfig.storageBucket)}/o`)
-            .then((res) => {
-              if (res.status === 404) {
-                firebaseStorage._bucketMissing = true;
-              }
-            })
-            .catch(() => {});
-        }
-
+        // Start live public data streams IMMEDIATELY without blocking on Auth persistence or redirect checks
         onSnapshot(collection(firebaseDb, "teams"), (snapshot) => {
           rclTeamSlots.forEach((_slot, index) => {
             rclTeamSlots[index] = {
@@ -5674,6 +5985,27 @@
               paymentScreenshotUrl: data.paymentScreenshotUrl || ""
             };
           });
+          rclWriteLocalCache(
+            "teams",
+            rclTeamSlots.map((slot) => {
+              if (slot.status !== "booked") return slot;
+              const safeLogo = typeof slot.logoUrl === "string" && slot.logoUrl.length <= 16000 ? slot.logoUrl : "";
+              return {
+                slotNumber: slot.slotNumber,
+                status: "booked",
+                name: slot.name,
+                teamName: slot.teamName,
+                teamNameKey: slot.teamNameKey,
+                brandName: slot.brandName,
+                brandNameKey: slot.brandNameKey,
+                logoUrl: safeLogo,
+                captainName: slot.captainName,
+                captainPhone: slot.captainPhone || "",
+                paymentStatus: slot.paymentStatus,
+                paymentScreenshotUrl: ""
+              };
+            })
+          );
           updateTeamCounts();
           window.applyTeamFilters();
           if (typeof renderTeamSquadsSection === "function") {
@@ -5684,9 +6016,6 @@
           }
           if (typeof renderPublicPublishedSchedule === "function") {
             renderPublicPublishedSchedule();
-          }
-          if (typeof warmExportLogoCache === "function") {
-            warmExportLogoCache();
           }
           const syncStatusEl = document.getElementById("team-sync-status");
           if (syncStatusEl && syncStatusEl.classList.contains("text-red-400")) {
@@ -5704,7 +6033,67 @@
         subscribePublishedDrawSchedule();
         subscribeOrganisers();
         subscribeGalleryMedia();
+        subscribeSquadPromoVideos();
         subscribeLiveVisitorsFirestore();
+
+        // Run auth persistence & redirect sign-in resolution concurrently without blocking data paint
+        (async () => {
+          try {
+            await setPersistence(firebaseAuth, browserLocalPersistence);
+          } catch (_) {
+            try {
+              await setPersistence(firebaseAuth, browserSessionPersistence);
+            } catch (_) {
+              // Keep default Firebase persistence if storage is restricted (e.g. private browsing)
+            }
+          }
+          try {
+            const redirectResult = await getRedirectResult(firebaseAuth);
+            if (redirectResult?.user) {
+              const { authorized, email } = await verifyAdminAccess(redirectResult.user);
+              if (authorized) {
+                currentUser = redirectResult.user;
+                updateOrganiserAuthUI(redirectResult.user, true, email);
+                ensureBootstrappedAdminEmails(email);
+                ensureInitialOrganisersSeeded();
+                subscribeAdminEmails(redirectResult.user);
+                subscribeOwnedRegistrations(redirectResult.user);
+                setTeamSyncStatus("");
+                showAuthStatusToast("signed-in", email);
+              } else {
+                const attemptedEmail = redirectResult.user?.email || "this account";
+                await signOut(firebaseAuth);
+                updateOrganiserAuthUI(null, false, "");
+                subscribeAdminEmails(null);
+                subscribeOwnedRegistrations(null);
+                setTeamSyncStatus(
+                  `Access denied: "${attemptedEmail}" is not authorized for admin access.`,
+                  true
+                );
+              }
+            }
+          } catch (redirectError) {
+            if (redirectError?.code === "auth/unauthorized-domain") {
+              setTeamSyncStatus(formatUnauthorizedDomainMessage(window.location.hostname), true);
+            } else if (redirectError?.code && redirectError.code !== "auth/no-auth-event") {
+              setTeamSyncStatus(`Admin login failed: ${redirectError.message || String(redirectError)}`, true);
+            }
+          }
+        })();
+
+        // Defer non-critical health & bucket probes so they never compete with initial mobile paint
+        setTimeout(() => {
+          testConnection();
+          if (firebaseConfig.storageBucket) {
+            fetch(`https://firebasestorage.googleapis.com/v0/b/${encodeURIComponent(firebaseConfig.storageBucket)}/o`)
+              .then((res) => {
+                if (res.status === 404) {
+                  firebaseStorage._bucketMissing = true;
+                }
+              })
+              .catch(() => {});
+          }
+        }, 2500);
 
         let initialAuthChecked = false;
         let unauthorizedSignOutInProgress = false;
@@ -6946,6 +7335,7 @@
         if (organisersCache.length > 0) {
           organisersSeededInFirestore = true;
         }
+        rclWriteLocalCache("organisers", organisersCache);
         setOrganisersSyncStatus("");
         renderOrganisersSection();
         renderOrganisersAdminList();
@@ -7194,6 +7584,8 @@
         document.getElementById("organisers-dialog")?.close();
         document.getElementById("gallery-upload-dialog")?.close();
         document.getElementById("media-delete-confirm-dialog")?.close();
+        document.getElementById("squad-promo-upload-dialog")?.close();
+        document.getElementById("squad-promo-delete-confirm-dialog")?.close();
       }
 
       const authMenuBtn = document.getElementById("organiser-auth-menu-btn");
@@ -7256,8 +7648,8 @@
       if (typeof renderCloudGalleryMedia === "function") {
         renderCloudGalleryMedia();
       }
-      if (typeof renderCloudGalleryAdminList === "function") {
-        renderCloudGalleryAdminList();
+      if (typeof renderTeamSquadsSection === "function") {
+        renderTeamSquadsSection();
       }
       window.applyTeamFilters();
       if (typeof syncDrawStudioVisibility === "function") {
@@ -9313,6 +9705,120 @@
       });
     }
 
+    function parseSocialMediaLink(rawUrl) {
+      const value = String(rawUrl || "").trim();
+      if (!value) return null;
+      let parsed;
+      try {
+        parsed = new URL(value);
+      } catch (_) {
+        return null;
+      }
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+      const pathParts = parsed.pathname.split("/").filter(Boolean);
+
+      // YouTube (youtube.com/watch?v=, youtu.be/, shorts/, live/, embed/)
+      if (host === "youtu.be" || host === "youtube.com" || host === "m.youtube.com") {
+        let videoId = "";
+        if (host === "youtu.be" && pathParts[0]) {
+          videoId = pathParts[0];
+        } else if (parsed.searchParams.get("v")) {
+          videoId = parsed.searchParams.get("v");
+        } else if (pathParts.length >= 2 && ["shorts", "embed", "live", "v"].includes(pathParts[0])) {
+          videoId = pathParts[1];
+        }
+        if (/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+          return {
+            platform: "youtube",
+            kind: pathParts[0] === "shorts" ? "short" : "video",
+            id: videoId,
+            canonicalUrl: `https://www.youtube.com/watch?v=${videoId}`,
+            embedUrl: `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`,
+            thumbUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+            defaultMediaType: "video"
+          };
+        }
+        return null;
+      }
+
+      // Instagram (instagram.com/p/CODE, /reel/CODE, /reels/CODE, /tv/CODE, or /username/p/CODE)
+      if (host === "instagram.com" || host === "instagr.am") {
+        let typeIdx = -1;
+        for (let i = 0; i < pathParts.length - 1; i++) {
+          if (["p", "reel", "reels", "tv"].includes(pathParts[i].toLowerCase())) {
+            typeIdx = i;
+            break;
+          }
+        }
+        if (typeIdx >= 0 && pathParts[typeIdx + 1]) {
+          const rawKind = pathParts[typeIdx].toLowerCase();
+          const pathType = rawKind === "reels" ? "reel" : rawKind;
+          const code = pathParts[typeIdx + 1];
+          if (/^[a-zA-Z0-9_-]{5,40}$/.test(code)) {
+            return {
+              platform: "instagram",
+              kind: pathType === "p" ? "post" : "reel",
+              code,
+              pathType,
+              canonicalUrl: `https://www.instagram.com/${pathType}/${code}/`,
+              embedUrl: `https://www.instagram.com/${pathType}/${code}/embed/`,
+              defaultMediaType: pathType === "p" ? "image" : "video"
+            };
+          }
+        }
+        return null;
+      }
+
+      return null;
+    }
+
+    function updateSocialLinkPreview() {
+      const urlInput = document.getElementById("gallery-upload-direct-url");
+      const typeSelect = document.getElementById("gallery-upload-url-type");
+      const wrap = document.getElementById("gallery-social-preview-wrap");
+      const thumb = document.getElementById("gallery-social-preview-thumb");
+      const badge = document.getElementById("gallery-social-preview-badge");
+      const label = document.getElementById("gallery-social-preview-label");
+      if (!urlInput || !wrap) return;
+
+      const social = parseSocialMediaLink(urlInput.value);
+      if (!social) {
+        wrap.classList.add("hidden");
+        if (thumb) {
+          thumb.classList.add("hidden");
+          thumb.removeAttribute("src");
+        }
+        return;
+      }
+
+      wrap.classList.remove("hidden");
+      if (typeSelect) typeSelect.value = social.defaultMediaType;
+
+      if (social.platform === "youtube") {
+        if (thumb) {
+          thumb.src = social.thumbUrl;
+          thumb.classList.remove("hidden");
+        }
+        if (badge) {
+          badge.textContent = social.kind === "short" ? "YouTube Shorts" : "YouTube";
+          badge.className = "rounded border border-red-500/45 bg-red-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-red-300";
+        }
+        if (label) label.textContent = `Video ready (${social.id})`;
+      } else {
+        if (thumb) {
+          thumb.classList.add("hidden");
+          thumb.removeAttribute("src");
+        }
+        if (badge) {
+          badge.textContent = social.kind === "reel" ? "Instagram Reel" : "Instagram Post";
+          badge.className = "rounded border border-pink-500/45 bg-pink-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-pink-300";
+        }
+        if (label) label.textContent = `Ready to embed (${social.code})`;
+      }
+      setGalleryUploadStatus("");
+    }
+
     function createCloudMediaCardElement(item) {
       const card = document.createElement("div");
       card.className = "media-card group w-[calc((100%-0.75rem)/2)] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-xl transition hover:border-amber-500/50 lg:w-[calc((100%-3rem)/4)]";
@@ -9322,8 +9828,46 @@
 
       const safeTitle = item.title || "RCL 2027 Media";
       const safeFileSlug = safeTitle.replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "RCL-2027-Media";
+      const social = parseSocialMediaLink(item.mediaUrl);
 
-      if (item.mediaType === "image") {
+      if (social?.platform === "youtube") {
+        const ytBox = document.createElement("div");
+        ytBox.className = "relative h-48 w-full cursor-pointer overflow-hidden bg-black sm:h-56 lg:h-60";
+        const thumbImg = document.createElement("img");
+        thumbImg.src = social.thumbUrl;
+        thumbImg.alt = safeTitle;
+        thumbImg.loading = "lazy";
+        thumbImg.className = "h-full w-full object-cover transition duration-500 group-hover:scale-105";
+
+        const playOverlay = document.createElement("div");
+        playOverlay.className = "absolute inset-0 flex flex-col items-center justify-center bg-black/35 transition group-hover:bg-black/20";
+        playOverlay.innerHTML = `<span class="flex h-12 w-12 items-center justify-center rounded-full bg-red-600 text-white shadow-xl shadow-red-950/60 ring-2 ring-white/30 transition group-hover:scale-110"><svg viewBox="0 0 24 24" class="ml-0.5 h-6 w-6 fill-current" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg></span><span class="mt-2 rounded-full bg-black/75 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">Tap to Play YouTube</span>`;
+
+        ytBox.append(thumbImg, playOverlay);
+        ytBox.addEventListener("click", () => {
+          if (Date.now() < (window.__rclGallerySuppressClickUntil || 0)) return;
+          ytBox.innerHTML = "";
+          const iframe = document.createElement("iframe");
+          iframe.src = social.embedUrl;
+          iframe.title = safeTitle;
+          iframe.className = "h-full w-full border-0";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.allowFullscreen = true;
+          ytBox.appendChild(iframe);
+        });
+        card.appendChild(ytBox);
+      } else if (social?.platform === "instagram") {
+        const igBox = document.createElement("div");
+        igBox.className = "relative h-48 w-full overflow-hidden bg-slate-950 sm:h-56 lg:h-60";
+        const iframe = document.createElement("iframe");
+        iframe.src = social.embedUrl;
+        iframe.title = safeTitle;
+        iframe.loading = "lazy";
+        iframe.allowFullscreen = true;
+        iframe.className = "h-full w-full border-0 bg-white";
+        igBox.appendChild(iframe);
+        card.appendChild(igBox);
+      } else if (item.mediaType === "image") {
         const previewWrap = document.createElement("div");
         previewWrap.className = "relative cursor-pointer overflow-hidden";
         previewWrap.addEventListener("click", () => {
@@ -9334,6 +9878,7 @@
         img.src = item.mediaUrl;
         img.alt = safeTitle;
         img.loading = "lazy";
+        img.decoding = "async";
         img.className = "h-48 w-full bg-black object-cover transition duration-500 group-hover:scale-105 sm:h-56 lg:h-60";
         previewWrap.appendChild(img);
         card.appendChild(previewWrap);
@@ -9341,7 +9886,7 @@
         const video = document.createElement("video");
         video.controls = true;
         video.playsInline = true;
-        video.preload = "metadata";
+        video.preload = "none";
         video.className = "h-48 w-full bg-black object-contain sm:h-56 lg:h-60";
         const source = document.createElement("source");
         source.src = item.mediaUrl;
@@ -9354,26 +9899,52 @@
       footer.className = "flex items-center justify-between gap-1.5 border-t border-slate-800 bg-slate-950 px-2.5 py-2 sm:p-2.5";
 
       const titleSpan = document.createElement("span");
-      titleSpan.className = item.mediaType === "video"
-        ? "truncate text-[11px] font-bold text-sky-300 sm:text-xs"
-        : "truncate text-[11px] font-bold text-amber-400 sm:text-xs";
-      titleSpan.textContent = `${item.mediaType === "video" ? "🎬 " : "📸 "}${safeTitle}`;
+      titleSpan.className = social?.platform === "youtube"
+        ? "truncate text-[11px] font-bold text-red-400 sm:text-xs"
+        : social?.platform === "instagram"
+          ? "truncate text-[11px] font-bold text-pink-400 sm:text-xs"
+          : item.mediaType === "video"
+            ? "truncate text-[11px] font-bold text-sky-300 sm:text-xs"
+            : "truncate text-[11px] font-bold text-amber-400 sm:text-xs";
+      const prefixIcon = social?.platform === "youtube"
+        ? "▶️ "
+        : social?.platform === "instagram"
+          ? "📷 "
+          : item.mediaType === "video"
+            ? "🎬 "
+            : "📸 ";
+      titleSpan.textContent = `${prefixIcon}${safeTitle}`;
       footer.appendChild(titleSpan);
 
       const actions = document.createElement("div");
       actions.className = "flex shrink-0 items-center gap-1";
 
-      const dlBtn = document.createElement("button");
-      dlBtn.type = "button";
-      dlBtn.setAttribute("aria-label", `Download ${safeTitle}`);
-      dlBtn.title = `Download ${item.mediaType === "video" ? "video" : "image"}`;
-      dlBtn.className = "inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-amber-400/35 bg-amber-500/10 px-2 text-[10px] font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400";
-      dlBtn.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg><span class="hidden sm:inline">Download</span>`;
-      dlBtn.addEventListener("click", (event) => {
-        event.stopPropagation();
-        window.downloadRclMedia(item.mediaUrl, safeFileSlug);
-      });
-      actions.appendChild(dlBtn);
+      if (social) {
+        const openLink = document.createElement("a");
+        openLink.href = social.canonicalUrl;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.setAttribute("aria-label", `Open ${safeTitle} on ${social.platform === "youtube" ? "YouTube" : "Instagram"}`);
+        openLink.title = `Open on ${social.platform === "youtube" ? "YouTube" : "Instagram"}`;
+        openLink.className = social.platform === "youtube"
+          ? "inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-red-400/40 bg-red-500/15 px-2 text-[10px] font-bold text-red-200 transition hover:bg-red-500/25"
+          : "inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-pink-400/40 bg-pink-500/15 px-2 text-[10px] font-bold text-pink-200 transition hover:bg-pink-500/25";
+        openLink.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg><span class="hidden sm:inline">Open</span>`;
+        openLink.addEventListener("click", (event) => event.stopPropagation());
+        actions.appendChild(openLink);
+      } else {
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.setAttribute("aria-label", `Download ${safeTitle}`);
+        dlBtn.title = `Download ${item.mediaType === "video" ? "video" : "image"}`;
+        dlBtn.className = "inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-amber-400/35 bg-amber-500/10 px-2 text-[10px] font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400";
+        dlBtn.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg><span class="hidden sm:inline">Download</span>`;
+        dlBtn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          window.downloadRclMedia(item.mediaUrl, safeFileSlug);
+        });
+        actions.appendChild(dlBtn);
+      }
 
       if (isOrganiserAdmin) {
         const delBtn = document.createElement("button");
@@ -9409,70 +9980,6 @@
       }
     }
 
-    function renderCloudGalleryAdminList() {
-      const listEl = document.getElementById("gallery-cloud-admin-list");
-      const countEl = document.getElementById("gallery-cloud-admin-count");
-      if (countEl) countEl.textContent = String(cloudGalleryItems.length);
-      if (!listEl) return;
-
-      listEl.innerHTML = "";
-      if (!cloudGalleryItems.length) {
-        const emptyLi = document.createElement("li");
-        emptyLi.className = "px-3.5 py-4 text-center text-xs text-slate-400";
-        emptyLi.textContent = "No cloud gallery media uploaded yet.";
-        listEl.appendChild(emptyLi);
-        return;
-      }
-
-      cloudGalleryItems.forEach((item) => {
-        const li = document.createElement("li");
-        li.className = "flex items-center justify-between gap-2.5 px-3 py-2.5";
-
-        const left = document.createElement("div");
-        left.className = "flex min-w-0 items-center gap-2.5";
-
-        if (item.mediaType === "image") {
-          const thumb = document.createElement("img");
-          thumb.src = item.mediaUrl;
-          thumb.alt = item.title;
-          thumb.className = "h-10 w-10 shrink-0 rounded-lg border border-slate-700 bg-black object-cover";
-          left.appendChild(thumb);
-        } else {
-          const icon = document.createElement("span");
-          icon.className = "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-500/40 bg-sky-500/15 text-base";
-          icon.textContent = "🎬";
-          left.appendChild(icon);
-        }
-
-        const meta = document.createElement("div");
-        meta.className = "min-w-0";
-        const titleP = document.createElement("p");
-        titleP.className = "truncate text-xs font-bold text-white";
-        titleP.textContent = item.title;
-        const subP = document.createElement("p");
-        subP.className = "truncate text-[11px] text-slate-400";
-        const sizeTxt = formatBytesReadable(item.fileSize);
-        const storeTxt = item.storagePath ? "Cloud Storage" : "Cloud Gallery";
-        subP.textContent = `${item.mediaType === "video" ? "Video" : "Image"}${sizeTxt ? ` · ${sizeTxt}` : ""} · ${storeTxt}`;
-        meta.appendChild(titleP);
-        meta.appendChild(subP);
-        left.appendChild(meta);
-
-        const right = document.createElement("div");
-        right.className = "flex shrink-0 items-center gap-1.5";
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "rounded-lg border border-red-500/40 bg-red-500/15 px-2.5 py-1.5 text-[11px] font-bold text-red-300 transition hover:bg-red-500/30";
-        delBtn.textContent = "Delete";
-        wireTwoTapDeleteButton(delBtn, item, "Delete");
-        right.appendChild(delBtn);
-
-        li.appendChild(left);
-        li.appendChild(right);
-        listEl.appendChild(li);
-      });
-    }
-
     function subscribeGalleryMedia() {
       if (!firebaseDb) return;
       if (typeof unsubscribeGalleryMedia === "function") {
@@ -9501,8 +10008,8 @@
               fileSize: Number.isFinite(Number(data.fileSize)) ? Number(data.fileSize) : 0
             });
           });
+          rclWriteLocalCache("galleryMedia", cloudGalleryItems);
           renderCloudGalleryMedia();
-          renderCloudGalleryAdminList();
         },
         (error) => {
           try {
@@ -9544,7 +10051,6 @@
       setGalleryUploadMode("file");
       setGalleryUploadProgress(false);
       setGalleryUploadStatus("");
-      renderCloudGalleryAdminList();
       if (!dialog.open) dialog.showModal();
     }
 
@@ -9552,6 +10058,9 @@
       const dialog = document.getElementById("gallery-upload-dialog");
       if (dialog?.open) dialog.close();
       clearGallerySelectedFile();
+      const urlInput = document.getElementById("gallery-upload-direct-url");
+      if (urlInput) urlInput.value = "";
+      updateSocialLinkPreview();
       setGalleryUploadProgress(false);
     }
 
@@ -9561,13 +10070,14 @@
       openGalleryUploadDialog();
     });
     document.getElementById("close-gallery-upload-dialog")?.addEventListener("click", closeGalleryUploadDialog);
-    document.getElementById("done-gallery-upload-dialog")?.addEventListener("click", closeGalleryUploadDialog);
     document.getElementById("gallery-mode-file-btn")?.addEventListener("click", () => setGalleryUploadMode("file"));
     document.getElementById("gallery-mode-url-btn")?.addEventListener("click", () => setGalleryUploadMode("url"));
     document.getElementById("gallery-upload-clear-file-btn")?.addEventListener("click", () => {
       clearGallerySelectedFile();
       setGalleryUploadStatus("");
     });
+    document.getElementById("gallery-upload-direct-url")?.addEventListener("input", updateSocialLinkPreview);
+    document.getElementById("gallery-upload-direct-url")?.addEventListener("change", updateSocialLinkPreview);
 
     document.getElementById("gallery-upload-file-input")?.addEventListener("change", (event) => {
       const file = event.target?.files?.[0] || null;
@@ -9633,13 +10143,15 @@
         if (galleryUploadMode === "url") {
           const typeSelect = document.getElementById("gallery-upload-url-type");
           const urlInput = document.getElementById("gallery-upload-direct-url");
-          mediaType = typeSelect?.value === "video" ? "video" : "image";
-          mediaUrl = (urlInput?.value || "").trim();
-          if (!mediaUrl.startsWith("https://") || mediaUrl.length > 2048) {
-            throw new Error("Please enter a valid HTTPS media URL (up to 2048 characters).");
+          const rawLink = (urlInput?.value || "").trim();
+          const social = parseSocialMediaLink(rawLink);
+          if (!social) {
+            throw new Error("Please enter a valid YouTube or Instagram link (e.g. youtube.com/watch?v=..., youtu.be/..., instagram.com/reel/..., or instagram.com/p/...).");
           }
+          mediaType = typeSelect?.value === "image" ? "image" : "video";
+          mediaUrl = social.canonicalUrl;
           mimeType = mediaType === "video" ? "video/mp4" : "image/jpeg";
-          setGalleryUploadProgress(true, 70, "Saving media link to RCL Cloud Gallery...");
+          setGalleryUploadProgress(true, 70, `Saving ${social.platform === "youtube" ? "YouTube" : "Instagram"} link to RCL Gallery...`);
         } else {
           const file = gallerySelectedFile;
           if (!file) {
@@ -9673,7 +10185,7 @@
               storagePath = "";
             } else {
               throw new Error(
-                "Video file upload requires enabling Firebase Cloud Storage in your Firebase Console (Storage → Get Started). You can also switch to the 'Direct HTTPS URL' tab to add a hosted MP4/WebM video right now."
+                "Video file upload requires enabling Firebase Cloud Storage in your Firebase Console (Storage → Get Started). You can also switch to the 'YouTube / Instagram' tab to add a video link right now."
               );
             }
           }
@@ -9695,6 +10207,7 @@
         if (titleInput) titleInput.value = "";
         const directUrlInput = document.getElementById("gallery-upload-direct-url");
         if (directUrlInput) directUrlInput.value = "";
+        updateSocialLinkPreview();
         clearGallerySelectedFile();
         setGalleryUploadStatus(
           storagePath
@@ -9702,7 +10215,9 @@
             : `Saved "${title}" to RCL Cloud Gallery!`,
           "success"
         );
-        setTimeout(() => setGalleryUploadProgress(false), 1200);
+        setTimeout(() => {
+          closeGalleryUploadDialog();
+        }, 700);
       } catch (err) {
         setGalleryUploadProgress(false);
         setGalleryUploadStatus(err?.message || "Upload failed. Please try again.", "error");
@@ -9715,27 +10230,30 @@
         galleryUploadInProgress = false;
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Upload to Cloud";
+          submitBtn.textContent = "Upload";
         }
       }
     });
 
     (() => {
       const GROUND_MAPS_URL = "https://www.google.com/maps/place/Reddy's+Cricket+Grounds/@13.254922,79.2748972,17z/data=!4m14!1m7!3m6!1s0x3bad579269b0abdd:0x48319b64feb3583a!2sMenatam+Palli+Road!8m2!3d13.2549168!4d79.2774721!16s%2Fg%2F11pl78wnyd!3m5!1s0x3bad57f6a7925bed:0xb21b772dbd143703!8m2!3d13.2531443!4d79.2781451!16s%2Fg%2F11ffv3qnb9?entry=ttu";
+      const INSTAGRAM_URL = "https://www.instagram.com/reddys_cricketleague?bqrl=NTVlcTlybmVsOHZ5";
       const copyBtn = document.getElementById("ground-copy-location-btn");
       const copyLabel = document.getElementById("ground-copy-location-label");
+      const instaCopyBtn = document.getElementById("insta-copy-link-btn");
+      const instaCopyLabel = document.getElementById("insta-copy-link-label");
       const toggleBtn = document.getElementById("ground-toggle-map-size-btn");
       const toggleLabel = document.getElementById("ground-toggle-map-size-label");
       const mapFrame = document.getElementById("ground-map-frame");
-      const layoutEl = document.getElementById("ground-location-layout");
       let copyTimer = null;
+      let instaCopyTimer = null;
 
-      copyBtn?.addEventListener("click", async () => {
+      async function copyTextWithFallback(text) {
         try {
-          await navigator.clipboard.writeText(GROUND_MAPS_URL);
+          await navigator.clipboard.writeText(text);
         } catch {
           const temp = document.createElement("textarea");
-          temp.value = GROUND_MAPS_URL;
+          temp.value = text;
           temp.style.position = "fixed";
           temp.style.opacity = "0";
           document.body.appendChild(temp);
@@ -9743,6 +10261,10 @@
           document.execCommand("copy");
           temp.remove();
         }
+      }
+
+      copyBtn?.addEventListener("click", async () => {
+        await copyTextWithFallback(GROUND_MAPS_URL);
         if (copyLabel) {
           copyLabel.textContent = "Copied ✓";
           if (copyTimer) clearTimeout(copyTimer);
@@ -9752,18 +10274,26 @@
         }
       });
 
+      instaCopyBtn?.addEventListener("click", async () => {
+        await copyTextWithFallback(INSTAGRAM_URL);
+        if (instaCopyLabel) {
+          instaCopyLabel.textContent = "Copied ✓";
+          if (instaCopyTimer) clearTimeout(instaCopyTimer);
+          instaCopyTimer = setTimeout(() => {
+            instaCopyLabel.textContent = "Copy Link";
+          }, 2200);
+        }
+      });
+
       toggleBtn?.addEventListener("click", () => {
-        if (!mapFrame || !layoutEl) return;
+        if (!mapFrame) return;
         const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
         const nextExpanded = !expanded;
         toggleBtn.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
         if (toggleLabel) toggleLabel.textContent = nextExpanded ? "Compact Map" : "Expand Map";
-        layoutEl.className = nextExpanded
-          ? "grid grid-cols-1 items-center gap-3.5"
-          : "grid grid-cols-1 items-center gap-3.5 md:grid-cols-[minmax(0,1fr)_minmax(290px,44%)] md:gap-4";
         mapFrame.className = nextExpanded
-          ? "relative h-[280px] overflow-hidden rounded-xl border border-amber-400/45 bg-slate-950 shadow-inner transition-all duration-300 sm:h-[340px]"
-          : "relative h-[165px] overflow-hidden rounded-xl border border-slate-700/80 bg-slate-950 shadow-inner transition-all duration-300 sm:h-[185px] md:h-[190px]";
+          ? "relative h-[290px] overflow-hidden rounded-xl border border-amber-400/45 bg-slate-950 shadow-inner transition-all duration-300 sm:h-[340px]"
+          : "relative h-[185px] overflow-hidden rounded-xl border border-slate-800 bg-slate-950 shadow-inner transition-all duration-300 sm:h-[205px]";
       });
     })();
 
@@ -13379,6 +13909,7 @@
       }
       publishedScheduleUnsubscribe = onSnapshot(doc(firebaseDb, "drawState", "published"), (snap) => {
         publicPublishedState = snap.exists() ? snap.data() : null;
+        rclWriteLocalCache("publishedDraw", publicPublishedState);
         renderPublicPublishedSchedule();
       }, (error) => {
         try {
@@ -14568,6 +15099,556 @@
       return row;
     }
 
+    let squadPromoVideosMap = {};
+    let unsubscribeSquadPromoVideos = null;
+    let squadPromoUploadMode = "file";
+    let squadPromoSelectedFile = null;
+    let squadPromoSelectedPreviewUrl = "";
+    let squadPromoUploadInProgress = false;
+    let activeSquadPromoTarget = null; // { squadId, teamName, existingPromo }
+    let pendingDeleteSquadPromo = null; // { squadId, teamName, promo, triggerBtn }
+
+    function setSquadPromoStatus(message, tone = "neutral") {
+      const el = document.getElementById("squad-promo-status");
+      if (!el) return;
+      el.textContent = message || "";
+      el.className = "min-h-4 flex-1 text-xs " + (
+        tone === "error"
+          ? "font-semibold text-red-400"
+          : tone === "success"
+            ? "font-semibold text-emerald-400"
+            : "text-slate-400"
+      );
+    }
+
+    function setSquadPromoProgress(visible, pct = 0, label = "Uploading promo video...") {
+      const wrap = document.getElementById("squad-promo-progress-wrap");
+      const bar = document.getElementById("squad-promo-progress-bar");
+      const pctEl = document.getElementById("squad-promo-progress-pct");
+      const labelEl = document.getElementById("squad-promo-progress-label");
+      if (!wrap) return;
+      wrap.classList.toggle("hidden", !visible);
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      if (bar) bar.style.width = `${clamped}%`;
+      if (pctEl) pctEl.textContent = `${clamped}%`;
+      if (labelEl) labelEl.textContent = label;
+    }
+
+    function clearSquadPromoSelectedFile() {
+      squadPromoSelectedFile = null;
+      if (squadPromoSelectedPreviewUrl) {
+        URL.revokeObjectURL(squadPromoSelectedPreviewUrl);
+        squadPromoSelectedPreviewUrl = "";
+      }
+      const input = document.getElementById("squad-promo-file-input");
+      const wrap = document.getElementById("squad-promo-preview-wrap");
+      const vid = document.getElementById("squad-promo-preview-video");
+      if (input) input.value = "";
+      if (wrap) wrap.classList.add("hidden");
+      if (vid) {
+        vid.pause();
+        vid.removeAttribute("src");
+        vid.load();
+      }
+    }
+
+    function handleSquadPromoFileSelection(file) {
+      clearSquadPromoSelectedFile();
+      setSquadPromoStatus("");
+      if (!file) return;
+      if (!GALLERY_ALLOWED_VIDEO_TYPES.has(file.type)) {
+        setSquadPromoStatus("Unsupported video type. Please select MP4, WebM, or MOV.", "error");
+        return;
+      }
+      if (file.size > GALLERY_MAX_VIDEO_BYTES) {
+        setSquadPromoStatus("Video exceeds 100 MB limit. Please compress or use a YouTube / Instagram link.", "error");
+        return;
+      }
+      squadPromoSelectedFile = file;
+      squadPromoSelectedPreviewUrl = URL.createObjectURL(file);
+      const wrap = document.getElementById("squad-promo-preview-wrap");
+      const vid = document.getElementById("squad-promo-preview-video");
+      const nameEl = document.getElementById("squad-promo-preview-name");
+      const sizeEl = document.getElementById("squad-promo-preview-size");
+      if (vid) {
+        vid.src = squadPromoSelectedPreviewUrl;
+      }
+      if (nameEl) nameEl.textContent = file.name;
+      if (sizeEl) sizeEl.textContent = formatBytesReadable(file.size);
+      if (wrap) wrap.classList.remove("hidden");
+    }
+
+    function updateSquadPromoSocialPreview() {
+      const urlInput = document.getElementById("squad-promo-social-url");
+      const wrap = document.getElementById("squad-promo-social-preview-wrap");
+      const thumb = document.getElementById("squad-promo-social-preview-thumb");
+      const badge = document.getElementById("squad-promo-social-preview-badge");
+      const label = document.getElementById("squad-promo-social-preview-label");
+      if (!urlInput || !wrap) return;
+
+      const social = parseSocialMediaLink(urlInput.value);
+      if (!social) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      if (social.platform === "youtube") {
+        if (thumb) {
+          thumb.src = social.thumbUrl;
+          thumb.classList.remove("hidden");
+        }
+        if (badge) {
+          badge.textContent = social.kind === "short" ? "YouTube Shorts" : "YouTube";
+          badge.className = "rounded border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-red-300";
+        }
+        if (label) label.textContent = `Ready to embed (${social.id})`;
+      } else {
+        if (thumb) {
+          thumb.removeAttribute("src");
+          thumb.classList.add("hidden");
+        }
+        if (badge) {
+          badge.textContent = social.kind === "reel" ? "Instagram Reel" : "Instagram";
+          badge.className = "rounded border border-pink-500/40 bg-pink-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-pink-300";
+        }
+        if (label) label.textContent = `Instagram ${social.kind} detected (${social.id})`;
+      }
+    }
+
+    function setSquadPromoUploadMode(mode) {
+      squadPromoUploadMode = mode === "url" ? "url" : "file";
+      const fileBtn = document.getElementById("squad-promo-mode-file-btn");
+      const urlBtn = document.getElementById("squad-promo-mode-url-btn");
+      const filePanel = document.getElementById("squad-promo-file-panel");
+      const urlPanel = document.getElementById("squad-promo-url-panel");
+      const isFile = squadPromoUploadMode === "file";
+      if (fileBtn) {
+        fileBtn.dataset.active = isFile ? "true" : "false";
+        fileBtn.className = isFile
+          ? "rounded-md bg-amber-500 px-2.5 py-1.5 text-xs font-extrabold text-slate-950 transition"
+          : "rounded-md bg-transparent px-2.5 py-1.5 text-xs font-bold text-slate-300 transition hover:bg-slate-800";
+      }
+      if (urlBtn) {
+        urlBtn.dataset.active = isFile ? "false" : "true";
+        urlBtn.className = !isFile
+          ? "rounded-md bg-amber-500 px-2.5 py-1.5 text-xs font-extrabold text-slate-950 transition"
+          : "rounded-md bg-transparent px-2.5 py-1.5 text-xs font-bold text-slate-300 transition hover:bg-slate-800";
+      }
+      if (filePanel) filePanel.classList.toggle("hidden", !isFile);
+      if (urlPanel) urlPanel.classList.toggle("hidden", isFile);
+      setSquadPromoStatus("");
+    }
+
+    function openSquadPromoUploadDialog(squadId, teamName, existingPromo = null) {
+      if (!isOrganiserAdmin || !squadId) return;
+      const dialog = document.getElementById("squad-promo-upload-dialog");
+      const titleHeading = document.getElementById("squad-promo-dialog-title");
+      const subtitleEl = document.getElementById("squad-promo-dialog-subtitle");
+      const currentBanner = document.getElementById("squad-promo-current-banner");
+      const titleInput = document.getElementById("squad-promo-title");
+      const socialUrlInput = document.getElementById("squad-promo-social-url");
+      const submitBtn = document.getElementById("squad-promo-submit-btn");
+      if (!dialog) return;
+
+      activeSquadPromoTarget = { squadId, teamName, existingPromo };
+      clearSquadPromoSelectedFile();
+      setSquadPromoProgress(false);
+      setSquadPromoStatus("");
+
+      const isEdit = Boolean(existingPromo);
+      if (titleHeading) titleHeading.textContent = isEdit ? "EDIT SQUAD PROMO VIDEO" : "UPLOAD SQUAD PROMO VIDEO";
+      if (subtitleEl) subtitleEl.textContent = `Admins Only · ${teamName}`;
+      if (currentBanner) currentBanner.classList.toggle("hidden", !isEdit);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = isEdit ? "Save Changes" : "Upload Promo";
+      }
+      if (titleInput) {
+        titleInput.value = isEdit ? (existingPromo.title || `${teamName} — Official Squad Promo`) : `${teamName} — Official Squad Promo`;
+      }
+
+      const existingSocial = isEdit && existingPromo.videoUrl ? parseSocialMediaLink(existingPromo.videoUrl) : null;
+      if (existingSocial) {
+        if (socialUrlInput) socialUrlInput.value = existingPromo.videoUrl;
+        setSquadPromoUploadMode("url");
+        updateSquadPromoSocialPreview();
+      } else {
+        if (socialUrlInput) socialUrlInput.value = "";
+        setSquadPromoUploadMode("file");
+        updateSquadPromoSocialPreview();
+      }
+
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function closeSquadPromoUploadDialog() {
+      const dialog = document.getElementById("squad-promo-upload-dialog");
+      if (dialog?.open) dialog.close();
+      clearSquadPromoSelectedFile();
+      const socialUrlInput = document.getElementById("squad-promo-social-url");
+      if (socialUrlInput) socialUrlInput.value = "";
+      updateSquadPromoSocialPreview();
+      setSquadPromoProgress(false);
+      activeSquadPromoTarget = null;
+    }
+
+    function openSquadPromoDeleteConfirmDialog(squadId, teamName, promo, triggerBtn) {
+      if (!isOrganiserAdmin || !squadId || !promo) return;
+      const dialog = document.getElementById("squad-promo-delete-confirm-dialog");
+      const msgEl = document.getElementById("squad-promo-delete-confirm-message");
+      const confirmBtn = document.getElementById("squad-promo-delete-confirm-btn");
+      if (!dialog || !msgEl || !confirmBtn) return;
+
+      pendingDeleteSquadPromo = { squadId, teamName, promo, triggerBtn: triggerBtn || null };
+      msgEl.textContent = `Are you sure you want to permanently delete the promo video "${promo.title || "Squad Promo"}" for ${teamName}? This action cannot be undone.`;
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = "Yes, Delete";
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function closeSquadPromoDeleteConfirmDialog() {
+      const dialog = document.getElementById("squad-promo-delete-confirm-dialog");
+      if (dialog?.open) dialog.close();
+      pendingDeleteSquadPromo = null;
+    }
+
+    async function deleteSquadPromoVideo(squadId, promo, triggerBtn) {
+      if (!isOrganiserAdmin || !firebaseDb || !squadId) return;
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = "Deleting...";
+      }
+      try {
+        await deleteDoc(doc(firebaseDb, "squadPromoVideos", squadId));
+        if (promo?.storagePath && promo.storagePath.startsWith("squad-promos/") && firebaseStorage) {
+          try {
+            await deleteObject(ref(firebaseStorage, promo.storagePath));
+          } catch (_) {
+            // Storage object may already be removed or bucket not enabled
+          }
+        }
+      } catch (err) {
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = "Delete";
+        }
+        try {
+          handleFirestoreError(err, OperationType.DELETE, `squadPromoVideos/${squadId}`);
+        } catch (_) {}
+      }
+    }
+
+    function openSquadPromoPlayerDialog(promo, teamName) {
+      if (!promo?.videoUrl) return;
+      const dialog = document.getElementById("squad-promo-player-dialog");
+      const teamEl = document.getElementById("squad-promo-player-team");
+      const titleEl = document.getElementById("squad-promo-player-title");
+      const extLink = document.getElementById("squad-promo-player-external-link");
+      const stage = document.getElementById("squad-promo-player-stage");
+      if (!dialog || !stage) return;
+
+      if (teamEl) teamEl.textContent = `${teamName} · OFFICIAL SQUAD PROMO`;
+      if (titleEl) titleEl.textContent = promo.title || `${teamName} — Official Squad Promo`;
+      stage.replaceChildren();
+
+      const social = parseSocialMediaLink(promo.videoUrl);
+      if (social?.platform === "youtube") {
+        const frameWrap = document.createElement("div");
+        frameWrap.className = "aspect-video w-full bg-black";
+        const iframe = document.createElement("iframe");
+        iframe.src = social.embedUrl;
+        iframe.title = promo.title || teamName;
+        iframe.className = "h-full w-full border-0";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        frameWrap.appendChild(iframe);
+        stage.appendChild(frameWrap);
+        if (extLink) {
+          extLink.href = social.canonicalUrl;
+          extLink.classList.remove("hidden");
+          extLink.classList.add("inline-flex");
+        }
+      } else if (social?.platform === "instagram") {
+        const frameWrap = document.createElement("div");
+        frameWrap.className = "h-[min(70vh,540px)] w-full bg-slate-950";
+        const iframe = document.createElement("iframe");
+        iframe.src = social.embedUrl;
+        iframe.title = promo.title || teamName;
+        iframe.className = "h-full w-full border-0 bg-white";
+        iframe.allowFullscreen = true;
+        frameWrap.appendChild(iframe);
+        stage.appendChild(frameWrap);
+        if (extLink) {
+          extLink.href = social.canonicalUrl;
+          extLink.classList.remove("hidden");
+          extLink.classList.add("inline-flex");
+        }
+      } else {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.preload = "auto";
+        video.className = "max-h-[72vh] w-full bg-black object-contain";
+        const source = document.createElement("source");
+        source.src = promo.videoUrl;
+        source.type = promo.mimeType || "video/mp4";
+        video.appendChild(source);
+        stage.appendChild(video);
+        if (extLink) {
+          extLink.classList.add("hidden");
+          extLink.classList.remove("inline-flex");
+        }
+      }
+
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function closeSquadPromoPlayerDialog() {
+      const dialog = document.getElementById("squad-promo-player-dialog");
+      const stage = document.getElementById("squad-promo-player-stage");
+      if (stage) {
+        stage.querySelectorAll("video").forEach((v) => {
+          v.pause();
+          v.removeAttribute("src");
+        });
+        stage.replaceChildren();
+      }
+      if (dialog?.open) dialog.close();
+    }
+
+    function subscribeSquadPromoVideos() {
+      if (!firebaseDb) return;
+      if (typeof unsubscribeSquadPromoVideos === "function") {
+        unsubscribeSquadPromoVideos();
+        unsubscribeSquadPromoVideos = null;
+      }
+      const promoQuery = query(collection(firebaseDb, "squadPromoVideos"), limit(50));
+      unsubscribeSquadPromoVideos = onSnapshot(
+        promoQuery,
+        (snapshot) => {
+          const nextMap = {};
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (!data || typeof data.videoUrl !== "string" || !data.videoUrl) return;
+            nextMap[docSnap.id] = {
+              squadId: docSnap.id,
+              title: typeof data.title === "string" ? data.title : "Official Squad Promo",
+              videoUrl: data.videoUrl,
+              storagePath: typeof data.storagePath === "string" ? data.storagePath : "",
+              mimeType: typeof data.mimeType === "string" ? data.mimeType : "video/mp4",
+              fileSize: Number.isFinite(Number(data.fileSize)) ? Number(data.fileSize) : 0
+            };
+          });
+          squadPromoVideosMap = nextMap;
+          rclWriteLocalCache("squadPromoVideos", squadPromoVideosMap);
+          renderTeamSquadsSection();
+        },
+        (error) => {
+          try {
+            handleFirestoreError(error, OperationType.LIST, "squadPromoVideos");
+          } catch (_) {}
+        }
+      );
+    }
+
+    document.getElementById("close-squad-promo-upload-dialog")?.addEventListener("click", closeSquadPromoUploadDialog);
+    document.getElementById("squad-promo-mode-file-btn")?.addEventListener("click", () => setSquadPromoUploadMode("file"));
+    document.getElementById("squad-promo-mode-url-btn")?.addEventListener("click", () => setSquadPromoUploadMode("url"));
+    document.getElementById("squad-promo-clear-file-btn")?.addEventListener("click", () => {
+      clearSquadPromoSelectedFile();
+      setSquadPromoStatus("");
+    });
+    document.getElementById("squad-promo-social-url")?.addEventListener("input", updateSquadPromoSocialPreview);
+    document.getElementById("squad-promo-social-url")?.addEventListener("change", updateSquadPromoSocialPreview);
+    document.getElementById("squad-promo-file-input")?.addEventListener("change", (event) => {
+      handleSquadPromoFileSelection(event.target?.files?.[0] || null);
+    });
+
+    (() => {
+      const dropzone = document.getElementById("squad-promo-dropzone");
+      if (!dropzone) return;
+      ["dragenter", "dragover"].forEach((evtName) => {
+        dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          dropzone.classList.add("border-amber-400", "bg-amber-500/10");
+        });
+      });
+      ["dragleave", "drop"].forEach((evtName) => {
+        dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("border-amber-400", "bg-amber-500/10");
+        });
+      });
+      dropzone.addEventListener("drop", (e) => {
+        const file = e.dataTransfer?.files?.[0] || null;
+        if (file) handleSquadPromoFileSelection(file);
+      });
+    })();
+
+    document.getElementById("squad-promo-upload-form")?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (squadPromoUploadInProgress || !activeSquadPromoTarget) return;
+      if (!isOrganiserAdmin || !firebaseAuth?.currentUser || firebaseAuth.currentUser.isAnonymous || !firebaseAuth.currentUser.emailVerified) {
+        setSquadPromoStatus("Admin sign-in with verified Google account is required.", "error");
+        return;
+      }
+      if (!firebaseDb || !firebaseStorage) {
+        setSquadPromoStatus("Firebase is still initializing. Please wait a moment.", "error");
+        return;
+      }
+
+      const { squadId, teamName, existingPromo } = activeSquadPromoTarget;
+      const isEdit = Boolean(existingPromo);
+      const titleInput = document.getElementById("squad-promo-title");
+      const submitBtn = document.getElementById("squad-promo-submit-btn");
+      const title = (titleInput?.value || "").trim();
+      if (!title || title.length > 100) {
+        setSquadPromoStatus("Please enter a promo title between 1 and 100 characters.", "error");
+        titleInput?.focus();
+        return;
+      }
+
+      squadPromoUploadInProgress = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = isEdit ? "Saving..." : "Uploading...";
+      }
+
+      try {
+        let videoUrl = existingPromo?.videoUrl || "";
+        let storagePath = existingPromo?.storagePath || "";
+        let mimeType = existingPromo?.mimeType || "video/mp4";
+        let fileSize = Number.isFinite(Number(existingPromo?.fileSize)) ? Number(existingPromo.fileSize) : 0;
+        const previousStoragePath = existingPromo?.storagePath || "";
+
+        if (squadPromoUploadMode === "url") {
+          const urlInput = document.getElementById("squad-promo-social-url");
+          const rawLink = (urlInput?.value || "").trim();
+          if (rawLink) {
+            const social = parseSocialMediaLink(rawLink);
+            if (!social) {
+              throw new Error("Please enter a valid YouTube or Instagram video link (e.g. youtube.com/watch?v=..., youtu.be/..., or instagram.com/reel/...).");
+            }
+            videoUrl = social.canonicalUrl;
+            storagePath = "";
+            mimeType = "video/mp4";
+            fileSize = 0;
+            setSquadPromoProgress(true, 70, `Saving ${social.platform === "youtube" ? "YouTube" : "Instagram"} promo link...`);
+          } else if (!isEdit || !videoUrl) {
+            throw new Error("Please enter a YouTube or Instagram video link.");
+          }
+        } else {
+          const file = squadPromoSelectedFile;
+          if (file) {
+            if (!GALLERY_ALLOWED_VIDEO_TYPES.has(file.type)) {
+              throw new Error("Only MP4, WebM, and MOV promo videos are supported.");
+            }
+            mimeType = file.type;
+            fileSize = Math.max(0, Math.round(file.size));
+            const safeFileName = buildSafeStorageFileName(file);
+            const candidatePath = `squad-promos/${squadId}/${Date.now()}-${safeFileName}`;
+            setSquadPromoProgress(true, 5, "Uploading promo video to Firebase Cloud Storage...");
+            try {
+              videoUrl = await uploadMediaToFirebaseStorage(file, candidatePath, (pct) => {
+                setSquadPromoProgress(true, Math.max(5, Math.min(92, pct)), "Uploading promo video to Firebase Cloud Storage...");
+              });
+              storagePath = candidatePath;
+              firebaseStorage._bucketMissing = false;
+            } catch (_) {
+              throw new Error(
+                "Video file upload requires enabling Firebase Cloud Storage in your Firebase Console (Storage → Get Started). You can also switch to the 'YouTube / Instagram' tab to add a promo link right now."
+              );
+            }
+          } else if (!isEdit || !videoUrl) {
+            throw new Error("Please select a video file to upload, or switch to the YouTube / Instagram tab.");
+          }
+        }
+
+        setSquadPromoProgress(true, 96, isEdit ? "Saving promo video changes..." : "Publishing squad promo video...");
+        const promoDocRef = doc(firebaseDb, "squadPromoVideos", squadId);
+        if (isEdit) {
+          await updateDoc(promoDocRef, {
+            title,
+            videoUrl,
+            storagePath,
+            mimeType,
+            fileSize,
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          await setDoc(promoDocRef, {
+            squadId,
+            title,
+            videoUrl,
+            storagePath,
+            mimeType,
+            fileSize,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+
+        if (previousStoragePath && previousStoragePath !== storagePath && previousStoragePath.startsWith("squad-promos/") && firebaseStorage) {
+          try {
+            await deleteObject(ref(firebaseStorage, previousStoragePath));
+          } catch (_) {
+            // Ignore cleanup failure if old file was already removed
+          }
+        }
+
+        setSquadPromoProgress(true, 100, isEdit ? "Updated!" : "Uploaded!");
+        setSquadPromoStatus(
+          isEdit ? `Updated promo video for ${teamName}!` : `Uploaded promo video for ${teamName}!`,
+          "success"
+        );
+        setTimeout(() => {
+          closeSquadPromoUploadDialog();
+        }, 650);
+      } catch (err) {
+        setSquadPromoProgress(false);
+        setSquadPromoStatus(err?.message || "Could not save squad promo video. Please try again.", "error");
+        try {
+          if (err?.code?.startsWith?.("permission-denied")) {
+            handleFirestoreError(err, isEdit ? OperationType.UPDATE : OperationType.CREATE, `squadPromoVideos/${squadId}`);
+          }
+        } catch (_) {}
+      } finally {
+        squadPromoUploadInProgress = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = isEdit ? "Save Changes" : "Upload Promo";
+        }
+      }
+    });
+
+    document.getElementById("squad-promo-delete-cancel-btn")?.addEventListener("click", closeSquadPromoDeleteConfirmDialog);
+    document.getElementById("squad-promo-delete-confirm-btn")?.addEventListener("click", async () => {
+      const target = pendingDeleteSquadPromo;
+      const confirmBtn = document.getElementById("squad-promo-delete-confirm-btn");
+      if (!target || !isOrganiserAdmin) {
+        closeSquadPromoDeleteConfirmDialog();
+        return;
+      }
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Deleting...";
+      }
+      await deleteSquadPromoVideo(target.squadId, target.promo, target.triggerBtn);
+      closeSquadPromoDeleteConfirmDialog();
+    });
+
+    document.getElementById("close-squad-promo-player-dialog")?.addEventListener("click", closeSquadPromoPlayerDialog);
+    document.getElementById("squad-promo-player-dialog")?.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeSquadPromoPlayerDialog();
+    });
+    document.getElementById("squad-promo-player-dialog")?.addEventListener("click", (event) => {
+      if (event.target === event.currentTarget) {
+        closeSquadPromoPlayerDialog();
+      }
+    });
+
     function renderTeamSquadsSection() {
       const grid = document.getElementById("squads-accordion-grid");
       const emptyEl = document.getElementById("squads-empty-state");
@@ -14612,7 +15693,8 @@
         Boolean(query && entry.squad.players.some((p) => p.name.toLowerCase().includes(query)));
 
       filteredEntries.forEach((entry) => {
-        const { squad, primaryTitle, secondaryName, logoUrl, slotNumber, displayCaptain } = entry;
+        const { squad, primaryTitle, secondaryName, logoUrl, slotNumber } = entry;
+        const promoVideo = squadPromoVideosMap[squad.id] || null;
         const autoExpandForSearch = hasPlayerQueryMatch(entry);
         const isExpanded = autoExpandForSearch || expandedSquadIds.has(squad.id);
         const bodyId = `squad-panel-body-${squad.id}`;
@@ -14668,8 +15750,9 @@
         metaLine.className = "mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-300/90 tabular-nums sm:text-xs";
 
         const metaParts = [];
-        if (secondaryName) metaParts.push(secondaryName);
-        metaParts.push(`${squad.players.length} Players`);
+        if (secondaryName) metaParts.push({ text: secondaryName, cls: "font-semibold text-amber-200/90" });
+        metaParts.push({ text: `${squad.players.length} Players`, cls: "" });
+        if (promoVideo) metaParts.push({ text: "🎬 Promo Video", cls: "font-bold text-rose-300" });
 
         metaParts.forEach((part, idx) => {
           if (idx > 0) {
@@ -14680,8 +15763,8 @@
             metaLine.append(sep);
           }
           const span = document.createElement("span");
-          span.className = idx === 0 && secondaryName ? "font-semibold text-amber-200/90" : "";
-          span.textContent = part;
+          if (part.cls) span.className = part.cls;
+          span.textContent = part.text;
           metaLine.append(span);
         });
 
@@ -14699,7 +15782,7 @@
         body.id = bodyId;
         body.className = isExpanded ? "border-t border-amber-500/20 px-4 pb-4 pt-3" : "hidden border-t border-amber-500/20 px-4 pb-4 pt-3";
 
-        // Role Summary + View Official Squad Poster Button
+        // Role Summary + Squad Poster & Promo Video Action Buttons
         const subBar = document.createElement("div");
         subBar.className = "mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/15 pb-2.5";
 
@@ -14709,6 +15792,9 @@
 
         const captionTitle = secondaryName ? `${primaryTitle} (${secondaryName}) — Official Squad` : `${primaryTitle} — Official Squad`;
 
+        const actionsGroup = document.createElement("div");
+        actionsGroup.className = "flex flex-wrap items-center gap-1.5";
+
         const posterBtn = document.createElement("button");
         posterBtn.type = "button";
         posterBtn.className = "inline-flex min-h-[32px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-400/35 bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400";
@@ -14716,8 +15802,55 @@
         posterBtn.addEventListener("click", () => {
           openImageInLightbox(squad.posterSrc, captionTitle);
         });
+        actionsGroup.append(posterBtn);
 
-        subBar.append(roleSummary, posterBtn);
+        if (promoVideo) {
+          const playPromoBtn = document.createElement("button");
+          playPromoBtn.type = "button";
+          playPromoBtn.className = "inline-flex min-h-[32px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-rose-400/50 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-200 transition hover:border-rose-300 hover:bg-rose-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400";
+          playPromoBtn.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 fill-current" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg><span>Promo Video</span>`;
+          playPromoBtn.addEventListener("click", () => {
+            openSquadPromoPlayerDialog(promoVideo, primaryTitle);
+          });
+          actionsGroup.append(playPromoBtn);
+
+          if (isOrganiserAdmin) {
+            const editPromoBtn = document.createElement("button");
+            editPromoBtn.type = "button";
+            editPromoBtn.title = `Admin: Edit promo video for ${primaryTitle}`;
+            editPromoBtn.setAttribute("aria-label", `Edit promo video for ${primaryTitle}`);
+            editPromoBtn.className = "inline-flex min-h-[32px] shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-sky-400/45 bg-sky-500/15 px-2.5 py-1 text-[11px] font-bold text-sky-200 transition hover:border-sky-300 hover:bg-sky-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400";
+            editPromoBtn.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg><span>Edit</span>`;
+            editPromoBtn.addEventListener("click", () => {
+              openSquadPromoUploadDialog(squad.id, primaryTitle, promoVideo);
+            });
+
+            const deletePromoBtn = document.createElement("button");
+            deletePromoBtn.type = "button";
+            deletePromoBtn.title = `Admin: Delete promo video for ${primaryTitle}`;
+            deletePromoBtn.setAttribute("aria-label", `Delete promo video for ${primaryTitle}`);
+            deletePromoBtn.className = "inline-flex min-h-[32px] shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-red-500/45 bg-red-500/15 px-2.5 py-1 text-[11px] font-bold text-red-300 transition hover:border-red-400 hover:bg-red-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400";
+            deletePromoBtn.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6" /><path d="M14 11v6" /></svg><span>Delete</span>`;
+            deletePromoBtn.addEventListener("click", () => {
+              openSquadPromoDeleteConfirmDialog(squad.id, primaryTitle, promoVideo, deletePromoBtn);
+            });
+
+            actionsGroup.append(editPromoBtn, deletePromoBtn);
+          }
+        } else if (isOrganiserAdmin) {
+          const uploadPromoBtn = document.createElement("button");
+          uploadPromoBtn.type = "button";
+          uploadPromoBtn.title = `Admin: Upload promo video for ${primaryTitle}`;
+          uploadPromoBtn.setAttribute("aria-label", `Upload promo video for ${primaryTitle}`);
+          uploadPromoBtn.className = "inline-flex min-h-[32px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-400/45 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-200 transition hover:border-emerald-300 hover:bg-emerald-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400";
+          uploadPromoBtn.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" /></svg><span>+ Upload Promo</span>`;
+          uploadPromoBtn.addEventListener("click", () => {
+            openSquadPromoUploadDialog(squad.id, primaryTitle, null);
+          });
+          actionsGroup.append(uploadPromoBtn);
+        }
+
+        subBar.append(roleSummary, actionsGroup);
         body.append(subBar);
 
         // Two-Column Ordered Lineup (1..8 Left, 9..16 Right on sm+, 1..16 Top-to-Bottom on mobile)

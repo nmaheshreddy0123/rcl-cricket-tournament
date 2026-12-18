@@ -256,6 +256,42 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidSquadPromoVideo(data, squadId) {
+      return data.keys().hasAll([
+          'squadId', 'title', 'videoUrl', 'storagePath', 'mimeType', 'fileSize', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'squadId', 'title', 'videoUrl', 'storagePath', 'mimeType', 'fileSize', 'createdAt', 'updatedAt'
+        ])
+        && data.squadId is string
+        && data.squadId.size() >= 1
+        && data.squadId.size() <= 80
+        && data.squadId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.squadId == squadId
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 100
+        && data.videoUrl is string
+        && data.videoUrl.size() > 8
+        && data.videoUrl.size() <= 2048
+        && data.videoUrl[0:8] == 'https://'
+        && data.storagePath is string
+        && data.storagePath.size() <= 300
+        && (
+          data.storagePath == ''
+          || data.storagePath.matches('^squad-promos/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$')
+        )
+        && data.mimeType is string
+        && data.mimeType.size() >= 7
+        && data.mimeType.size() <= 80
+        && data.mimeType[0:6] == 'video/'
+        && data.fileSize is int
+        && data.fileSize >= 0
+        && data.fileSize <= 104857600
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     function isValidTeamSlot(data) {
       return data.keys().hasAll([
           'slot', 'teamName', 'teamNameKey', 'logoUrl', 'captainName', 'registeredAt'
@@ -834,6 +870,30 @@ service cloud.firestore {
         && isAdmin();
       allow delete: if hasVerifiedEmail()
         && isValidId(mediaId)
+        && isAdmin();
+    }
+
+    match /squadPromoVideos/{squadId} {
+      allow get: if isValidId(squadId);
+      allow list: if true;
+      allow create: if hasVerifiedEmail()
+        && isValidId(squadId)
+        && isValidSquadPromoVideo(incoming(), squadId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if hasVerifiedEmail()
+        && isValidId(squadId)
+        && isValidSquadPromoVideo(incoming(), squadId)
+        && incoming().squadId == existing().squadId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'videoUrl', 'storagePath', 'mimeType', 'fileSize', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if hasVerifiedEmail()
+        && isValidId(squadId)
         && isAdmin();
     }
   }
