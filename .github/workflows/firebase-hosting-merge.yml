@@ -32,7 +32,7 @@ jobs:
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: 'projects/261599248865/locations/global/workloadIdentityPools/github-rcl-pool/providers/github-rcl-provider'
-          service_account: 'github-rcl-tournaments-hosting@indigo-influence-dbpf3.iam.gserviceaccount.com'
+          service_account: 'github-rcl-cricket-hub-hosting@indigo-influence-dbpf3.iam.gserviceaccount.com'
           create_credentials_file: true
 
       - name: Deploy ONLY to RCL Firebase Hosting site (rcl-indigo-influence-dbpf3)
