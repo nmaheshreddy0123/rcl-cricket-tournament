@@ -214,12 +214,39 @@ service cloud.firestore {
         );
     }
 
+    function isValidChunkDocId(chunkId) {
+      return chunkId is string
+        && chunkId.size() >= 10
+        && chunkId.size() <= 64
+        && chunkId.matches('^v-[0-9]{1,20}-chunk-([0-9]|[1-4][0-9])$');
+    }
+
+    function isValidMediaVideoChunk(data, chunkId) {
+      return isValidChunkDocId(chunkId)
+        && data.keys().hasAll(['index', 'version', 'data', 'createdAt'])
+        && data.keys().hasOnly(['index', 'version', 'data', 'createdAt'])
+        && data.index is int
+        && data.index >= 0
+        && data.index < 50
+        && data.version is int
+        && data.version > 0
+        && data.data is bytes
+        && data.data.size() > 0
+        && data.data.size() <= 750000
+        && data.createdAt is timestamp;
+    }
+
     function isValidGalleryMediaUrl(url, mediaType) {
       return url is string
         && url.size() > 8
         && (
           (url.size() <= 2048 && url[0:8] == 'https://')
           || (mediaType == 'image' && isValidGalleryImageDataUrl(url))
+          || (
+            mediaType == 'video'
+            && url.size() <= 300
+            && url.matches('^firestore-video://galleryMedia/[a-zA-Z0-9_\\-]+\\?v=[0-9]{1,20}&chunks=([1-9]|[1-4][0-9]|50)$')
+          )
         );
     }
 
@@ -241,6 +268,8 @@ service cloud.firestore {
         && (
           data.storagePath == ''
           || data.storagePath.matches('^gallery-media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$')
+          || data.storagePath.matches('^db-media/[a-zA-Z0-9_\\-]+/gallery-media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$')
+          || data.storagePath.matches('^firestore-chunks/v-[0-9]{1,20}/count-([1-9]|[1-4][0-9]|50)$')
         )
         && data.mimeType is string
         && data.mimeType.size() >= 7
@@ -273,13 +302,20 @@ service cloud.firestore {
         && data.title.size() <= 100
         && data.videoUrl is string
         && data.videoUrl.size() > 8
-        && data.videoUrl.size() <= 2048
-        && data.videoUrl[0:8] == 'https://'
+        && (
+          (data.videoUrl.size() <= 2048 && data.videoUrl[0:8] == 'https://')
+          || (
+            data.videoUrl.size() <= 300
+            && data.videoUrl.matches('^firestore-video://squadPromoVideos/[a-zA-Z0-9_\\-]+\\?v=[0-9]{1,20}&chunks=([1-9]|[1-4][0-9]|50)$')
+          )
+        )
         && data.storagePath is string
         && data.storagePath.size() <= 300
         && (
           data.storagePath == ''
           || data.storagePath.matches('^squad-promos/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$')
+          || data.storagePath.matches('^db-media/[a-zA-Z0-9_\\-]+/squad-promos/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$')
+          || data.storagePath.matches('^firestore-chunks/v-[0-9]{1,20}/count-([1-9]|[1-4][0-9]|50)$')
         )
         && data.mimeType is string
         && data.mimeType.size() >= 7
@@ -871,6 +907,25 @@ service cloud.firestore {
       allow delete: if hasVerifiedEmail()
         && isValidId(mediaId)
         && isAdmin();
+
+      match /chunks/{chunkId} {
+        allow get: if isValidId(mediaId)
+          && isValidChunkDocId(chunkId)
+          && exists(/databases/$(database)/documents/galleryMedia/$(mediaId));
+        allow list: if false;
+        allow create: if hasVerifiedEmail()
+          && isValidId(mediaId)
+          && isValidMediaVideoChunk(incoming(), chunkId)
+          && incoming().createdAt == request.time
+          && isAdmin()
+          && exists(/databases/$(database)/documents/galleryMedia/$(mediaId));
+        allow update: if false;
+        allow delete: if hasVerifiedEmail()
+          && isValidId(mediaId)
+          && isValidChunkDocId(chunkId)
+          && isAdmin()
+          && exists(/databases/$(database)/documents/galleryMedia/$(mediaId));
+      }
     }
 
     match /squadPromoVideos/{squadId} {
@@ -895,6 +950,25 @@ service cloud.firestore {
       allow delete: if hasVerifiedEmail()
         && isValidId(squadId)
         && isAdmin();
+
+      match /chunks/{chunkId} {
+        allow get: if isValidId(squadId)
+          && isValidChunkDocId(chunkId)
+          && exists(/databases/$(database)/documents/squadPromoVideos/$(squadId));
+        allow list: if false;
+        allow create: if hasVerifiedEmail()
+          && isValidId(squadId)
+          && isValidMediaVideoChunk(incoming(), chunkId)
+          && incoming().createdAt == request.time
+          && isAdmin()
+          && exists(/databases/$(database)/documents/squadPromoVideos/$(squadId));
+        allow update: if false;
+        allow delete: if hasVerifiedEmail()
+          && isValidId(squadId)
+          && isValidChunkDocId(chunkId)
+          && isAdmin()
+          && exists(/databases/$(database)/documents/squadPromoVideos/$(squadId));
+      }
     }
   }
 }

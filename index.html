@@ -2623,27 +2623,7 @@
         </a>
 
         <div class="mt-1 space-y-1.5 border-t border-amber-500/20 pt-2">
-          <button type="button" id="upload-media-menu-btn" style="--menu-i: 8;"
-                  class="rcl-menu-3d-item rcl-menu-3d-admin-emerald hidden w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold text-sky-200">
-            <span class="rcl-menu-3d-label flex items-center gap-2">
-              <span aria-hidden="true">☁️</span>
-              <span>Upload Gallery Media</span>
-            </span>
-            <svg viewBox="0 0 24 24" class="rcl-menu-3d-arrow h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-          <button type="button" id="manage-organisers-menu-btn" style="--menu-i: 9;"
-                  class="rcl-menu-3d-item rcl-menu-3d-admin-emerald hidden w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold text-amber-200">
-            <span class="rcl-menu-3d-label flex items-center gap-2">
-              <span aria-hidden="true">⭐</span>
-              <span>Manage Organisers</span>
-            </span>
-            <svg viewBox="0 0 24 24" class="rcl-menu-3d-arrow h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-          <button type="button" id="manage-admins-menu-btn" style="--menu-i: 9;"
+          <button type="button" id="manage-admins-menu-btn" style="--menu-i: 8;"
                   class="rcl-menu-3d-item rcl-menu-3d-admin-emerald hidden w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold text-emerald-200">
             <span class="rcl-menu-3d-label flex items-center gap-2">
               <span aria-hidden="true">👥</span>
@@ -2653,7 +2633,7 @@
               <polyline points="9 18 15 12 9 6" />
             </svg>
           </button>
-          <button type="button" id="organiser-auth-menu-btn" style="--menu-i: 10;"
+          <button type="button" id="organiser-auth-menu-btn" style="--menu-i: 9;"
                   class="rcl-menu-3d-item rcl-menu-3d-admin-gold flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold text-amber-200">
             <span id="organiser-auth-menu-label" class="rcl-menu-3d-label">🔐 Admin . Log In</span>
             <svg viewBox="0 0 24 24" class="rcl-menu-3d-arrow h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3658,7 +3638,20 @@
       <div class="mb-5 flex flex-col items-start gap-3.5 text-left sm:mb-6">
         <div class="w-full">
           <span class="text-xs font-extrabold uppercase tracking-[0.24em] text-amber-400">Official Flyers &amp; Venue</span>
-          <h2 class="font-display mt-1 whitespace-nowrap text-[clamp(0.92rem,4.1vw,2.75rem)] leading-tight text-white">RCL 2027 GALLERY &amp; <span class="gold-text">GROUND LOCATION</span></h2>
+          <div class="mt-1 flex w-full flex-nowrap items-center justify-between gap-2 sm:gap-4">
+            <h2 class="font-display min-w-0 truncate text-[clamp(0.8rem,3.2vw,2.75rem)] leading-tight text-white">RCL 2027 GALLERY &amp; <span class="gold-text">GROUND LOCATION</span></h2>
+            <div id="gallery-admin-bar" class="hidden shrink-0 items-center justify-end">
+              <button type="button" id="open-gallery-upload-btn"
+                      class="gold-gradient rcl-control-3d inline-flex min-h-[34px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-300/75 px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-950 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:min-h-[40px] sm:gap-2 sm:px-4 sm:py-2 sm:text-xs">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Upload Media</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="flex w-full flex-wrap items-center justify-between gap-2.5">
@@ -3666,18 +3659,6 @@
             <button type="button" data-media-type="all" data-active="true" aria-pressed="true" onclick="filterMedia('all', this)" class="media-filter-btn inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg bg-amber-500 px-2 py-2 text-[11px] font-bold text-slate-950 transition sm:px-4 sm:text-xs">All Media</button>
             <button type="button" data-media-type="image" data-active="false" aria-pressed="false" onclick="filterMedia('image', this)" class="media-filter-btn inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700 sm:px-4 sm:text-xs">📸 Posters</button>
             <button type="button" data-media-type="video" data-active="false" aria-pressed="false" onclick="filterMedia('video', this)" class="media-filter-btn inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/90 px-2 py-2 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700 sm:px-4 sm:text-xs">🎬 Videos</button>
-          </div>
-
-          <div id="gallery-admin-bar" class="hidden w-full items-center justify-end gap-2 sm:w-auto">
-            <button type="button" id="open-gallery-upload-btn"
-                    class="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-emerald-400/55 bg-gradient-to-r from-emerald-500/20 via-sky-500/20 to-amber-500/20 px-3.5 py-2 text-xs font-extrabold text-emerald-200 shadow-lg shadow-emerald-950/40 transition hover:border-amber-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:w-auto">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="17 8 12 3 7 8" />
-                <line x1="12" y1="3" x2="12" y2="15" />
-              </svg>
-              <span>Upload Media (Admin)</span>
-            </button>
           </div>
         </div>
       </div>
@@ -3977,10 +3958,6 @@
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                 </svg>
                 <span id="ground-copy-location-label">Copy Link</span>
-              </button>
-              <button type="button" id="ground-toggle-map-size-btn" aria-expanded="false" aria-controls="ground-map-frame"
-                      class="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/95 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-sky-400/60 hover:text-sky-300">
-                <span id="ground-toggle-map-size-label">Expand Map</span>
               </button>
             </div>
           </div>
@@ -4407,17 +4384,17 @@
   <dialog id="gallery-upload-dialog" aria-labelledby="gallery-upload-dialog-title"
           class="m-auto w-[min(100%-2rem,36rem)] max-h-[90dvh] overflow-hidden rounded-2xl border border-amber-500/45 bg-slate-950 p-0 text-white shadow-2xl backdrop:bg-black/80">
     <div class="flex max-h-[90dvh] flex-col">
-      <div class="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3.5 sm:px-6">
+      <div class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3.5 sm:px-6">
         <div class="min-w-0">
           <h2 id="gallery-upload-dialog-title" class="font-display text-base tracking-wide text-white sm:text-lg">UPLOAD GALLERY MEDIA</h2>
-          <p class="mt-0.5 truncate text-xs font-semibold text-amber-300">Admins Only · Firebase Cloud Storage (Images &amp; Videos)</p>
+          <p class="mt-0.5 truncate text-xs font-semibold text-amber-300">Admins Only · Images &amp; Videos</p>
         </div>
         <button type="button" id="close-gallery-upload-dialog" class="shrink-0 rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-slate-700" aria-label="Close upload gallery media dialog">✕</button>
       </div>
 
-      <div class="space-y-5 overflow-y-auto px-4 py-4 sm:px-6">
-        <form id="gallery-upload-form" class="space-y-3.5 rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 sm:p-4">
-          <div class="grid grid-cols-2 gap-2 rounded-lg border border-slate-800 bg-slate-950/80 p-1">
+      <form id="gallery-upload-form" class="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div class="min-h-0 flex-1 space-y-3.5 overflow-y-auto px-4 py-4 sm:px-6">
+          <div class="grid grid-cols-2 gap-2 rounded-lg border border-slate-800 bg-slate-900/90 p-1">
             <button type="button" id="gallery-mode-file-btn" data-active="true"
                     class="rounded-md bg-amber-500 px-2.5 py-1.5 text-xs font-extrabold text-slate-950 transition">
               📤 Upload File
@@ -4437,10 +4414,14 @@
                    class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
           </div>
 
-          <!-- File Picker & Drag/Drop Panel -->
-          <div id="gallery-upload-file-panel" class="space-y-3">
+          <!-- File Picker & In-Place Preview Panel -->
+          <div id="gallery-upload-file-panel" class="space-y-2.5">
+            <input type="file" id="gallery-upload-file-input"
+                   accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
+                   class="sr-only" />
+
             <label id="gallery-upload-dropzone" for="gallery-upload-file-input"
-                   class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/70 px-4 py-5 text-center transition hover:border-amber-400/70 hover:bg-slate-900/80">
+                   class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/70 px-4 py-6 text-center transition hover:border-amber-400/70 hover:bg-slate-900">
               <span class="flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/35 bg-amber-500/15 text-amber-300">
                 <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -4449,27 +4430,36 @@
                 </svg>
               </span>
               <span class="text-xs font-bold text-white">Click to select or drop an Image or Video</span>
-              <span class="text-[11px] text-slate-400">Images: JPG, PNG, WebP, GIF (max 15 MB) · Videos: MP4, WebM, MOV (max 100 MB)</span>
-              <input type="file" id="gallery-upload-file-input"
-                     accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
-                     class="sr-only" />
+              <span class="text-[11px] text-slate-400">Images: JPG, PNG, WebP, GIF (max 15 MB) · Videos: MP4, WebM, MOV</span>
             </label>
 
-            <div id="gallery-upload-preview-wrap" class="hidden overflow-hidden rounded-xl border border-slate-700/90 bg-slate-950">
-              <div class="relative flex max-h-52 items-center justify-center bg-black">
-                <img id="gallery-upload-preview-img" alt="Selected image preview" class="hidden max-h-52 w-full object-contain" />
-                <video id="gallery-upload-preview-video" controls muted playsinline class="hidden max-h-52 w-full object-contain"></video>
-              </div>
-              <div class="flex items-center justify-between gap-2 border-t border-slate-800 px-3 py-2 text-xs">
-                <div class="min-w-0 flex items-center gap-2">
-                  <span id="gallery-upload-preview-badge" class="shrink-0 rounded border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-amber-300">IMAGE</span>
-                  <span id="gallery-upload-preview-name" class="truncate font-semibold text-slate-200"></span>
-                  <span id="gallery-upload-preview-size" class="shrink-0 text-[11px] text-slate-400"></span>
+            <div id="gallery-upload-preview-wrap" class="hidden space-y-2.5">
+              <div class="overflow-hidden rounded-xl border border-slate-700/90 bg-slate-950">
+                <div class="relative flex max-h-56 items-center justify-center bg-black">
+                  <img id="gallery-upload-preview-img" alt="Selected image preview" class="hidden max-h-56 w-full object-contain" />
+                  <video id="gallery-upload-preview-video" controls muted playsinline class="hidden max-h-56 w-full object-contain"></video>
                 </div>
-                <button type="button" id="gallery-upload-clear-file-btn" class="shrink-0 rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700">
-                  Clear
-                </button>
+                <div class="flex items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/80 px-3 py-2 text-xs">
+                  <div class="min-w-0 flex items-center gap-2">
+                    <span id="gallery-upload-preview-badge" class="shrink-0 rounded border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-amber-300">IMAGE</span>
+                    <span id="gallery-upload-preview-name" class="truncate font-semibold text-slate-200"></span>
+                    <span id="gallery-upload-preview-size" class="shrink-0 text-[11px] text-slate-400"></span>
+                  </div>
+                  <button type="button" id="gallery-upload-clear-file-btn" class="shrink-0 rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-bold text-slate-300 transition hover:bg-slate-700 hover:text-white">
+                    Clear
+                  </button>
+                </div>
               </div>
+
+              <button type="button" id="gallery-upload-change-file-btn"
+                      class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/45 bg-amber-500/10 px-3.5 py-2 text-xs font-extrabold text-amber-300 transition hover:border-amber-300 hover:bg-amber-500/20">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Change Image / Video</span>
+              </button>
             </div>
           </div>
 
@@ -4501,11 +4491,13 @@
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Progress Bar -->
+        <!-- Fixed Bottom Action Bar -->
+        <div class="shrink-0 space-y-2 border-t border-slate-800 bg-slate-900/95 px-4 py-3 sm:px-6">
           <div id="gallery-upload-progress-wrap" class="hidden space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-bold text-amber-300">
-              <span id="gallery-upload-progress-label">Uploading to Firebase Cloud Storage...</span>
+              <span id="gallery-upload-progress-label">Uploading media...</span>
               <span id="gallery-upload-progress-pct" class="tabular-nums">0%</span>
             </div>
             <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
@@ -4513,15 +4505,15 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div class="flex items-center justify-between gap-3">
             <p id="gallery-upload-status" class="min-h-4 flex-1 text-xs text-slate-400" role="status" aria-live="polite"></p>
             <button type="submit" id="gallery-upload-submit-btn"
-                    class="shrink-0 rounded-lg bg-emerald-500 px-5 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60">
+                    class="gold-gradient rcl-control-3d shrink-0 rounded-xl border border-amber-300/75 px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-950 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">
               Upload
             </button>
           </div>
-        </form>
-      </div>
+        </div>
+      </form>
     </div>
   </dialog>
 
@@ -4870,6 +4862,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
+      Bytes,
       collection,
       deleteDoc,
       doc,
@@ -5026,6 +5019,7 @@
     let firebaseAuth = null;
     let firebaseDb = null;
     let firebaseStorage = null;
+    let firebaseStorageNamespace = "default";
     let firebaseReady = false;
     let anonAuthUnavailable = false;
     let currentUser = null;
@@ -5954,6 +5948,9 @@
         firebaseDb = firebaseConfig.firestoreDatabaseId
           ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
           : getFirestore(app);
+        const rawDbNamespace = String(firebaseConfig.firestoreDatabaseId || "").trim();
+        const safeDbNamespace = rawDbNamespace.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80);
+        firebaseStorageNamespace = safeDbNamespace && safeDbNamespace !== "default" ? safeDbNamespace : "default";
         firebaseStorage = getStorage(app);
         firebaseReady = true;
 
@@ -7591,8 +7588,6 @@
       const authMenuBtn = document.getElementById("organiser-auth-menu-btn");
       const authMenuLabel = document.getElementById("organiser-auth-menu-label");
       const manageAdminsBtn = document.getElementById("manage-admins-menu-btn");
-      const manageOrganisersBtn = document.getElementById("manage-organisers-menu-btn");
-      const uploadMediaMenuBtn = document.getElementById("upload-media-menu-btn");
       const organisersAdminBar = document.getElementById("organisers-admin-bar");
       const galleryAdminBar = document.getElementById("gallery-admin-bar");
 
@@ -7602,14 +7597,6 @@
         if (manageAdminsBtn) {
           manageAdminsBtn.classList.remove("hidden");
           manageAdminsBtn.classList.add("flex");
-        }
-        if (manageOrganisersBtn) {
-          manageOrganisersBtn.classList.remove("hidden");
-          manageOrganisersBtn.classList.add("flex");
-        }
-        if (uploadMediaMenuBtn) {
-          uploadMediaMenuBtn.classList.remove("hidden");
-          uploadMediaMenuBtn.classList.add("flex");
         }
         if (organisersAdminBar) {
           organisersAdminBar.classList.remove("hidden");
@@ -7625,14 +7612,6 @@
         if (manageAdminsBtn) {
           manageAdminsBtn.classList.add("hidden");
           manageAdminsBtn.classList.remove("flex");
-        }
-        if (manageOrganisersBtn) {
-          manageOrganisersBtn.classList.add("hidden");
-          manageOrganisersBtn.classList.remove("flex");
-        }
-        if (uploadMediaMenuBtn) {
-          uploadMediaMenuBtn.classList.add("hidden");
-          uploadMediaMenuBtn.classList.remove("flex");
         }
         if (organisersAdminBar) {
           organisersAdminBar.classList.add("hidden");
@@ -8862,7 +8841,6 @@
 
     document.getElementById("team-registration-form").addEventListener("submit", submitTeamRegistration);
     document.getElementById("manage-admins-menu-btn")?.addEventListener("click", openAdminEmailsModal);
-    document.getElementById("manage-organisers-menu-btn")?.addEventListener("click", () => openOrganisersModal({ mode: "manage" }));
     document.getElementById("open-add-organiser-btn")?.addEventListener("click", () => openOrganisersModal({ mode: "add" }));
     document.getElementById("open-manage-organisers-btn")?.addEventListener("click", () => openOrganisersModal({ mode: "manage" }));
     document.getElementById("empty-add-organiser-btn")?.addEventListener("click", () => openOrganisersModal({ mode: "add" }));
@@ -9465,9 +9443,14 @@
       }
       const input = document.getElementById("gallery-upload-file-input");
       if (input) input.value = "";
+      const dropzone = document.getElementById("gallery-upload-dropzone");
       const previewWrap = document.getElementById("gallery-upload-preview-wrap");
       const imgEl = document.getElementById("gallery-upload-preview-img");
       const vidEl = document.getElementById("gallery-upload-preview-video");
+      if (dropzone) {
+        dropzone.classList.remove("hidden");
+        dropzone.classList.add("flex");
+      }
       if (previewWrap) previewWrap.classList.add("hidden");
       if (imgEl) {
         imgEl.classList.add("hidden");
@@ -9507,6 +9490,7 @@
       gallerySelectedFile = file;
       galleryPreviewObjectUrl = URL.createObjectURL(file);
 
+      const dropzone = document.getElementById("gallery-upload-dropzone");
       const previewWrap = document.getElementById("gallery-upload-preview-wrap");
       const imgEl = document.getElementById("gallery-upload-preview-img");
       const vidEl = document.getElementById("gallery-upload-preview-video");
@@ -9515,6 +9499,10 @@
       const sizeEl = document.getElementById("gallery-upload-preview-size");
       const titleInput = document.getElementById("gallery-upload-title");
 
+      if (dropzone) {
+        dropzone.classList.add("hidden");
+        dropzone.classList.remove("flex");
+      }
       if (previewWrap) previewWrap.classList.remove("hidden");
       if (isImg && imgEl) {
         imgEl.src = galleryPreviewObjectUrl;
@@ -9574,8 +9562,60 @@
       });
     }
 
+    const FIRESTORE_VIDEO_CHUNK_BYTES = 700 * 1024;
+    const FIRESTORE_VIDEO_MAX_BYTES = 25 * 1024 * 1024;
+    const FIRESTORE_VIDEO_CACHE_NAME = "rcl-firestore-videos-v1";
+    const firestoreVideoObjectUrlCache = new Map();
+    const firestoreVideoLoadPromises = new Map();
+
+    function buildDatabaseScopedStoragePath(category, entityId, fileName) {
+      const safeCategory = String(category || "gallery-media").replace(/[^a-zA-Z0-9_-]/g, "");
+      const safeEntity = String(entityId || "item").replace(/[^a-zA-Z0-9_-]/g, "");
+      if (firebaseStorageNamespace && firebaseStorageNamespace !== "default") {
+        return `db-media/${firebaseStorageNamespace}/${safeCategory}/${safeEntity}/${fileName}`;
+      }
+      return `${safeCategory}/${safeEntity}/${fileName}`;
+    }
+
+    function parseFirestoreVideoUrl(rawUrl) {
+      const text = String(rawUrl || "").trim();
+      const match = text.match(/^firestore-video:\/\/(galleryMedia|squadPromoVideos)\/([a-zA-Z0-9_-]+)\?v=([0-9]{1,20})&chunks=([1-9]|[1-4][0-9]|50)$/);
+      if (!match) return null;
+      return {
+        collectionName: match[1],
+        docId: match[2],
+        version: Number(match[3]),
+        chunks: Number(match[4])
+      };
+    }
+
+    function parseFirestoreChunksStoragePath(storagePath) {
+      const text = String(storagePath || "").trim();
+      const match = text.match(/^firestore-chunks\/v-([0-9]{1,20})\/count-([1-9]|[1-4][0-9]|50)$/);
+      if (!match) return null;
+      return {
+        version: Number(match[1]),
+        chunks: Number(match[2])
+      };
+    }
+
+    function isCloudStorageObjectPath(storagePath) {
+      const text = String(storagePath || "");
+      return (
+        text.startsWith("gallery-media/") ||
+        text.startsWith("squad-promos/") ||
+        text.startsWith("db-media/")
+      );
+    }
+
     function uploadMediaToFirebaseStorage(file, storagePath, onProgress) {
       return new Promise((resolve, reject) => {
+        if (!firebaseStorage || firebaseStorage._bucketMissing || firebaseStorage._uploadsUnavailable) {
+          const err = new Error("Firebase Cloud Storage is unavailable for direct upload.");
+          err.code = firebaseStorage?._bucketMissing ? "storage/bucket-not-found" : "storage/unauthorized";
+          reject(err);
+          return;
+        }
         const storageRef = ref(firebaseStorage, storagePath);
         const uploadTask = uploadBytesResumable(storageRef, file, {
           contentType: file.type
@@ -9586,12 +9626,13 @@
         const stallTimer = setTimeout(() => {
           if (!settled && lastBytes === 0) {
             settled = true;
+            firebaseStorage._uploadsUnavailable = true;
             try { uploadTask.cancel(); } catch (_) {}
-            const err = new Error("Firebase Cloud Storage did not respond. Bucket may not be enabled yet.");
+            const err = new Error("Firebase Cloud Storage did not respond. Falling back to Firestore database storage.");
             err.code = "storage/bucket-not-found";
             reject(err);
           }
-        }, 7000);
+        }, 5000);
 
         uploadTask.on(
           "state_changed",
@@ -9609,6 +9650,15 @@
             if (settled) return;
             settled = true;
             clearTimeout(stallTimer);
+            const code = String(error?.code || "");
+            if (
+              code === "storage/unauthorized" ||
+              code === "storage/bucket-not-found" ||
+              code === "storage/project-not-found" ||
+              code === "storage/unknown"
+            ) {
+              firebaseStorage._uploadsUnavailable = true;
+            }
             reject(error);
           },
           async () => {
@@ -9626,6 +9676,180 @@
       });
     }
 
+    async function deleteFirestoreVideoChunks(collectionName, docId, storagePath) {
+      if (!firebaseDb || !collectionName || !docId) return;
+      const meta = parseFirestoreChunksStoragePath(storagePath);
+      if (!meta) return;
+      const batchSize = 5;
+      for (let start = 0; start < meta.chunks; start += batchSize) {
+        const end = Math.min(meta.chunks, start + batchSize);
+        const deletions = [];
+        for (let i = start; i < end; i++) {
+          const chunkId = `v-${meta.version}-chunk-${i}`;
+          deletions.push(
+            deleteDoc(doc(firebaseDb, collectionName, docId, "chunks", chunkId)).catch(() => {})
+          );
+        }
+        await Promise.all(deletions);
+      }
+    }
+
+    async function uploadVideoChunksToFirestore(collectionName, docId, file, version, onProgress) {
+      if (!firebaseDb) {
+        throw new Error("Firestore database is not initialized yet.");
+      }
+      if (!file || file.size <= 0) {
+        throw new Error("Selected video file is empty.");
+      }
+      if (file.size > FIRESTORE_VIDEO_MAX_BYTES) {
+        throw new Error(
+          `Direct database video upload supports files up to ${Math.round(FIRESTORE_VIDEO_MAX_BYTES / (1024 * 1024))} MB (selected file is ${formatBytesReadable(file.size)}). Please compress the video under 25 MB, deploy Firebase Storage rules, or use the 'YouTube / Instagram' tab.`
+        );
+      }
+      const buffer = new Uint8Array(await file.arrayBuffer());
+      const chunkCount = Math.ceil(buffer.byteLength / FIRESTORE_VIDEO_CHUNK_BYTES);
+      if (chunkCount < 1 || chunkCount > 50) {
+        throw new Error("Video exceeds the maximum chunk count for direct database upload.");
+      }
+
+      const uploadedChunkIds = [];
+      let completedChunks = 0;
+      const concurrency = 3;
+
+      try {
+        for (let start = 0; start < chunkCount; start += concurrency) {
+          const end = Math.min(chunkCount, start + concurrency);
+          const tasks = [];
+          for (let i = start; i < end; i++) {
+            const byteStart = i * FIRESTORE_VIDEO_CHUNK_BYTES;
+            const byteEnd = Math.min(buffer.byteLength, byteStart + FIRESTORE_VIDEO_CHUNK_BYTES);
+            const slice = buffer.subarray(byteStart, byteEnd);
+            const chunkId = `v-${version}-chunk-${i}`;
+            const chunkRef = doc(firebaseDb, collectionName, docId, "chunks", chunkId);
+            tasks.push(
+              setDoc(chunkRef, {
+                index: i,
+                version,
+                data: Bytes.fromUint8Array(slice),
+                createdAt: serverTimestamp()
+              }).then(() => {
+                uploadedChunkIds.push(chunkId);
+                completedChunks += 1;
+                if (typeof onProgress === "function") {
+                  onProgress((completedChunks / chunkCount) * 100);
+                }
+              })
+            );
+          }
+          await Promise.all(tasks);
+        }
+      } catch (chunkErr) {
+        await Promise.all(
+          uploadedChunkIds.map((chunkId) =>
+            deleteDoc(doc(firebaseDb, collectionName, docId, "chunks", chunkId)).catch(() => {})
+          )
+        );
+        throw chunkErr;
+      }
+
+      return {
+        chunkCount,
+        version,
+        url: `firestore-video://${collectionName}/${docId}?v=${version}&chunks=${chunkCount}`,
+        storagePath: `firestore-chunks/v-${version}/count-${chunkCount}`
+      };
+    }
+
+    async function loadFirestoreVideoBlobUrl(firestoreVideoUrl, mimeType, onProgress) {
+      const parsed = parseFirestoreVideoUrl(firestoreVideoUrl);
+      if (!parsed) {
+        throw new Error("Invalid Firestore video reference.");
+      }
+      if (firestoreVideoObjectUrlCache.has(firestoreVideoUrl)) {
+        return firestoreVideoObjectUrlCache.get(firestoreVideoUrl);
+      }
+      if (firestoreVideoLoadPromises.has(firestoreVideoUrl)) {
+        return firestoreVideoLoadPromises.get(firestoreVideoUrl);
+      }
+
+      const loadPromise = (async () => {
+        const cacheKey = `https://rcl-video-cache.local/${parsed.collectionName}/${parsed.docId}?v=${parsed.version}`;
+        if ("caches" in window) {
+          try {
+            const cache = await caches.open(FIRESTORE_VIDEO_CACHE_NAME);
+            const cachedResp = await cache.match(cacheKey);
+            if (cachedResp) {
+              const cachedBlob = await cachedResp.blob();
+              const objectUrl = URL.createObjectURL(cachedBlob);
+              firestoreVideoObjectUrlCache.set(firestoreVideoUrl, objectUrl);
+              if (typeof onProgress === "function") onProgress(100);
+              return objectUrl;
+            }
+          } catch (_) {
+            // Browser Cache API may be unavailable in restricted contexts
+          }
+        }
+
+        if (!firebaseDb) {
+          throw new Error("Database is still connecting. Please try again.");
+        }
+
+        const parts = new Array(parsed.chunks);
+        let loaded = 0;
+        const batchSize = 4;
+
+        for (let start = 0; start < parsed.chunks; start += batchSize) {
+          const end = Math.min(parsed.chunks, start + batchSize);
+          const reads = [];
+          for (let i = start; i < end; i++) {
+            const chunkId = `v-${parsed.version}-chunk-${i}`;
+            const chunkRef = doc(firebaseDb, parsed.collectionName, parsed.docId, "chunks", chunkId);
+            reads.push(
+              getDoc(chunkRef).then((snap) => {
+                if (!snap.exists()) {
+                  throw new Error("Video data is still syncing or unavailable.");
+                }
+                const rawBytes = snap.data()?.data;
+                if (!rawBytes) {
+                  throw new Error("Corrupted video chunk.");
+                }
+                parts[i] = typeof rawBytes.toUint8Array === "function"
+                  ? rawBytes.toUint8Array()
+                  : new Uint8Array(rawBytes);
+                loaded += 1;
+                if (typeof onProgress === "function") {
+                  onProgress((loaded / parsed.chunks) * 100);
+                }
+              })
+            );
+          }
+          await Promise.all(reads);
+        }
+
+        const safeMime = mimeType && mimeType.startsWith("video/") ? mimeType : "video/mp4";
+        const blob = new Blob(parts, { type: safeMime });
+        if ("caches" in window) {
+          try {
+            const cache = await caches.open(FIRESTORE_VIDEO_CACHE_NAME);
+            await cache.put(cacheKey, new Response(blob, { headers: { "Content-Type": safeMime } }));
+          } catch (_) {
+            // Ignore cache storage quota failures
+          }
+        }
+
+        const objectUrl = URL.createObjectURL(blob);
+        firestoreVideoObjectUrlCache.set(firestoreVideoUrl, objectUrl);
+        return objectUrl;
+      })();
+
+      firestoreVideoLoadPromises.set(firestoreVideoUrl, loadPromise);
+      try {
+        return await loadPromise;
+      } finally {
+        firestoreVideoLoadPromises.delete(firestoreVideoUrl);
+      }
+    }
+
     async function deleteCloudGalleryItem(item, triggerBtn) {
       if (!isOrganiserAdmin || !firebaseDb || !item?.id) return;
       if (triggerBtn) {
@@ -9633,8 +9857,11 @@
         triggerBtn.textContent = "Deleting...";
       }
       try {
+        if (item.storagePath && item.storagePath.startsWith("firestore-chunks/")) {
+          await deleteFirestoreVideoChunks("galleryMedia", item.id, item.storagePath);
+        }
         await deleteDoc(doc(firebaseDb, "galleryMedia", item.id));
-        if (item.storagePath && item.storagePath.startsWith("gallery-media/") && firebaseStorage) {
+        if (isCloudStorageObjectPath(item.storagePath) && firebaseStorage) {
           try {
             await deleteObject(ref(firebaseStorage, item.storagePath));
           } catch (_) {
@@ -9882,6 +10109,40 @@
         img.className = "h-48 w-full bg-black object-cover transition duration-500 group-hover:scale-105 sm:h-56 lg:h-60";
         previewWrap.appendChild(img);
         card.appendChild(previewWrap);
+      } else if (parseFirestoreVideoUrl(item.mediaUrl)) {
+        const fsVideoBox = document.createElement("div");
+        fsVideoBox.className = "relative flex h-48 w-full cursor-pointer flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-black sm:h-56 lg:h-60";
+        const sizeBadge = item.fileSize > 0
+          ? `<span class="mt-1.5 rounded-full border border-slate-700 bg-slate-950/85 px-2 py-0.5 text-[10px] font-semibold text-slate-300">${formatBytesReadable(item.fileSize)}</span>`
+          : "";
+        fsVideoBox.innerHTML = `<span class="flex h-12 w-12 items-center justify-center rounded-full border border-amber-300/60 bg-amber-500/20 text-amber-300 shadow-xl shadow-black/60 transition group-hover:scale-110"><svg viewBox="0 0 24 24" class="ml-0.5 h-6 w-6 fill-current" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg></span><span class="mt-2 rounded-full bg-black/75 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-amber-200">Tap to Play Video</span>${sizeBadge}`;
+
+        let isLoadingFsVideo = false;
+        fsVideoBox.addEventListener("click", async () => {
+          if (Date.now() < (window.__rclGallerySuppressClickUntil || 0)) return;
+          if (isLoadingFsVideo) return;
+          isLoadingFsVideo = true;
+          fsVideoBox.innerHTML = `<div class="flex flex-col items-center gap-2 px-4 text-center"><span class="h-7 w-7 animate-spin rounded-full border-2 border-amber-400 border-t-transparent"></span><span class="fs-video-progress text-[11px] font-bold text-amber-300">Loading video...</span></div>`;
+          const progressText = fsVideoBox.querySelector(".fs-video-progress");
+          try {
+            const blobUrl = await loadFirestoreVideoBlobUrl(item.mediaUrl, item.mimeType, (pct) => {
+              if (progressText) progressText.textContent = `Loading video... ${Math.round(pct)}%`;
+            });
+            fsVideoBox.innerHTML = "";
+            fsVideoBox.className = "relative h-48 w-full overflow-hidden bg-black sm:h-56 lg:h-60";
+            const video = document.createElement("video");
+            video.controls = true;
+            video.playsInline = true;
+            video.autoplay = true;
+            video.src = blobUrl;
+            video.className = "h-48 w-full bg-black object-contain sm:h-56 lg:h-60";
+            fsVideoBox.appendChild(video);
+          } catch (loadErr) {
+            isLoadingFsVideo = false;
+            fsVideoBox.innerHTML = `<div class="px-3 text-center"><p class="text-[11px] font-bold text-red-300">${loadErr?.message || "Could not load video."}</p><p class="mt-1 text-[10px] text-slate-400">Tap to retry</p></div>`;
+          }
+        });
+        card.appendChild(fsVideoBox);
       } else {
         const video = document.createElement("video");
         video.controls = true;
@@ -9939,9 +10200,21 @@
         dlBtn.title = `Download ${item.mediaType === "video" ? "video" : "image"}`;
         dlBtn.className = "inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-amber-400/35 bg-amber-500/10 px-2 text-[10px] font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400";
         dlBtn.innerHTML = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg><span class="hidden sm:inline">Download</span>`;
-        dlBtn.addEventListener("click", (event) => {
+        dlBtn.addEventListener("click", async (event) => {
           event.stopPropagation();
-          window.downloadRclMedia(item.mediaUrl, safeFileSlug);
+          if (parseFirestoreVideoUrl(item.mediaUrl)) {
+            dlBtn.disabled = true;
+            try {
+              const blobUrl = await loadFirestoreVideoBlobUrl(item.mediaUrl, item.mimeType);
+              await window.downloadRclMedia(blobUrl, safeFileSlug, item.mimeType);
+            } catch (_) {
+              // Ignore failed video download
+            } finally {
+              dlBtn.disabled = false;
+            }
+            return;
+          }
+          window.downloadRclMedia(item.mediaUrl, safeFileSlug, item.mimeType);
         });
         actions.appendChild(dlBtn);
       }
@@ -10065,10 +10338,6 @@
     }
 
     document.getElementById("open-gallery-upload-btn")?.addEventListener("click", openGalleryUploadDialog);
-    document.getElementById("upload-media-menu-btn")?.addEventListener("click", () => {
-      window.toggleMobileMenu(true);
-      openGalleryUploadDialog();
-    });
     document.getElementById("close-gallery-upload-dialog")?.addEventListener("click", closeGalleryUploadDialog);
     document.getElementById("gallery-mode-file-btn")?.addEventListener("click", () => setGalleryUploadMode("file"));
     document.getElementById("gallery-mode-url-btn")?.addEventListener("click", () => setGalleryUploadMode("url"));
@@ -10076,30 +10345,39 @@
       clearGallerySelectedFile();
       setGalleryUploadStatus("");
     });
+    document.getElementById("gallery-upload-change-file-btn")?.addEventListener("click", () => {
+      const fileInput = document.getElementById("gallery-upload-file-input");
+      if (!fileInput) return;
+      fileInput.value = "";
+      fileInput.click();
+    });
     document.getElementById("gallery-upload-direct-url")?.addEventListener("input", updateSocialLinkPreview);
     document.getElementById("gallery-upload-direct-url")?.addEventListener("change", updateSocialLinkPreview);
 
     document.getElementById("gallery-upload-file-input")?.addEventListener("change", (event) => {
       const file = event.target?.files?.[0] || null;
-      handleGalleryFileSelection(file);
+      if (file) {
+        handleGalleryFileSelection(file);
+      }
     });
 
     (() => {
+      const filePanel = document.getElementById("gallery-upload-file-panel");
       const dropzone = document.getElementById("gallery-upload-dropzone");
-      if (!dropzone) return;
+      if (!filePanel) return;
       ["dragenter", "dragover"].forEach((evtName) => {
-        dropzone.addEventListener(evtName, (e) => {
+        filePanel.addEventListener(evtName, (e) => {
           e.preventDefault();
-          dropzone.classList.add("border-amber-400", "bg-amber-500/10");
+          dropzone?.classList.add("border-amber-400", "bg-amber-500/10");
         });
       });
       ["dragleave", "drop"].forEach((evtName) => {
-        dropzone.addEventListener(evtName, (e) => {
+        filePanel.addEventListener(evtName, (e) => {
           e.preventDefault();
-          dropzone.classList.remove("border-amber-400", "bg-amber-500/10");
+          dropzone?.classList.remove("border-amber-400", "bg-amber-500/10");
         });
       });
-      dropzone.addEventListener("drop", (e) => {
+      filePanel.addEventListener("drop", (e) => {
         const file = e.dataTransfer?.files?.[0] || null;
         if (file) handleGalleryFileSelection(file);
       });
@@ -10140,6 +10418,8 @@
         let mimeType = "image/jpeg";
         let fileSize = 0;
 
+        let savedToFirestoreDirectly = false;
+
         if (galleryUploadMode === "url") {
           const typeSelect = document.getElementById("gallery-upload-url-type");
           const urlInput = document.getElementById("gallery-upload-direct-url");
@@ -10167,8 +10447,8 @@
           fileSize = Math.max(0, Math.round(file.size));
 
           const safeFileName = buildSafeStorageFileName(file);
-          const candidatePath = `gallery-media/${mediaId}/${safeFileName}`;
-          setGalleryUploadProgress(true, 5, "Uploading to Firebase Cloud Storage...");
+          const candidatePath = buildDatabaseScopedStoragePath("gallery-media", mediaId, safeFileName);
+          setGalleryUploadProgress(true, 5, "Uploading media...");
 
           try {
             mediaUrl = await uploadMediaToFirebaseStorage(file, candidatePath, (pct) => {
@@ -10176,7 +10456,8 @@
             });
             storagePath = candidatePath;
             firebaseStorage._bucketMissing = false;
-          } catch (storageErr) {
+            firebaseStorage._uploadsUnavailable = false;
+          } catch (_storageErr) {
             if (mediaType === "image") {
               setGalleryUploadProgress(true, 65, "Optimizing image for Cloud Firestore...");
               const compressed = await compressGalleryImageToDataUrl(file);
@@ -10184,24 +10465,55 @@
               mimeType = compressed.mimeType;
               storagePath = "";
             } else {
-              throw new Error(
-                "Video file upload requires enabling Firebase Cloud Storage in your Firebase Console (Storage → Get Started). You can also switch to the 'YouTube / Instagram' tab to add a video link right now."
-              );
+              if (file.size > FIRESTORE_VIDEO_MAX_BYTES) {
+                throw new Error(
+                  `Direct database video upload supports files up to ${Math.round(FIRESTORE_VIDEO_MAX_BYTES / (1024 * 1024))} MB (selected file is ${formatBytesReadable(file.size)}). Please compress the video under 25 MB, or switch to the 'YouTube / Instagram' tab.`
+                );
+              }
+              const version = Date.now();
+              const chunkCount = Math.ceil(file.size / FIRESTORE_VIDEO_CHUNK_BYTES);
+              mediaUrl = `firestore-video://galleryMedia/${mediaId}?v=${version}&chunks=${chunkCount}`;
+              storagePath = `firestore-chunks/v-${version}/count-${chunkCount}`;
+
+              setGalleryUploadProgress(true, 10, "Saving video to Cloud Firestore database...");
+              await setDoc(doc(firebaseDb, "galleryMedia", mediaId), {
+                title,
+                mediaType,
+                mediaUrl,
+                storagePath,
+                mimeType,
+                fileSize,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+
+              try {
+                await uploadVideoChunksToFirestore("galleryMedia", mediaId, file, version, (pct) => {
+                  setGalleryUploadProgress(true, Math.max(12, Math.min(98, 12 + pct * 0.86)), "Uploading video to Cloud Firestore database...");
+                });
+                firestoreVideoObjectUrlCache.set(mediaUrl, URL.createObjectURL(file));
+                savedToFirestoreDirectly = true;
+              } catch (chunkErr) {
+                await deleteDoc(doc(firebaseDb, "galleryMedia", mediaId)).catch(() => {});
+                throw chunkErr;
+              }
             }
           }
         }
 
-        setGalleryUploadProgress(true, 96, "Publishing to RCL 2027 Gallery...");
-        await setDoc(doc(firebaseDb, "galleryMedia", mediaId), {
-          title,
-          mediaType,
-          mediaUrl,
-          storagePath,
-          mimeType,
-          fileSize,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp()
-        });
+        if (!savedToFirestoreDirectly) {
+          setGalleryUploadProgress(true, 96, "Publishing to RCL 2027 Gallery...");
+          await setDoc(doc(firebaseDb, "galleryMedia", mediaId), {
+            title,
+            mediaType,
+            mediaUrl,
+            storagePath,
+            mimeType,
+            fileSize,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
 
         setGalleryUploadProgress(true, 100, "Uploaded!");
         if (titleInput) titleInput.value = "";
@@ -10210,9 +10522,9 @@
         updateSocialLinkPreview();
         clearGallerySelectedFile();
         setGalleryUploadStatus(
-          storagePath
+          isCloudStorageObjectPath(storagePath)
             ? `Uploaded "${title}" to Firebase Cloud Storage!`
-            : `Saved "${title}" to RCL Cloud Gallery!`,
+            : `Uploaded "${title}" to RCL Cloud Gallery!`,
           "success"
         );
         setTimeout(() => {
@@ -10242,9 +10554,6 @@
       const copyLabel = document.getElementById("ground-copy-location-label");
       const instaCopyBtn = document.getElementById("insta-copy-link-btn");
       const instaCopyLabel = document.getElementById("insta-copy-link-label");
-      const toggleBtn = document.getElementById("ground-toggle-map-size-btn");
-      const toggleLabel = document.getElementById("ground-toggle-map-size-label");
-      const mapFrame = document.getElementById("ground-map-frame");
       let copyTimer = null;
       let instaCopyTimer = null;
 
@@ -10283,17 +10592,6 @@
             instaCopyLabel.textContent = "Copy Link";
           }, 2200);
         }
-      });
-
-      toggleBtn?.addEventListener("click", () => {
-        if (!mapFrame) return;
-        const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
-        const nextExpanded = !expanded;
-        toggleBtn.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
-        if (toggleLabel) toggleLabel.textContent = nextExpanded ? "Compact Map" : "Expand Map";
-        mapFrame.className = nextExpanded
-          ? "relative h-[290px] overflow-hidden rounded-xl border border-amber-400/45 bg-slate-950 shadow-inner transition-all duration-300 sm:h-[340px]"
-          : "relative h-[185px] overflow-hidden rounded-xl border border-slate-800 bg-slate-950 shadow-inner transition-all duration-300 sm:h-[205px]";
       });
     })();
 
@@ -10399,13 +10697,25 @@
       modal.classList.remove("flex");
     };
 
-    window.downloadRclMedia = async function downloadRclMedia(src, label) {
+    window.downloadRclMedia = async function downloadRclMedia(src, label, mimeTypeHint = "") {
       const rawSrc = String(src || "").trim();
       if (!rawSrc) return;
       const extMatch = rawSrc.split("?")[0].match(/\.([a-z0-9]{2,5})$/i);
       const dataMimeMatch = rawSrc.match(/^data:(?:image|video)\/([a-z0-9+.-]+);/i);
-      const rawExt = (extMatch?.[1] || (dataMimeMatch?.[1] === "jpeg" ? "jpg" : dataMimeMatch?.[1]) || "jpg").toLowerCase();
-      const safeExt = /^(jpg|jpeg|png|webp|gif|svg|mp4)$/i.test(rawExt) ? rawExt : "jpg";
+      const hintMime = String(mimeTypeHint || "").toLowerCase();
+      const hintExt = hintMime === "video/webm"
+        ? "webm"
+        : hintMime === "video/quicktime"
+          ? "mov"
+          : hintMime.startsWith("video/")
+            ? "mp4"
+            : hintMime === "image/png"
+              ? "png"
+              : hintMime === "image/webp"
+                ? "webp"
+                : "";
+      const rawExt = (extMatch?.[1] || (dataMimeMatch?.[1] === "jpeg" ? "jpg" : dataMimeMatch?.[1]) || hintExt || "jpg").toLowerCase();
+      const safeExt = /^(jpg|jpeg|png|webp|gif|svg|mp4|webm|mov)$/i.test(rawExt) ? rawExt : "jpg";
       const safeBase = String(label || "RCL-2027-Poster")
         .replace(/[^a-zA-Z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "")
@@ -10422,7 +10732,7 @@
         link.remove();
       };
 
-      if (rawSrc.startsWith("data:")) {
+      if (rawSrc.startsWith("data:") || rawSrc.startsWith("blob:")) {
         triggerAnchorDownload(rawSrc);
         return;
       }
@@ -15319,8 +15629,11 @@
         triggerBtn.textContent = "Deleting...";
       }
       try {
+        if (promo?.storagePath && promo.storagePath.startsWith("firestore-chunks/")) {
+          await deleteFirestoreVideoChunks("squadPromoVideos", squadId, promo.storagePath);
+        }
         await deleteDoc(doc(firebaseDb, "squadPromoVideos", squadId));
-        if (promo?.storagePath && promo.storagePath.startsWith("squad-promos/") && firebaseStorage) {
+        if (isCloudStorageObjectPath(promo?.storagePath) && firebaseStorage) {
           try {
             await deleteObject(ref(firebaseStorage, promo.storagePath));
           } catch (_) {
@@ -15383,6 +15696,37 @@
           extLink.classList.remove("hidden");
           extLink.classList.add("inline-flex");
         }
+      } else if (parseFirestoreVideoUrl(promo.videoUrl)) {
+        if (extLink) {
+          extLink.classList.add("hidden");
+          extLink.classList.remove("inline-flex");
+        }
+        const loaderWrap = document.createElement("div");
+        loaderWrap.className = "flex h-64 w-full flex-col items-center justify-center gap-3 bg-black px-4 text-center";
+        loaderWrap.innerHTML = `<span class="h-8 w-8 animate-spin rounded-full border-2 border-amber-400 border-t-transparent"></span><span class="squad-fs-progress text-xs font-bold text-amber-300">Loading squad promo video...</span>`;
+        stage.appendChild(loaderWrap);
+        const progressEl = loaderWrap.querySelector(".squad-fs-progress");
+        const targetVideoUrl = promo.videoUrl;
+
+        loadFirestoreVideoBlobUrl(targetVideoUrl, promo.mimeType, (pct) => {
+          if (progressEl) progressEl.textContent = `Loading squad promo video... ${Math.round(pct)}%`;
+        })
+          .then((blobUrl) => {
+            if (!dialog.open) return;
+            stage.replaceChildren();
+            const video = document.createElement("video");
+            video.controls = true;
+            video.playsInline = true;
+            video.autoplay = true;
+            video.preload = "auto";
+            video.src = blobUrl;
+            video.className = "max-h-[72vh] w-full bg-black object-contain";
+            stage.appendChild(video);
+          })
+          .catch((loadErr) => {
+            if (!dialog.open) return;
+            loaderWrap.innerHTML = `<p class="text-xs font-bold text-red-300">${loadErr?.message || "Could not load promo video."}</p>`;
+          });
       } else {
         const video = document.createElement("video");
         video.controls = true;
@@ -15522,6 +15866,9 @@
         let fileSize = Number.isFinite(Number(existingPromo?.fileSize)) ? Number(existingPromo.fileSize) : 0;
         const previousStoragePath = existingPromo?.storagePath || "";
 
+        const promoDocRef = doc(firebaseDb, "squadPromoVideos", squadId);
+        let promoDocWritten = false;
+
         if (squadPromoUploadMode === "url") {
           const urlInput = document.getElementById("squad-promo-social-url");
           const rawLink = (urlInput?.value || "").trim();
@@ -15547,53 +15894,95 @@
             mimeType = file.type;
             fileSize = Math.max(0, Math.round(file.size));
             const safeFileName = buildSafeStorageFileName(file);
-            const candidatePath = `squad-promos/${squadId}/${Date.now()}-${safeFileName}`;
-            setSquadPromoProgress(true, 5, "Uploading promo video to Firebase Cloud Storage...");
+            const candidatePath = buildDatabaseScopedStoragePath("squad-promos", squadId, `${Date.now()}-${safeFileName}`);
+            setSquadPromoProgress(true, 5, "Uploading promo video...");
             try {
               videoUrl = await uploadMediaToFirebaseStorage(file, candidatePath, (pct) => {
                 setSquadPromoProgress(true, Math.max(5, Math.min(92, pct)), "Uploading promo video to Firebase Cloud Storage...");
               });
               storagePath = candidatePath;
               firebaseStorage._bucketMissing = false;
+              firebaseStorage._uploadsUnavailable = false;
             } catch (_) {
-              throw new Error(
-                "Video file upload requires enabling Firebase Cloud Storage in your Firebase Console (Storage → Get Started). You can also switch to the 'YouTube / Instagram' tab to add a promo link right now."
-              );
+              if (file.size > FIRESTORE_VIDEO_MAX_BYTES) {
+                throw new Error(
+                  `Direct database video upload supports files up to ${Math.round(FIRESTORE_VIDEO_MAX_BYTES / (1024 * 1024))} MB (selected file is ${formatBytesReadable(file.size)}). Please compress the video under 25 MB, or switch to the 'YouTube / Instagram' tab.`
+                );
+              }
+              const version = Date.now();
+              const chunkCount = Math.ceil(file.size / FIRESTORE_VIDEO_CHUNK_BYTES);
+              videoUrl = `firestore-video://squadPromoVideos/${squadId}?v=${version}&chunks=${chunkCount}`;
+              storagePath = `firestore-chunks/v-${version}/count-${chunkCount}`;
+
+              if (isEdit) {
+                setSquadPromoProgress(true, 10, "Uploading promo video to Cloud Firestore database...");
+                await uploadVideoChunksToFirestore("squadPromoVideos", squadId, file, version, (pct) => {
+                  setSquadPromoProgress(true, Math.max(10, Math.min(92, 10 + pct * 0.82)), "Uploading promo video to Cloud Firestore database...");
+                });
+                firestoreVideoObjectUrlCache.set(videoUrl, URL.createObjectURL(file));
+              } else {
+                setSquadPromoProgress(true, 10, "Saving promo video to Cloud Firestore database...");
+                await setDoc(promoDocRef, {
+                  squadId,
+                  title,
+                  videoUrl,
+                  storagePath,
+                  mimeType,
+                  fileSize,
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp()
+                });
+                try {
+                  await uploadVideoChunksToFirestore("squadPromoVideos", squadId, file, version, (pct) => {
+                    setSquadPromoProgress(true, Math.max(12, Math.min(98, 12 + pct * 0.86)), "Uploading promo video to Cloud Firestore database...");
+                  });
+                  firestoreVideoObjectUrlCache.set(videoUrl, URL.createObjectURL(file));
+                  promoDocWritten = true;
+                } catch (chunkErr) {
+                  await deleteDoc(promoDocRef).catch(() => {});
+                  throw chunkErr;
+                }
+              }
             }
           } else if (!isEdit || !videoUrl) {
             throw new Error("Please select a video file to upload, or switch to the YouTube / Instagram tab.");
           }
         }
 
-        setSquadPromoProgress(true, 96, isEdit ? "Saving promo video changes..." : "Publishing squad promo video...");
-        const promoDocRef = doc(firebaseDb, "squadPromoVideos", squadId);
-        if (isEdit) {
-          await updateDoc(promoDocRef, {
-            title,
-            videoUrl,
-            storagePath,
-            mimeType,
-            fileSize,
-            updatedAt: serverTimestamp()
-          });
-        } else {
-          await setDoc(promoDocRef, {
-            squadId,
-            title,
-            videoUrl,
-            storagePath,
-            mimeType,
-            fileSize,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
+        if (!promoDocWritten) {
+          setSquadPromoProgress(true, 96, isEdit ? "Saving promo video changes..." : "Publishing squad promo video...");
+          if (isEdit) {
+            await updateDoc(promoDocRef, {
+              title,
+              videoUrl,
+              storagePath,
+              mimeType,
+              fileSize,
+              updatedAt: serverTimestamp()
+            });
+          } else {
+            await setDoc(promoDocRef, {
+              squadId,
+              title,
+              videoUrl,
+              storagePath,
+              mimeType,
+              fileSize,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          }
         }
 
-        if (previousStoragePath && previousStoragePath !== storagePath && previousStoragePath.startsWith("squad-promos/") && firebaseStorage) {
-          try {
-            await deleteObject(ref(firebaseStorage, previousStoragePath));
-          } catch (_) {
-            // Ignore cleanup failure if old file was already removed
+        if (previousStoragePath && previousStoragePath !== storagePath) {
+          if (previousStoragePath.startsWith("firestore-chunks/")) {
+            await deleteFirestoreVideoChunks("squadPromoVideos", squadId, previousStoragePath);
+          } else if (isCloudStorageObjectPath(previousStoragePath) && firebaseStorage) {
+            try {
+              await deleteObject(ref(firebaseStorage, previousStoragePath));
+            } catch (_) {
+              // Ignore cleanup failure if old file was already removed
+            }
           }
         }
 

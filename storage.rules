@@ -23,5 +23,53 @@ service firebase.storage {
         && request.resource.contentType.matches('image/(jpeg|png|webp)');
       allow update, delete: if false;
     }
+
+    function isVerifiedAdminUploader() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAllowedGalleryUpload() {
+      return (
+        request.resource.contentType.matches('image/(jpeg|png|webp|gif)')
+        && request.resource.size <= 15 * 1024 * 1024
+      ) || (
+        request.resource.contentType.matches('video/(mp4|webm|quicktime)')
+        && request.resource.size <= 100 * 1024 * 1024
+      );
+    }
+
+    function isAllowedVideoUpload() {
+      return request.resource.contentType.matches('video/(mp4|webm|quicktime)')
+        && request.resource.size <= 100 * 1024 * 1024;
+    }
+
+    match /gallery-media/{mediaId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isVerifiedAdminUploader() && isAllowedGalleryUpload();
+      allow delete: if isVerifiedAdminUploader();
+    }
+
+    match /squad-promos/{squadId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isVerifiedAdminUploader() && isAllowedVideoUpload();
+      allow delete: if isVerifiedAdminUploader();
+    }
+
+    match /db-media/{dbNamespace}/gallery-media/{mediaId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isVerifiedAdminUploader()
+        && dbNamespace.matches('^[a-zA-Z0-9_-]{1,80}$')
+        && isAllowedGalleryUpload();
+      allow delete: if isVerifiedAdminUploader();
+    }
+
+    match /db-media/{dbNamespace}/squad-promos/{squadId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isVerifiedAdminUploader()
+        && dbNamespace.matches('^[a-zA-Z0-9_-]{1,80}$')
+        && isAllowedVideoUpload();
+      allow delete: if isVerifiedAdminUploader();
+    }
   }
 }

@@ -383,14 +383,14 @@
           "type": "string",
           "minLength": 9,
           "maxLength": 300000,
-          "description": "Firebase Cloud Storage HTTPS download URL (or compact compressed image Data URL fallback up to 300KB for images only)."
+          "description": "HTTPS URL (Firebase Storage, YouTube, or Instagram), compact image data URL fallback, or firestore-video:// reference for chunked Firestore videos."
         },
         "storagePath": {
           "type": "string",
           "minLength": 0,
           "maxLength": 300,
-          "pattern": "^$|^gallery-media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$",
-          "description": "Firebase Cloud Storage object path for cleanup on delete (empty string if stored via fallback or external URL)."
+          "pattern": "^$|^gallery-media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$|^db-media/[a-zA-Z0-9_\\-]+/gallery-media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$|^firestore-chunks/v-[0-9]{1,20}/count-([1-9]|[1-4][0-9]|50)$",
+          "description": "Cloud Storage path (legacy or database-namespaced), Firestore chunk metadata marker, or empty string for social links / compressed images."
         },
         "mimeType": {
           "type": "string",
@@ -437,14 +437,14 @@
           "type": "string",
           "minLength": 9,
           "maxLength": 2048,
-          "description": "HTTPS URL to Firebase Cloud Storage video file, YouTube video/Short, or Instagram Reel/Post."
+          "description": "HTTPS URL (Firebase Cloud Storage, YouTube, or Instagram) or firestore-video:// reference for chunked Firestore videos."
         },
         "storagePath": {
           "type": "string",
           "minLength": 0,
           "maxLength": 300,
-          "pattern": "^$|^squad-promos/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$",
-          "description": "Firebase Cloud Storage object path for cleanup on replace or delete (empty string for YouTube/Instagram links)."
+          "pattern": "^$|^squad-promos/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$|^db-media/[a-zA-Z0-9_\\-]+/squad-promos/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$|^firestore-chunks/v-[0-9]{1,20}/count-([1-9]|[1-4][0-9]|50)$",
+          "description": "Cloud Storage path (legacy or database-namespaced), Firestore chunk metadata marker, or empty string for YouTube/Instagram links."
         },
         "mimeType": {
           "type": "string",
@@ -468,6 +468,32 @@
         }
       },
       "required": ["squadId", "title", "videoUrl", "storagePath", "mimeType", "fileSize", "createdAt", "updatedAt"]
+    },
+    "MediaVideoChunk": {
+      "title": "MediaVideoChunk",
+      "description": "Immutable binary video chunk stored in Firestore when Cloud Storage is unavailable or not configured, strictly parented under galleryMedia or squadPromoVideos.",
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "description": "Zero-based sequential chunk index (0 to 49)."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Positive upload version identifier matching the chunk document ID."
+        },
+        "data": {
+          "type": "string",
+          "format": "byte",
+          "description": "Raw Firestore Bytes slice (1 to 750000 bytes)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the chunk was written."
+        }
+      },
+      "required": ["index", "version", "data", "createdAt"]
     }
   },
   "firestore": {
@@ -523,9 +549,17 @@
       "schema": { "$ref": "#/entities/GalleryMedia" },
       "description": "Publicly readable RCL 2027 gallery images and videos uploaded strictly by verified admins."
     },
+    "/galleryMedia/{mediaId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MediaVideoChunk" },
+      "description": "Immutable binary video chunks for Firestore-hosted gallery videos, readable by deterministic document ID when parent exists and writable only by verified admins."
+    },
     "/squadPromoVideos/{squadId}": {
       "schema": { "$ref": "#/entities/SquadPromoVideo" },
       "description": "Publicly readable promo videos for each RCL 2027 team squad, uploaded, edited, and deleted strictly by verified admins."
+    },
+    "/squadPromoVideos/{squadId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MediaVideoChunk" },
+      "description": "Immutable binary video chunks for Firestore-hosted squad promo videos, readable by deterministic document ID when parent exists and writable only by verified admins."
     }
   }
 }

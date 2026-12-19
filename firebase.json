@@ -1,8 +1,21 @@
 {
   "firestore": {
+    "database": "ai-studio-rclcrickettourna-f04f059f-f7fc-4027-bc3f-4ef32614741c",
     "rules": "firestore.rules"
   },
-  "storage": {
-    "rules": "storage.rules"
+  "hosting": {
+    "site": "rcl-cricket-hub",
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
   }
 }
