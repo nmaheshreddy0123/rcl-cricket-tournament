@@ -24,6 +24,13 @@ fs.cpSync(sourceImages, distImages, {
 const firebaseConfig = loadFirebaseConfig(root);
 fs.writeFileSync(path.join(dist, 'firebase-config.json'), `${JSON.stringify(firebaseConfig, null, 2)}\n`);
 
+for (const staticFile of ['favicon.ico', 'robots.txt', 'sitemap.xml']) {
+  const srcPath = path.join(root, staticFile);
+  if (fs.existsSync(srcPath)) {
+    fs.copyFileSync(srcPath, path.join(dist, staticFile));
+  }
+}
+
 // Keep source URLs rooted at /images locally while making them deploy-safe.
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
   .replace(/(["'])\/images\//g, '$1./images/');

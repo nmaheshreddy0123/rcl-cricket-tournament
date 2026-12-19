@@ -8,7 +8,7 @@ const { loadFirebaseConfig } = require('./firebase-config-loader');
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
-const CANONICAL_ORIGIN = 'https://rcl-cricket-tournament.ai.studio';
+const CANONICAL_ORIGIN = 'https://rcl-cricket-hub.com';
 const INDEX_HTML_PATH = path.join(__dirname, 'index.html');
 
 app.disable('x-powered-by');
