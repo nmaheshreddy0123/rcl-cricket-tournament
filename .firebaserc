@@ -1,5 +1,14 @@
 {
   "projects": {
     "default": "indigo-influence-dbpf3"
+  },
+  "targets": {
+    "indigo-influence-dbpf3": {
+      "hosting": {
+        "rcl": [
+          "rcl-indigo-influence-dbpf3"
+        ]
+      }
+    }
   }
 }
