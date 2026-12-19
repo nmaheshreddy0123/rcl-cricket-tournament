@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { loadFirebaseConfig } = require('./firebase-config-loader');
 
 const root = __dirname;
@@ -34,6 +35,26 @@ for (const staticFile of ['favicon.ico', 'robots.txt', 'sitemap.xml']) {
 // Keep source URLs rooted at /images locally while making them deploy-safe.
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
   .replace(/(["'])\/images\//g, '$1./images/');
+
+// Extract large inline <style> inside <head> into an external hashed CSS file
+// so </head> closes within ~4 KB and WhatsApp / social link scrapers always parse og:image cleanly.
+const initialHeadClose = html.indexOf('</head>');
+if (initialHeadClose !== -1) {
+  const headHtml = html.slice(0, initialHeadClose);
+  const styleMatch = headHtml.match(/<style>([\s\S]*?)<\/style>/);
+  if (styleMatch) {
+    const cssContent = styleMatch[1];
+    const cssHash = crypto.createHash('sha256').update(cssContent).digest('hex').slice(0, 10);
+    const cssFilename = `rcl-styles.${cssHash}.css`;
+    fs.writeFileSync(path.join(dist, cssFilename), cssContent);
+    const updatedHead = headHtml.replace(
+      styleMatch[0],
+      `<link rel="stylesheet" href="./${cssFilename}" />`
+    );
+    html = updatedHead + html.slice(initialHeadClose);
+  }
+}
+
 const serializedFirebaseConfig = JSON.stringify(firebaseConfig)
   .replace(/</g, '\\u003c')
   .replace(/>/g, '\\u003e')
