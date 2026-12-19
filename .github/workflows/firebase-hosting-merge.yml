@@ -9,6 +9,10 @@ on:
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,11 +27,13 @@ jobs:
           npm install
           npm run build
 
-      - name: Deploy ONLY to RCL Firebase Hosting site
-        uses: FirebaseExtended/action-hosting-deploy@v0
+      - name: Authenticate to Google Cloud (Keyless WIF)
+        id: auth
+        uses: google-github-actions/auth@v2
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_INDIGO_INFLUENCE_DBPF3 }}
-          channelId: live
-          projectId: indigo-influence-dbpf3
-          target: rcl
+          workload_identity_provider: 'projects/261599248865/locations/global/workloadIdentityPools/github-rcl-pool/providers/github-rcl-provider'
+          service_account: 'github-rcl-tournaments-hosting@indigo-influence-dbpf3.iam.gserviceaccount.com'
+          create_credentials_file: true
+
+      - name: Deploy ONLY to RCL Firebase Hosting site (rcl-indigo-influence-dbpf3)
+        run: npx -y firebase-tools deploy --only hosting:rcl --non-interactive --project indigo-influence-dbpf3
