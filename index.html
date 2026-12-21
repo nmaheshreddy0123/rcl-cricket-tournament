@@ -2362,8 +2362,8 @@
         linear-gradient(164deg, rgba(18, 25, 44, 0.94) 0%, rgba(9, 13, 25, 0.98) 100%);
       border: 1px solid rgba(251, 191, 36, 0.22);
       box-shadow:
-        0 5px 0 #070b15,
-        0 14px 26px -12px rgba(0, 0, 0, 0.86),
+        0 3px 0 #070b15,
+        0 10px 20px -10px rgba(0, 0, 0, 0.86),
         inset 0 1px 0 rgba(254, 249, 195, 0.14);
       transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
                   border-color 0.18s ease,
@@ -2372,9 +2372,9 @@
     .rcl-squad-panel:hover {
       border-color: rgba(251, 191, 36, 0.46);
       box-shadow:
-        0 6px 0 #070b15,
-        0 18px 30px -12px rgba(0, 0, 0, 0.92),
-        0 0 22px -10px rgba(245, 158, 11, 0.32),
+        0 4px 0 #070b15,
+        0 14px 24px -10px rgba(0, 0, 0, 0.92),
+        0 0 18px -8px rgba(245, 158, 11, 0.32),
         inset 0 1px 0 rgba(254, 249, 195, 0.24);
     }
     .rcl-squad-panel[data-expanded="true"] {
@@ -2383,13 +2383,13 @@
         radial-gradient(ellipse 90% 34% at 50% 0%, rgba(251, 191, 36, 0.14), transparent 58%),
         linear-gradient(164deg, rgba(20, 28, 48, 0.96) 0%, rgba(8, 12, 23, 0.99) 100%);
       box-shadow:
-        0 6px 0 #160f05,
-        0 20px 36px -12px rgba(0, 0, 0, 0.94),
-        0 0 28px -10px rgba(245, 158, 11, 0.36),
+        0 4px 0 #160f05,
+        0 16px 28px -10px rgba(0, 0, 0, 0.94),
+        0 0 22px -8px rgba(245, 158, 11, 0.36),
         inset 0 1px 0 rgba(254, 249, 195, 0.3);
     }
     .rcl-squad-trigger {
-      min-height: 70px;
+      min-height: 48px;
       transition: background-color 0.16s ease;
     }
     .rcl-squad-trigger:hover {
@@ -2877,10 +2877,10 @@
         </div>
       </div>
 
-      <!-- Countdown to Entry Fee Last Date: Dec 10, 2026 -->
-      <div class="w-full rounded-2xl border border-red-500/40 bg-gradient-to-r from-red-950/50 via-slate-950 to-amber-950/30 p-5 shadow-2xl sm:p-6">
-        <span class="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-black/60 px-4 py-1 text-[11px] font-bold uppercase tracking-widest text-amber-300 sm:text-xs">
-          ⏳ Hurry Up! Entry Fee Last Date Countdown • DEC 10, 2026
+      <!-- Countdown to RCL-2027 Captains' Meet: Dec 27, 2026 (6:00 PM – 8:00 PM IST) -->
+      <div class="w-full rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/35 via-slate-950 to-red-950/40 p-5 shadow-2xl sm:p-6">
+        <span id="captains-meet-countdown-badge" class="mb-4 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-amber-500/40 bg-black/60 px-3.5 py-1 text-center text-[10.5px] font-bold uppercase tracking-wider text-amber-300 sm:px-4 sm:text-xs sm:tracking-widest">
+          ⏳ RCL-2027 Captains' Meet Countdown • DEC 27, 2026 · 6:00 PM – 8:00 PM
         </span>
 
         <div class="mx-auto grid max-w-3xl grid-cols-4 gap-2.5 sm:gap-4">
@@ -3049,7 +3049,7 @@
         <div class="mb-6 flex flex-col gap-4">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-400">First Come, First Served</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-400">First Come, First Served</span>
               <h2 class="font-display rcl-heading-3d mt-1 whitespace-nowrap text-[clamp(1rem,4.2vw,2.25rem)] leading-tight text-white">RCL 2027 REGISTERED TEAMS (<span id="teams-booked-count" class="rcl-heading-gold-3d">0</span> / 24)</h2>
             </div>
             <button type="button" id="open-export-teams-btn"
@@ -3130,7 +3130,7 @@
       <div class="relative">
         <div class="mb-6 flex flex-col gap-4 border-b border-amber-500/20 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-400">Official 2027 Playing Rosters</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-400">Official 2027 Playing Rosters</span>
             <h2 class="font-display rcl-heading-3d mt-1 text-3xl tracking-wider text-white sm:text-5xl">
               RCL-2027 <span class="rcl-heading-gold-3d">TEAM SQUADS</span>
             </h2>
@@ -3164,7 +3164,7 @@
           </div>
         </div>
 
-        <div id="squads-accordion-grid" class="grid grid-cols-1 items-start gap-3.5 lg:grid-cols-2"></div>
+        <div id="squads-accordion-grid" class="grid grid-cols-1 items-start gap-2 sm:gap-2.5 lg:grid-cols-2"></div>
 
         <div id="squads-empty-state" class="hidden rounded-2xl border border-amber-500/20 bg-slate-950/70 px-6 py-10 text-center">
           <p class="text-sm font-semibold text-slate-200">No matching team or player found.</p>
@@ -3186,165 +3186,150 @@
       <div class="relative">
       <div class="mb-8">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-red-400">RCL-2027 Match Center · Official Fixtures &amp; Live Updates</span>
-          <h2 class="font-display rcl-heading-3d mt-1.5 text-3xl tracking-wider text-white sm:text-5xl">MATCH SCHEDULE &amp; <span class="rcl-heading-gold-3d">LIVE SCORES</span></h2>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-red-400">RCL-2027 Match Center · Official Fixtures &amp; Live Updates</span>
+          <h2 class="font-display rcl-heading-3d mt-1.5 text-[22px] tracking-wider text-white sm:text-[40px]">MATCH SCHEDULE &amp; <span class="rcl-heading-gold-3d">LIVE SCORES</span></h2>
           <p class="mt-1.5 text-xs text-amber-300/95 sm:text-sm">Official Captains' Meet confirmed for 27/12/2026 · Group fixtures &amp; match schedule will be unveiled during the meet!</p>
         </div>
       </div>
 
-      <!-- ==================== 7A-0. RCL-2027 TOURNAMENT RULES & REGULATIONS ==================== -->
-      <div id="tournament-rules-card" class="rcl-schedule-card-3d rcl-schedule-card-sky mb-5 rounded-2xl p-4 sm:p-5">
-        <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
-        <div class="relative flex items-center gap-3.5 sm:gap-4">
-          <div class="rcl-schedule-badge-3d flex min-w-[74px] shrink-0 flex-col items-center justify-center rounded-xl border border-sky-400/55 bg-gradient-to-b from-sky-500/25 via-slate-900 to-slate-950 px-2.5 py-2 text-center sm:min-w-[82px] sm:px-3 sm:py-2.5" aria-hidden="true">
-            <svg class="h-6 w-6 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="8" y1="13" x2="13" y2="13" />
-              <line x1="8" y1="17" x2="11" y2="17" />
-              <path d="m14.5 16.5 1.5 1.5 3-3" class="stroke-amber-300" />
-            </svg>
-            <span class="mt-1 block text-[9px] font-extrabold leading-none tracking-wider text-sky-300">RULEBOOK</span>
-          </div>
-          <div class="min-w-0">
-            <span class="text-[11px] font-bold tracking-wide text-sky-400">Official Rulebook · Reddy's Association</span>
-            <h4 class="mt-0.5 text-sm font-bold text-white sm:text-lg">RCL-2027 Tournament Rules &amp; Regulations</h4>
-            <p class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">Official document released soon! Playing conditions, match rules, tie-breakers &amp; code of conduct for all 24 teams.</p>
+      <!-- ==================== 7A. OFFICIAL RULES & CAPTAINS' MEET TWIN SHOWCASE ==================== -->
+      <div class="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-stretch">
+        <!-- 7A-0. RCL-2027 TOURNAMENT RULES & REGULATIONS -->
+        <div id="tournament-rules-card" class="rcl-schedule-card-3d rcl-schedule-card-sky flex flex-col rounded-2xl p-3.5 sm:p-5">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+          <div class="relative flex flex-1 flex-col gap-3.5 sm:gap-4">
+            <!-- Single-Row Header -->
+            <div class="flex items-center gap-2.5 sm:gap-3.5">
+              <div class="rcl-schedule-badge-3d flex w-[54px] shrink-0 flex-col items-center justify-center rounded-xl border border-sky-400/55 bg-gradient-to-b from-sky-500/25 via-slate-900 to-slate-950 px-1.5 py-2 text-center sm:w-[68px] sm:px-2 sm:py-2.5" aria-hidden="true">
+                <svg class="h-4 w-4 text-sky-300 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" y1="13" x2="13" y2="13" />
+                  <line x1="8" y1="17" x2="11" y2="17" />
+                  <path d="m14.5 16.5 1.5 1.5 3-3" class="stroke-amber-300" />
+                </svg>
+                <span class="mt-1 block text-[7px] font-extrabold leading-none tracking-wider text-sky-300 sm:text-[8.5px]">RULEBOOK</span>
+              </div>
+              <div class="min-w-0 flex-1 text-left">
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <span class="truncate text-[8.5px] font-bold uppercase tracking-wide text-sky-400 min-[390px]:text-[9.5px] sm:text-[11px] sm:tracking-wider">Official Rulebook</span>
+                  <span class="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-1.5 py-0.5 text-[7.5px] font-extrabold uppercase tracking-wider text-emerald-300 sm:px-2 sm:text-[9.5px]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    Released
+                  </span>
+                </div>
+                <h3 class="font-display mt-0.5 truncate text-[15px] leading-tight tracking-wide text-white min-[390px]:text-[17px] sm:text-[22px] sm:tracking-wider">RA / RCL-2027 <span class="gold-text">RULES &amp; REGULATIONS</span></h3>
+              </div>
+            </div>
+
+            <div class="h-px w-full bg-gradient-to-r from-transparent via-sky-400/30 to-transparent" aria-hidden="true"></div>
+
+            <!-- Official Rules & Regulations Poster Preview (Click to open big view) -->
+            <div class="flex flex-1 items-center justify-center">
+              <div id="tournament-rules-poster-trigger"
+                   role="button"
+                   tabindex="0"
+                   aria-label="Open Official RCL-2027 Rules and Regulations poster full screen"
+                   onclick="openCardLightbox(this, 'RA / RCL-2027 — Official Rules &amp; Regulations')"
+                   onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCardLightbox(this, 'RA / RCL-2027 — Official Rules &amp; Regulations'); }"
+                   class="group relative mx-auto w-full max-w-[290px] cursor-pointer overflow-hidden rounded-xl border border-sky-400/50 bg-slate-950 shadow-2xl transition hover:border-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:max-w-[330px]">
+                <img src="./images/RCL_Official_Rules_2027.jpeg"
+                     alt="RA / RCL-2027 Official Rules and Regulations"
+                     width="1122"
+                     height="1402"
+                     loading="eager"
+                     decoding="async"
+                     onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/assets/aistudio/WhatsApp_Image_2026-12-21_at_6.32.58_PM_86341796.jpeg';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='/images/RCL_Official_Rules_2027.jpeg';}"
+                     class="block aspect-[4/5] w-full bg-slate-950 object-contain transition duration-300 group-hover:scale-[1.02]" />
+                <div class="flex items-center justify-between border-t border-sky-400/25 bg-slate-950/95 px-3 py-1.5 text-[10px] font-bold text-sky-300">
+                  <span class="truncate">Official Rules</span>
+                  <span class="shrink-0 text-slate-400 group-hover:text-amber-200">Tap to zoom</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- ==================== 7A-1. RCL-2027 OFFICIAL CAPTAINS' MEET INVITATION ==================== -->
-      <div id="captains-meet-card" class="rcl-schedule-card-3d mb-5 rounded-2xl p-4 sm:p-6">
-        <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
-        <div class="relative grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_215px] md:items-center lg:grid-cols-[minmax(0,1fr)_240px]">
-          <div class="min-w-0 space-y-4">
-            <div class="flex items-center gap-3.5 sm:gap-4">
-              <!-- Realistic Calendar View Icon Card -->
-              <div class="relative mt-1 w-[92px] shrink-0 select-none animate-[rclBadgeLevitate3d_3.8s_ease-in-out_infinite] sm:w-[104px]" aria-hidden="true">
+        <!-- 7A-1. RCL-2027 OFFICIAL CAPTAINS' MEET INVITATION -->
+        <div id="captains-meet-card" class="rcl-schedule-card-3d flex flex-col rounded-2xl p-3.5 sm:p-5">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
+          <div class="relative flex flex-1 flex-col gap-3.5 sm:gap-4">
+            <!-- Single-Row Header -->
+            <div class="flex items-center gap-2.5 sm:gap-3.5">
+              <!-- Compact Realistic Calendar View Icon Card (matched to Rulebook icon size) -->
+              <div class="relative w-[46px] shrink-0 select-none animate-[rclBadgeLevitate3d_3.8s_ease-in-out_infinite] sm:w-[58px]" aria-hidden="true">
                 <!-- Twin Metallic Calendar Binder Rings -->
-                <div class="pointer-events-none absolute -top-1.5 inset-x-0 z-20 flex justify-around px-4 sm:px-5">
-                  <span class="h-3 w-1.5 rounded-full border border-slate-400/70 bg-gradient-to-b from-slate-100 via-slate-300 to-slate-500 shadow-[0_1px_3px_rgba(0,0,0,0.65)]"></span>
-                  <span class="h-3 w-1.5 rounded-full border border-slate-400/70 bg-gradient-to-b from-slate-100 via-slate-300 to-slate-500 shadow-[0_1px_3px_rgba(0,0,0,0.65)]"></span>
+                <div class="pointer-events-none absolute -top-[3px] inset-x-0 z-20 flex justify-around px-2 sm:px-3">
+                  <span class="h-2 w-[3px] rounded-full border border-slate-400/70 bg-gradient-to-b from-slate-100 via-slate-300 to-slate-500 shadow-[0_1px_2px_rgba(0,0,0,0.65)]"></span>
+                  <span class="h-2 w-[3px] rounded-full border border-slate-400/70 bg-gradient-to-b from-slate-100 via-slate-300 to-slate-500 shadow-[0_1px_2px_rgba(0,0,0,0.65)]"></span>
                 </div>
                 <!-- Stacked Calendar Pages Beneath -->
-                <div class="pointer-events-none absolute inset-x-2 -bottom-1.5 h-2 rounded-b-lg bg-slate-400/75 shadow-sm"></div>
-                <div class="pointer-events-none absolute inset-x-1 -bottom-1 h-2 rounded-b-xl border border-slate-400/50 bg-slate-200/95 shadow-md"></div>
+                <div class="pointer-events-none absolute inset-x-1 -bottom-[3px] h-1 rounded-b-md bg-slate-400/75 shadow-sm"></div>
+                <div class="pointer-events-none absolute inset-x-0.5 -bottom-[1.5px] h-1 rounded-b-lg border border-slate-400/50 bg-slate-200/95 shadow-sm"></div>
                 <!-- Main Calendar Sheet -->
-                <div class="relative z-10 overflow-hidden rounded-xl border border-amber-300/70 bg-gradient-to-b from-white via-slate-50 to-slate-200 text-center shadow-[0_3px_0_rgba(6,10,22,0.85),0_10px_20px_-6px_rgba(245,158,11,0.38)]">
+                <div class="relative z-10 overflow-hidden rounded-lg border border-amber-300/70 bg-gradient-to-b from-white via-slate-50 to-slate-200 text-center shadow-[0_2px_0_rgba(6,10,22,0.85),0_6px_14px_-4px_rgba(245,158,11,0.38)] sm:rounded-xl">
                   <!-- Crimson Month Header Band -->
-                  <div class="relative border-b-2 border-red-900/40 bg-gradient-to-b from-red-500 via-red-600 to-red-700 px-2 pb-1 pt-2 shadow-inner">
-                    <div class="pointer-events-none absolute top-1 inset-x-0 flex justify-around px-4 sm:px-5">
-                      <span class="h-1 w-2 rounded-full bg-red-950/80 shadow-inner"></span>
-                      <span class="h-1 w-2 rounded-full bg-red-950/80 shadow-inner"></span>
-                    </div>
-                    <span class="block text-[11px] font-black uppercase leading-none tracking-[0.22em] text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)] sm:text-xs">DEC</span>
+                  <div class="relative border-b border-red-900/40 bg-gradient-to-b from-red-500 via-red-600 to-red-700 px-1 pb-[2px] pt-[4px] shadow-inner sm:pt-[5px]">
+                    <span class="block text-[6.5px] font-black uppercase leading-none tracking-[0.16em] text-white sm:text-[8px]">DEC</span>
                   </div>
                   <!-- Paper Date Face -->
-                  <div class="relative px-2 pb-1.5 pt-1 sm:pb-2 sm:pt-1.5">
-                    <div class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-b from-slate-900/15 to-transparent"></div>
-                    <span class="font-display block text-4xl font-black leading-[0.92] tracking-tight text-slate-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] sm:text-[42px]">27</span>
-                    <div class="mx-auto my-1 h-px w-4/5 border-t border-dashed border-slate-300"></div>
-                    <span class="block font-mono text-[10px] font-extrabold leading-none tracking-[0.2em] text-slate-600 sm:text-[11px]">2026</span>
-                    <!-- Subtle Curled Page Corner -->
-                    <span class="pointer-events-none absolute bottom-0 right-0 h-3 w-3 rounded-tl-md bg-gradient-to-br from-slate-200 via-slate-300 to-slate-400/90 shadow-[-1px_-1px_2px_rgba(15,23,42,0.2)]"></span>
+                  <div class="relative px-1 pb-[3px] pt-[2px] sm:pb-1 sm:pt-[3px]">
+                    <span class="font-display block text-[15px] font-black leading-[0.95] tracking-tight text-slate-900 sm:text-[19px]">27</span>
+                    <div class="mx-auto my-[1.5px] h-px w-4/5 border-t border-dashed border-slate-300"></div>
+                    <span class="block font-mono text-[6px] font-extrabold leading-none tracking-[0.14em] text-slate-600 sm:text-[7.5px]">2026</span>
+                    <span class="pointer-events-none absolute bottom-0 right-0 h-1.5 w-1.5 rounded-tl bg-gradient-to-br from-slate-200 via-slate-300 to-slate-400/90"></span>
                   </div>
                 </div>
               </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Official Invitation · Reddy's Association</span>
-                  <span class="inline-flex items-center gap-1 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+              <div class="min-w-0 flex-1 text-left">
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <span class="truncate text-[8.5px] font-bold uppercase tracking-wide text-amber-300 min-[390px]:text-[9.5px] sm:text-[11px] sm:tracking-wider">Official Invitation</span>
+                  <span class="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-1.5 py-0.5 text-[7.5px] font-extrabold uppercase tracking-wider text-emerald-300 sm:px-2 sm:text-[9.5px]">
                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                     Confirmed
                   </span>
                 </div>
-                <h3 class="font-display mt-1 text-2xl tracking-wider text-white sm:text-3xl">RCL 2027 <span class="gold-text">CAPTAINS' MEET</span></h3>
-                <p class="mt-1 text-xs leading-relaxed text-slate-200 sm:text-sm">
-                  All Team Captains are cordially invited to the Official Captains' Meet of <strong class="font-semibold text-amber-200">RCL 2027</strong> to discuss the Tournament Format, Rules, Fixtures and other important updates.
-                </p>
+                <h3 class="font-display mt-0.5 truncate text-[14.5px] leading-tight tracking-wide text-white min-[390px]:text-[16.5px] sm:text-[22px] sm:tracking-wider">RA / RCL 2027 <span class="gold-text">CAPTAINS' MEET</span></h3>
               </div>
+              <!-- Rounded Blinking Red Location Icon Button -->
+              <a href="https://www.google.com/maps?geocode=FcKtxwAdUlOgBA%3D%3D;FdS6xgAd7eOfBCkDjJAPwReuOzEnyP7QLxFI_w%3D%3D&amp;daddr=Tarunn+Party+Hall+-+RT+Nagar,+CBI+Main+Road,+Ganganagar,+Bengaluru,+Karnataka&amp;saddr=13.0861460,77.6159540&amp;dirflg=d&amp;ftid=0x3bae17c10f908c03:0xff48112fd0fec827&amp;lucs=,94231188,100821559,100849095,100838877,121816461,100798797,100848087&amp;g_ep=CAISEjI2LjUwLjEuMDM3NjU0Mjg2MBgAILq3CypFLDk0MjMxMTg4LDEwMDgyMTU1OSwxMDA4NDkwOTUsMTAwODM4ODc3LDEyMTgxNjQ2MSwxMDA3OTg3OTcsMTAwODQ4MDg3QgJJTg%3D%3D&amp;skid=899ae1ad-2ac6-4a7c-b9c6-acfd312513c2&amp;g_st=iw"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 title="Navigate to Tarunn Party Hall, RT Nagar on Google Maps"
+                 aria-label="Navigate to Captains' Meet Venue on Google Maps"
+                 class="group relative ml-auto inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-red-300/80 bg-gradient-to-b from-red-500 to-red-600 text-white shadow-[0_0_16px_rgba(239,68,68,0.85)] transition-transform duration-200 hover:scale-110 hover:from-red-400 hover:to-red-600 hover:shadow-[0_0_22px_rgba(239,68,68,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 sm:h-9 sm:w-9">
+                <span class="pointer-events-none absolute inset-0 animate-ping rounded-full bg-red-500 opacity-75"></span>
+                <span class="pointer-events-none absolute inset-0 animate-pulse rounded-full bg-red-500/60"></span>
+                <svg class="relative z-10 h-4 w-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </a>
             </div>
 
-            <!-- Event Date, Timing & Venue Details -->
-            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-              <div class="rounded-xl border border-amber-400/25 bg-slate-950/80 px-3.5 py-2.5 shadow-inner">
-                <div class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-300/90">
-                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="18" rx="2.5" />
-                    <path d="M16 2v4M8 2v4M3 10h18" />
-                  </svg>
-                  <span>Date</span>
+            <div class="h-px w-full bg-gradient-to-r from-transparent via-amber-400/30 to-transparent" aria-hidden="true"></div>
+
+            <!-- Official Invitation Card Preview (Click to open big view) -->
+            <div class="flex flex-1 items-center justify-center">
+              <div id="captains-meet-invitation-trigger"
+                   role="button"
+                   tabindex="0"
+                   aria-label="Open Official Captains' Meet Invitation poster full screen"
+                   onclick="openCardLightbox(this, 'RCL 2027 — Official Captains\' Meet Invitation · 27/12/2026 (6:00 PM – 8:00 PM) · Tarunn Party Hall, RT Nagar')"
+                   onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCardLightbox(this, 'RCL 2027 — Official Captains\' Meet Invitation · 27/12/2026 (6:00 PM – 8:00 PM) · Tarunn Party Hall, RT Nagar'); }"
+                   class="group relative mx-auto w-full max-w-[290px] cursor-pointer overflow-hidden rounded-xl border border-amber-400/45 bg-slate-950 shadow-2xl transition hover:border-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:max-w-[330px]">
+                <img src="./images/RCL_Captains_Meet_Invitation.jpeg"
+                     alt="RCL 2027 Official Captains' Meet Invitation — 27/12/2026, 6:00 PM to 8:00 PM at Tarunn Party Hall, RT Nagar"
+                     width="1200"
+                     height="1600"
+                     loading="eager"
+                     decoding="async"
+                     class="block aspect-[4/5] w-full bg-slate-950 object-contain transition duration-300 group-hover:scale-[1.02]" />
+                <div class="flex items-center justify-between border-t border-amber-400/25 bg-slate-950/95 px-3 py-1.5 text-[10px] font-bold text-amber-300">
+                  <span class="truncate">Official Invitation</span>
+                  <span class="shrink-0 text-slate-400 group-hover:text-amber-200">Tap to zoom</span>
                 </div>
-                <p class="mt-1 whitespace-nowrap font-mono text-[10px] font-extrabold tabular-nums text-white sm:text-xs">27/12/2026</p>
-                <p class="text-[11px] text-slate-400">Sunday</p>
               </div>
-
-              <div class="rounded-xl border border-amber-400/25 bg-slate-950/80 px-3.5 py-2.5 shadow-inner">
-                <div class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-300/90">
-                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9" />
-                    <polyline points="12 7 12 12 15.5 14" />
-                  </svg>
-                  <span>Timing</span>
-                </div>
-                <p class="mt-1 whitespace-nowrap font-mono text-[10px] font-extrabold tabular-nums text-white sm:text-xs">6:00 PM – 8:00 PM</p>
-                <p class="text-[11px] text-slate-400">IST · Evening Session</p>
-              </div>
-
-              <div class="rounded-xl border border-emerald-400/30 bg-slate-950/80 px-3.5 py-2.5 shadow-inner">
-                <div class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-emerald-300">
-                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 22s7-5.8 7-12a7 7 0 1 0-14 0c0 6.2 7 12 7 12Z" />
-                    <circle cx="12" cy="10" r="2.5" />
-                  </svg>
-                  <span>Venue</span>
-                </div>
-                <p class="mt-1 text-xs font-extrabold leading-snug text-white">Tarunn Party Hall</p>
-                <p class="text-[11px] text-slate-400">RT Nagar</p>
-              </div>
-            </div>
-
-            <!-- Courtesy Note & Action Controls -->
-            <div class="flex flex-col gap-3 border-t border-slate-800/80 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
-              <p class="text-xs italic font-medium text-amber-200/90">
-                "Your Presence &amp; Active Participation is Highly Appreciated."
-              </p>
-              <div class="flex shrink-0 items-center gap-2">
-                <a href="https://www.google.com/maps/dir/13.086146,77.615954/Tarunn+Party+Hall+-+RT+Nagar,+4th+main+road,+CBI+Main+Rd,+Ganganagar,+Bengaluru,+Karnataka+560032/@13.0657648,77.5772454,13z/data=!4m10!4m9!1m1!4e1!1m5!1m1!1s0x3bae17c10f908c03:0xff48112fd0fec827!2m2!1d77.5874367!2d13.0239564!3e0?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="gold-gradient rcl-control-3d inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-300/80 px-3.5 py-2 text-xs font-extrabold tracking-wide text-slate-950 shadow-md transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 22s7-5.8 7-12a7 7 0 1 0-14 0c0 6.2 7 12 7 12Z" />
-                    <circle cx="12" cy="10" r="2.5" />
-                  </svg>
-                  <span>View Location</span>
-                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7" />
-                    <path d="M7 7h10v10" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Official Invitation Card Preview -->
-          <div id="captains-meet-invitation-trigger"
-               role="button"
-               tabindex="0"
-               aria-label="Open Official Captains' Meet Invitation poster full screen"
-               onclick="openCardLightbox(this, 'RCL 2027 — Official Captains\' Meet Invitation · 27/12/2026 (6:00 PM – 8:00 PM) · Tarunn Party Hall, RT Nagar')"
-               onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCardLightbox(this, 'RCL 2027 — Official Captains\' Meet Invitation · 27/12/2026 (6:00 PM – 8:00 PM) · Tarunn Party Hall, RT Nagar'); }"
-               class="group relative mx-auto w-full max-w-[240px] cursor-pointer overflow-hidden rounded-xl border border-amber-400/45 bg-slate-950 shadow-2xl transition hover:border-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 md:max-w-none">
-            <img src="./images/RCL_Captains_Meet_Invitation.jpeg"
-                 alt="RCL 2027 Official Captains' Meet Invitation — 27/12/2026, 6:00 PM to 8:00 PM at Tarunn Party Hall, RT Nagar"
-                 loading="lazy"
-                 decoding="async"
-                 class="aspect-[3/4] w-full bg-slate-950 object-contain transition duration-300 group-hover:scale-[1.02]" />
-            <div class="flex items-center justify-between border-t border-amber-400/25 bg-slate-950/95 px-2.5 py-1.5 text-[10px] font-bold text-amber-300">
-              <span class="truncate">Official Invitation</span>
-              <span class="shrink-0 text-slate-400 group-hover:text-amber-200">Tap to zoom</span>
             </div>
           </div>
         </div>
@@ -3366,9 +3351,8 @@
               <span class="mt-1 block text-[9px] font-extrabold leading-none tracking-wider text-emerald-300">FIXTURES</span>
             </div>
             <div class="min-w-0">
-              <span class="text-[11px] font-bold tracking-wide text-emerald-400">Group Draw &amp; Live Scorecard · CricHeroes</span>
-              <h4 class="mt-0.5 text-sm font-bold text-white sm:text-lg">Group Fixtures &amp; Match Schedule Coming Soon</h4>
-              <p class="mt-0.5 text-[11px] text-slate-300 sm:text-xs">Official 8-group draw &amp; 24 league fixtures will be announced at the Captains' Meet · Ball-by-ball live scorecard on CricHeroes</p>
+              <span class="text-[9px] font-bold tracking-wide text-emerald-400">Official Captains' Draw</span>
+              <h4 class="mt-0.5 text-xs font-bold text-white sm:text-base">Group Fixtures &amp; Match Schedule Coming Soon</h4>
             </div>
           </div>
         </div>
@@ -3376,25 +3360,31 @@
 
       <!-- ==================== 7A. PUBLIC PUBLISHED DRAW & MATCH SCHEDULE ==================== -->
       <div id="public-published-schedule" class="hidden space-y-4">
-        <div class="rcl-teams-arena-3d overflow-hidden rounded-2xl border border-[#d4af37]/30 bg-gradient-to-b from-[#0b1020] via-[#070b15] to-[#050811]">
-          <div class="pointer-events-none h-[2px] w-full bg-gradient-to-r from-transparent via-[#f3d58d] to-transparent" aria-hidden="true"></div>
-          <div class="flex flex-col justify-between gap-3 border-b border-[#d4af37]/20 bg-gradient-to-r from-[#060913] via-[#0e1528]/95 to-[#060913] px-3.5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-4.5">
+        <div class="rcl-teams-arena-3d relative overflow-hidden rounded-3xl">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2.5px]" aria-hidden="true"></div>
+          <div class="relative flex flex-col justify-between gap-3 border-b border-amber-500/20 px-3.5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
             <div class="min-w-0">
-              <p class="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#e6c97a] sm:text-[11px]">OFFICIAL PUBLISHED SCHEDULE · 10 OVERS LEAGUE</p>
+              <p class="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#e6c97a] sm:text-[11px]">OFFICIAL PUBLISHED SCHEDULE</p>
               <h3 class="font-royal mt-1 text-lg font-bold tracking-[0.06em] text-[#f8f4e8] sm:text-2xl">RCL-2027 OFFICIAL GROUPS &amp; LEAGUE FIXTURES</h3>
               <p id="public-schedule-meta" class="mt-0.5 font-mono text-[11px] tabular-nums text-[#c8b482]/85 sm:text-xs">24/24 Teams · 8 Groups · 24 League Matches</p>
             </div>
-            <div class="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
+            <div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
               <button type="button" id="public-expand-all-btn"
-                      class="inline-flex min-w-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#d4af37]/30 bg-[#0b1120] px-2.5 py-1.5 text-[11px] font-semibold text-[#e6dfc8] transition hover:border-[#f3d58d]/70 hover:text-[#f6dc8d] sm:px-3.5 sm:text-xs cursor-pointer">
-                Expand All
+                      class="rcl-control-3d inline-flex min-h-[38px] min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/45 bg-slate-900/90 px-3 py-2 text-xs font-bold text-amber-200 hover:border-amber-300 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:min-h-[40px] sm:gap-2 sm:px-4 cursor-pointer">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+                <span>Expand All</span>
               </button>
               <button type="button" id="public-collapse-all-btn"
-                      class="inline-flex min-w-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#d4af37]/30 bg-[#0b1120] px-2.5 py-1.5 text-[11px] font-semibold text-[#e6dfc8] transition hover:border-[#f3d58d]/70 hover:text-[#f6dc8d] sm:px-3.5 sm:text-xs cursor-pointer">
-                Collapse All
+                      class="rcl-control-3d inline-flex min-h-[38px] min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/45 bg-slate-900/90 px-3 py-2 text-xs font-bold text-amber-200 hover:border-amber-300 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:min-h-[40px] sm:gap-2 sm:px-4 cursor-pointer">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                <span>Collapse All</span>
               </button>
               <button type="button" id="public-open-draw-studio-btn"
-                      class="hidden col-span-2 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#f3d58d]/55 bg-[#d4af37]/15 px-2.5 py-1.5 text-[11px] font-bold text-[#f6dc8d] transition hover:border-[#f6dc8d] hover:bg-[#d4af37]/25 hover:text-white sm:px-3.5 sm:text-xs cursor-pointer">
+                      class="hidden rcl-control-3d col-span-2 min-h-[38px] min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/55 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/25 hover:text-white sm:min-h-[40px] sm:px-4 cursor-pointer">
                 <span id="public-open-draw-studio-label" class="tabular-nums">Edit Draw Studio</span>
               </button>
             </div>
@@ -3403,37 +3393,47 @@
           <div class="p-3 sm:p-5 space-y-4">
             <!-- PUBLISHED SCHEDULE PDF EXPORT BUTTONS (shown once schedule is published) -->
             <div id="public-schedule-export-bar" class="hidden">
-              <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:items-center sm:justify-end sm:gap-2">
-                <button type="button" id="export-public-groups-pdf-btn" disabled
-                        title="Export League Groups(A-H) PDF"
-                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
-                  <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="flex flex-col gap-1.5 rounded-xl border border-[#d4af37]/25 bg-[#080d1b]/90 p-2 sm:flex-row sm:items-center sm:justify-end sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0">
+                <div class="flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f3d58d] sm:hidden">
+                  <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
-                  <span id="export-public-groups-pdf-label" class="truncate">Export Groups</span>
-                </button>
-                <button type="button" id="export-public-leagues-pdf-btn" disabled
-                        title="Export 24 League Matches PDF"
-                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
-                  <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span id="export-public-leagues-pdf-label" class="truncate">Export Leagues</span>
-                </button>
-                <button type="button" id="export-public-knockouts-pdf-btn" disabled
-                        title="Export Knockout Stage PDF"
-                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
-                  <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span id="export-public-knockouts-pdf-label" class="truncate">Export Knockouts</span>
-                </button>
+                  <span>Export</span>
+                </div>
+                <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:items-center sm:justify-end sm:gap-2">
+                  <button type="button" id="export-public-groups-pdf-btn" disabled
+                          title="Export League Groups(A-H) PDF"
+                          class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
+                    <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span id="export-public-groups-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Groups</span>
+                  </button>
+                  <button type="button" id="export-public-leagues-pdf-btn" disabled
+                          title="Export 24 League Matches PDF"
+                          class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
+                    <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span id="export-public-leagues-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Leagues</span>
+                  </button>
+                  <button type="button" id="export-public-knockouts-pdf-btn" disabled
+                          title="Export Knockout Stage PDF"
+                          class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
+                    <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span id="export-public-knockouts-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Knockouts</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -3451,18 +3451,16 @@
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
                       <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">League Groups (A–H)</h4>
-                      <span class="hidden text-[11px] font-medium text-[#c8b482]/80 sm:inline" aria-hidden="true">·</span>
-                      <span class="hidden font-mono text-[11px] font-semibold tabular-nums text-[#e6c97a] sm:inline">8 Royal Pools</span>
                     </div>
-                    <p class="hidden text-[11px] font-medium text-slate-400 sm:block">24 franchises seeded across 8 groups · Click any group to jump to its fixtures</p>
+                    <p class="hidden text-[11px] font-medium text-slate-400 sm:block">8 Groups</p>
                   </div>
                 </div>
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
               </button>
-              <div id="public-panel-1-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5">
-                <div id="public-groups-grid" class="grid grid-cols-2 gap-2 sm:gap-3.5 lg:grid-cols-4"></div>
+              <div id="public-panel-1-body" class="border-t border-[#d4af37]/15 p-2 sm:p-4 lg:p-5">
+                <div id="public-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3.5 lg:grid-cols-4"></div>
               </div>
             </div>
 
@@ -3481,8 +3479,6 @@
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
                       <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">24 League Matches Schedule</h4>
-                      <span class="hidden text-[11px] font-medium text-slate-500 sm:inline" aria-hidden="true">·</span>
-                      <span class="hidden font-mono text-[11px] font-semibold tabular-nums text-slate-300 sm:inline">10 Overs League</span>
                     </div>
                     <p class="hidden text-[11px] font-medium text-slate-400 sm:block">24 league fixtures · Filter instantly by group</p>
                   </div>
@@ -3517,8 +3513,6 @@
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
                       <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">Knockout Stage (Tentative)</h4>
-                      <span class="hidden text-[11px] font-medium text-[#c8b482]/75 sm:inline" aria-hidden="true">·</span>
-                      <span class="hidden font-mono text-[11px] font-semibold tabular-nums text-[#f3d58d] sm:inline">QF → SF → Grand Finale</span>
                     </div>
                     <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Championship progression bracket · Road to the RCL-2027 Trophy</p>
                   </div>
@@ -3550,10 +3544,8 @@
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
                       <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">Live On CricHeroes App</h4>
-                      <span class="hidden text-[11px] font-medium text-emerald-400/70 sm:inline" aria-hidden="true">·</span>
-                      <span class="hidden font-mono text-[11px] font-semibold text-emerald-300 sm:inline">Official Broadcast Partner</span>
                     </div>
-                    <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Real-time match center, ball-by-ball scorecards &amp; tournament leaderboard</p>
+                    <p class="hidden text-[11px] font-medium text-emerald-300/90 sm:block">Official Broadcast Partner</p>
                   </div>
                 </div>
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
@@ -3589,20 +3581,6 @@
                         <span>Open Live Match Center</span>
                         <svg class="h-4 w-4 shrink-0 text-[#f6dc8d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                       </a>
-                    </div>
-                  </div>
-                  <div class="relative z-10 mt-6 grid grid-cols-1 gap-3 border-t border-[#d4af37]/20 pt-4 text-left sm:grid-cols-3 sm:divide-x sm:divide-[#d4af37]/20">
-                    <div class="sm:pr-4">
-                      <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#e6c97a]">Ball-by-Ball Feed</p>
-                      <p class="mt-0.5 text-xs font-medium text-slate-300">Live over-by-over scoring, run rate &amp; partnerships</p>
-                    </div>
-                    <div class="sm:px-4">
-                      <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#e6c97a]">Points Table &amp; NRR</p>
-                      <p class="mt-0.5 text-xs font-medium text-slate-300">Real-time standings across Groups A–H</p>
-                    </div>
-                    <div class="sm:pl-4">
-                      <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#e6c97a]">Leaderboards &amp; MVPs</p>
-                      <p class="mt-0.5 text-xs font-medium text-slate-300">Top run-scorers, wicket-takers &amp; Player of the Match</p>
                     </div>
                   </div>
                 </div>
@@ -3830,37 +3808,47 @@
 
           <!-- STUDIO PUBLISHED SCHEDULE PDF EXPORT BUTTONS (shown once schedule is published) -->
           <div id="studio-schedule-export-bar" class="hidden">
-            <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:items-center sm:justify-end sm:gap-2">
-              <button type="button" id="export-studio-groups-pdf-btn" disabled
-                      title="Available once schedule is published"
-                      class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
-                <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="flex flex-col gap-1.5 rounded-xl border border-[#d4af37]/25 bg-[#080d1b]/90 p-2 sm:flex-row sm:items-center sm:justify-end sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0">
+              <div class="flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f3d58d] sm:hidden">
+                <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span id="export-studio-groups-pdf-label" class="truncate">Export Groups</span>
-              </button>
-              <button type="button" id="export-studio-leagues-pdf-btn" disabled
-                      title="Available once schedule is published"
-                      class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
-                <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span id="export-studio-leagues-pdf-label" class="truncate">Export Leagues</span>
-              </button>
-              <button type="button" id="export-studio-knockouts-pdf-btn" disabled
-                      title="Available once schedule is published"
-                      class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-1 py-1.5 text-[8.5px] min-[360px]:text-[9.5px] min-[410px]:text-[10.5px] font-extrabold leading-tight tracking-tight text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 min-[380px]:gap-1 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs sm:tracking-wide">
-                <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 min-[380px]:h-3 min-[380px]:w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span id="export-studio-knockouts-pdf-label" class="truncate">Export Knockouts</span>
-              </button>
+                <span>Export</span>
+              </div>
+              <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:items-center sm:justify-end sm:gap-2">
+                <button type="button" id="export-studio-groups-pdf-btn" disabled
+                        title="Available once schedule is published"
+                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
+                  <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-studio-groups-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Groups</span>
+                </button>
+                <button type="button" id="export-studio-leagues-pdf-btn" disabled
+                        title="Available once schedule is published"
+                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
+                  <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-studio-leagues-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Leagues</span>
+                </button>
+                <button type="button" id="export-studio-knockouts-pdf-btn" disabled
+                        title="Available once schedule is published"
+                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
+                  <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-studio-knockouts-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Knockouts</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -3877,7 +3865,7 @@
                 </span>
                 <div class="min-w-0">
                   <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">League Groups (A–H)</h4>
-                  <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Live group standings matrix · 8 royal pools</p>
+                  <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Live group standings matrix · 8 Groups</p>
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
@@ -3888,8 +3876,8 @@
               </div>
             </button>
 
-            <div id="draw-panel-3-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5">
-              <div id="draw-league-groups-grid" class="grid grid-cols-2 gap-2 sm:gap-3.5 lg:grid-cols-4"></div>
+            <div id="draw-panel-3-body" class="border-t border-[#d4af37]/15 p-2 sm:p-4 lg:p-5">
+              <div id="draw-league-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3.5 lg:grid-cols-4"></div>
             </div>
           </div>
 
@@ -3947,7 +3935,6 @@
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
-                <span class="hidden font-mono text-xs font-semibold text-[#f3d58d] sm:inline">QF → SF → Final</span>
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
@@ -3976,11 +3963,10 @@
                 </span>
                 <div class="min-w-0">
                   <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">Live On CricHeroes App</h4>
-                  <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Real-time match center, scorecards &amp; tournament leaderboard</p>
+                  <p class="hidden text-[11px] font-medium text-emerald-300/90 sm:block">Official Broadcast Partner</p>
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
-                <span class="hidden font-mono text-xs font-semibold text-emerald-300 sm:inline">Live Broadcast</span>
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
                   <svg class="draw-panel-chevron h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
@@ -4016,20 +4002,6 @@
                       <span>Open Live Match Center</span>
                       <svg class="h-4 w-4 shrink-0 text-[#f6dc8d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                     </a>
-                  </div>
-                </div>
-                <div class="relative z-10 mt-6 grid grid-cols-1 gap-3 border-t border-[#d4af37]/20 pt-4 text-left sm:grid-cols-3 sm:divide-x sm:divide-[#d4af37]/20">
-                  <div class="sm:pr-4">
-                    <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#e6c97a]">Ball-by-Ball Feed</p>
-                    <p class="mt-0.5 text-xs font-medium text-slate-300">Live over-by-over scoring, run rate &amp; partnerships</p>
-                  </div>
-                  <div class="sm:px-4">
-                    <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#e6c97a]">Points Table &amp; NRR</p>
-                    <p class="mt-0.5 text-xs font-medium text-slate-300">Real-time standings across Groups A–H</p>
-                  </div>
-                  <div class="sm:pl-4">
-                    <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#e6c97a]">Leaderboards &amp; MVPs</p>
-                    <p class="mt-0.5 text-xs font-medium text-slate-300">Top run-scorers, wicket-takers &amp; Player of the Match</p>
                   </div>
                 </div>
               </div>
@@ -5448,7 +5420,7 @@
       attachTilt(document.getElementById("mobile-menu"), ".rcl-menu-3d-item", 12, 14);
       attachTilt(document.getElementById("format"), ".rcl-format-card-3d", 14, 16);
       attachTilt(document.getElementById("teams-grid"), "article, button", 12, 14);
-      attachTilt(document.getElementById("schedule"), ".rcl-schedule-card-3d", 5, 6, "a, button, #captains-meet-invitation-trigger");
+      attachTilt(document.getElementById("schedule"), ".rcl-schedule-card-3d", 5, 6, "a, button, #captains-meet-invitation-trigger, #tournament-rules-poster-trigger");
       attachTilt(document.getElementById("public-published-schedule"), ".rcl-studio-card-3d", 5, 6);
       attachTilt(document.getElementById("captains-draw-studio"), ".rcl-studio-card-3d", 5, 6);
       attachTilt(document.getElementById("organisers"), ".organiser-smart-card", 16, 18);
@@ -7412,8 +7384,9 @@
     }
 
     const LIVE_VISITORS_COLLECTION = "liveVisitors";
-    const LIVE_VISITOR_TTL_MS = 120000;
-    const LIVE_VISITOR_HEARTBEAT_MS = 45000;
+    const LIVE_VISITOR_TTL_MS = 65000;
+    const LIVE_VISITOR_HEARTBEAT_MS = 25000;
+    const LIVE_VISITOR_STALE_DELETE_MS = 300000;
 
     function getOrCreateLiveTabSessionId() {
       const storageKey = "rcl_live_tab_sid_v2";
@@ -7455,6 +7428,7 @@
     let liveVisitorsSseEverConnected = false;
     let liveVisitorsSseCount = 0;
     let liveVisitorsFirestoreUnsub = null;
+    let liveVisitorsFirestoreSynced = false;
     let liveVisitorsFirestoreDocs = [];
     let liveVisitorsFirestoreCount = 0;
     let liveVisitorsClockOffsetMs = 0;
@@ -7463,8 +7437,12 @@
     let liveVisitorsSweepTimer = null;
     let activeVisitorDocRef = null;
     let activeVisitorDocId = "";
+    let activeVisitorDocExists = false;
+    let activeVisitorWriteInFlight = false;
     let activeVisitorHeartbeatTimer = null;
     let activeVisitorLastWriteAt = 0;
+    let staleVisitorCleanupCount = 0;
+    const staleVisitorCleanupAttempted = new Set();
     let displayedLiveVisitorsCount = 1;
     let liveVisitorsHasSyncedOnce = false;
 
@@ -7516,20 +7494,42 @@
       spawnLiveVisitorDelta(delta);
     }
 
+    function getEstimatedLiveServerNowMs() {
+      if (liveVisitorsClockCalibrated) {
+        return Date.now() + liveVisitorsClockOffsetMs;
+      }
+      return liveVisitorsMaxServerSeenMs > 0 ? liveVisitorsMaxServerSeenMs : Date.now();
+    }
+
     function recomputeAndRenderLiveVisitors() {
-      const estimatedServerNow = liveVisitorsClockCalibrated
-        ? (Date.now() + liveVisitorsClockOffsetMs)
-        : Math.max(Date.now(), liveVisitorsMaxServerSeenMs);
+      const estimatedServerNow = getEstimatedLiveServerNowMs();
       const cutoffMs = estimatedServerNow - LIVE_VISITOR_TTL_MS;
       let activeFsCount = 0;
+      let includesSelf = false;
       for (const entry of liveVisitorsFirestoreDocs) {
-        if (entry.active && (entry.hasPendingWrite || entry.lastSeenMs >= cutoffMs)) {
+        const isFresh = entry.active && (entry.hasPendingWrite || entry.lastSeenMs >= cutoffMs);
+        if (isFresh) {
           activeFsCount += 1;
+          if (entry.id === activeVisitorDocId) {
+            includesSelf = true;
+          }
         }
+      }
+      // If this visible tab is active and waiting on its first write ack, include self without double counting
+      if (
+        liveVisitorsFirestoreSynced
+        && activeVisitorDocId
+        && document.visibilityState !== "hidden"
+        && !includesSelf
+      ) {
+        activeFsCount += 1;
       }
       liveVisitorsFirestoreCount = activeFsCount;
 
-      const nextCount = Math.max(1, liveVisitorsSseCount, liveVisitorsFirestoreCount);
+      // Use Firestore as the single cross-device source of truth once synced; only fall back to SSE before sync
+      const nextCount = liveVisitorsFirestoreSynced
+        ? Math.max(1, liveVisitorsFirestoreCount)
+        : Math.max(1, liveVisitorsSseCount);
       const prevCount = displayedLiveVisitorsCount;
       const changed = liveVisitorsHasSyncedOnce && nextCount !== prevCount;
 
@@ -7553,7 +7553,7 @@
     }
 
     function connectLiveVisitorsSse() {
-      if (typeof EventSource === "undefined") return;
+      if (liveVisitorsFirestoreSynced || typeof EventSource === "undefined") return;
       const host = String(window.location.hostname || "").toLowerCase();
       if (
         host === "rcl-cricket-hub.com"
@@ -7571,6 +7571,10 @@
 
       source.addEventListener("visitors", (event) => {
         liveVisitorsSseEverConnected = true;
+        if (liveVisitorsFirestoreSynced) {
+          disconnectLiveVisitorsSse({ sendLeaveBeacon: false });
+          return;
+        }
         try {
           const payload = JSON.parse(event.data || "{}");
           const parsedLive = Number(payload.liveCount);
@@ -7612,36 +7616,87 @@
     }
 
     async function writeFirestoreVisitorHeartbeat(docRef) {
-      if (!firebaseDb || !docRef) return;
+      if (!firebaseDb || !docRef || activeVisitorWriteInFlight) return;
+      activeVisitorWriteInFlight = true;
       activeVisitorLastWriteAt = Date.now();
       try {
-        await updateDoc(docRef, {
-          active: true,
-          lastSeenAt: serverTimestamp()
-        });
-      } catch (error) {
-        const isNotFound = error?.code === "not-found" || /no document to update/i.test(String(error?.message || ""));
-        if (isNotFound) {
+        let shouldCreate = !activeVisitorDocExists;
+        if (shouldCreate) {
+          try {
+            const existingSnap = await getDoc(docRef);
+            shouldCreate = !existingSnap.exists();
+            if (!shouldCreate) {
+              activeVisitorDocExists = true;
+            }
+          } catch (_) {
+            shouldCreate = true;
+          }
+        }
+
+        if (shouldCreate) {
           try {
             await setDoc(docRef, {
               active: true,
               joinedAt: serverTimestamp(),
               lastSeenAt: serverTimestamp()
             });
+            activeVisitorDocExists = true;
+            return;
           } catch (createErr) {
+            if (createErr?.code === "permission-denied" || createErr?.code === "already-exists") {
+              await updateDoc(docRef, {
+                active: true,
+                lastSeenAt: serverTimestamp()
+              });
+              activeVisitorDocExists = true;
+              return;
+            }
             try {
               handleFirestoreError(createErr, OperationType.CREATE, `${LIVE_VISITORS_COLLECTION}/${docRef.id}`);
             } catch (_) {
               // Structured error already logged
             }
-          }
-        } else if (error?.code !== "permission-denied") {
-          try {
-            handleFirestoreError(error, OperationType.UPDATE, `${LIVE_VISITORS_COLLECTION}/${docRef.id}`);
-          } catch (_) {
-            // Structured error already logged
+            return;
           }
         }
+
+        try {
+          await updateDoc(docRef, {
+            active: true,
+            lastSeenAt: serverTimestamp()
+          });
+          activeVisitorDocExists = true;
+        } catch (updateErr) {
+          const mayBeDeleted =
+            updateErr?.code === "not-found"
+            || updateErr?.code === "permission-denied"
+            || /no document to update/i.test(String(updateErr?.message || ""));
+          if (mayBeDeleted) {
+            try {
+              await setDoc(docRef, {
+                active: true,
+                joinedAt: serverTimestamp(),
+                lastSeenAt: serverTimestamp()
+              });
+              activeVisitorDocExists = true;
+            } catch (recreateErr) {
+              activeVisitorDocExists = false;
+              try {
+                handleFirestoreError(recreateErr, OperationType.CREATE, `${LIVE_VISITORS_COLLECTION}/${docRef.id}`);
+              } catch (_) {
+                // Structured error already logged
+              }
+            }
+          } else {
+            try {
+              handleFirestoreError(updateErr, OperationType.UPDATE, `${LIVE_VISITORS_COLLECTION}/${docRef.id}`);
+            } catch (_) {
+              // Structured error already logged
+            }
+          }
+        }
+      } finally {
+        activeVisitorWriteInFlight = false;
       }
     }
 
@@ -7654,18 +7709,16 @@
       if (deleteCurrentDoc && refToRemove) {
         activeVisitorDocRef = null;
         activeVisitorDocId = "";
+        activeVisitorDocExists = false;
         deleteDoc(refToRemove).catch(() => {});
       }
     }
 
-    function syncFirestoreVisitorPresence(user) {
+    function syncFirestoreVisitorPresence(_user) {
       if (!firebaseDb) return;
-      const nextUid = user?.uid || "";
-      const safeDocId = nextUid
-        ? `${nextUid}-${liveTabSessionId}`.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 128)
-        : `pub-${liveTabSessionId}`;
-      if (nextUid && !safeDocId.startsWith(`${nextUid}-`)) return;
-      if (!nextUid && !/^pub-[a-z0-9]{16,40}$/.test(safeDocId)) return;
+      // Keep one stable doc ID per browser tab across auth transitions so a single tab never double-counts
+      const safeDocId = `pub-${liveTabSessionId}`;
+      if (!/^pub-[a-z0-9]{16,40}$/.test(safeDocId)) return;
 
       if (safeDocId === activeVisitorDocId && activeVisitorDocRef) {
         return;
@@ -7675,11 +7728,14 @@
       }
 
       activeVisitorDocId = safeDocId;
+      activeVisitorDocExists = false;
       activeVisitorDocRef = doc(firebaseDb, LIVE_VISITORS_COLLECTION, safeDocId);
-      writeFirestoreVisitorHeartbeat(activeVisitorDocRef);
+      if (document.visibilityState !== "hidden") {
+        writeFirestoreVisitorHeartbeat(activeVisitorDocRef);
+      }
 
       activeVisitorHeartbeatTimer = window.setInterval(() => {
-        if (!activeVisitorDocRef) return;
+        if (!activeVisitorDocRef || document.visibilityState === "hidden") return;
         writeFirestoreVisitorHeartbeat(activeVisitorDocRef);
       }, LIVE_VISITOR_HEARTBEAT_MS);
     }
@@ -7707,7 +7763,7 @@
           const hasPendingWrite = Boolean(docSnap.metadata?.hasPendingWrites || !hasServerTs);
           const lastSeenMs = hasServerTs
             ? ts.toMillis()
-            : (liveVisitorsClockCalibrated ? nowMs + liveVisitorsClockOffsetMs : nowMs);
+            : (liveVisitorsClockCalibrated ? nowMs + liveVisitorsClockOffsetMs : (maxServerMs || nowMs));
           if (hasServerTs && lastSeenMs > maxServerMs) {
             maxServerMs = lastSeenMs;
           }
@@ -7718,7 +7774,8 @@
             && activeVisitorLastWriteAt > 0
             && Math.abs(nowMs - activeVisitorLastWriteAt) < 15000
           ) {
-            liveVisitorsClockOffsetMs = lastSeenMs - activeVisitorLastWriteAt;
+            const writeMidMs = Math.round((activeVisitorLastWriteAt + nowMs) / 2);
+            liveVisitorsClockOffsetMs = lastSeenMs - writeMidMs;
             liveVisitorsClockCalibrated = true;
           }
           docs.push({
@@ -7730,7 +7787,30 @@
         });
         liveVisitorsMaxServerSeenMs = maxServerMs;
         liveVisitorsFirestoreDocs = docs;
+        if (!liveVisitorsFirestoreSynced) {
+          liveVisitorsFirestoreSynced = true;
+          disconnectLiveVisitorsSse({ sendLeaveBeacon: false });
+        }
         recomputeAndRenderLiveVisitors();
+
+        // Opportunistically clean up abandoned guest presence docs older than 5 minutes (max 5 per session)
+        if (staleVisitorCleanupCount < 5 && maxServerMs > 0) {
+          const staleCutoff = getEstimatedLiveServerNowMs() - LIVE_VISITOR_STALE_DELETE_MS;
+          for (const entry of docs) {
+            if (staleVisitorCleanupCount >= 5) break;
+            if (
+              entry.id !== activeVisitorDocId
+              && !entry.hasPendingWrite
+              && /^pub-[a-z0-9]{16,40}$/.test(entry.id)
+              && entry.lastSeenMs < staleCutoff
+              && !staleVisitorCleanupAttempted.has(entry.id)
+            ) {
+              staleVisitorCleanupAttempted.add(entry.id);
+              staleVisitorCleanupCount += 1;
+              deleteDoc(doc(firebaseDb, LIVE_VISITORS_COLLECTION, entry.id)).catch(() => {});
+            }
+          }
+        }
       }, (error) => {
         try {
           handleFirestoreError(error, OperationType.LIST, LIVE_VISITORS_COLLECTION);
@@ -7741,10 +7821,10 @@
 
       if (!liveVisitorsSweepTimer) {
         liveVisitorsSweepTimer = window.setInterval(() => {
-          if (liveVisitorsFirestoreDocs.length > 0) {
+          if (liveVisitorsFirestoreSynced || liveVisitorsFirestoreDocs.length > 0) {
             recomputeAndRenderLiveVisitors();
           }
-        }, 15000);
+        }, 10000);
       }
     }
 
@@ -7760,21 +7840,22 @@
 
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) {
-        connectLiveVisitorsSse();
+        if (!liveVisitorsFirestoreSynced) connectLiveVisitorsSse();
         syncFirestoreVisitorPresence(firebaseAuth?.currentUser || null);
       }
     });
 
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
-        if (!liveVisitorsSseSource && liveVisitorsSseEverConnected) {
+        if (!liveVisitorsFirestoreSynced && !liveVisitorsSseSource && liveVisitorsSseEverConnected) {
           connectLiveVisitorsSse();
         }
         if (!activeVisitorDocRef) {
           syncFirestoreVisitorPresence(firebaseAuth?.currentUser || null);
-        } else if (Date.now() - activeVisitorLastWriteAt >= 15000) {
+        } else if (Date.now() - activeVisitorLastWriteAt >= 10000) {
           writeFirestoreVisitorHeartbeat(activeVisitorDocRef);
         }
+        recomputeAndRenderLiveVisitors();
       }
     });
 
@@ -9674,15 +9755,36 @@
     window.applyTeamFilters();
     startTeamSync();
 
-    // Countdown to Entry Fee Last Date: Dec 10, 2026
-    const deadlineDate = new Date("Dec 10, 2026 23:59:59").getTime();
+    // Countdown to RCL-2027 Captains' Meet: Dec 27, 2026, 6:00 PM – 8:00 PM IST
+    const captainsMeetStartTime = new Date("2026-12-27T18:00:00+05:30").getTime();
+    const captainsMeetEndTime = new Date("2026-12-27T20:00:00+05:30").getTime();
     function updateCountdown() {
-      const diff = deadlineDate - Date.now();
-      if (diff <= 0) return;
-      document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-      document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+      const now = Date.now();
+      const diff = captainsMeetStartTime - now;
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+      const badgeEl = document.getElementById("captains-meet-countdown-badge");
+      if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+      if (diff <= 0) {
+        daysEl.innerText = "00";
+        hoursEl.innerText = "00";
+        minutesEl.innerText = "00";
+        secondsEl.innerText = "00";
+        if (badgeEl) {
+          badgeEl.textContent = now <= captainsMeetEndTime
+            ? "🔴 LIVE NOW • RCL-2027 Captains' Meet · DEC 27, 2026 · 6:00 PM – 8:00 PM"
+            : "✅ RCL-2027 Captains' Meet Concluded • DEC 27, 2026";
+        }
+        return;
+      }
+
+      daysEl.innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      hoursEl.innerText = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
+      minutesEl.innerText = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
+      secondsEl.innerText = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, "0");
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
@@ -13047,9 +13149,9 @@
       }
 
       schedulePdfExportInProgress = true;
-      const originalLabel = labelEl ? labelEl.textContent : "Export";
+      const originalLabelHtml = labelEl ? labelEl.innerHTML : "Export";
       if (btnEl) btnEl.disabled = true;
-      if (labelEl) labelEl.textContent = "Preparing PDF…";
+      if (labelEl) labelEl.textContent = "Exporting…";
 
       try {
         const canvas = await renderCanvas();
@@ -13079,7 +13181,7 @@
       } finally {
         schedulePdfExportInProgress = false;
         if (btnEl) btnEl.disabled = !isPublishedReady;
-        if (labelEl) labelEl.textContent = originalLabel;
+        if (labelEl) labelEl.innerHTML = originalLabelHtml;
       }
     }
 
@@ -13621,65 +13723,50 @@
           const isHighlight = highlightCode && highlightCode === code;
           if (entry) {
             const avatar = entry.logoUrl
-              ? `<img src="${escapeDrawHtml(entry.logoUrl)}" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-4.5 w-4.5 shrink-0 rounded border ${borderAccent} bg-[#060913] object-contain sm:h-7 sm:w-7 sm:rounded-md" />`
-              : `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" class="h-4.5 w-4.5 shrink-0 rounded border ${borderAccent} bg-[#060913] object-contain opacity-95 sm:h-7 sm:w-7 sm:rounded-md" />`;
+              ? `<img src="${escapeDrawHtml(entry.logoUrl)}" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-4 w-4 shrink-0 rounded border ${borderAccent} bg-[#060913] object-contain sm:h-7 sm:w-7 sm:rounded-md" />`
+              : `<img src="./images/RCL_Logo.jpeg" alt="${escapeDrawHtml(entry.teamName)}" referrerpolicy="no-referrer" class="h-4 w-4 shrink-0 rounded border ${borderAccent} bg-[#060913] object-contain opacity-95 sm:h-7 sm:w-7 sm:rounded-md" />`;
             return `
-              <div class="rcl-classic-team-row flex items-center gap-1.5 rounded-lg ${isHighlight ? "!border-[#f6dc8d] !bg-[#d4af37]/15 rcl-slot-spotlight" : ""} px-1.5 py-1.5 sm:gap-2.5 sm:px-2.5 sm:py-2">
-                <span class="font-mono text-[8.5px] font-bold tabular-nums ${textAccent} w-4 shrink-0 sm:w-5 sm:text-[11px]">${code}</span>
+              <div class="rcl-classic-team-row flex items-center gap-1 rounded-lg ${isHighlight ? "!border-[#f6dc8d] !bg-[#d4af37]/15 rcl-slot-spotlight" : ""} px-1 py-1 sm:gap-2.5 sm:px-2.5 sm:py-2">
+                <span class="font-mono text-[7.5px] font-bold tabular-nums ${textAccent} w-3.5 shrink-0 sm:w-5 sm:text-[11px]">${code}</span>
                 ${avatar}
                 <div class="min-w-0 flex-1">
-                  <p class="text-[8.5px] min-[390px]:text-[9.5px] font-semibold leading-[1.2] tracking-tight text-[#f8f4e8] break-words sm:truncate sm:text-xs sm:tracking-normal" title="${escapeDrawHtml(entry.teamName)}">${escapeDrawHtml(entry.teamName)}</p>
-                  <p class="text-[7px] min-[390px]:text-[8px] leading-[1.2] tracking-tight text-slate-400 break-words sm:truncate sm:text-[10.5px] sm:tracking-normal" title="${escapeDrawHtml(entry.captainName)}">${escapeDrawHtml(entry.captainName)}</p>
+                  <p class="text-[6.5px] min-[390px]:text-[7.5px] font-semibold leading-[1.2] tracking-tight text-[#f8f4e8] break-words sm:truncate sm:text-[10px] sm:tracking-normal" title="${escapeDrawHtml(entry.teamName)}">${escapeDrawHtml(entry.teamName)}</p>
+                  <p class="text-[6px] min-[390px]:text-[6.5px] leading-[1.2] tracking-tight text-slate-400 break-words sm:truncate sm:text-[9px] sm:tracking-normal" title="${escapeDrawHtml(entry.captainName)}">${escapeDrawHtml(entry.captainName)}</p>
                 </div>
               </div>
             `;
           }
           return `
-            <div class="flex items-center gap-1.5 rounded-lg border border-dashed border-[#d4af37]/20 bg-[#070b15]/60 px-1.5 py-1.5 sm:gap-2.5 sm:px-2.5 sm:py-2">
-              <span class="font-mono text-[8.5px] font-semibold tabular-nums ${textAccent} opacity-65 w-4 shrink-0 sm:w-5 sm:text-[11px]">${code}</span>
-              <span class="truncate text-[8.5px] text-slate-500 sm:text-xs">Awaiting draw…</span>
+            <div class="flex items-center gap-1 rounded-lg border border-dashed border-[#d4af37]/20 bg-[#070b15]/60 px-1 py-1 sm:gap-2.5 sm:px-2.5 sm:py-2">
+              <span class="font-mono text-[7.5px] font-semibold tabular-nums ${textAccent} opacity-65 w-3.5 shrink-0 sm:w-5 sm:text-[11px]">${code}</span>
+              <span class="truncate text-[7px] text-slate-500 sm:text-[10px]">Awaiting draw…</span>
             </div>
           `;
         }).join("");
 
-        const fixturesJumpHtml = onSelectGroup
-          ? `<button type="button" data-group-jump="${group}" title="View Group ${group} league fixtures"
-                     class="inline-flex items-center gap-0.5 text-[8.5px] font-semibold tracking-wide text-[#c8b482] transition hover:text-[#f6dc8d] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#f3d58d] cursor-pointer sm:text-[10.5px]">
-               <span>Fixtures</span><span aria-hidden="true">→</span>
-             </button>`
-          : "";
-
         return `
           <div class="rcl-classic-card group min-w-0 overflow-hidden rounded-xl ${filledInGroup === 3 ? "ring-1 ring-[#d4af37]/30" : ""}">
             <div class="h-[2px] w-full ${cardStyle.bar}"></div>
-            <div class="p-2 sm:p-3.5">
+            <div class="p-1.5 sm:p-3.5">
               <div class="flex items-center justify-between gap-1.5">
                 <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
                   <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${cardStyle.crestBg} font-royal text-[10px] font-extrabold shadow-inner sm:h-7 sm:w-7 sm:text-xs">${group}</span>
                   <div class="min-w-0">
-                    <h5 class="font-royal truncate text-[10.5px] font-bold tracking-[0.06em] text-[#f8f4e8] sm:text-[13px]">Group ${group}</h5>
-                    <span class="block font-mono text-[8px] tabular-nums ${filledInGroup === 3 ? `${textAccent} font-semibold` : "text-slate-400"} sm:text-[10px]">${filledInGroup}/3${filledInGroup === 3 ? " Sealed" : " Teams"}</span>
+                    <h5 class="font-royal truncate text-[10px] font-bold tracking-[0.06em] text-[#f8f4e8] sm:text-[13px]">Group ${group}</h5>
+                    <span class="block font-mono text-[7.5px] tabular-nums ${filledInGroup === 3 ? `${textAccent} font-semibold` : "text-slate-400"} sm:text-[10px]">${filledInGroup}/3${filledInGroup === 3 ? " Sealed" : " Teams"}</span>
                   </div>
                 </div>
-                <div class="shrink-0 text-right">
-                  ${fixturesJumpHtml}
-                </div>
               </div>
-              <div class="mt-2 mb-2 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06] sm:mt-2.5 sm:mb-2.5">
+              <div class="mt-1.5 mb-1.5 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06] sm:mt-2.5 sm:mb-2.5">
                 <div class="h-full ${cardStyle.progressBar} transition-all duration-300" style="width:${progressPct}%"></div>
               </div>
-              <div class="space-y-1.5 sm:space-y-2">${rowsHtml}</div>
+              <div class="space-y-1 sm:space-y-2">${rowsHtml}</div>
             </div>
           </div>
         `;
       }).join("");
 
       containerEl.innerHTML = html;
-      if (onSelectGroup) {
-        containerEl.querySelectorAll("button[data-group-jump]").forEach((btn) => {
-          btn.addEventListener("click", () => onSelectGroup(btn.dataset.groupJump));
-        });
-      }
       return completeCount;
     }
 
@@ -13829,11 +13916,11 @@
           ? "text-slate-500 font-medium"
           : (teamBWon ? "text-emerald-300 font-extrabold" : "text-[#f8f4e8] font-bold");
         const avatarA = !teamAPending
-          ? `<img src="${escapeDrawHtml(m.logoA || "./images/RCL_Logo.jpeg")}" alt="${escapeDrawHtml(m.teamA)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-6 w-6 shrink-0 rounded-md border ${teamAWon ? "border-emerald-400/75" : borderAccent} bg-[#060913] object-contain shadow-sm sm:h-7 sm:w-7" />`
-          : `<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-dashed border-[#d4af37]/25 bg-[#070b15] font-mono text-[8.5px] font-bold text-slate-500 sm:h-7 sm:w-7">${escapeDrawHtml(m.slotA)}</span>`;
+          ? `<img src="${escapeDrawHtml(m.logoA || "./images/RCL_Logo.jpeg")}" alt="${escapeDrawHtml(m.teamA)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-5 w-5 shrink-0 rounded border ${teamAWon ? "border-emerald-400/75" : borderAccent} bg-[#060913] object-contain shadow-sm sm:h-7 sm:w-7 sm:rounded-md" />`
+          : `<span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-dashed border-[#d4af37]/25 bg-[#070b15] font-mono text-[7.5px] font-bold text-slate-500 sm:h-7 sm:w-7 sm:rounded-md sm:text-[8.5px]">${escapeDrawHtml(m.slotA)}</span>`;
         const avatarB = !teamBPending
-          ? `<img src="${escapeDrawHtml(m.logoB || "./images/RCL_Logo.jpeg")}" alt="${escapeDrawHtml(m.teamB)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-6 w-6 shrink-0 rounded-md border ${teamBWon ? "border-emerald-400/75" : borderAccent} bg-[#060913] object-contain shadow-sm sm:h-7 sm:w-7" />`
-          : `<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-dashed border-[#d4af37]/25 bg-[#070b15] font-mono text-[8.5px] font-bold text-slate-500 sm:h-7 sm:w-7">${escapeDrawHtml(m.slotB)}</span>`;
+          ? `<img src="${escapeDrawHtml(m.logoB || "./images/RCL_Logo.jpeg")}" alt="${escapeDrawHtml(m.teamB)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-5 w-5 shrink-0 rounded border ${teamBWon ? "border-emerald-400/75" : borderAccent} bg-[#060913] object-contain shadow-sm sm:h-7 sm:w-7 sm:rounded-md" />`
+          : `<span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-dashed border-[#d4af37]/25 bg-[#070b15] font-mono text-[7.5px] font-bold text-slate-500 sm:h-7 sm:w-7 sm:rounded-md sm:text-[8.5px]">${escapeDrawHtml(m.slotB)}</span>`;
         const centerCrestHtml = buildMatchCenterCrestHtml(matchLabel, {
           stageMeta: `${matchLabel} · Group ${m.group} · Day ${m.round}`,
           teamA: m.teamA,
@@ -13855,19 +13942,19 @@
                 </div>
                 <span class="shrink-0 font-mono text-[9px] font-semibold tracking-wider text-[#c8b482] tabular-nums sm:text-[10px]">10 OVERS</span>
               </div>
-              <div class="mt-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:mt-2.5 sm:gap-2.5">
-                <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
+              <div class="mt-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 sm:mt-2.5 sm:gap-2.5">
+                <div class="flex min-w-0 items-center gap-1 sm:gap-2">
                   ${avatarA}
                   <div class="min-w-0 flex-1">
-                    <span class="block font-mono text-[8px] font-semibold tabular-nums ${textAccent} opacity-90 sm:text-[9px]">${escapeDrawHtml(m.slotA)}</span>
-                    <span class="block text-[7.5px] min-[390px]:text-[8px] leading-[1.2] tracking-tight break-words sm:truncate sm:text-[9px] sm:tracking-normal ${teamAClass}" title="${escapeDrawHtml(m.teamA)}">${escapeDrawHtml(m.teamA)}</span>
+                    <span class="block font-mono text-[6.5px] font-semibold tabular-nums ${textAccent} opacity-90 sm:text-[9px]">${escapeDrawHtml(m.slotA)}</span>
+                    <span class="block text-[6px] min-[390px]:text-[6.5px] leading-[1.2] tracking-tight break-words sm:truncate sm:text-[9px] sm:tracking-normal ${teamAClass}" title="${escapeDrawHtml(m.teamA)}">${escapeDrawHtml(m.teamA)}</span>
                   </div>
                 </div>
                 ${centerCrestHtml}
-                <div class="flex min-w-0 items-center justify-end gap-1.5 text-right sm:gap-2">
+                <div class="flex min-w-0 items-center justify-end gap-1 text-right sm:gap-2">
                   <div class="min-w-0 flex-1">
-                    <span class="block font-mono text-[8px] font-semibold tabular-nums ${textAccent} opacity-90 sm:text-[9px]">${escapeDrawHtml(m.slotB)}</span>
-                    <span class="block text-[7.5px] min-[390px]:text-[8px] leading-[1.2] tracking-tight break-words sm:truncate sm:text-[9px] sm:tracking-normal ${teamBClass}" title="${escapeDrawHtml(m.teamB)}">${escapeDrawHtml(m.teamB)}</span>
+                    <span class="block font-mono text-[6.5px] font-semibold tabular-nums ${textAccent} opacity-90 sm:text-[9px]">${escapeDrawHtml(m.slotB)}</span>
+                    <span class="block text-[6px] min-[390px]:text-[6.5px] leading-[1.2] tracking-tight break-words sm:truncate sm:text-[9px] sm:tracking-normal ${teamBClass}" title="${escapeDrawHtml(m.teamB)}">${escapeDrawHtml(m.teamB)}</span>
                   </div>
                   ${avatarB}
                 </div>
@@ -14041,8 +14128,9 @@
                   <div class="mx-auto mt-3 h-px w-24 bg-gradient-to-r from-transparent via-[#f3d58d]/60 to-transparent" aria-hidden="true"></div>
                   <div class="mt-2.5 space-y-1 text-center tabular-nums">
                     <p class="font-royal text-[11px] font-bold tracking-wider text-[#f6dc8d] sm:text-xs">Champions Trophy + ₹1,11,111/-</p>
-                    <p class="font-royal text-[10px] font-semibold tracking-wider text-slate-200 sm:text-[11px]">Runners Trophy + ₹66,666/-</p>
-                    <p class="pt-0.5 text-[9.5px] font-medium leading-snug text-[#c8b482] sm:text-[10.5px]">Best Batsman &amp; Best Bowler of the Tournament · ₹11,111/-</p>
+                    <p class="font-royal text-[10px] font-semibold tracking-wider text-[#f6dc8d] sm:text-[11px]">Runners Trophy + ₹66,666/-</p>
+                    <p class="pt-0.5 text-[8.5px] font-medium leading-snug text-[#c8b482] sm:text-[9.5px]">Best Batsman of the Tournament · ₹11,111/-</p>
+                    <p class="text-[8.5px] font-medium leading-snug text-[#c8b482] sm:text-[9.5px]">Best Bowler of the Tournament · ₹11,111/-</p>
                   </div>
                 </div>
                 ${buildMatchResultBottomBar("M31")}
@@ -16369,26 +16457,26 @@
         player.name.toLowerCase().includes(query) ||
         String(player.role || "").toLowerCase().includes(query)
       ));
-      row.className = "rcl-squad-player-row flex items-center justify-between gap-2.5 px-2.5 py-2";
+      row.className = "rcl-squad-player-row flex items-center justify-between gap-2 px-2 py-1.5";
       if (isMatch) {
         row.setAttribute("data-match", "true");
       }
 
       const left = document.createElement("div");
-      left.className = "flex min-w-0 items-center gap-2.5";
+      left.className = "flex min-w-0 items-center gap-2";
 
       const num = document.createElement("span");
-      num.className = "w-6 shrink-0 font-mono text-[11px] font-bold tabular-nums text-amber-400/90";
+      num.className = "w-5 shrink-0 font-mono text-[10px] font-bold tabular-nums text-amber-400/90";
       num.textContent = String(orderNumber).padStart(2, "0");
 
       const nameWrap = document.createElement("div");
-      nameWrap.className = "flex min-w-0 items-center gap-1.5";
+      nameWrap.className = "flex min-w-0 items-center gap-1";
 
       const nameEl = document.createElement("span");
       const isCaptain = Boolean(player.tag && /(^|\s)C(\s|$)/.test(player.tag));
       nameEl.className = isCaptain
-        ? "truncate text-[13px] font-bold text-amber-200"
-        : "truncate text-[13px] font-medium text-slate-100";
+        ? "truncate text-[11.5px] font-bold text-amber-200 sm:text-xs"
+        : "truncate text-[11.5px] font-medium text-slate-100 sm:text-xs";
       nameEl.textContent = player.name;
       nameEl.title = player.name;
       nameWrap.append(nameEl);
@@ -16396,10 +16484,10 @@
       if (player.tag) {
         const tagEl = document.createElement("span");
         tagEl.className = isCaptain
-          ? "shrink-0 text-[10px] font-extrabold tracking-wide text-amber-400"
+          ? "shrink-0 text-[9px] font-extrabold tracking-wide text-amber-400 sm:text-[9.5px]"
           : player.tag.includes("VC")
-            ? "shrink-0 text-[10px] font-extrabold tracking-wide text-orange-300"
-            : "shrink-0 text-[10px] font-bold tracking-wide text-sky-300";
+            ? "shrink-0 text-[9px] font-extrabold tracking-wide text-orange-300 sm:text-[9.5px]"
+            : "shrink-0 text-[9px] font-bold tracking-wide text-sky-300 sm:text-[9.5px]";
         tagEl.textContent = `(${player.tag})`;
         nameWrap.append(tagEl);
       }
@@ -16409,7 +16497,7 @@
 
       if (player.role) {
         const roleEl = document.createElement("span");
-        roleEl.className = "shrink-0 text-right text-[11px] font-medium text-slate-400";
+        roleEl.className = "shrink-0 text-right text-[10px] font-medium text-slate-400";
         roleEl.textContent = player.role;
         row.append(roleEl);
       }
@@ -17097,26 +17185,26 @@
         const bodyId = `squad-panel-body-${squad.id}`;
 
         const panel = document.createElement("article");
-        panel.className = "rcl-squad-panel rounded-2xl";
+        panel.className = "rcl-squad-panel rounded-xl";
         panel.setAttribute("data-squad-id", squad.id);
         panel.setAttribute("data-expanded", isExpanded ? "true" : "false");
 
         const trigger = document.createElement("button");
         trigger.type = "button";
-        trigger.className = "rcl-squad-trigger flex w-full items-center gap-3.5 px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400";
+        trigger.className = "rcl-squad-trigger flex w-full items-center gap-2.5 px-2.5 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400 sm:gap-3 sm:px-3.5 sm:py-2.5";
         trigger.setAttribute("aria-expanded", isExpanded ? "true" : "false");
         trigger.setAttribute("aria-controls", bodyId);
 
         // Team Card Logo
         const logoWrap = document.createElement("span");
-        logoWrap.className = "rcl-squad-logo-ring flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl p-0.5 sm:h-14 sm:w-14";
+        logoWrap.className = "rcl-squad-logo-ring flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg p-0.5 sm:h-10 sm:w-10";
         const logoImg = document.createElement("img");
         logoImg.src = logoUrl;
         logoImg.alt = `${primaryTitle} logo`;
         logoImg.loading = "lazy";
         logoImg.decoding = "async";
         logoImg.referrerPolicy = "no-referrer";
-        logoImg.className = "h-full w-full rounded-[10px] object-contain";
+        logoImg.className = "h-full w-full rounded-[6px] object-contain";
         logoImg.addEventListener("error", () => {
           if (logoImg.dataset.fb) return;
           logoImg.dataset.fb = "1";
@@ -17129,22 +17217,22 @@
         info.className = "min-w-0 flex-1";
 
         const titleLine = document.createElement("span");
-        titleLine.className = "flex items-baseline gap-2";
+        titleLine.className = "flex items-baseline gap-1.5";
 
         if (slotNumber !== null) {
           const slotEl = document.createElement("span");
-          slotEl.className = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-amber-400";
+          slotEl.className = "shrink-0 font-mono text-[9.5px] font-bold tabular-nums text-amber-400 sm:text-[10px]";
           slotEl.textContent = `#${String(slotNumber).padStart(2, "0")}`;
           titleLine.append(slotEl);
         }
 
         const nameEl = document.createElement("span");
-        nameEl.className = "truncate text-sm font-extrabold tracking-wide text-white sm:text-[15px]";
+        nameEl.className = "truncate text-xs font-extrabold leading-tight tracking-wide text-white sm:text-[13px]";
         nameEl.textContent = primaryTitle;
         titleLine.append(nameEl);
 
         const metaLine = document.createElement("span");
-        metaLine.className = "mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-300/90 tabular-nums sm:text-xs";
+        metaLine.className = "mt-0.5 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[9.5px] leading-tight text-slate-300/90 tabular-nums sm:text-[10.5px]";
 
         const metaParts = [];
         if (secondaryName) metaParts.push({ text: secondaryName, cls: "font-semibold text-amber-200/90" });
@@ -17169,19 +17257,19 @@
 
         // Chevron Affordance
         const chevronWrap = document.createElement("span");
-        chevronWrap.className = "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-slate-950/60 text-amber-300";
-        chevronWrap.innerHTML = `<svg viewBox="0 0 24 24" class="rcl-squad-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>`;
+        chevronWrap.className = "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber-400/20 bg-slate-950/60 text-amber-300";
+        chevronWrap.innerHTML = `<svg viewBox="0 0 24 24" class="rcl-squad-chevron h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>`;
 
         trigger.append(logoWrap, info, chevronWrap);
 
         // Collapsible Body
         const body = document.createElement("div");
         body.id = bodyId;
-        body.className = isExpanded ? "border-t border-amber-500/20 px-4 pb-4 pt-3" : "hidden border-t border-amber-500/20 px-4 pb-4 pt-3";
+        body.className = isExpanded ? "border-t border-amber-500/20 px-3 pb-2.5 pt-2 sm:px-3.5 sm:pb-3 sm:pt-2.5" : "hidden border-t border-amber-500/20 px-3 pb-2.5 pt-2 sm:px-3.5 sm:pb-3 sm:pt-2.5";
 
         // Role Summary + Squad Poster & Promo Video Action Buttons
         const subBar = document.createElement("div");
-        subBar.className = "mb-3 flex flex-nowrap items-center justify-between gap-1.5 border-b border-amber-500/15 pb-2.5 sm:gap-2";
+        subBar.className = "mb-2 flex flex-nowrap items-center justify-between gap-1.5 border-b border-amber-500/15 pb-2 sm:gap-2";
 
         const roleSummary = document.createElement("p");
         roleSummary.className = "min-w-0 flex-1 truncate whitespace-nowrap text-[8px] min-[390px]:text-[9px] font-medium tracking-tight text-slate-400 tabular-nums sm:text-[11px] sm:tracking-normal";

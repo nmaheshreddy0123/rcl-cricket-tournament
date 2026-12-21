@@ -208,6 +208,18 @@ app.use(
   })
 );
 
+app.use(
+  '/assets',
+  express.static(path.join(__dirname, 'public', 'assets'), {
+    maxAge: '7d',
+    etag: true,
+    lastModified: true,
+    setHeaders: (res) => {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+    },
+  })
+);
+
 const htmlResponseCache = new Map();
 let cachedHtmlMtimeMs = 0;
 let cachedRawHtmlText = '';

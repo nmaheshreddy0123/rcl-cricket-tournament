@@ -22,6 +22,10 @@ fs.cpSync(sourceImages, distImages, {
   recursive: true,
   filter: (sourcePath) => path.basename(sourcePath) !== 'README.md',
 });
+const sourcePublicAssets = path.join(root, 'public', 'assets');
+if (fs.existsSync(sourcePublicAssets)) {
+  fs.cpSync(sourcePublicAssets, path.join(dist, 'assets'), { recursive: true });
+}
 const firebaseConfig = loadFirebaseConfig(root);
 fs.writeFileSync(path.join(dist, 'firebase-config.json'), `${JSON.stringify(firebaseConfig, null, 2)}\n`);
 
