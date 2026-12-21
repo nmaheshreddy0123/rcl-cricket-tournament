@@ -13576,10 +13576,8 @@
     let drawLastRevealedCode = "";
     let drawStudioMatchFilter = "ALL";
     let drawPublicMatchFilter = "ALL";
-    const POST_PUBLISH_EDIT_WINDOW_MS = 10 * 60 * 1000;
     let drawSavingInProgress = false;
     let drawStudioForceOpen = false;
-    let drawEditWindowTimer = null;
     let drawLastLocalPublishAtMs = 0;
 
     function getDrawParticipants() {
@@ -15356,53 +15354,6 @@
       });
     }
 
-    function getPublishedAtMillis(state) {
-      if (!state || state.published !== true) return 0;
-      const ts = state.publishedAt;
-      if (ts && typeof ts.toMillis === "function") {
-        const ms = ts.toMillis();
-        return Number.isFinite(ms) ? ms : 0;
-      }
-      if (ts && typeof ts.seconds === "number") {
-        return ts.seconds * 1000 + Math.floor((Number(ts.nanoseconds) || 0) / 1e6);
-      }
-      if (ts instanceof Date) {
-        const ms = ts.getTime();
-        return Number.isFinite(ms) ? ms : 0;
-      }
-      if (typeof ts === "number" && Number.isFinite(ts) && ts > 0) {
-        return ts;
-      }
-      if (typeof ts === "string") {
-        const ms = Date.parse(ts);
-        return Number.isFinite(ms) ? ms : 0;
-      }
-      if (drawLastLocalPublishAtMs > 0) {
-        return drawLastLocalPublishAtMs;
-      }
-      return 0;
-    }
-
-    function getPostPublishEditRemainingMs() {
-      if (!publicPublishedState || publicPublishedState.published !== true) return 0;
-      const publishedAtMs = getPublishedAtMillis(publicPublishedState);
-      if (!publishedAtMs) return 0;
-      const elapsed = Date.now() - publishedAtMs;
-      if (elapsed >= POST_PUBLISH_EDIT_WINDOW_MS) return 0;
-      return Math.min(POST_PUBLISH_EDIT_WINDOW_MS, POST_PUBLISH_EDIT_WINDOW_MS - elapsed);
-    }
-
-    function isWithinPostPublishEditWindow() {
-      return getPostPublishEditRemainingMs() > 0;
-    }
-
-    function formatEditWindowCountdown(remainingMs) {
-      const totalSeconds = Math.max(0, Math.ceil(remainingMs / 1000));
-      const mins = Math.floor(totalSeconds / 60);
-      const secs = totalSeconds % 60;
-      return `${mins}:${String(secs).padStart(2, "0")}`;
-    }
-
     function isSchedulePublishedLive() {
       return Boolean(drawStudioState.published || (publicPublishedState && publicPublishedState.published === true));
     }
@@ -15412,15 +15363,9 @@
       const openBtn = document.getElementById("public-open-draw-studio-btn");
       const openLabel = document.getElementById("public-open-draw-studio-label");
       const publishedLive = isSchedulePublishedLive();
-      const editRemainingMs = getPostPublishEditRemainingMs();
-      const canEditAfterPublish = Boolean(
-        isOrganiserAdmin
-        && publicPublishedState
-        && publicPublishedState.published === true
-        && editRemainingMs > 0
-      );
+      const canEditAfterPublish = Boolean(isOrganiserAdmin && publishedLive);
 
-      if (publishedLive && !canEditAfterPublish) {
+      if (!isOrganiserAdmin) {
         drawStudioForceOpen = false;
       }
 
@@ -15435,22 +15380,10 @@
         openBtn.classList.toggle("hidden", !canEditAfterPublish);
         openBtn.classList.toggle("inline-flex", canEditAfterPublish);
         if (openLabel && canEditAfterPublish) {
-          const countdown = formatEditWindowCountdown(editRemainingMs);
           openLabel.textContent = shouldShowStudio
-            ? `Hide Draw Studio (${countdown})`
-            : `Edit Draw Studio (${countdown})`;
+            ? "Hide Draw Studio"
+            : "Edit Draw Studio";
         }
-      }
-
-      if (canEditAfterPublish) {
-        if (!drawEditWindowTimer) {
-          drawEditWindowTimer = setInterval(() => {
-            updateCaptainsDrawStudioDisplay();
-          }, 1000);
-        }
-      } else if (drawEditWindowTimer) {
-        clearInterval(drawEditWindowTimer);
-        drawEditWindowTimer = null;
       }
     }
 
@@ -15594,7 +15527,7 @@
     });
 
     document.getElementById("public-open-draw-studio-btn")?.addEventListener("click", () => {
-      if (!isOrganiserAdmin || !isWithinPostPublishEditWindow()) {
+      if (!isOrganiserAdmin) {
         drawStudioForceOpen = false;
         updateCaptainsDrawStudioDisplay();
         return;
