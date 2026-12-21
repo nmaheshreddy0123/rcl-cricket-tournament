@@ -494,6 +494,41 @@
         }
       },
       "required": ["index", "version", "data", "createdAt"]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Publicly readable match outcome record tracking the Match Winner and Player of the Match (POTM) for each RCL 2027 match (M01-M31), containing zero PII and writable only by verified admins.",
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string",
+          "pattern": "^M(0[1-9]|[12][0-9]|3[01])$",
+          "description": "Canonical match code from M01 to M31 (M01-M24 League, M25-M28 Quarter-Finals, M29-M30 Semi-Finals, M31 Grand Finale)."
+        },
+        "winner": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Winning team name for this match (empty string if only POTM is recorded so far)."
+        },
+        "playerOfMatch": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Player of the Match name and optional brief stat line (empty string if only Winner is recorded so far)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the match result was first recorded."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the match result was last updated."
+        }
+      },
+      "required": ["matchId", "winner", "playerOfMatch", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -543,7 +578,7 @@
     },
     "/liveVisitors/{visitorId}": {
       "schema": { "$ref": "#/entities/LiveVisitor" },
-      "description": "Publicly readable real-time visitor presence records keyed by <authUid>-<tabId> with server-enforced timestamps and zero PII."
+      "description": "Publicly readable real-time visitor presence records keyed by <authUid>-<tabId> (signed-in) or pub-<sessionId> (guest) with server-enforced timestamps and zero PII."
     },
     "/galleryMedia/{mediaId}": {
       "schema": { "$ref": "#/entities/GalleryMedia" },
@@ -560,6 +595,10 @@
     "/squadPromoVideos/{squadId}/chunks/{chunkId}": {
       "schema": { "$ref": "#/entities/MediaVideoChunk" },
       "description": "Immutable binary video chunks for Firestore-hosted squad promo videos, readable by deterministic document ID when parent exists and writable only by verified admins."
+    },
+    "/matchResults/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchResult" },
+      "description": "Publicly readable match winner and Player of the Match tracker records for M01 through M31, writable only by verified admins."
     }
   }
 }

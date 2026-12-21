@@ -500,12 +500,38 @@ service cloud.firestore {
         && visitorId[request.auth.uid.size():request.auth.uid.size() + 1] == '-';
     }
 
+    function isValidGuestVisitorId(visitorId) {
+      return isValidId(visitorId)
+        && visitorId.size() >= 20
+        && visitorId.size() <= 64
+        && visitorId.matches('^pub-[a-z0-9]{16,40}$');
+    }
+
     function isValidLiveVisitor(data) {
       return data.keys().hasAll(['active', 'joinedAt', 'lastSeenAt'])
         && data.keys().hasOnly(['active', 'joinedAt', 'lastSeenAt'])
         && data.active is bool
         && data.joinedAt is timestamp
         && data.lastSeenAt is timestamp;
+    }
+
+    function isValidMatchId(matchId) {
+      return matchId is string
+        && matchId.size() == 3
+        && matchId.matches('^M(0[1-9]|[12][0-9]|3[01])$');
+    }
+
+    function isValidMatchResult(data, matchId) {
+      return data.keys().hasAll(['matchId', 'winner', 'playerOfMatch', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['matchId', 'winner', 'playerOfMatch', 'createdAt', 'updatedAt'])
+        && data.matchId == matchId
+        && data.winner is string
+        && data.winner.size() <= 60
+        && data.playerOfMatch is string
+        && data.playerOfMatch.size() <= 60
+        && (data.winner.size() > 0 || data.playerOfMatch.size() > 0)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
     }
 
     match /test/{docId} {
@@ -870,17 +896,19 @@ service cloud.firestore {
     match /liveVisitors/{visitorId} {
       allow get: if isValidId(visitorId);
       allow list: if true;
-      allow create: if isOwnVisitorDoc(visitorId)
+      allow create: if (isOwnVisitorDoc(visitorId) || isValidGuestVisitorId(visitorId))
         && isValidLiveVisitor(incoming())
         && incoming().active == true
         && incoming().joinedAt == request.time
         && incoming().lastSeenAt == request.time;
-      allow update: if isOwnVisitorDoc(visitorId)
+      allow update: if (isOwnVisitorDoc(visitorId) || isValidGuestVisitorId(visitorId))
         && isValidLiveVisitor(incoming())
         && incoming().joinedAt == existing().joinedAt
         && incoming().lastSeenAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['active', 'lastSeenAt']);
-      allow delete: if isOwnVisitorDoc(visitorId);
+      allow delete: if isOwnVisitorDoc(visitorId)
+        || isValidGuestVisitorId(visitorId)
+        || (hasVerifiedEmail() && isAdmin());
     }
 
     match /galleryMedia/{mediaId} {
@@ -969,6 +997,28 @@ service cloud.firestore {
           && isAdmin()
           && exists(/databases/$(database)/documents/squadPromoVideos/$(squadId));
       }
+    }
+
+    match /matchResults/{matchId} {
+      allow get: if isValidMatchId(matchId);
+      allow list: if true;
+      allow create: if hasVerifiedEmail()
+        && isValidMatchId(matchId)
+        && isValidMatchResult(incoming(), matchId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if hasVerifiedEmail()
+        && isValidMatchId(matchId)
+        && isValidMatchResult(incoming(), matchId)
+        && incoming().matchId == existing().matchId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['winner', 'playerOfMatch', 'updatedAt'])
+        && isAdmin();
+      allow delete: if hasVerifiedEmail()
+        && isValidMatchId(matchId)
+        && isAdmin();
     }
   }
 }
