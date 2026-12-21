@@ -15432,8 +15432,8 @@
         studioEl.classList.toggle("hidden", !shouldShowStudio);
       }
       if (openBtn) {
-        openBtn.classList.toggle("hidden", !canEditAfterPublish);
-        openBtn.classList.toggle("inline-flex", canEditAfterPublish);
+        openBtn.classList.remove("hidden");
+        openBtn.classList.add("inline-flex");
         if (openLabel && canEditAfterPublish) {
           const countdown = formatEditWindowCountdown(editRemainingMs);
           openLabel.textContent = shouldShowStudio
