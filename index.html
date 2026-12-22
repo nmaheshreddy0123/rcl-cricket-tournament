@@ -1902,6 +1902,14 @@
         0 18px 34px -14px rgba(0, 0, 0, 0.9),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
+    #public-published-schedule .rcl-step-panel,
+    #public-published-schedule .rcl-studio-card-3d,
+    #public-published-schedule .rcl-studio-card-3d:hover,
+    #public-published-schedule .rcl-control-3d,
+    #public-published-schedule .rcl-control-3d:hover {
+      transform: none !important;
+      box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.55) !important;
+    }
 
     /* 3B. Captains Draw Digital Studio 3D Stage & Light Professional Schedule Cards */
     .rcl-studio-shell-3d {
@@ -3410,7 +3418,7 @@
       </div>
 
       <!-- ==================== 7A. OFFICIAL RULES & CAPTAINS' MEET TWIN SHOWCASE ==================== -->
-      <div class="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-stretch">
+      <div class="mb-4 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:items-stretch">
         <!-- 7A-0. RCL-2027 TOURNAMENT RULES & REGULATIONS -->
         <div id="tournament-rules-card" class="rcl-schedule-card-3d rcl-schedule-card-sky flex flex-col rounded-2xl p-3.5 sm:p-5">
           <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
@@ -3555,61 +3563,67 @@
       <div id="default-fixtures-cards" class="space-y-4">
         <div class="rcl-schedule-card-3d rounded-2xl p-4 sm:p-5">
           <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
-          <div class="relative flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
-            <div class="flex items-center gap-3.5 sm:gap-4">
-              <div class="rcl-schedule-badge-3d flex min-w-[74px] shrink-0 flex-col items-center justify-center rounded-xl border border-amber-400/50 bg-gradient-to-b from-amber-500/20 via-slate-900 to-slate-950 px-2.5 py-2 text-center sm:min-w-[82px] sm:px-3 sm:py-2.5" aria-hidden="true">
-                <svg class="h-6 w-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                  <path d="M12 14v3l2 1" />
-                </svg>
-                <span class="mt-1 block text-[9px] font-extrabold leading-none tracking-wider text-amber-300">SOON</span>
+          <div class="relative flex items-center gap-3.5 sm:gap-4">
+            <!-- Realistic 27 Dec 2026 Calendar Icon Card (matched to Captains' Meet) -->
+            <div class="relative w-[50px] shrink-0 select-none animate-[rclBadgeLevitate3d_3.8s_ease-in-out_infinite] sm:w-[60px]" aria-hidden="true">
+              <!-- Twin Metallic Calendar Binder Rings -->
+              <div class="pointer-events-none absolute -top-[3px] inset-x-0 z-20 flex justify-around px-2 sm:px-3">
+                <span class="h-2 w-[3px] rounded-full border border-slate-400/70 bg-gradient-to-b from-slate-100 via-slate-300 to-slate-500 shadow-[0_1px_2px_rgba(0,0,0,0.65)]"></span>
+                <span class="h-2 w-[3px] rounded-full border border-slate-400/70 bg-gradient-to-b from-slate-100 via-slate-300 to-slate-500 shadow-[0_1px_2px_rgba(0,0,0,0.65)]"></span>
               </div>
-              <div class="min-w-0">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Match Schedule · Not Yet Scheduled</span>
-                <h4 class="mt-0.5 text-sm font-bold text-white sm:text-base">Official Match Schedule Releasing Soon</h4>
-                <p class="mt-1 text-[11px] text-slate-300 sm:text-xs">Match schedules and fixtures are not yet scheduled and will be officially released on Captains' Meet Day (27th Dec, 2026).</p>
+              <!-- Stacked Calendar Pages Beneath -->
+              <div class="pointer-events-none absolute inset-x-1 -bottom-[3px] h-1 rounded-b-md bg-slate-400/75 shadow-sm"></div>
+              <div class="pointer-events-none absolute inset-x-0.5 -bottom-[1.5px] h-1 rounded-b-lg border border-slate-400/50 bg-slate-200/95 shadow-sm"></div>
+              <!-- Main Calendar Sheet -->
+              <div class="relative z-10 overflow-hidden rounded-lg border border-amber-300/70 bg-gradient-to-b from-white via-slate-50 to-slate-200 text-center shadow-[0_2px_0_rgba(6,10,22,0.85),0_6px_14px_-4px_rgba(245,158,11,0.38)] sm:rounded-xl">
+                <!-- Crimson Month Header Band -->
+                <div class="relative border-b border-red-900/40 bg-gradient-to-b from-red-500 via-red-600 to-red-700 px-1 pb-[2px] pt-[4px] shadow-inner sm:pt-[5px]">
+                  <span class="block text-[6.5px] font-black uppercase leading-none tracking-[0.16em] text-white sm:text-[8px]">DEC</span>
+                </div>
+                <!-- Paper Date Face -->
+                <div class="relative px-1 pb-[3px] pt-[2px] sm:pb-1 sm:pt-[3px]">
+                  <span class="font-display block text-[16px] font-black leading-[0.95] tracking-tight text-slate-900 sm:text-[20px]">27</span>
+                  <div class="mx-auto my-[1.5px] h-px w-4/5 border-t border-dashed border-slate-300"></div>
+                  <span class="block font-mono text-[6px] font-extrabold leading-none tracking-[0.14em] text-slate-600 sm:text-[7.5px]">2026</span>
+                  <span class="pointer-events-none absolute bottom-0 right-0 h-1.5 w-1.5 rounded-tl bg-gradient-to-br from-slate-200 via-slate-300 to-slate-400/90"></span>
+                </div>
               </div>
             </div>
-            <div class="flex shrink-0 items-center">
-              <span class="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-[11px] font-bold text-amber-200">
-                <span>📅</span>
-                <span>Releasing on Captains' Meet Day</span>
-              </span>
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Match Schedule · Not Yet Scheduled</span>
+              <h4 class="mt-0.5 text-sm font-bold text-white sm:text-base">Official Match Schedule Releasing Soon</h4>
+              <p class="mt-1 text-[11px] text-slate-300 sm:text-xs">Match schedules and fixtures are not yet scheduled and will be officially released on Captains' Meet Day (27th Dec, 2026).</p>
             </div>
           </div>
         </div>
       </div>
 
       <!-- ==================== 7A. PUBLIC PUBLISHED DRAW & MATCH SCHEDULE ==================== -->
-      <div id="public-published-schedule" class="hidden space-y-4">
-        <div class="rcl-teams-arena-3d relative overflow-hidden rounded-3xl">
-          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2.5px]" aria-hidden="true"></div>
-          <div class="relative flex flex-col justify-between gap-3 border-b border-amber-500/20 px-3.5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
-            <div class="min-w-0">
-              <p class="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#e6c97a] sm:text-[11px]">OFFICIAL PUBLISHED SCHEDULE · DATES WILL BE REVEALED SOON</p>
-              <h3 class="font-royal mt-1 text-lg font-bold tracking-[0.06em] text-[#f8f4e8] sm:text-2xl">RCL-2027 OFFICIAL GROUPS, SUPER LEAGUE &amp; KNOCKOUTS</h3>
-              <p id="public-schedule-meta" class="mt-0.5 font-mono text-[11px] tabular-nums text-[#c8b482]/85 sm:text-xs">27/27 Teams · 9 Groups · 27 League + 9 Super League + 3 Knockouts (39 Matches · 7 Days)</p>
+      <div id="public-published-schedule" class="hidden w-full space-y-4">
+        <div class="relative w-full overflow-hidden rounded-2xl border border-amber-500/30 bg-[#090e1d]/95">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]" aria-hidden="true"></div>
+          <div class="relative flex flex-col justify-between gap-3 border-b border-amber-500/20 px-3.5 py-4 sm:flex-row sm:items-center sm:px-5 sm:py-5">
+            <div class="min-w-0 text-left">
+              <div class="flex items-center gap-1.5 whitespace-nowrap">
+                <span class="truncate text-[8.5px] font-bold uppercase tracking-wide text-amber-300 min-[390px]:text-[9.5px] sm:text-[11px] sm:tracking-wider">OFFICIAL PUBLISHED SCHEDULE</span>
+                <span class="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-1.5 py-0.5 text-[7.5px] font-extrabold uppercase tracking-wider text-emerald-300 sm:px-2 sm:text-[9.5px]">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  Published
+                </span>
+              </div>
+              <h3 class="font-display mt-0.5 text-[15px] leading-tight tracking-wide text-white min-[390px]:text-[17px] sm:text-[22px] sm:tracking-wider">RCL-2027 <span class="gold-text">OFFICIAL GROUPS, SUPER LEAGUE &amp; KNOCKOUTS</span></h3>
+              <p id="public-schedule-meta" class="mt-1 font-mono text-[11px] tabular-nums text-[#c8b482]/85 sm:text-xs">27/27 Teams · 9 Groups · 27 League + 9 Super League + 3 Knockouts (39 Matches · 7 Days)</p>
             </div>
-            <div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
-              <button type="button" id="public-expand-all-btn"
-                      class="rcl-control-3d inline-flex min-h-[38px] min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/45 bg-slate-900/90 px-3 py-2 text-xs font-bold text-amber-200 hover:border-amber-300 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:min-h-[40px] sm:gap-2 sm:px-4 cursor-pointer">
-                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:shrink-0">
+              <button type="button" id="public-toggle-all-btn" aria-expanded="true"
+                      class="rcl-control-3d inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/45 bg-slate-900/90 px-3 py-2 text-xs font-bold text-amber-200 hover:border-amber-300 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:min-h-[40px] sm:flex-none sm:gap-2 sm:px-4 cursor-pointer">
+                <svg id="public-toggle-all-icon" viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
-                <span>Expand All</span>
-              </button>
-              <button type="button" id="public-collapse-all-btn"
-                      class="rcl-control-3d inline-flex min-h-[38px] min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/45 bg-slate-900/90 px-3 py-2 text-xs font-bold text-amber-200 hover:border-amber-300 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:min-h-[40px] sm:gap-2 sm:px-4 cursor-pointer">
-                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="18 15 12 9 6 15" />
-                </svg>
-                <span>Collapse All</span>
+                <span id="public-toggle-all-label">Collapse All</span>
               </button>
               <button type="button" id="public-open-draw-studio-btn"
-                      class="hidden rcl-control-3d col-span-2 min-h-[38px] min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/55 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/25 hover:text-white sm:min-h-[40px] sm:px-4 cursor-pointer">
+                      class="hidden rcl-control-3d min-h-[38px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/55 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/25 hover:text-white sm:min-h-[40px] sm:flex-none sm:px-4 cursor-pointer">
                 <span id="public-open-draw-studio-label" class="tabular-nums">Edit Draw Studio</span>
               </button>
             </div>
@@ -3894,19 +3908,14 @@
             </div>
           </div>
 
-          <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap sm:items-center sm:gap-2">
-            <button type="button" id="draw-expand-all-btn"
-                    class="rcl-control-3d inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-1.5 text-[10px] font-bold tracking-tight text-emerald-100 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
-              <svg class="h-3 w-3 shrink-0 text-emerald-300 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>
-              <span>Expand All</span>
-            </button>
-            <button type="button" id="draw-collapse-all-btn"
-                    class="rcl-control-3d inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-sky-400/45 bg-gradient-to-b from-sky-500/20 via-slate-800/85 to-slate-950/90 px-2 py-1.5 text-[10px] font-bold tracking-tight text-sky-100 transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:from-sky-500/35 hover:to-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
-              <svg class="h-3 w-3 shrink-0 text-sky-300 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 5-5 5 5"/><path d="m7 18 5-5 5 5"/></svg>
-              <span>Collapse All</span>
+          <div class="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap sm:items-center sm:gap-2">
+            <button type="button" id="draw-toggle-all-btn" aria-expanded="false"
+                    class="rcl-control-3d inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2.5 py-1.5 text-[10px] font-bold tracking-tight text-emerald-100 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
+              <svg id="draw-toggle-all-icon" class="h-3 w-3 shrink-0 text-emerald-300 transition-transform duration-200 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>
+              <span id="draw-toggle-all-label">Expand All</span>
             </button>
             <button type="button" id="toggle-draw-studio-btn" aria-expanded="true" aria-controls="captains-draw-studio-body"
-                    class="rcl-control-3d inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-400/50 bg-gradient-to-b from-amber-500/25 via-amber-700/20 to-amber-950/75 px-2 py-1.5 text-[10px] font-bold tracking-tight text-amber-100 transition duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:from-amber-500/40 hover:to-amber-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
+                    class="rcl-control-3d inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-400/50 bg-gradient-to-b from-amber-500/25 via-amber-700/20 to-amber-950/75 px-2.5 py-1.5 text-[10px] font-bold tracking-tight text-amber-100 transition duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:from-amber-500/40 hover:to-amber-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
               <span id="toggle-draw-studio-label">Collapse Studio</span>
               <svg class="draw-panel-chevron h-3 w-3 shrink-0 text-amber-300 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
@@ -5720,7 +5729,6 @@
       attachTilt(document.getElementById("format"), ".rcl-format-card-3d", 14, 16);
       attachTilt(document.getElementById("teams-grid"), "article, button", 12, 14);
       attachTilt(document.getElementById("schedule"), ".rcl-schedule-card-3d", 5, 6, "a, button, #captains-meet-invitation-trigger, #tournament-rules-poster-trigger");
-      attachTilt(document.getElementById("public-published-schedule"), ".rcl-studio-card-3d", 5, 6);
       attachTilt(document.getElementById("captains-draw-studio"), ".rcl-studio-card-3d", 5, 6);
       attachTilt(document.getElementById("organisers"), ".organiser-smart-card", 16, 18);
       attachTilt(document.getElementById("sponsors"), ".rcl-sponsor-card-3d", 8, 10);
@@ -16410,6 +16418,19 @@
         void body.offsetWidth;
         body.classList.add("rcl-panel-body-reveal");
       }
+      syncDrawToggleAllBtn();
+    }
+
+    function syncDrawToggleAllBtn() {
+      const btn = document.getElementById("draw-toggle-all-btn");
+      const label = document.getElementById("draw-toggle-all-label");
+      const icon = document.getElementById("draw-toggle-all-icon");
+      if (!btn || !label) return;
+      const toggles = Array.from(document.querySelectorAll(".draw-subpanel-toggle"));
+      const allOpen = toggles.length > 0 && toggles.every((t) => t.getAttribute("aria-expanded") === "true");
+      btn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+      label.textContent = allOpen ? "Collapse All" : "Expand All";
+      if (icon) icon.classList.toggle("rotate-180", allOpen);
     }
 
     // Wire collapsible studio master toggle & 6 sub-panel toggles
@@ -16434,27 +16455,40 @@
       });
     });
 
-    document.getElementById("draw-expand-all-btn")?.addEventListener("click", () => {
-      const masterBtn = document.getElementById("toggle-draw-studio-btn");
-      const masterBody = document.getElementById("captains-draw-studio-body");
-      const masterLabel = document.getElementById("toggle-draw-studio-label");
-      if (masterBtn && masterBody) {
-        masterBtn.setAttribute("aria-expanded", "true");
-        masterBody.classList.remove("hidden");
-        if (masterLabel) masterLabel.textContent = "Collapse Studio";
+    document.getElementById("draw-toggle-all-btn")?.addEventListener("click", () => {
+      const toggles = Array.from(document.querySelectorAll(".draw-subpanel-toggle"));
+      const allOpen = toggles.length > 0 && toggles.every((t) => t.getAttribute("aria-expanded") === "true");
+      const nextExpanded = !allOpen;
+      if (nextExpanded) {
+        const masterBtn = document.getElementById("toggle-draw-studio-btn");
+        const masterBody = document.getElementById("captains-draw-studio-body");
+        const masterLabel = document.getElementById("toggle-draw-studio-label");
+        if (masterBtn && masterBody) {
+          masterBtn.setAttribute("aria-expanded", "true");
+          masterBody.classList.remove("hidden");
+          if (masterLabel) masterLabel.textContent = "Collapse Studio";
+        }
       }
-      document.querySelectorAll(".draw-subpanel-toggle").forEach((toggle) => {
+      toggles.forEach((toggle) => {
         const bodyId = toggle.getAttribute("aria-controls");
-        if (bodyId) setSubpanelExpanded(bodyId, true);
+        if (bodyId) setSubpanelExpanded(bodyId, nextExpanded);
       });
+      syncDrawToggleAllBtn();
     });
 
-    document.getElementById("draw-collapse-all-btn")?.addEventListener("click", () => {
-      document.querySelectorAll(".draw-subpanel-toggle").forEach((toggle) => {
-        const bodyId = toggle.getAttribute("aria-controls");
-        if (bodyId) setSubpanelExpanded(bodyId, false);
-      });
-    });
+    syncDrawToggleAllBtn();
+
+    function syncPublicToggleAllBtn() {
+      const btn = document.getElementById("public-toggle-all-btn");
+      const label = document.getElementById("public-toggle-all-label");
+      const icon = document.getElementById("public-toggle-all-icon");
+      if (!btn || !label) return;
+      const toggles = Array.from(document.querySelectorAll(".public-subpanel-toggle"));
+      const allOpen = toggles.length > 0 && toggles.every((t) => t.getAttribute("aria-expanded") === "true");
+      btn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+      label.textContent = allOpen ? "Collapse All" : "Expand All";
+      if (icon) icon.classList.toggle("rotate-180", allOpen);
+    }
 
     function setPublicSubpanelExpanded(bodyId, expanded) {
       const body = document.getElementById(bodyId);
@@ -16470,6 +16504,7 @@
         void body.offsetWidth;
         body.classList.add("rcl-panel-body-reveal");
       }
+      syncPublicToggleAllBtn();
     }
 
     document.querySelectorAll(".public-subpanel-toggle").forEach((toggle) => {
@@ -16501,19 +16536,18 @@
       });
     });
 
-    document.getElementById("public-expand-all-btn")?.addEventListener("click", () => {
-      document.querySelectorAll(".public-subpanel-toggle").forEach((toggle) => {
+    document.getElementById("public-toggle-all-btn")?.addEventListener("click", () => {
+      const toggles = Array.from(document.querySelectorAll(".public-subpanel-toggle"));
+      const allOpen = toggles.length > 0 && toggles.every((t) => t.getAttribute("aria-expanded") === "true");
+      const nextExpanded = !allOpen;
+      toggles.forEach((toggle) => {
         const bodyId = toggle.getAttribute("aria-controls");
-        if (bodyId) setPublicSubpanelExpanded(bodyId, true);
+        if (bodyId) setPublicSubpanelExpanded(bodyId, nextExpanded);
       });
+      syncPublicToggleAllBtn();
     });
 
-    document.getElementById("public-collapse-all-btn")?.addEventListener("click", () => {
-      document.querySelectorAll(".public-subpanel-toggle").forEach((toggle) => {
-        const bodyId = toggle.getAttribute("aria-controls");
-        if (bodyId) setPublicSubpanelExpanded(bodyId, false);
-      });
-    });
+    syncPublicToggleAllBtn();
 
     document.getElementById("public-open-draw-studio-btn")?.addEventListener("click", () => {
       if (!isOrganiserAdmin || getPostPublishEditRemainingMs() <= 0) {
