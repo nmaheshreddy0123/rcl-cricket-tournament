@@ -620,6 +620,13 @@
       border: 1.5px solid rgba(249, 168, 212, 0.48);
       box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.85), 0 0 12px -6px rgba(236, 72, 153, 0.18);
     }
+    .rcl-card-group-I {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(34, 211, 238, 0.15), transparent 64%),
+        linear-gradient(160deg, #0b1b26 0%, #09111c 58%, #060911 100%);
+      border: 1.5px solid rgba(34, 211, 238, 0.52);
+      box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.85), 0 0 12px -6px rgba(6, 182, 212, 0.22);
+    }
     .rummy-shuffle-btn {
       background: linear-gradient(135deg, #d946ef 0%, #9333ea 48%, #5b21b6 100%);
       border: 1px solid rgba(253, 224, 71, 0.65);
@@ -2617,8 +2624,8 @@
 
   <!-- ==================== 1. TOP URGENT REGISTRATION TICKER ==================== -->
   <div id="top-registration-alert" class="crimson-gradient border-b border-amber-500/40 px-3 py-2 text-center text-[11px] font-bold leading-snug text-white sm:px-4 sm:text-sm">
-    🔥 <span id="registered-count-ticker">0</span>/24 Teams Registered! Only <span class="font-extrabold text-amber-300"><span id="open-count-ticker">24</span> Slots Left</span> (First Come, First Served) •
-    Last Date: <span class="font-extrabold text-amber-300 underline">DEC 10, 2026</span> •
+    🔥 <span id="registered-count-ticker">0</span>/<span class="rcl-max-teams-text">27</span> Teams Registered! Only <span class="font-extrabold text-amber-300"><span id="open-count-ticker">27</span> Slots Left</span> (First Come, First Served) •
+    Last Date: <span class="font-extrabold text-amber-300 underline">25TH DEC, 2026</span> •
     <a href="#register" class="font-extrabold text-amber-300 underline decoration-amber-300 underline-offset-2 transition hover:text-white">Register your team, hurry up!!</a>
   </div>
 
@@ -2742,7 +2749,7 @@
           </span>
           <span class="rcl-menu-3d-label min-w-0 flex-1 truncate text-[13px] font-semibold tracking-wide">Registration</span>
           <span class="shrink-0 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-emerald-300 shadow-inner">
-            <span id="mobile-nav-team-count">0</span>/24
+            <span id="mobile-nav-team-count">0</span>/<span class="rcl-max-teams-text">24</span>
           </span>
           <svg viewBox="0 0 24 24" class="rcl-menu-3d-arrow h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9 18 15 12 9 6" />
@@ -2837,7 +2844,7 @@
               <polyline points="9 18 15 12 9 6" />
             </svg>
           </button>
-          <button type="button" id="organiser-auth-menu-btn" style="--menu-i: 9;"
+          <button type="button" id="organiser-auth-menu-btn" style="--menu-i: 10;"
                   class="rcl-menu-3d-item rcl-menu-3d-admin-gold flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold text-amber-200">
             <span id="organiser-auth-menu-label" class="rcl-menu-3d-label">🔐 Admin . Log In</span>
             <svg viewBox="0 0 24 24" class="rcl-menu-3d-arrow h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2938,8 +2945,8 @@
           <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
           <span class="rcl-format-icon-3d mb-3 text-2xl" aria-hidden="true">👥</span>
           <p class="text-[11px] font-bold uppercase tracking-widest text-slate-300">Teams Status</p>
-          <p class="font-display rcl-heading-gold-3d mt-1.5 text-4xl"><span id="format-booked-count">0</span> / 24 BOOKED</p>
-          <p class="mt-1.5 text-xs text-slate-300"><span id="format-open-count">24</span> Slots Remaining</p>
+          <p class="font-display rcl-heading-gold-3d mt-1.5 text-4xl"><span id="format-booked-count">0</span> / <span class="rcl-max-teams-text">27</span> BOOKED</p>
+          <p class="mt-1.5 text-xs text-slate-300"><span id="format-open-count">27</span> Slots Remaining</p>
         </div>
 
         <div style="--card-i: 1;" class="rcl-format-card-3d rcl-format-card-crimson rounded-2xl p-5 text-center">
@@ -2947,7 +2954,7 @@
           <span class="rcl-format-icon-3d mb-3 border-red-400/50 bg-gradient-to-br from-red-500/25 to-slate-950 text-2xl" aria-hidden="true">🏏</span>
           <p class="text-[11px] font-bold uppercase tracking-widest text-red-200">Match Overs</p>
           <p class="font-display rcl-heading-3d mt-1.5 text-4xl text-white">10 OVERS</p>
-          <p class="mt-1.5 text-xs text-slate-300">Per Innings • Fast-Paced</p>
+          <p class="mt-1.5 text-xs text-slate-300">39 Matches · 7 Match Days</p>
         </div>
 
         <div style="--card-i: 2;" class="rcl-format-card-3d rcl-format-card-crimson rounded-2xl p-5 text-center">
@@ -2967,6 +2974,158 @@
           <p class="mt-2 text-[10px] leading-relaxed text-slate-300">Best Batsman &amp; Best Bowler: ₹11,111 each</p>
           <p class="mt-1 text-[10px] leading-relaxed text-slate-400">5 Wickets &amp; Century: ₹2,222 each</p>
           <p class="mt-1 text-[10px] leading-relaxed text-slate-400">Man of the Match: ₹555</p>
+        </div>
+      </div>
+
+      <!-- Official RCL-2027 Committed 27-Team Format & 7-Day Match Calendar (temporarily hidden until post Captains' Meet confirmation) -->
+      <div id="official-format-calendar-section" hidden class="hidden mt-8 overflow-hidden rounded-3xl border border-amber-400/35 bg-gradient-to-b from-[#0b1326]/95 via-[#080e1d]/95 to-[#050811] shadow-2xl">
+        <div class="h-[2.5px] w-full bg-gradient-to-r from-sky-400/80 via-amber-300 to-emerald-400/80" aria-hidden="true"></div>
+        <div class="p-4 sm:p-6 lg:p-7">
+          <div class="flex flex-col justify-between gap-3 border-b border-amber-500/20 pb-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-300 sm:text-[11px]">OFFICIAL 2027 COMMITTED FORMAT · TOP 9 WINNERS AGAIN IN LEAGUE</p>
+              <h3 class="font-display mt-1 text-2xl tracking-wider text-white sm:text-3xl">
+                27 TEAMS · 9 GROUPS · <span class="gold-text">39 THRILLING MATCHES IN 7 DAYS</span>
+              </h3>
+            </div>
+            <div class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-amber-400/45 bg-amber-500/15 px-3 py-1.5 text-[11px] font-extrabold tracking-wide text-amber-200 sm:self-auto">
+              <span aria-hidden="true">📅</span>
+              <span>Match Dates Will Be Revealed Soon</span>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+            <!-- Left: Official Format Poster (Tap to Zoom) -->
+            <div class="lg:col-span-5 space-y-3">
+              <div role="button"
+                   tabindex="0"
+                   aria-label="Open Official RCL-2027 27-Team Tournament Format Poster full screen"
+                   onclick="openCardLightbox(this, 'RCL-2027 Official 27-Team Tournament Format — 39 Matches in 7 Days (Dates will be revealed soon)')"
+                   onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCardLightbox(this, 'RCL-2027 Official 27-Team Tournament Format — 39 Matches in 7 Days (Dates will be revealed soon)'); }"
+                   class="group relative cursor-pointer overflow-hidden rounded-2xl border border-amber-400/45 bg-slate-950 shadow-xl transition hover:border-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+                <img src="./assets/aistudio/WhatsApp_Image_2026-12-22_at_2.22.11_PM_385d3521.jpeg"
+                     alt="RCL-2027 Official 27-Team Tournament Format — 1. First League Stage (9 Groups A-I, 27 Matches), 2. Super League (3 Super Groups, 9 Matches), 3. Day 7 Knockout Stage (2 Semi Finals + Grand Final), 7-Day Match Calendar (39 Matches Total)"
+                     loading="lazy"
+                     decoding="async"
+                     class="block h-auto w-full object-contain transition duration-300 group-hover:scale-[1.015]" />
+                <div class="flex items-center justify-between border-t border-amber-400/25 bg-slate-950/95 px-3.5 py-2 text-[10.5px] font-bold text-amber-300">
+                  <span class="truncate">Official 27-Team Format Chart</span>
+                  <span class="shrink-0 text-slate-400 group-hover:text-amber-200">Tap to zoom ↗</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-xl border border-sky-400/30 bg-sky-950/25 p-2.5">
+                  <p class="font-mono text-[9px] font-bold uppercase tracking-wider text-sky-300">Stage 1</p>
+                  <p class="font-display mt-0.5 text-xl leading-none text-white">27 MATCHES</p>
+                  <p class="mt-1 text-[10px] text-slate-300">9 Groups (A–I)</p>
+                </div>
+                <div class="rounded-xl border border-emerald-400/30 bg-emerald-950/25 p-2.5">
+                  <p class="font-mono text-[9px] font-bold uppercase tracking-wider text-emerald-300">Stage 2</p>
+                  <p class="font-display mt-0.5 text-xl leading-none text-white">9 MATCHES</p>
+                  <p class="mt-1 text-[10px] text-slate-300">3 Super Groups</p>
+                </div>
+                <div class="rounded-xl border border-amber-400/40 bg-amber-950/25 p-2.5">
+                  <p class="font-mono text-[9px] font-bold uppercase tracking-wider text-amber-300">Stage 3</p>
+                  <p class="font-display mt-0.5 text-xl leading-none text-amber-300">3 MATCHES</p>
+                  <p class="mt-1 text-[10px] text-slate-300">2 SF + Final</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 3-Stage Flow + 7-Day Match Calendar -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <div class="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3">
+                  <p class="font-mono text-[9.5px] font-extrabold uppercase tracking-wider text-sky-300">1. First League (M01–M27)</p>
+                  <p class="mt-1 text-xs font-bold text-white">27 Teams · 9 Groups × 3</p>
+                  <p class="mt-1 text-[11px] leading-relaxed text-slate-300">Groups A to I play 3 matches each. All 9 group winners advance to the Super League.</p>
+                </div>
+                <div class="rounded-xl border border-emerald-400/35 bg-emerald-950/20 p-3">
+                  <p class="font-mono text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-300">2. Super League (M28–M36)</p>
+                  <p class="mt-1 text-xs font-bold text-white">3 Super Groups (3×3)</p>
+                  <p class="mt-1 text-[11px] leading-relaxed text-slate-300">SL-A (A·D·G), SL-B (B·E·H), SL-C (C·F·I). Top 3 winners + Best Runner-up qualify for SF.</p>
+                </div>
+                <div class="rounded-xl border border-amber-400/40 bg-amber-950/20 p-3">
+                  <p class="font-mono text-[9.5px] font-extrabold uppercase tracking-wider text-amber-300">3. Day 7 Knockouts (M37–M39)</p>
+                  <p class="mt-1 text-xs font-bold text-white">2 Semi Finals + Grand Final</p>
+                  <p class="mt-1 text-[11px] leading-relaxed text-slate-300">SF1: Top 1 vs Best Runner-up · SF2: Top 2 vs Top 3 · Grand Final: Winner SF1 vs SF2.</p>
+                </div>
+              </div>
+
+              <!-- 7-Day Match Calendar Table -->
+              <div class="overflow-hidden rounded-2xl border border-emerald-400/30 bg-slate-950/85">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-400/20 bg-emerald-950/35 px-3.5 py-2.5">
+                  <span class="font-royal text-xs font-bold tracking-wider text-emerald-200 sm:text-sm">📅 7-Day Match Calendar</span>
+                  <span class="font-mono text-[10px] font-semibold text-amber-300">Dates will be revealed soon</span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-[11px] sm:text-xs">
+                    <thead>
+                      <tr class="border-b border-slate-800/90 bg-slate-900/70 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                        <th class="px-3 py-2">Day</th>
+                        <th class="px-3 py-2 text-center">Matches</th>
+                        <th class="px-3 py-2">Stage</th>
+                        <th class="px-3 py-2 text-right">Codes</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/70 text-slate-200">
+                      <tr>
+                        <td class="px-3 py-2 font-bold text-white">Day 1</td>
+                        <td class="px-3 py-2 text-center font-mono font-bold text-emerald-300">6</td>
+                        <td class="px-3 py-2">League (Groups A–B)</td>
+                        <td class="px-3 py-2 text-right font-mono text-[10.5px] text-slate-400">M01–M06</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2 font-bold text-white">Day 2</td>
+                        <td class="px-3 py-2 text-center font-mono font-bold text-emerald-300">6</td>
+                        <td class="px-3 py-2">League (Groups C–D)</td>
+                        <td class="px-3 py-2 text-right font-mono text-[10.5px] text-slate-400">M07–M12</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2 font-bold text-white">Day 3</td>
+                        <td class="px-3 py-2 text-center font-mono font-bold text-emerald-300">6</td>
+                        <td class="px-3 py-2">League (Groups E–F)</td>
+                        <td class="px-3 py-2 text-right font-mono text-[10.5px] text-slate-400">M13–M18</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2 font-bold text-white">Day 4</td>
+                        <td class="px-3 py-2 text-center font-mono font-bold text-emerald-300">6</td>
+                        <td class="px-3 py-2">League (Groups G–H)</td>
+                        <td class="px-3 py-2 text-right font-mono text-[10.5px] text-slate-400">M19–M24</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2 font-bold text-white">Day 5</td>
+                        <td class="px-3 py-2 text-center font-mono font-bold text-emerald-300">6</td>
+                        <td class="px-3 py-2">Group I (3) + Super League (3)</td>
+                        <td class="px-3 py-2 text-right font-mono text-[10.5px] text-cyan-300">M25–M30</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2 font-bold text-white">Day 6</td>
+                        <td class="px-3 py-2 text-center font-mono font-bold text-emerald-300">6</td>
+                        <td class="px-3 py-2">Super League (6 Matches)</td>
+                        <td class="px-3 py-2 text-right font-mono text-[10.5px] text-emerald-300">M31–M36</td>
+                      </tr>
+                      <tr class="bg-amber-500/10">
+                        <td class="px-3 py-2 font-extrabold text-amber-300">Day 7</td>
+                        <td class="px-3 py-2 text-center font-mono font-extrabold text-amber-300">3</td>
+                        <td class="px-3 py-2 font-bold text-amber-100">2 Semi Finals + Grand Final</td>
+                        <td class="px-3 py-2 text-right font-mono text-[10.5px] font-bold text-amber-300">M37–M39</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr class="border-t border-emerald-400/30 bg-emerald-950/40 font-extrabold text-white">
+                        <td class="px-3 py-2.5">Total</td>
+                        <td class="px-3 py-2.5 text-center font-mono text-amber-300">39</td>
+                        <td class="px-3 py-2.5 text-emerald-200">36 League + 3 Knockouts</td>
+                        <td class="px-3 py-2.5 text-right font-mono text-[10px] text-amber-200">Dates TBA</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -3003,15 +3162,55 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-4 rounded-2xl border border-red-500/50 bg-gradient-to-r from-red-950/50 to-slate-950 p-5">
-          <div class="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-red-600 text-white">
-            <span class="font-display text-2xl leading-none">10</span>
-            <span class="text-[10px] font-bold uppercase">DEC</span>
+        <div class="relative flex items-center gap-4 rounded-2xl border border-red-500/55 bg-gradient-to-r from-red-950/60 via-emerald-950/25 to-slate-950 p-5 shadow-[0_12px_30px_-14px_rgba(220,38,38,0.55)]">
+          <!-- Christmas Calendar Tile with Secret Santa Cap -->
+          <div class="relative flex h-16 w-16 shrink-0 flex-col items-center justify-end overflow-visible">
+            <!-- Secret Santa Cap perched on top-left corner -->
+            <svg viewBox="0 0 64 46" class="pointer-events-none absolute -left-3.5 -top-4 z-20 h-11 w-14 -rotate-12 drop-shadow-[0_3px_5px_rgba(0,0,0,0.65)]" aria-hidden="true">
+              <defs>
+                <linearGradient id="santaHatCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff3b3b" />
+                  <stop offset="55%" stop-color="#dc2626" />
+                  <stop offset="100%" stop-color="#991b1b" />
+                </linearGradient>
+                <linearGradient id="santaFurWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+              </defs>
+              <!-- Hat body curving to the right -->
+              <path d="M10 31 C13 13, 28 4, 46 9 C52 11, 56 15, 57 20 C51 17, 45 18, 41 24 C39 27, 38 30, 38 31 Z" fill="url(#santaHatCrimson)" stroke="#7f1d1d" stroke-width="1.2" stroke-linejoin="round" />
+              <!-- Subtle specular highlight on hat -->
+              <path d="M17 24 C20 14, 30 9, 42 11" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round" />
+              <!-- Fluffy white brim -->
+              <rect x="6" y="27" width="35" height="9" rx="4.5" fill="url(#santaFurWhite)" stroke="#cbd5e1" stroke-width="1" />
+              <!-- Fluffy white pom-pom -->
+              <circle cx="57" cy="21" r="5.5" fill="url(#santaFurWhite)" stroke="#cbd5e1" stroke-width="1" />
+              <!-- Tiny holly accent on brim -->
+              <circle cx="13" cy="31.5" r="1.6" fill="#dc2626" />
+              <path d="M10 30 Q12.5 28 15 30" fill="none" stroke="#16a34a" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+
+            <!-- Christmas Calendar Body -->
+            <div class="relative flex h-[60px] w-[60px] flex-col overflow-hidden rounded-xl border border-amber-300/60 bg-gradient-to-b from-white via-rose-50 to-red-50 shadow-[0_8px_18px_-6px_rgba(220,38,38,0.65)]">
+              <!-- Festive Crimson Header Bar -->
+              <div class="relative flex h-5 w-full items-center justify-center bg-gradient-to-r from-red-700 via-red-600 to-red-700 text-white">
+                <span class="absolute left-2 top-1 h-1.5 w-1.5 rounded-full bg-amber-300 shadow-inner" aria-hidden="true"></span>
+                <span class="absolute right-2 top-1 h-1.5 w-1.5 rounded-full bg-amber-300 shadow-inner" aria-hidden="true"></span>
+                <span class="text-[9px] font-extrabold tracking-[0.18em] text-amber-100">DEC</span>
+              </div>
+              <!-- Day 25 Body -->
+              <div class="relative flex flex-1 flex-col items-center justify-center leading-none">
+                <span class="font-display text-[26px] leading-none tracking-tight text-red-700">25</span>
+                <span class="mt-0.5 text-[7px] font-extrabold uppercase tracking-wider text-emerald-700">★ XMAS ★</span>
+              </div>
+            </div>
           </div>
+
           <div>
-            <span class="text-[11px] font-bold uppercase text-red-400">⏳ Hurry Up! Deadline</span>
-            <h4 class="text-base font-bold text-white">Entry Fee Last Date: Dec 10, 2026</h4>
-            <p class="text-xs text-slate-300">All 24 team registrations &amp; payments close on Dec 10, 2026.</p>
+            <span class="text-[11px] font-bold uppercase tracking-wide text-red-400">🎄 Christmas Deadline · Hurry Up!</span>
+            <h4 class="text-base font-bold text-white">Entry Fee Last Date: 25th Dec, 2026</h4>
+            <p class="text-xs text-slate-300">All <span class="rcl-max-teams-text">27</span> team registrations &amp; payments close on 25th Dec, 2026 (Christmas Day).</p>
           </div>
         </div>
 
@@ -3021,9 +3220,9 @@
             <span class="text-[10px] font-bold uppercase">SOON</span>
           </div>
           <div>
-            <span class="text-[11px] font-bold uppercase text-amber-400">🔥 Big Update Coming Very Soon!</span>
-            <h4 class="text-base font-bold text-white">Prize Pool, Fixtures &amp; Match Dates</h4>
-            <p class="text-xs text-slate-400">Official prize money reveal and match schedule will be announced shortly.</p>
+            <span class="text-[11px] font-bold uppercase text-amber-400">📅 7 Match Days · 39 Matches</span>
+            <h4 class="text-base font-bold text-white">Official Match Dates Will Be Revealed Soon</h4>
+            <p class="text-xs text-slate-400">27 First League + 9 Super League + 2 Semi Finals + Grand Final — dates &amp; timings coming shortly.</p>
           </div>
         </div>
       </div>
@@ -3037,11 +3236,11 @@
 
       <div class="relative">
         <div id="register" class="mb-8 scroll-mt-20 border-b border-amber-500/20 pb-8 text-center sm:mb-10 sm:pb-10">
-          <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-400"><span id="register-open-count">24</span> Slots Remaining • First Come, First Served</span>
+          <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-400"><span id="register-open-count">27</span> Slots Remaining • First Come, First Served</span>
           <h2 class="font-display rcl-heading-3d mt-2 text-4xl tracking-wider text-white sm:text-5xl">BOOK YOUR <span class="rcl-heading-gold-3d">TEAM SLOT NOW</span></h2>
           <p class="mx-auto mt-2 max-w-xl text-xs text-slate-200 sm:text-sm">
             Entry Fee: <strong class="text-amber-300">₹22,222/-</strong> • Confirmed on receipt of first payment •
-            Last Date: <strong class="text-red-400">DEC 10, 2026</strong>.
+            Last Date: <strong class="text-red-400">25TH DEC, 2026</strong>.
           </p>
           <p class="mt-4 text-sm font-bold text-amber-300">Choose any open slot below to register your team.</p>
         </div>
@@ -3050,18 +3249,20 @@
           <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-400">First Come, First Served</span>
-              <h2 class="font-display rcl-heading-3d mt-1 whitespace-nowrap text-[clamp(1rem,4.2vw,2.25rem)] leading-tight text-white">RCL 2027 REGISTERED TEAMS (<span id="teams-booked-count" class="rcl-heading-gold-3d">0</span> / 24)</h2>
+              <h2 class="font-display rcl-heading-3d mt-1 whitespace-nowrap text-[clamp(1rem,4.2vw,2.25rem)] leading-tight text-white">RCL 2027 REGISTERED TEAMS (<span id="teams-booked-count" class="rcl-heading-gold-3d">0</span> / <span class="rcl-max-teams-text">27</span>)</h2>
             </div>
-            <button type="button" id="open-export-teams-btn"
-                    class="gold-gradient rcl-control-3d inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-amber-300/75 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-300 sm:self-auto sm:text-xs">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span id="export-teams-btn-label">Export All Teams</span>
-              <span id="export-teams-btn-count" class="rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">0</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              <button type="button" id="open-export-teams-btn"
+                      class="gold-gradient rcl-control-3d inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-amber-300/75 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-300 sm:text-xs">
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="export-teams-btn-label">Export All Teams</span>
+                <span id="export-teams-btn-count" class="rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">0</span>
+              </button>
+            </div>
           </div>
 
           <div class="flex w-full flex-col gap-2.5">
@@ -3083,7 +3284,7 @@
         <div class="rcl-progress-stage-3d mb-8 rounded-2xl p-4">
           <div class="mb-2 flex items-center justify-between text-xs font-bold">
             <span class="text-emerald-400">✅ <span id="progress-booked-count">0</span> Teams Registered</span>
-            <span class="text-amber-400">⏳ <span id="progress-open-count">24</span> Slots Remaining</span>
+            <span class="text-amber-400">⏳ <span id="progress-open-count">27</span> Slots Remaining</span>
           </div>
           <div class="relative mt-2 h-3 w-full rounded-full bg-slate-800 shadow-inner">
             <div class="h-full w-full overflow-hidden rounded-full">
@@ -3128,26 +3329,23 @@
       <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2.5px]"></div>
 
       <div class="relative">
-        <div class="mb-6 flex flex-col gap-4 border-b border-amber-500/20 pb-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-400">Official 2027 Playing Rosters</span>
-            <h2 class="font-display rcl-heading-3d mt-1 text-3xl tracking-wider text-white sm:text-5xl">
+        <div class="mb-6 border-b border-amber-500/20 pb-6">
+          <span class="block text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-400">Official 2027 Playing Rosters</span>
+          <div class="mt-1 flex items-center justify-between gap-2 sm:gap-4">
+            <h2 class="font-display rcl-heading-3d min-w-0 whitespace-nowrap text-[26px] leading-none tracking-wider text-white min-[390px]:text-[28px] sm:text-[46px]">
               RCL-2027 <span class="rcl-heading-gold-3d">TEAM SQUADS</span>
             </h2>
-            <p class="mt-1.5 text-xs text-slate-300 sm:text-sm">
-              <span id="squads-summary-meta" class="font-medium tabular-nums text-amber-200/90">24 Teams · 380 Registered Players</span>
-            </p>
-          </div>
-
-          <div class="flex shrink-0 items-center gap-2 self-start sm:self-auto">
             <button type="button" id="squads-toggle-all-btn"
-                    class="rcl-control-3d inline-flex min-h-[40px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-amber-400/45 bg-slate-900/90 px-4 py-2 text-xs font-bold text-amber-200 hover:border-amber-300 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+                    class="rcl-control-3d inline-flex min-h-[34px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/45 bg-slate-900/90 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 hover:border-amber-300 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:min-h-[40px] sm:gap-2 sm:px-4 sm:py-2 sm:text-xs">
               <svg id="squads-toggle-all-icon" viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
               <span id="squads-toggle-all-label">Expand All</span>
             </button>
           </div>
+          <p class="mt-1.5 text-xs text-slate-300 sm:text-sm">
+            <span id="squads-summary-meta" class="font-medium tabular-nums text-amber-200/90">24 Teams · 380 Registered Players</span>
+          </p>
         </div>
 
         <div class="mb-6">
@@ -3317,14 +3515,14 @@
                    aria-label="Open Official Captains' Meet Invitation poster full screen"
                    onclick="openCardLightbox(this, 'RCL 2027 — Official Captains\' Meet Invitation · 27/12/2026 (6:00 PM – 8:00 PM) · Tarunn Party Hall, RT Nagar')"
                    onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCardLightbox(this, 'RCL 2027 — Official Captains\' Meet Invitation · 27/12/2026 (6:00 PM – 8:00 PM) · Tarunn Party Hall, RT Nagar'); }"
-                   class="group relative mx-auto w-full max-w-[290px] cursor-pointer overflow-hidden rounded-xl border border-amber-400/45 bg-slate-950 shadow-2xl transition hover:border-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:max-w-[330px]">
+                   class="group relative mx-auto w-full max-w-[272px] cursor-pointer overflow-hidden rounded-xl border border-amber-400/45 bg-slate-950 shadow-2xl transition hover:border-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:max-w-[310px]">
                 <img src="./images/RCL_Captains_Meet_Invitation.jpeg"
                      alt="RCL 2027 Official Captains' Meet Invitation — 27/12/2026, 6:00 PM to 8:00 PM at Tarunn Party Hall, RT Nagar"
                      width="1200"
                      height="1600"
                      loading="eager"
                      decoding="async"
-                     class="block aspect-[4/5] w-full bg-slate-950 object-contain transition duration-300 group-hover:scale-[1.02]" />
+                     class="block aspect-[3/4] w-full bg-slate-950 object-cover transition duration-300 group-hover:scale-[1.02]" />
                 <div class="flex items-center justify-between border-t border-amber-400/25 bg-slate-950/95 px-3 py-1.5 text-[10px] font-bold text-amber-300">
                   <span class="truncate">Official Invitation</span>
                   <span class="shrink-0 text-slate-400 group-hover:text-amber-200">Tap to zoom</span>
@@ -3338,21 +3536,29 @@
       <div id="default-fixtures-cards" class="space-y-4">
         <div class="rcl-schedule-card-3d rounded-2xl p-4 sm:p-5">
           <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
-          <div class="relative flex items-center gap-3.5 sm:gap-4">
-            <div class="rcl-schedule-badge-3d flex min-w-[74px] shrink-0 flex-col items-center justify-center rounded-xl border border-emerald-400/50 bg-gradient-to-b from-emerald-500/20 via-slate-900 to-slate-950 px-2.5 py-2 text-center sm:min-w-[82px] sm:px-3 sm:py-2.5" aria-hidden="true">
-              <svg class="h-6 w-6 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-                <path d="M4 22h16" />
-                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-              </svg>
-              <span class="mt-1 block text-[9px] font-extrabold leading-none tracking-wider text-emerald-300">FIXTURES</span>
+          <div class="relative flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-3.5 sm:gap-4">
+              <div class="rcl-schedule-badge-3d flex min-w-[74px] shrink-0 flex-col items-center justify-center rounded-xl border border-amber-400/50 bg-gradient-to-b from-amber-500/20 via-slate-900 to-slate-950 px-2.5 py-2 text-center sm:min-w-[82px] sm:px-3 sm:py-2.5" aria-hidden="true">
+                <svg class="h-6 w-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                  <path d="M12 14v3l2 1" />
+                </svg>
+                <span class="mt-1 block text-[9px] font-extrabold leading-none tracking-wider text-amber-300">SOON</span>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Match Schedule · Not Yet Scheduled</span>
+                <h4 class="mt-0.5 text-sm font-bold text-white sm:text-base">Official Match Schedule Releasing Soon</h4>
+                <p class="mt-1 text-[11px] text-slate-300 sm:text-xs">Match schedules and fixtures are not yet scheduled and will be officially released on Captains' Meet Day (27th Dec, 2026).</p>
+              </div>
             </div>
-            <div class="min-w-0">
-              <span class="text-[9px] font-bold tracking-wide text-emerald-400">Official Captains' Draw</span>
-              <h4 class="mt-0.5 text-xs font-bold text-white sm:text-base">Group Fixtures &amp; Match Schedule Coming Soon</h4>
+            <div class="flex shrink-0 items-center">
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-[11px] font-bold text-amber-200">
+                <span>📅</span>
+                <span>Releasing on Captains' Meet Day</span>
+              </span>
             </div>
           </div>
         </div>
@@ -3364,9 +3570,9 @@
           <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2.5px]" aria-hidden="true"></div>
           <div class="relative flex flex-col justify-between gap-3 border-b border-amber-500/20 px-3.5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
             <div class="min-w-0">
-              <p class="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#e6c97a] sm:text-[11px]">OFFICIAL PUBLISHED SCHEDULE</p>
-              <h3 class="font-royal mt-1 text-lg font-bold tracking-[0.06em] text-[#f8f4e8] sm:text-2xl">RCL-2027 OFFICIAL GROUPS &amp; LEAGUE FIXTURES</h3>
-              <p id="public-schedule-meta" class="mt-0.5 font-mono text-[11px] tabular-nums text-[#c8b482]/85 sm:text-xs">24/24 Teams · 8 Groups · 24 League Matches</p>
+              <p class="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#e6c97a] sm:text-[11px]">OFFICIAL PUBLISHED SCHEDULE · DATES WILL BE REVEALED SOON</p>
+              <h3 class="font-royal mt-1 text-lg font-bold tracking-[0.06em] text-[#f8f4e8] sm:text-2xl">RCL-2027 OFFICIAL GROUPS, SUPER LEAGUE &amp; KNOCKOUTS</h3>
+              <p id="public-schedule-meta" class="mt-0.5 font-mono text-[11px] tabular-nums text-[#c8b482]/85 sm:text-xs">27/27 Teams · 9 Groups · 27 League + 9 Super League + 3 Knockouts (39 Matches · 7 Days)</p>
             </div>
             <div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
               <button type="button" id="public-expand-all-btn"
@@ -3400,11 +3606,11 @@
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
-                  <span>Export</span>
+                  <span>Export PDF</span>
                 </div>
-                <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:items-center sm:justify-end sm:gap-2">
+                <div class="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end sm:gap-2">
                   <button type="button" id="export-public-groups-pdf-btn" disabled
-                          title="Export League Groups(A-H) PDF"
+                          title="Export League Groups (A-I) PDF"
                           class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
                     <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -3414,7 +3620,7 @@
                     <span id="export-public-groups-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Groups</span>
                   </button>
                   <button type="button" id="export-public-leagues-pdf-btn" disabled
-                          title="Export 24 League Matches PDF"
+                          title="Export 27 First League Matches PDF"
                           class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
                     <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -3423,8 +3629,18 @@
                     </svg>
                     <span id="export-public-leagues-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Leagues</span>
                   </button>
+                  <button type="button" id="export-public-superleague-pdf-btn" disabled
+                          title="Export Super League Stage (M28-M36) PDF"
+                          class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
+                    <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span id="export-public-superleague-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Super League</span>
+                  </button>
                   <button type="button" id="export-public-knockouts-pdf-btn" disabled
-                          title="Export Knockout Stage PDF"
+                          title="Export Semi Finals & Grand Final PDF"
                           class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
                     <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -3437,7 +3653,7 @@
               </div>
             </div>
 
-            <!-- PUBLIC PANEL 1 (from Studio #3): LEAGUE GROUPS(A-H) -->
+            <!-- PUBLIC PANEL 1 (from Studio #3): LEAGUE GROUPS (A-I) -->
             <div class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
               <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" aria-hidden="true"></div>
               <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="public-panel-1-body">
@@ -3450,9 +3666,9 @@
                   </span>
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                      <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">League Groups (A–H)</h4>
+                      <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">1. First League Groups (<span class="rcl-group-range-text">A–I</span>)</h4>
                     </div>
-                    <p class="hidden text-[11px] font-medium text-slate-400 sm:block">8 Groups</p>
+                    <p class="hidden text-[11px] font-medium text-slate-400 sm:block">27 Teams · <span class="rcl-group-count-text">9</span> Groups × 3 Teams · Group Winners advance to Super League</p>
                   </div>
                 </div>
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
@@ -3460,11 +3676,11 @@
                 </span>
               </button>
               <div id="public-panel-1-body" class="border-t border-[#d4af37]/15 p-2 sm:p-4 lg:p-5">
-                <div id="public-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3.5 lg:grid-cols-4"></div>
+                <div id="public-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3.5 lg:grid-cols-3"></div>
               </div>
             </div>
 
-            <!-- PUBLIC PANEL 2 (from Studio #4): 24 LEAGUE MATCHES SCHEDULE -->
+            <!-- PUBLIC PANEL 2 (from Studio #4): FIRST LEAGUE MATCHES SCHEDULE (M01-M27) -->
             <div id="public-matches-panel" class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
               <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#cbd5e1]/80 to-transparent" aria-hidden="true"></div>
               <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="public-panel-2-body">
@@ -3478,9 +3694,9 @@
                   </span>
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                      <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">24 League Matches Schedule</h4>
+                      <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base"><span class="rcl-league-count-text">27</span> First League Matches (M01–M27)</h4>
                     </div>
-                    <p class="hidden text-[11px] font-medium text-slate-400 sm:block">24 league fixtures · Filter instantly by group</p>
+                    <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Days 1–5 (Groups A–B, C–D, E–F, G–H, I) · Dates will be revealed soon</p>
                   </div>
                 </div>
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
@@ -3489,13 +3705,39 @@
               </button>
               <div id="public-panel-2-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
                 <div class="border-b border-slate-800/80 pb-2.5">
-                  <div id="public-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-9"></div>
+                  <div id="public-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-10"></div>
                 </div>
                 <div id="public-matches-grid" class="grid grid-cols-1 gap-2.5 sm:gap-3 md:grid-cols-2"></div>
               </div>
             </div>
 
-            <!-- PUBLIC PANEL 3 (from Studio #5): KNOCKOUT STAGE (TENTATIVE) -->
+            <!-- PUBLIC PANEL 2B: SUPER LEAGUE STAGE (9 GROUP WINNERS · M28-M36 · DAYS 5-6) -->
+            <div id="public-super-league-panel" class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
+              <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-emerald-400/85 via-cyan-300/85 to-transparent" aria-hidden="true"></div>
+              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="public-panel-super-body">
+                <div class="flex min-w-0 items-center gap-3">
+                  <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/50 bg-gradient-to-br from-[#0c2d2a] via-[#101c31] to-[#080c16] text-emerald-300 shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
+                    <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">2. Super League Stage · 9 Matches (M28–M36)</h4>
+                    </div>
+                    <p class="hidden text-[11px] font-medium text-emerald-300/90 sm:block">9 Group Winners → 3 Super Groups (A·D·G | B·E·H | C·F·I) · Days 5–6 · Dates will be revealed soon</p>
+                  </div>
+                </div>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
+                  <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div id="public-panel-super-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
+                <div id="public-super-league-grid" class="space-y-4"></div>
+              </div>
+            </div>
+
+            <!-- PUBLIC PANEL 3 (from Studio #5): KNOCKOUT STAGE · DAY 7 (3 MATCHES · M37-M39) -->
             <div class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
               <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#f3d58d] to-transparent" aria-hidden="true"></div>
               <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="public-panel-3-body">
@@ -3506,15 +3748,15 @@
                       <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
                       <path d="M4 22h16" />
                       <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-                      <path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                      <path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22" />
                       <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
                     </svg>
                   </span>
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                      <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">Knockout Stage (Tentative)</h4>
+                      <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">3. Knockout Stage · Day 7 (2 Semi Finals + Grand Final)</h4>
                     </div>
-                    <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Championship progression bracket · Road to the RCL-2027 Trophy</p>
+                    <p class="hidden text-[11px] font-medium text-slate-400 sm:block">M37 · M38 · M39 · Road to the RCL-2027 Trophy · Dates will be revealed soon</p>
                   </div>
                 </div>
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
@@ -3522,8 +3764,8 @@
                 </span>
               </button>
               <div id="public-panel-3-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
-                <p class="text-[11px] leading-relaxed text-slate-300/90 sm:text-xs">Top team from each of the 8 groups advances to the Quarter-Finals. Final knockout dates, timings, and tie-breakers will be confirmed by the RCL Organising Committee after the league stage.</p>
-                <div id="public-knockout-grid" class="grid grid-cols-1 gap-3.5 sm:gap-4 lg:grid-cols-3 lg:items-stretch"></div>
+                <p id="public-knockout-summary-text" class="text-[11px] leading-relaxed text-slate-300/90 sm:text-xs">Top 3 Super League Group Winners + Best Runner-up (4 Teams) qualify for Day 7 Semi Finals (M37 &amp; M38) and the RCL-2027 Grand Final (M39). Official match dates &amp; timings will be revealed soon by Reddy's Association.</p>
+                <div id="public-knockout-grid" class="grid grid-cols-1 gap-3.5 sm:gap-4 lg:grid-cols-2 lg:items-stretch"></div>
               </div>
             </div>
 
@@ -3623,7 +3865,7 @@
               <div class="flex flex-nowrap items-center gap-x-0.5 overflow-x-auto whitespace-nowrap text-[9.5px] leading-tight tracking-tight text-amber-300/90 min-[400px]:text-[10.5px] sm:gap-x-1 sm:text-[11px]">
                 <span class="font-semibold">Admin Only</span>
                 <span aria-hidden="true" class="text-slate-500">·</span>
-                <span id="draw-studio-progress-meta" class="font-mono tabular-nums text-slate-200">0/24 Drawn</span>
+                <span id="draw-studio-progress-meta" class="font-mono tabular-nums text-slate-200">0/27 Drawn</span>
                 <span aria-hidden="true" class="text-slate-500">·</span>
                 <span id="draw-studio-publish-meta" class="font-medium text-slate-300">Draft Mode</span>
               </div>
@@ -3633,7 +3875,7 @@
             </div>
           </div>
 
-          <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:shrink-0 sm:items-center sm:gap-2">
+          <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap sm:items-center sm:gap-2">
             <button type="button" id="draw-expand-all-btn"
                     class="rcl-control-3d inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-emerald-400/50 bg-gradient-to-b from-emerald-500/25 via-emerald-700/20 to-emerald-950/75 px-2 py-1.5 text-[10px] font-bold tracking-tight text-emerald-100 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:from-emerald-500/40 hover:to-emerald-900/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 sm:min-h-[38px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:text-xs sm:tracking-wide">
               <svg class="h-3 w-3 shrink-0 text-emerald-300 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>
@@ -3702,7 +3944,7 @@
 
             <!-- Inline Reset Confirmation (iframe-safe, no window.confirm) -->
             <div id="draw-reset-confirm-bar" class="hidden mt-3 flex flex-col justify-between gap-3 rounded-lg border border-red-500/40 bg-red-950/30 px-3.5 py-2.5 sm:flex-row sm:items-center">
-              <p class="text-xs font-medium text-red-200">Reset all 24 drawn cards, clear group placements, remove any published schedule from the website, and re-shuffle a fresh sealed deck?</p>
+              <p class="text-xs font-medium text-red-200">Reset all <span class="rcl-max-teams-text">27</span> drawn cards, clear group placements, remove any published schedule from the website, and re-shuffle a fresh sealed deck?</p>
               <div class="flex items-center gap-2 shrink-0">
                 <button type="button" id="draw-reset-confirm-yes" class="whitespace-nowrap rounded-md bg-red-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-red-500">Yes, Reset Draw</button>
                 <button type="button" id="draw-reset-confirm-no" class="whitespace-nowrap rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800">Cancel</button>
@@ -3731,7 +3973,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
-                <span id="draw-panel-1-meta" class="font-mono text-[11px] font-semibold tabular-nums text-amber-300/90 sm:text-xs">24 Waiting</span>
+                <span id="draw-panel-1-meta" class="font-mono text-[11px] font-semibold tabular-nums text-amber-300/90 sm:text-xs">27 Waiting</span>
                 <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300">
                   <svg class="draw-panel-chevron h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
@@ -3771,7 +4013,7 @@
             </div>
           </div>
 
-          <!-- ==================== SUB-PANEL 2: DRAW A RCL SEALED CARDS (SHUFFLED A1 TO H3) ==================== -->
+          <!-- ==================== SUB-PANEL 2: DRAW A RCL SEALED CARDS (SHUFFLED A1 TO I3) ==================== -->
           <div class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border border-slate-800/90 shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-rose-500/85 via-amber-400/75 to-emerald-500/60" aria-hidden="true"></div>
             <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-slate-900/60 sm:px-4" aria-expanded="true" aria-controls="draw-panel-2-body">
@@ -3784,12 +4026,12 @@
                   </svg>
                 </span>
                 <div class="min-w-0">
-                  <h4 class="truncate text-xs font-extrabold tracking-wide text-white sm:text-base">Draw a RCL Sealed Cards (Shuffled A1 to H3)</h4>
+                  <h4 class="truncate text-xs font-extrabold tracking-wide text-white sm:text-base">Draw a RCL Sealed Cards (Shuffled <span class="rcl-card-range-text">A1 to I3</span>)</h4>
                   <p class="hidden text-[11px] font-medium text-slate-400 sm:block">3D casino-style sealed deck · tap to reveal group slot</p>
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
-                <span id="draw-panel-2-meta" class="font-mono text-[11px] font-semibold tabular-nums text-emerald-300/90 sm:text-xs">24 Sealed</span>
+                <span id="draw-panel-2-meta" class="font-mono text-[11px] font-semibold tabular-nums text-emerald-300/90 sm:text-xs">27 Sealed</span>
                 <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-rose-400/50 hover:text-rose-300">
                   <svg class="draw-panel-chevron h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
@@ -3799,10 +4041,10 @@
             <div id="draw-panel-2-body" class="border-t border-slate-800/80 p-3.5 sm:p-4 space-y-3.5">
               <div class="rounded-lg border border-slate-800/80 bg-slate-900/60 px-3 py-2">
                 <p id="draw-deck-instruction" class="text-xs font-medium text-slate-300">
-                  All 24 casino-style RCL cards (A1–H3) are sealed in shuffled order. Bring a captain to the podium above, then tap any sealed card to reveal their official group slot.
+                  All <span class="rcl-max-teams-text">27</span> casino-style RCL cards (<span class="rcl-card-range-dash-text">A1–I3</span>) are sealed in shuffled order. Bring a captain to the podium above, then tap any sealed card to reveal their official group slot.
                 </p>
               </div>
-              <div id="draw-sealed-cards-grid" class="grid grid-cols-3 gap-2.5 min-[440px]:grid-cols-4 sm:grid-cols-6 sm:gap-3 lg:grid-cols-8"></div>
+              <div id="draw-sealed-cards-grid" class="grid grid-cols-3 gap-2.5 min-[440px]:grid-cols-4 sm:grid-cols-6 sm:gap-3 lg:grid-cols-9"></div>
             </div>
           </div>
 
@@ -3815,9 +4057,9 @@
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span>Export</span>
+                <span>Export PDF</span>
               </div>
-              <div class="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:items-center sm:justify-end sm:gap-2">
+              <div class="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end sm:gap-2">
                 <button type="button" id="export-studio-groups-pdf-btn" disabled
                         title="Available once schedule is published"
                         class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
@@ -3838,6 +4080,16 @@
                   </svg>
                   <span id="export-studio-leagues-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Leagues</span>
                 </button>
+                <button type="button" id="export-studio-superleague-pdf-btn" disabled
+                        title="Available once schedule is published"
+                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
+                  <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-studio-superleague-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Super League</span>
+                </button>
                 <button type="button" id="export-studio-knockouts-pdf-btn" disabled
                         title="Available once schedule is published"
                         class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
@@ -3852,7 +4104,7 @@
             </div>
           </div>
 
-          <!-- ==================== SUB-PANEL 3: LEAGUE GROUPS(A-H) ==================== -->
+          <!-- ==================== SUB-PANEL 3: LEAGUE GROUPS (A-I) ==================== -->
           <div class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" aria-hidden="true"></div>
             <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="draw-panel-3-body">
@@ -3864,12 +4116,12 @@
                   </svg>
                 </span>
                 <div class="min-w-0">
-                  <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">League Groups (A–H)</h4>
-                  <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Live group standings matrix · 8 Groups</p>
+                  <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">1. First League Groups (<span class="rcl-group-range-text">A–I</span>)</h4>
+                  <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Live group standings matrix · <span class="rcl-group-count-text">9</span> Groups × 3 Teams</p>
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
-                <span id="draw-panel-3-meta" class="hidden font-mono text-xs font-semibold tabular-nums text-[#e6c97a] sm:inline">0 / 8 Complete</span>
+                <span id="draw-panel-3-meta" class="hidden font-mono text-xs font-semibold tabular-nums text-[#e6c97a] sm:inline">0 / 9 Complete</span>
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
@@ -3877,11 +4129,11 @@
             </button>
 
             <div id="draw-panel-3-body" class="border-t border-[#d4af37]/15 p-2 sm:p-4 lg:p-5">
-              <div id="draw-league-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3.5 lg:grid-cols-4"></div>
+              <div id="draw-league-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3.5 lg:grid-cols-3"></div>
             </div>
           </div>
 
-          <!-- ==================== SUB-PANEL 4: 24 LEAGUE MATCHES SCHEDULE ==================== -->
+          <!-- ==================== SUB-PANEL 4: FIRST LEAGUE MATCHES SCHEDULE (M01-M27) ==================== -->
           <div id="studio-matches-panel" class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#cbd5e1]/80 to-transparent" aria-hidden="true"></div>
             <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="draw-panel-4-body">
@@ -3894,12 +4146,12 @@
                   </svg>
                 </span>
                 <div class="min-w-0">
-                  <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">24 League Matches Schedule</h4>
-                  <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Auto-generated fixtures across Groups A – H</p>
+                  <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base"><span class="rcl-league-count-text">27</span> First League Matches (M01–M27)</h4>
+                  <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Days 1–5 across Groups <span class="rcl-group-range-spaced-text">A – I</span> · Dates will be revealed soon</p>
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
-                <span id="draw-panel-4-meta" class="hidden font-mono text-xs font-semibold tabular-nums text-slate-200 sm:inline">0 / 24 Ready</span>
+                <span id="draw-panel-4-meta" class="hidden font-mono text-xs font-semibold tabular-nums text-slate-200 sm:inline">0 / 27 Ready</span>
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
@@ -3908,13 +4160,41 @@
 
             <div id="draw-panel-4-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
               <div class="border-b border-slate-800/80 pb-2.5">
-                <div id="studio-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-9"></div>
+                <div id="studio-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-10"></div>
               </div>
               <div id="draw-league-matches-grid" class="grid grid-cols-1 gap-2.5 sm:gap-3 md:grid-cols-2"></div>
             </div>
           </div>
 
-          <!-- ==================== SUB-PANEL 5: KNOCKOUT STAGE (TENTATIVE) ==================== -->
+          <!-- ==================== SUB-PANEL 4B: SUPER LEAGUE STAGE (M28-M36 · DAYS 5-6) ==================== -->
+          <div class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
+            <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-emerald-400/85 via-cyan-300/85 to-transparent" aria-hidden="true"></div>
+            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="draw-panel-super-body">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/50 bg-gradient-to-br from-[#0c2d2a] via-[#101c31] to-[#080c16] text-emerald-300 shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
+                  <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">2. Super League Stage · 9 Matches (M28–M36)</h4>
+                  <p class="hidden text-[11px] font-medium text-emerald-300/90 sm:block">Days 5–6 · 3 Super Groups (A·D·G | B·E·H | C·F·I) · Dates will be revealed soon</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
+                <span class="hidden font-mono text-xs font-semibold tabular-nums text-emerald-300 sm:inline">9 Matches</span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
+                  <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <div id="draw-panel-super-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
+              <div id="draw-super-league-grid" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- ==================== SUB-PANEL 5: KNOCKOUT STAGE · DAY 7 (M37-M39) ==================== -->
           <div class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#f3d58d] to-transparent" aria-hidden="true"></div>
             <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="draw-panel-5-body">
@@ -3925,13 +4205,13 @@
                     <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
                     <path d="M4 22h16" />
                     <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-                    <path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                    <path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22" />
                     <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
                   </svg>
                 </span>
                 <div class="min-w-0">
-                  <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">Knockout Stage (Tentative)</h4>
-                  <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Quarter-Finals, Semi-Finals &amp; Grand Finale</p>
+                  <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">3. Knockout Stage · Day 7 (2 Semi Finals + Grand Final)</h4>
+                  <p id="studio-knockout-subtitle" class="hidden text-[11px] font-medium text-slate-400 sm:block">M37 · M38 · M39 · 2 Semi Finals &amp; RCL-2027 Grand Final · Dates will be revealed soon</p>
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
@@ -3942,8 +4222,8 @@
             </button>
 
             <div id="draw-panel-5-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
-              <p class="text-[11px] leading-relaxed text-slate-300/90 sm:text-xs">Top team from each of the 8 groups advances to the Quarter-Finals. Final knockout dates, timings, and tie-breakers will be confirmed by the RCL Organising Committee after the league stage.</p>
-              <div id="draw-knockout-stage-grid" class="grid grid-cols-1 gap-3.5 sm:gap-4 lg:grid-cols-3 lg:items-stretch"></div>
+              <p id="studio-knockout-summary-text" class="text-[11px] leading-relaxed text-slate-300/90 sm:text-xs">Top 3 Super League Group Winners + Best Runner-up (4 Teams) qualify for Day 7 Semi Finals (M37 &amp; M38) and the RCL-2027 Grand Final (M39). Official match dates &amp; timings will be revealed soon by Reddy's Association.</p>
+              <div id="draw-knockout-stage-grid" class="grid grid-cols-1 gap-3.5 sm:gap-4 lg:grid-cols-2 lg:items-stretch"></div>
             </div>
           </div>
 
@@ -4089,8 +4369,8 @@
               <div id="rcl-fb-2" data-flex="true" class="hidden relative h-48 flex-col items-center justify-center bg-gradient-to-b from-red-950 via-slate-950 to-black p-4 text-center sm:h-56 lg:h-60">
                 <img src="./images/RA_Logo.jpeg" loading="lazy" decoding="async" onerror="handleNamedLogoError(this, raLogoSvgFallback)" class="mb-2 h-14 w-14 rounded-full border-2 border-amber-400 bg-black p-0.5" alt="Reddy's Association logo" />
                 <p class="font-display text-lg text-amber-400">THE BIGGEST CRICKET BATTLE</p>
-                <p class="mt-1 text-[10px] text-white">24 Teams • 10 Overs • ₹22,222/-</p>
-                <p class="mt-1.5 rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white">Last Date: DEC 10, 2026</p>
+                <p class="mt-1 text-[10px] text-white"><span class="rcl-max-teams-text">27</span> Teams • 10 Overs • ₹22,222/-</p>
+                <p class="mt-1.5 rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white">Last Date: 25th DEC, 2026</p>
                 <label onclick="event.stopPropagation()" class="mt-2 cursor-pointer text-[10px] font-bold text-amber-300 underline">
                   📂 Load Poster Image
                   <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(this, 'rcl-img-2', 'rcl-fb-2')" />
@@ -5427,9 +5707,41 @@
       attachTilt(document.getElementById("sponsors"), ".rcl-sponsor-card-3d", 8, 10);
     })();
 
-    const rclTeamSlots = Array.from({ length: 24 }, (_, idx) => {
-      return { slotNumber: idx + 1, name: `Slot #${String(idx + 1).padStart(2, "0")}`, status: "open" };
-    });
+    const MAX_SUPPORTED_TEAMS = 27;
+    const activeMaxTeams = 27;
+
+    function getTournamentFormatMeta() {
+      const groups = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
+      const allCodes = groups.flatMap((g) => [`${g}1`, `${g}2`, `${g}3`]);
+      return {
+        maxTeams: 27,
+        is27: true,
+        groups,
+        groupCount: 9,
+        lastGroup: "I",
+        groupRangeDash: "A–I",
+        groupRangeHyphen: "A-I",
+        groupRangeSpaced: "A – I",
+        cardRangeTo: "A1 to I3",
+        cardRangeDash: "A1–I3",
+        allCodes,
+        leagueMatchCount: 27,
+        superLeagueMatchCount: 9,
+        knockoutMatchCount: 3,
+        totalMatchCount: 39,
+        finalMatchId: "M39"
+      };
+    }
+
+    function createOpenSlotEntry(slotNumber) {
+      return {
+        slotNumber,
+        name: `Slot #${String(slotNumber).padStart(2, "0")}`,
+        status: "open"
+      };
+    }
+
+    const rclTeamSlots = Array.from({ length: activeMaxTeams }, (_, idx) => createOpenSlotEntry(idx + 1));
 
     const PRIMARY_OWNER_EMAIL = "nmaheshreddy0123@gmail.com";
     const BOOTSTRAPPED_ADMIN_EMAILS = [
@@ -5487,10 +5799,67 @@
     let pendingPaymentDetails = null;
     let paymentSubmissionInProgress = false;
     const MATCH_RESULTS_COLLECTION = "matchResults";
-    const MATCH_RESULT_ID_REGEX = /^M(0[1-9]|[12][0-9]|3[01])$/;
+    const MATCH_RESULT_ID_REGEX = /^M(0[1-9]|[12][0-9]|3[0-9])$/;
     let matchResultsById = {};
     let matchResultsUnsubscribe = null;
     let matchResultSavingInProgress = false;
+
+    function syncTournamentFormatUI() {
+      const fmt = getTournamentFormatMeta();
+      document.querySelectorAll(".rcl-max-teams-text").forEach((el) => {
+        el.textContent = String(fmt.maxTeams);
+      });
+      document.querySelectorAll(".rcl-group-range-text").forEach((el) => {
+        el.textContent = fmt.groupRangeDash;
+      });
+      document.querySelectorAll(".rcl-group-range-spaced-text").forEach((el) => {
+        el.textContent = fmt.groupRangeSpaced;
+      });
+      document.querySelectorAll(".rcl-group-count-text").forEach((el) => {
+        el.textContent = String(fmt.groupCount);
+      });
+      document.querySelectorAll(".rcl-league-count-text").forEach((el) => {
+        el.textContent = String(fmt.leagueMatchCount);
+      });
+      document.querySelectorAll(".rcl-card-range-text").forEach((el) => {
+        el.textContent = fmt.cardRangeTo;
+      });
+      document.querySelectorAll(".rcl-card-range-dash-text").forEach((el) => {
+        el.textContent = fmt.cardRangeDash;
+      });
+
+      const knockoutSummary = "Top 3 Super League Group Winners + Best Runner-up (4 Teams) qualify for Day 7 Semi Finals (M37 & M38) and the RCL-2027 Grand Final (M39). Official match dates & timings will be revealed soon by Reddy's Association.";
+      const pubKoSummary = document.getElementById("public-knockout-summary-text");
+      if (pubKoSummary) pubKoSummary.textContent = knockoutSummary;
+      const studioKoSummary = document.getElementById("studio-knockout-summary-text");
+      if (studioKoSummary) studioKoSummary.textContent = knockoutSummary;
+      const studioKoSub = document.getElementById("studio-knockout-subtitle");
+      if (studioKoSub) {
+        studioKoSub.textContent = "M37 · M38 · M39 · 2 Semi Finals & RCL-2027 Grand Final · Dates will be revealed soon";
+      }
+
+      const publicGroupsGrid = document.getElementById("public-groups-grid");
+      const studioGroupsGrid = document.getElementById("draw-league-groups-grid");
+      [publicGroupsGrid, studioGroupsGrid].forEach((grid) => {
+        if (!grid) return;
+        grid.classList.remove("lg:grid-cols-4");
+        grid.classList.add("lg:grid-cols-3");
+      });
+
+      const sealedGrid = document.getElementById("draw-sealed-cards-grid");
+      if (sealedGrid) {
+        sealedGrid.classList.remove("lg:grid-cols-8");
+        sealedGrid.classList.add("lg:grid-cols-9");
+      }
+
+      const pubFilters = document.getElementById("public-match-group-filters");
+      const studioFilters = document.getElementById("studio-match-group-filters");
+      [pubFilters, studioFilters].forEach((bar) => {
+        if (!bar) return;
+        bar.classList.remove("md:grid-cols-9");
+        bar.classList.add("md:grid-cols-10");
+      });
+    }
 
     function handleFirestoreError(error, operationType, path) {
       const user = firebaseAuth ? firebaseAuth.currentUser : null;
@@ -6314,11 +6683,13 @@
     }
 
     function hydrateInitialDataFromLocalCache() {
+      syncTournamentFormatUI();
+
       const cachedTeams = rclReadLocalCache("teams");
-      if (Array.isArray(cachedTeams) && cachedTeams.length === 24) {
+      if (Array.isArray(cachedTeams) && cachedTeams.length > 0 && cachedTeams.length <= MAX_SUPPORTED_TEAMS) {
         let hasBooked = false;
         cachedTeams.forEach((slot, idx) => {
-          if (!slot || typeof slot !== "object") return;
+          if (!slot || typeof slot !== "object" || idx >= rclTeamSlots.length) return;
           if (slot.status === "booked") hasBooked = true;
           rclTeamSlots[idx] = { ...slot, slotNumber: idx + 1 };
         });
@@ -6413,16 +6784,12 @@
         // Start live public data streams IMMEDIATELY without blocking on Auth persistence or redirect checks
         onSnapshot(collection(firebaseDb, "teams"), (snapshot) => {
           rclTeamSlots.forEach((_slot, index) => {
-            rclTeamSlots[index] = {
-              slotNumber: index + 1,
-              name: `Slot #${String(index + 1).padStart(2, "0")}`,
-              status: "open"
-            };
+            rclTeamSlots[index] = createOpenSlotEntry(index + 1);
           });
           snapshot.forEach((teamDoc) => {
             const data = teamDoc.data();
             const index = Number(data.slot) - 1;
-            if (index < 0 || index > 23) return;
+            if (index < 0 || index >= rclTeamSlots.length) return;
             rclTeamSlots[index] = {
               slotNumber: index + 1,
               status: "booked",
@@ -8196,6 +8563,8 @@
         }
       }
 
+      syncTournamentFormatUI();
+
       renderOrganisersSection();
       if (typeof renderCloudGalleryMedia === "function") {
         renderCloudGalleryMedia();
@@ -9161,7 +9530,7 @@
                 if (!resDoc || !resDoc.exists()) return false;
                 const ownerTeamId = resDoc.data()?.teamId;
                 if (!ownerTeamId || ownerTeamId === slotId) return false;
-                if (!/^slot-([1-9]|1[0-9]|2[0-4])$/.test(ownerTeamId)) return false;
+                if (!/^slot-([1-9]|1[0-9]|2[0-7])$/.test(ownerTeamId)) return false;
                 const ownerDoc = await transaction.get(doc(firebaseDb, "teams", ownerTeamId));
                 if (!ownerDoc.exists()) return false;
                 return ownerDoc.data()?.[fieldName] === expectedKey;
@@ -9242,24 +9611,25 @@
           return;
         }
 
+        const currentFormatMaxTeams = activeMaxTeams;
         const bookedSlotSet = new Set(
           liveSlots
             .map((s) => Number(s.slotNumber))
-            .filter((n) => Number.isInteger(n) && n >= 1 && n <= 24)
+            .filter((n) => Number.isInteger(n) && n >= 1 && n <= currentFormatMaxTeams)
         );
         let slotNumber = null;
-        for (let candidate = 1; candidate <= 24; candidate += 1) {
+        for (let candidate = 1; candidate <= currentFormatMaxTeams; candidate += 1) {
           if (!bookedSlotSet.has(candidate)) {
             slotNumber = candidate;
             break;
           }
         }
         if (slotNumber === null) {
-          throw new Error("All 24 team slots have already been registered.");
+          throw new Error(`All ${currentFormatMaxTeams} team slots have already been registered.`);
         }
 
-        let nextOpenSlotAfter = 25;
-        for (let candidate = 1; candidate <= 24; candidate += 1) {
+        let nextOpenSlotAfter = currentFormatMaxTeams + 1;
+        for (let candidate = 1; candidate <= currentFormatMaxTeams; candidate += 1) {
           if (candidate !== slotNumber && !bookedSlotSet.has(candidate)) {
             nextOpenSlotAfter = candidate;
             break;
@@ -9308,7 +9678,7 @@
               if (!resDoc || !resDoc.exists()) return false;
               const ownerTeamId = resDoc.data()?.teamId;
               if (!ownerTeamId || ownerTeamId === slotId) return false;
-              if (!/^slot-([1-9]|1[0-9]|2[0-4])$/.test(ownerTeamId)) return false;
+              if (!/^slot-([1-9]|1[0-9]|2[0-7])$/.test(ownerTeamId)) return false;
               const ownerDoc = await transaction.get(doc(firebaseDb, "teams", ownerTeamId));
               if (!ownerDoc.exists()) return false;
               return ownerDoc.data()?.[fieldName] === expectedKey;
@@ -11578,7 +11948,8 @@
         ]);
       }
 
-      const maxRowsPerPage = 24;
+      const totalSlots = Math.max(activeMaxTeams, rows.length > 24 ? 27 : activeMaxTeams);
+      const maxRowsPerPage = totalSlots;
       const [raCrestImg, rclCrestImg, ...loadedLogos] = await Promise.all([
         loadCanvasSafeImage("./images/RA_Logo.jpeg"),
         loadCanvasSafeImage("./images/RCL_Logo_share.jpg"),
@@ -11598,7 +11969,6 @@
       const bottomPad = 24;
 
       const pages = [];
-      const totalSlots = 24;
       const paidTotal = rows.filter((r) => r.isPaid).length;
       const pendingTotal = rows.length - paidTotal;
       const openTotal = Math.max(0, totalSlots - rows.length);
@@ -11773,7 +12143,7 @@
         ctx.font = '700 13px "Plus Jakarta Sans", Arial, sans-serif';
         ctx.fillStyle = "#cbd5e1";
         ctx.fillText(
-          "REDDY'S CRICKET LEAGUE   •   10 OVERS BATTLE   •   PRIZE POOL ₹2,22,222/-   •   24 TEAMS",
+          `REDDY'S CRICKET LEAGUE   •   10 OVERS BATTLE   •   PRIZE POOL ₹2,22,222/-   •   ${totalSlots} TEAMS`,
           centerX,
           124
         );
@@ -12166,8 +12536,8 @@
         ctx.fillStyle = "#e2e8f0";
         ctx.textAlign = "right";
         const rightFooterText = totalPages > 1
-          ? `LAST DATE: DEC 10, 2026  •  PAGE ${pageNumber}/${totalPages}`
-          : "ENTRY FEE ₹22,222/-  •  LAST DATE: DEC 10, 2026";
+          ? `LAST DATE: 25TH DEC, 2026  •  PAGE ${pageNumber}/${totalPages}`
+          : "ENTRY FEE ₹22,222/-  •  LAST DATE: 25TH DEC, 2026";
         ctx.fillText(rightFooterText, padX + innerW - 16, footerY + 26.5);
         ctx.textAlign = "left";
 
@@ -12317,7 +12687,7 @@
       }
     });
 
-    // ==================== DIRECT PDF EXPORT FOR LEAGUE GROUPS (A-H) ====================
+    // ==================== DIRECT PDF EXPORT FOR LEAGUE GROUPS (A-H / A-I) ====================
     const PDF_GROUP_HEX_COLORS = {
       A: "#fde047",
       B: "#34d399",
@@ -12326,10 +12696,15 @@
       E: "#818cf8",
       F: "#e879f9",
       G: "#fb923c",
-      H: "#bef264"
+      H: "#bef264",
+      I: "#38bdf8"
     };
 
-    async function renderLeagueGroupsPdfCanvas(assignments) {
+    function detectFormatSizeFromAssignments() {
+      return 27;
+    }
+
+    async function renderLeagueGroupsPdfCanvas(assignments, sizeOverride = null) {
       if (document.fonts) {
         await Promise.race([
           Promise.allSettled([
@@ -12343,9 +12718,10 @@
         ]);
       }
 
+      const fmt = getTournamentFormatMeta(sizeOverride || detectFormatSizeFromAssignments(assignments));
       const resolvedEntries = {};
       const logoUrls = new Set();
-      DRAW_GROUPS.forEach((group) => {
+      fmt.groups.forEach((group) => {
         [1, 2, 3].forEach((idx) => {
           const code = `${group}${idx}`;
           const entry = resolveAssignmentDisplay(assignments?.[code]);
@@ -12372,7 +12748,7 @@
       const padX = 36;
       const headerHeight = 224;
       const cols = 2;
-      const rowsCount = 4;
+      const rowsCount = Math.ceil(fmt.groups.length / cols);
       const gapX = 24;
       const gapY = 20;
       const cardW = (width - padX * 2 - gapX) / cols;
@@ -12381,7 +12757,7 @@
       const bottomPad = 20;
       const height = headerHeight + rowsCount * cardH + (rowsCount - 1) * gapY + footerHeight + bottomPad;
 
-      const renderScale = 1.8;
+      const renderScale = (width * height * 4 <= 15500000) ? 1.8 : 1.55;
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(width * renderScale);
       canvas.height = Math.round(height * renderScale);
@@ -12465,7 +12841,7 @@
 
       ctx.fillStyle = "#ffffff";
       ctx.font = '400 58px "Bebas Neue", Impact, sans-serif';
-      ctx.fillText("RCL-2027 LEAGUE GROUPS (A–H)", centerX, 108);
+      ctx.fillText(`RCL-2027 LEAGUE GROUPS (${fmt.groupRangeDash})`, centerX, 108);
 
       const drawnCount = Object.values(resolvedEntries).filter(Boolean).length;
       const exportedOn = getExportDateStamp();
@@ -12479,17 +12855,18 @@
       ctx.stroke();
 
       ctx.fillStyle = "#fde68a";
-      ctx.font = '700 13.5px "Plus Jakarta Sans", sans-serif';
+      ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(
-        `24 TEAMS  ·  8 GROUPS  ·  3 TEAMS PER GROUP  ·  ${drawnCount}/24 DRAWN  ·  ${exportedOn}`,
+        `27 TEAMS  ·  9 GROUPS (A–I)  ·  39 TOTAL MATCHES  ·  ${drawnCount}/27 DRAWN  ·  DATES TBA`,
         centerX,
         169
       );
 
-      DRAW_GROUPS.forEach((group, groupIndex) => {
+      fmt.groups.forEach((group, groupIndex) => {
         const col = groupIndex % cols;
         const row = Math.floor(groupIndex / cols);
-        const cardX = padX + col * (cardW + gapX);
+        const isLastOddCard = fmt.groups.length % 2 === 1 && groupIndex === fmt.groups.length - 1;
+        const cardX = isLastOddCard ? (width - cardW) / 2 : padX + col * (cardW + gapX);
         const cardY = headerHeight + row * (cardH + gapY);
         const accentHex = PDF_GROUP_HEX_COLORS[group] || "#fbbf24";
         const codes = [`${group}1`, `${group}2`, `${group}3`];
@@ -12638,9 +13015,10 @@
     }
 
     let schedulePdfExportInProgress = false;
-    function areAllGroupsFulfilled(assignments) {
+    function areAllGroupsFulfilled(assignments, sizeOverride = null) {
       if (!assignments || typeof assignments !== "object") return false;
-      return DRAW_ALL_CODES.every((code) => Boolean(assignments[code]));
+      const fmt = getTournamentFormatMeta(sizeOverride || detectFormatSizeFromAssignments(assignments));
+      return fmt.allCodes.every((code) => Boolean(assignments[code]));
     }
 
     function syncExportButtonVisibility(btnEl, show, titleText) {
@@ -12786,21 +13164,38 @@
       ]);
 
       const matches = buildLeagueMatchesFromAssignments(assignments || {});
+      const daySections = [
+        { day: 1, label: "DAY 1  ·  GROUPS A & B  (MATCHES M01 – M06 · 6 MATCHES)" },
+        { day: 2, label: "DAY 2  ·  GROUPS C & D  (MATCHES M07 – M12 · 6 MATCHES)" },
+        { day: 3, label: "DAY 3  ·  GROUPS E & F  (MATCHES M13 – M18 · 6 MATCHES)" },
+        { day: 4, label: "DAY 4  ·  GROUPS G & H  (MATCHES M19 – M24 · 6 MATCHES)" },
+        { day: 5, label: "DAY 5  ·  GROUP I  (MATCHES M25 – M27 · + SUPER LEAGUE M28–M30)" }
+      ];
+
       const width = 1200;
       const padX = 36;
       const headerHeight = 216;
-      const roundHeaderH = 34;
+      const dayHeaderH = 34;
       const cardH = 82;
       const gapX = 20;
       const gapY = 12;
-      const roundBlockGap = 22;
+      const dayBlockGap = 20;
       const cardW = (width - padX * 2 - gapX) / 2;
       const footerHeight = 84;
       const bottomPad = 18;
-      const singleRoundH = roundHeaderH + 4 * cardH + 3 * gapY;
-      const height = headerHeight + 3 * singleRoundH + 2 * roundBlockGap + footerHeight + bottomPad;
 
-      const renderScale = 1.75;
+      let totalContentH = 0;
+      const dayLayouts = daySections.map((sec, idx) => {
+        const dayMatches = matches.filter((m) => m.day === sec.day);
+        const rows = Math.ceil(dayMatches.length / 2);
+        const blockH = dayHeaderH + rows * cardH + Math.max(0, rows - 1) * gapY;
+        const baseY = headerHeight + totalContentH;
+        totalContentH += blockH + (idx < daySections.length - 1 ? dayBlockGap : 0);
+        return { ...sec, dayMatches, baseY, blockH };
+      });
+      const height = headerHeight + totalContentH + footerHeight + bottomPad;
+
+      const renderScale = (width * height * 4 <= 15500000) ? 1.55 : 1.35;
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(width * renderScale);
       canvas.height = Math.round(height * renderScale);
@@ -12809,28 +13204,18 @@
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
 
-      const exportedOn = getExportDateStamp();
       await drawSchedulePdfBackdropAndHeader(
         ctx,
         width,
         height,
-        "RCL-2027 • 24 LEAGUE MATCHES SCHEDULE",
-        `ROUND-ROBIN STAGE  ·  3 ROUNDS  ·  24 MATCHES  ·  10 OVERS  ·  ${exportedOn}`,
+        "RCL-2027 • 27 FIRST LEAGUE MATCHES (DAYS 1–5)",
+        "FIRST LEAGUE STAGE  ·  9 GROUPS (A–I)  ·  27 MATCHES  ·  10 OVERS  ·  DATES WILL BE REVEALED SOON",
         raCrestImg,
         rclCrestImg
       );
 
-      const roundTitles = [
-        { round: 1, label: "ROUND 1  (MATCHES M01 – M08)" },
-        { round: 2, label: "ROUND 2  (MATCHES M09 – M16)" },
-        { round: 3, label: "ROUND 3  (MATCHES M17 – M24)" }
-      ];
-
-      roundTitles.forEach((rt, rIdx) => {
-        const baseY = headerHeight + rIdx * (singleRoundH + roundBlockGap);
-        const roundMatches = matches.filter((m) => m.round === rt.round);
-
-        // Round Header bar
+      dayLayouts.forEach((dl) => {
+        const baseY = dl.baseY;
         drawRoundedRectPath(ctx, padX, baseY, width - padX * 2, 28, 8);
         ctx.fillStyle = "rgba(251, 191, 36, 0.12)";
         ctx.fill();
@@ -12841,19 +13226,20 @@
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#fbbf24";
-        ctx.font = '800 13px "Cinzel", Georgia, serif';
-        ctx.fillText(rt.label, padX + 14, baseY + 14);
+        ctx.font = '800 12.5px "Cinzel", Georgia, serif';
+        ctx.fillText(dl.label, padX + 14, baseY + 14);
 
         ctx.textAlign = "right";
         ctx.fillStyle = "#94a3b8";
-        ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("10 OVERS PER INNINGS", width - padX - 14, baseY + 14);
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("DATES TBA · 10 OVERS", width - padX - 14, baseY + 14);
 
-        roundMatches.forEach((m, mIdx) => {
+        dl.dayMatches.forEach((m, mIdx) => {
           const col = mIdx % 2;
           const row = Math.floor(mIdx / 2);
-          const cx = padX + col * (cardW + gapX);
-          const cy = baseY + roundHeaderH + row * (cardH + gapY);
+          const isLastOddMatch = dl.dayMatches.length % 2 === 1 && mIdx === dl.dayMatches.length - 1;
+          const cx = isLastOddMatch ? (width - cardW) / 2 : padX + col * (cardW + gapX);
+          const cy = baseY + dayHeaderH + row * (cardH + gapY);
           const accentHex = PDF_GROUP_HEX_COLORS[m.group] || "#fbbf24";
 
           drawRoundedRectPath(ctx, cx, cy, cardW, cardH, 12);
@@ -12863,7 +13249,6 @@
           ctx.lineWidth = 1.4;
           ctx.stroke();
 
-          // Left accent stripe
           ctx.save();
           drawRoundedRectPath(ctx, cx, cy, cardW, cardH, 12);
           ctx.clip();
@@ -12871,7 +13256,6 @@
           ctx.fillRect(cx, cy, 4, cardH);
           ctx.restore();
 
-          // Top row: Match No + Group + Overs
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
           ctx.fillStyle = "#fbbf24";
@@ -12885,10 +13269,9 @@
 
           ctx.textAlign = "right";
           ctx.fillStyle = "#94a3b8";
-          ctx.font = '600 11.5px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText("10 Overs", cx + cardW - 14, cy + 20);
+          ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(`Day ${m.day} · Dates TBA`, cx + cardW - 14, cy + 20);
 
-          // Matchup row: Team A VS Team B
           const midX = cx + cardW / 2;
           const sideMaxW = (cardW / 2) - 44;
 
@@ -12915,7 +13298,218 @@
         });
       });
 
-      drawSchedulePdfFooter(ctx, width, height, footerHeight, padX, "REDDY'S ASSOCIATION  •  RCL-2027 OFFICIAL MATCH SCHEDULE");
+      drawSchedulePdfFooter(ctx, width, height, footerHeight, padX, "REDDY'S ASSOCIATION  •  RCL-2027 FIRST LEAGUE SCHEDULE");
+      return canvas;
+    }
+
+    async function renderSuperLeaguePdfCanvas() {
+      if (document.fonts) {
+        await Promise.race([
+          Promise.allSettled([
+            document.fonts.ready,
+            document.fonts.load('400 54px "Bebas Neue"'),
+            document.fonts.load('700 18px "Cinzel"'),
+            document.fonts.load('800 20px "Plus Jakarta Sans"'),
+            document.fonts.load('600 14px "Plus Jakarta Sans"')
+          ]),
+          new Promise((resolve) => setTimeout(resolve, 900))
+        ]);
+      }
+
+      const [raCrestImg, rclCrestImg] = await Promise.all([
+        loadCanvasSafeImage("./images/RA_Logo.jpeg"),
+        loadCanvasSafeImage("./images/RCL_Logo_share.jpg")
+      ]);
+
+      const width = 1200;
+      const height = 1140;
+      const padX = 40;
+      const footerHeight = 84;
+      const renderScale = 1.65;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(width * renderScale);
+      canvas.height = Math.round(height * renderScale);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(renderScale, renderScale);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      await drawSchedulePdfBackdropAndHeader(
+        ctx,
+        width,
+        height,
+        "RCL-2027 • SUPER LEAGUE STAGE (M28–M36)",
+        "9 GROUP WINNERS  ·  3 SUPER GROUPS (A·D·G | B·E·H | C·F·I)  ·  9 MATCHES (DAYS 5–6)  ·  DATES TBA",
+        raCrestImg,
+        rclCrestImg
+      );
+
+      const centerX = width / 2;
+
+      // 3 Super Groups Row
+      const sgY = 216;
+      const sgGap = 20;
+      const sgW = (width - padX * 2 - sgGap * 2) / 3;
+      const sgH = 120;
+      const sgCards = [
+        { title: "SUPER LEAGUE A", hex: "#34d399", slots: "Winner A  •  Winner D  •  Winner G", sub: "3 Matches (M28, M31, M34)" },
+        { title: "SUPER LEAGUE B", hex: "#38bdf8", slots: "Winner B  •  Winner E  •  Winner H", sub: "3 Matches (M29, M32, M35)" },
+        { title: "SUPER LEAGUE C", hex: "#c084fc", slots: "Winner C  •  Winner F  •  Winner I", sub: "3 Matches (M30, M33, M36)" }
+      ];
+
+      sgCards.forEach((sg, i) => {
+        const x = padX + i * (sgW + sgGap);
+        drawRoundedRectPath(ctx, x, sgY, sgW, sgH, 14);
+        ctx.fillStyle = "#0e172c";
+        ctx.fill();
+        ctx.strokeStyle = `${sg.hex}99`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.save();
+        drawRoundedRectPath(ctx, x, sgY, sgW, sgH, 14);
+        ctx.clip();
+        ctx.fillStyle = sg.hex;
+        ctx.fillRect(x, sgY, sgW, 4);
+        ctx.restore();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = sg.hex;
+        ctx.font = '800 16px "Cinzel", Georgia, serif';
+        ctx.fillText(sg.title, x + sgW / 2, sgY + 32);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(sg.slots, x + sgW / 2, sgY + 66);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(sg.sub, x + sgW / 2, sgY + 96);
+      });
+
+      // Qualification Callout Banner
+      const qualY = sgY + sgH + 18;
+      drawRoundedRectPath(ctx, padX, qualY, width - padX * 2, 42, 10);
+      ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fde68a";
+      ctx.font = '800 13.5px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("QUALIFICATION: TOP 3 SUPER LEAGUE GROUP WINNERS + BEST RUNNER-UP (4 TEAMS) ADVANCE TO DAY 7 SEMI FINALS", centerX, qualY + 21);
+
+      const drawSuperMatchCard = (m, cx, cy, cardW, cardH) => {
+        const accentHex = m.groupKey === "SL-A" ? "#34d399" : (m.groupKey === "SL-B" ? "#38bdf8" : "#c084fc");
+        drawRoundedRectPath(ctx, cx, cy, cardW, cardH, 12);
+        ctx.fillStyle = "#0e172c";
+        ctx.fill();
+        ctx.strokeStyle = `${accentHex}88`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.save();
+        drawRoundedRectPath(ctx, cx, cy, cardW, cardH, 12);
+        ctx.clip();
+        ctx.fillStyle = accentHex;
+        ctx.fillRect(cx, cy, 4, cardH);
+        ctx.restore();
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${m.matchNo}  •  ${m.groupLabel}`, cx + 16, cy + 22);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`Day ${m.day} · Dates TBA`, cx + cardW - 14, cy + 22);
+
+        const rec = getMatchResultRecord(m.matchNo);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(m.teamA, cx + 16, cy + 56);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = '400 22px "Bebas Neue", Impact, sans-serif';
+        ctx.fillText("VS", cx + cardW / 2, cy + 56);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(m.teamB, cx + cardW - 14, cy + 56);
+
+        if (rec?.winner) {
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#34d399";
+          ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(`Winner: ${rec.winner}`, cx + cardW / 2, cy + 82);
+        }
+      };
+
+      // Day 5 Super League Matches (M28-M30)
+      const d5Y = qualY + 62;
+      drawRoundedRectPath(ctx, padX, d5Y, width - padX * 2, 28, 8);
+      ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = '800 12.5px "Cinzel", Georgia, serif';
+      ctx.fillText("DAY 5  ·  SUPER LEAGUE OPENING ROUND  (M28 – M30 · 3 MATCHES)", padX + 14, d5Y + 14);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("FOLLOWS GROUP I (M25–M27) · DATES TBA", width - padX - 14, d5Y + 14);
+
+      const d5Matches = SUPER_LEAGUE_MATCHES.filter((m) => m.day === 5);
+      const d5CardW = (width - padX * 2 - 20 * 2) / 3;
+      const d5CardH = 98;
+      d5Matches.forEach((m, i) => {
+        drawSuperMatchCard(m, padX + i * (d5CardW + 20), d5Y + 38, d5CardW, d5CardH);
+      });
+
+      // Day 6 Super League Matches (M31-M36)
+      const d6Y = d5Y + 38 + d5CardH + 26;
+      drawRoundedRectPath(ctx, padX, d6Y, width - padX * 2, 28, 8);
+      ctx.fillStyle = "rgba(52, 211, 153, 0.14)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.4)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#6ee7b7";
+      ctx.font = '800 12.5px "Cinzel", Georgia, serif';
+      ctx.fillText("DAY 6  ·  SUPER LEAGUE DECIDER DAY  (M31 – M36 · 6 MATCHES)", padX + 14, d6Y + 14);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("10 OVERS · DATES WILL BE REVEALED SOON", width - padX - 14, d6Y + 14);
+
+      const d6Matches = SUPER_LEAGUE_MATCHES.filter((m) => m.day === 6);
+      const d6CardW = (width - padX * 2 - 22) / 2;
+      const d6CardH = 96;
+      const d6GapY = 14;
+      d6Matches.forEach((m, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        drawSuperMatchCard(m, padX + col * (d6CardW + 22), d6Y + 38 + row * (d6CardH + d6GapY), d6CardW, d6CardH);
+      });
+
+      drawSchedulePdfFooter(ctx, width, height, footerHeight, padX, "REDDY'S ASSOCIATION  •  RCL-2027 SUPER LEAGUE SCHEDULE");
       return canvas;
     }
 
@@ -12939,10 +13533,10 @@
       ]);
 
       const width = 1200;
-      const height = 1140;
+      const height = 880;
       const padX = 44;
       const footerHeight = 84;
-      const renderScale = 1.8;
+      const renderScale = 1.75;
 
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(width * renderScale);
@@ -12952,177 +13546,136 @@
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
 
-      const exportedOn = getExportDateStamp();
       await drawSchedulePdfBackdropAndHeader(
         ctx,
         width,
         height,
-        "RCL-2027 KNOCKOUT STAGE (TENTATIVE)",
-        `TOP TEAM FROM EACH GROUP (A–H) QUALIFIES  ·  QF · SF · GRAND FINALE  ·  ${exportedOn}`,
+        "RCL-2027 • DAY 7 KNOCKOUTS & GRAND FINAL",
+        "DAY 7 (3 MATCHES · M37–M39)  ·  TOP 3 SUPER LEAGUE WINNERS + BEST RUNNER-UP  ·  DATES TBA",
         raCrestImg,
         rclCrestImg
       );
 
       const centerX = width / 2;
 
-      // Stage 1: Quarter-Finals (4 matches in 2x2 grid)
-      const qfY = 224;
+      // Stage 1: Semi Finals (2 matches side by side)
+      const sfY = 232;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = "#fbbf24";
+      ctx.fillStyle = "#34d399";
       ctx.font = '800 17px "Cinzel", Georgia, serif';
-      ctx.fillText("QUARTER-FINALS (4 MATCHES)", padX, qfY);
+      ctx.fillText("SEMI FINALS  ·  DAY 7  (2 MATCHES · M37–M38)", padX, sfY);
 
       ctx.textAlign = "right";
       ctx.fillStyle = "#94a3b8";
       ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("10 OVERS · KNOCKOUT · TENTATIVE", width - padX, qfY);
+      ctx.fillText("10 OVERS · KNOCKOUT · DATES WILL BE REVEALED SOON", width - padX, sfY);
 
-      const qfList = [
-        ["QF 1", "Group A Winner", "Group B Winner"],
-        ["QF 2", "Group C Winner", "Group D Winner"],
-        ["QF 3", "Group E Winner", "Group F Winner"],
-        ["QF 4", "Group G Winner", "Group H Winner"]
-      ];
-      const qfGapX = 24;
-      const qfGapY = 16;
-      const qfW = (width - padX * 2 - qfGapX) / 2;
-      const qfH = 92;
-
-      qfList.forEach(([code, left, right], i) => {
-        const col = i % 2;
-        const row = Math.floor(i / 2);
-        const cx = padX + col * (qfW + qfGapX);
-        const cy = qfY + 24 + row * (qfH + qfGapY);
-
-        drawRoundedRectPath(ctx, cx, cy, qfW, qfH, 14);
-        ctx.fillStyle = "#0e172c";
-        ctx.fill();
-        ctx.strokeStyle = "rgba(251, 191, 36, 0.4)";
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#fbbf24";
-        ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(code, cx + 20, cy + 26);
-
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(left, cx + 20, cy + 58);
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#fbbf24";
-        ctx.font = '400 24px "Bebas Neue", Impact, sans-serif';
-        ctx.fillText("VS", cx + qfW / 2, cy + 58);
-
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(right, cx + qfW - 20, cy + 58);
-      });
-
-      // Downward arrow indicator
-      const arrow1Y = qfY + 24 + 2 * qfH + qfGapY + 22;
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#34d399";
-      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("▼   WINNERS ADVANCE TO SEMI-FINALS   ▼", centerX, arrow1Y);
-
-      // Stage 2: Semi-Finals (2 matches side by side)
-      const sfY = arrow1Y + 40;
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#34d399";
-      ctx.font = '800 17px "Cinzel", Georgia, serif';
-      ctx.fillText("SEMI-FINALS (2 MATCHES)", padX, sfY);
-
-      ctx.textAlign = "right";
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("10 OVERS · KNOCKOUT · TENTATIVE", width - padX, sfY);
-
+      const sfGapX = 24;
+      const sfW = (width - padX * 2 - sfGapX) / 2;
+      const sfH = 132;
+      const sf1Winner = getMatchResultRecord("M37")?.winner || "";
+      const sf2Winner = getMatchResultRecord("M38")?.winner || "";
       const sfList = [
-        ["SF 1", "Winner QF 1", "Winner QF 2"],
-        ["SF 2", "Winner QF 3", "Winner QF 4"]
+        { code: "M37 · SEMI FINAL 1", left: "Top 1 (Super League)", right: "Best Runner-up", winner: sf1Winner },
+        { code: "M38 · SEMI FINAL 2", left: "Top 2 (Super League)", right: "Top 3 (Super League)", winner: sf2Winner }
       ];
-      const sfH = 108;
-      sfList.forEach(([code, left, right], i) => {
-        const cx = padX + i * (qfW + qfGapX);
-        const cy = sfY + 24;
 
-        drawRoundedRectPath(ctx, cx, cy, qfW, sfH, 14);
+      sfList.forEach((sf, i) => {
+        const cx = padX + i * (sfW + sfGapX);
+        const cy = sfY + 26;
+
+        drawRoundedRectPath(ctx, cx, cy, sfW, sfH, 14);
         ctx.fillStyle = "#0b1a24";
         ctx.fill();
-        ctx.strokeStyle = "rgba(52, 211, 153, 0.45)";
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.5)";
+        ctx.lineWidth = 1.6;
         ctx.stroke();
 
         ctx.textAlign = "left";
         ctx.fillStyle = "#34d399";
         ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(code, cx + 20, cy + 28);
+        ctx.fillText(sf.code, cx + 20, cy + 28);
 
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("Day 7 · 1 Match", cx + sfW - 20, cy + 28);
+
+        ctx.textAlign = "left";
         ctx.fillStyle = "#ffffff";
-        ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(left, cx + 20, cy + 64);
+        ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(sf.left, cx + 20, cy + 72);
 
         ctx.textAlign = "center";
         ctx.fillStyle = "#fbbf24";
         ctx.font = '400 26px "Bebas Neue", Impact, sans-serif';
-        ctx.fillText("VS", cx + qfW / 2, cy + 64);
+        ctx.fillText("VS", cx + sfW / 2, cy + 72);
 
         ctx.textAlign = "right";
         ctx.fillStyle = "#ffffff";
-        ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(right, cx + qfW - 20, cy + 64);
+        ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(sf.right, cx + sfW - 20, cy + 72);
 
         ctx.textAlign = "left";
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("10 Overs · Knockout", cx + 20, cy + 90);
+        ctx.fillStyle = sf.winner ? "#34d399" : "#94a3b8";
+        ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(sf.winner ? `Winner: ${sf.winner}` : "10 Overs · Knockout · Dates TBA", cx + 20, cy + 108);
       });
 
-      const arrow2Y = sfY + 24 + sfH + 26;
+      const arrowY = sfY + 26 + sfH + 34;
       ctx.textAlign = "center";
       ctx.fillStyle = "#fbbf24";
-      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("▼   ROAD TO THE CHAMPIONSHIP FINAL   ▼", centerX, arrow2Y);
+      ctx.font = '800 17px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("▼   WINNERS OF SEMI FINAL 1 & SEMI FINAL 2 ADVANCE TO THE GRAND FINAL   ▼", centerX, arrowY);
 
-      // Stage 3: Grand Finale Championship Card
-      const finalY = arrow2Y + 26;
-      const finalW = 780;
-      const finalH = 220;
+      // Stage 2: RCL-2027 Grand Final (M39)
+      const finalY = arrowY + 30;
+      const finalW = 860;
+      const finalH = 264;
       const finalX = centerX - finalW / 2;
+      const finalRec = getMatchResultRecord("M39");
+      const finalHeadline = `${sf1Winner || "WINNER OF SF 1"}   VS   ${sf2Winner || "WINNER OF SF 2"}`;
 
       const finalGrad = ctx.createLinearGradient(finalX, finalY, finalX, finalY + finalH);
-      finalGrad.addColorStop(0, "rgba(120, 53, 15, 0.45)");
+      finalGrad.addColorStop(0, "rgba(120, 53, 15, 0.48)");
       finalGrad.addColorStop(0.5, "#0c1324");
       finalGrad.addColorStop(1, "#05070e");
       drawRoundedRectPath(ctx, finalX, finalY, finalW, finalH, 18);
       ctx.fillStyle = finalGrad;
       ctx.fill();
-      ctx.strokeStyle = "rgba(251, 191, 36, 0.72)";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.78)";
+      ctx.lineWidth = 2.2;
       ctx.stroke();
 
       ctx.textAlign = "center";
       ctx.fillStyle = "#fbbf24";
       ctx.font = '800 15px "Cinzel", Georgia, serif';
-      ctx.fillText("RCL-2027 CHAMPIONSHIP GRAND FINALE", centerX, finalY + 40);
+      ctx.fillText("M39  •  DAY 7  •  RCL-2027 CHAMPIONSHIP GRAND FINAL", centerX, finalY + 42);
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = '400 50px "Bebas Neue", Impact, sans-serif';
-      ctx.fillText("WINNER SF 1   VS   WINNER SF 2", centerX, finalY + 102);
+      ctx.font = '400 48px "Bebas Neue", Impact, sans-serif';
+      ctx.fillText(truncateCanvasText(ctx, finalHeadline, finalW - 48), centerX, finalY + 106);
 
       ctx.fillStyle = "#fde68a";
       ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("Champions Trophy & ₹1,11,111/-", centerX, finalY + 150);
+      ctx.fillText("Champions Trophy + ₹1,11,111/-   •   Runners Trophy + ₹66,666/-", centerX, finalY + 158);
+
+      if (finalRec?.winner) {
+        ctx.fillStyle = "#34d399";
+        ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`RCL-2027 CHAMPIONS: ${finalRec.winner}`, centerX, finalY + 196);
+      } else {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = '700 13.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("Best Batsman ₹11,111/-  •  Best Bowler ₹11,111/-  •  10 Overs Title Match", centerX, finalY + 196);
+      }
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = '600 12.5px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("Final dates, timings & tie-breakers confirmed by Reddy's Association after league stage", centerX, finalY + 186);
+      ctx.fillText("Official match dates, ground timings & tie-breakers will be revealed soon by Reddy's Association", centerX, finalY + 232);
 
-      drawSchedulePdfFooter(ctx, width, height, footerHeight, padX, "REDDY'S ASSOCIATION  •  RCL-2027 KNOCKOUT STAGE");
+      drawSchedulePdfFooter(ctx, width, height, footerHeight, padX, "REDDY'S ASSOCIATION  •  RCL-2027 DAY 7 KNOCKOUT STAGE");
       return canvas;
     }
 
@@ -13186,44 +13739,62 @@
     }
 
     document.getElementById("export-studio-groups-pdf-btn")?.addEventListener("click", () => {
+      const assignments = drawStudioState.assignments || {};
       runScheduleSectionPdfExport({
         btnEl: document.getElementById("export-studio-groups-pdf-btn"),
         labelEl: document.getElementById("export-studio-groups-pdf-label"),
         notifyStudio: true,
         requirePublished: true,
-        assignments: drawStudioState.assignments || {},
-        renderCanvas: () => renderLeagueGroupsPdfCanvas(drawStudioState.assignments || {}),
-        pdfFilename: "RCL-2027-League-Groups-A-H.pdf",
-        shareMessage: "RCL-2027 Official League Groups (A–H) 🏏🏆",
-        successLabel: "League Groups (A-H)"
+        assignments,
+        renderCanvas: () => renderLeagueGroupsPdfCanvas(assignments),
+        pdfFilename: "RCL-2027-League-Groups-A-I.pdf",
+        shareMessage: "RCL-2027 Official 27-Team League Groups (A–I) 🏏🏆",
+        successLabel: "League Groups (A-I)"
       });
     });
 
     document.getElementById("export-studio-leagues-pdf-btn")?.addEventListener("click", () => {
+      const assignments = drawStudioState.assignments || {};
       runScheduleSectionPdfExport({
         btnEl: document.getElementById("export-studio-leagues-pdf-btn"),
         labelEl: document.getElementById("export-studio-leagues-pdf-label"),
         notifyStudio: true,
         requirePublished: true,
-        assignments: drawStudioState.assignments || {},
-        renderCanvas: () => renderLeagueMatchesPdfCanvas(drawStudioState.assignments || {}),
-        pdfFilename: "RCL-2027-League-Matches-Schedule.pdf",
-        shareMessage: "RCL-2027 Official 24 League Matches Schedule 🏏🏆",
-        successLabel: "24 League Matches"
+        assignments,
+        renderCanvas: () => renderLeagueMatchesPdfCanvas(assignments),
+        pdfFilename: "RCL-2027-First-League-27-Matches-Schedule.pdf",
+        shareMessage: "RCL-2027 Official 27 First League Matches Schedule (Days 1–5) 🏏🏆",
+        successLabel: "27 First League Matches"
+      });
+    });
+
+    document.getElementById("export-studio-superleague-pdf-btn")?.addEventListener("click", () => {
+      const assignments = drawStudioState.assignments || {};
+      runScheduleSectionPdfExport({
+        btnEl: document.getElementById("export-studio-superleague-pdf-btn"),
+        labelEl: document.getElementById("export-studio-superleague-pdf-label"),
+        notifyStudio: true,
+        requirePublished: true,
+        assignments,
+        renderCanvas: () => renderSuperLeaguePdfCanvas(),
+        pdfFilename: "RCL-2027-Super-League-Schedule.pdf",
+        shareMessage: "RCL-2027 Official Super League Stage (M28–M36 · Days 5–6) 🏏🏆",
+        successLabel: "Super League Stage"
       });
     });
 
     document.getElementById("export-studio-knockouts-pdf-btn")?.addEventListener("click", () => {
+      const assignments = drawStudioState.assignments || {};
       runScheduleSectionPdfExport({
         btnEl: document.getElementById("export-studio-knockouts-pdf-btn"),
         labelEl: document.getElementById("export-studio-knockouts-pdf-label"),
         notifyStudio: true,
         requirePublished: true,
-        assignments: drawStudioState.assignments || {},
+        assignments,
         renderCanvas: () => renderKnockoutStagePdfCanvas(),
-        pdfFilename: "RCL-2027-Knockout-Stage-Schedule.pdf",
-        shareMessage: "RCL-2027 Knockout Stage & Grand Finale Schedule 🏆🏏",
-        successLabel: "Knockout Stage"
+        pdfFilename: "RCL-2027-Day7-Knockouts-Grand-Final.pdf",
+        shareMessage: "RCL-2027 Day 7 Semi Finals & Grand Final Schedule (M37–M39) 🏆🏏",
+        successLabel: "Day 7 Knockouts"
       });
     });
 
@@ -13236,9 +13807,9 @@
         requirePublished: false,
         assignments,
         renderCanvas: () => renderLeagueGroupsPdfCanvas(assignments),
-        pdfFilename: "RCL-2027-League-Groups-A-H.pdf",
-        shareMessage: "RCL-2027 Official League Groups (A–H) 🏏🏆",
-        successLabel: "League Groups (A-H)"
+        pdfFilename: "RCL-2027-League-Groups-A-I.pdf",
+        shareMessage: "RCL-2027 Official 27-Team League Groups (A–I) 🏏🏆",
+        successLabel: "League Groups (A-I)"
       });
     });
 
@@ -13251,9 +13822,24 @@
         requirePublished: false,
         assignments,
         renderCanvas: () => renderLeagueMatchesPdfCanvas(assignments),
-        pdfFilename: "RCL-2027-League-Matches-Schedule.pdf",
-        shareMessage: "RCL-2027 Official 24 League Matches Schedule 🏏🏆",
-        successLabel: "24 League Matches"
+        pdfFilename: "RCL-2027-First-League-27-Matches-Schedule.pdf",
+        shareMessage: "RCL-2027 Official 27 First League Matches Schedule (Days 1–5) 🏏🏆",
+        successLabel: "27 First League Matches"
+      });
+    });
+
+    document.getElementById("export-public-superleague-pdf-btn")?.addEventListener("click", () => {
+      const assignments = (publicPublishedState && publicPublishedState.assignments) || {};
+      runScheduleSectionPdfExport({
+        btnEl: document.getElementById("export-public-superleague-pdf-btn"),
+        labelEl: document.getElementById("export-public-superleague-pdf-label"),
+        notifyStudio: false,
+        requirePublished: false,
+        assignments,
+        renderCanvas: () => renderSuperLeaguePdfCanvas(),
+        pdfFilename: "RCL-2027-Super-League-Schedule.pdf",
+        shareMessage: "RCL-2027 Official Super League Stage (M28–M36 · Days 5–6) 🏏🏆",
+        successLabel: "Super League Stage"
       });
     });
 
@@ -13266,9 +13852,9 @@
         requirePublished: false,
         assignments,
         renderCanvas: () => renderKnockoutStagePdfCanvas(),
-        pdfFilename: "RCL-2027-Knockout-Stage-Schedule.pdf",
-        shareMessage: "RCL-2027 Knockout Stage & Grand Finale Schedule 🏆🏏",
-        successLabel: "Knockout Stage"
+        pdfFilename: "RCL-2027-Day7-Knockouts-Grand-Final.pdf",
+        shareMessage: "RCL-2027 Day 7 Semi Finals & Grand Final Schedule (M37–M39) 🏆🏏",
+        successLabel: "Day 7 Knockouts"
       });
     });
 
@@ -13343,8 +13929,16 @@
     });
 
     // ==================== CAPTAINS DRAW STUDIO & PUBLISHED SCHEDULE ENGINE ====================
-    const DRAW_GROUPS = ["A", "B", "C", "D", "E", "F", "G", "H"];
-    const DRAW_ALL_CODES = DRAW_GROUPS.flatMap((g) => [`${g}1`, `${g}2`, `${g}3`]);
+    function getActiveDrawGroups(sizeOverride = null) {
+      return getTournamentFormatMeta(sizeOverride).groups;
+    }
+    function getActiveDrawAllCodes(sizeOverride = null) {
+      return getTournamentFormatMeta(sizeOverride).allCodes;
+    }
+    function detectFormatSizeFromDrawData() {
+      return 27;
+    }
+
     const DEFAULT_CRICHEROES_URL = "https://cricheroes.com/";
     const DRAW_GROUP_ACCENTS = {
       A: "text-[#f3d58d] border-[#d4af37]/65",
@@ -13354,7 +13948,8 @@
       E: "text-sky-200 border-sky-300/50",
       F: "text-amber-200 border-amber-300/55",
       G: "text-[#e6c97a] border-[#c8a24a]/60",
-      H: "text-teal-200 border-teal-300/50"
+      H: "text-teal-200 border-teal-300/50",
+      I: "text-cyan-200 border-cyan-300/55"
     };
     const DRAW_GROUP_CARD_STYLES = {
       A: {
@@ -13436,6 +14031,16 @@
         matchCode: "text-[#f6dc8d]",
         groupLabel: "text-teal-200",
         dot: "bg-teal-300"
+      },
+      I: {
+        crestBg: "border-cyan-300/50 bg-gradient-to-br from-cyan-400/20 via-[#0e2236] to-[#0a0f1d] text-cyan-200",
+        bar: "bg-gradient-to-r from-[#0e7490] via-cyan-300/90 to-[#8f6f24]",
+        progressBar: "bg-gradient-to-r from-cyan-400/85 via-cyan-200 to-[#f3d58d]",
+        codeText: "text-cyan-200",
+        avatarBorder: "border-cyan-300/50",
+        matchCode: "text-[#f6dc8d]",
+        groupLabel: "text-cyan-200",
+        dot: "bg-cyan-300"
       }
     };
 
@@ -13470,11 +14075,18 @@
       return arr;
     }
 
-    function isValidDeckOrder(arr) {
-      if (!Array.isArray(arr) || arr.length !== 24) return false;
+    function isValidDeckOrder(arr, expectedSize = null) {
+      if (!Array.isArray(arr)) return false;
+      const size = arr.length;
+      if (size !== 24 && size !== 27) return false;
+      if (expectedSize && size !== expectedSize) return false;
+      const groupsForSize = size === 24
+        ? ["A", "B", "C", "D", "E", "F", "G", "H"]
+        : ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
+      const requiredCodes = groupsForSize.flatMap((g) => [`${g}1`, `${g}2`, `${g}3`]);
       const set = new Set(arr);
-      if (set.size !== 24) return false;
-      return DRAW_ALL_CODES.every((code) => set.has(code));
+      if (set.size !== size) return false;
+      return requiredCodes.every((code) => set.has(code));
     }
 
     function isReducedMotionPreferred() {
@@ -13560,13 +14172,39 @@
     }
 
     let drawStudioState = {
-      deckOrder: shuffleArray(DRAW_ALL_CODES),
+      deckOrder: shuffleArray(getActiveDrawAllCodes()),
       assignments: {},
       history: [],
       selectedSlot: 0,
       cricHeroesUrl: DEFAULT_CRICHEROES_URL,
       published: false
     };
+
+    function syncDrawDeckToFormat() {
+      const targetCodes = getActiveDrawAllCodes();
+      if (isValidDeckOrder(drawStudioState.deckOrder, 27)) return;
+
+      const currentDeck = Array.isArray(drawStudioState.deckOrder) ? [...drawStudioState.deckOrder] : [];
+      if (isValidDeckOrder(currentDeck, 24)) {
+        const extraCodes = ["I1", "I2", "I3"];
+        const combined = [...currentDeck, ...extraCodes];
+        const unflippedIndices = [];
+        const unflippedCodes = [];
+        combined.forEach((code, idx) => {
+          if (!drawStudioState.assignments[code]) {
+            unflippedIndices.push(idx);
+            unflippedCodes.push(code);
+          }
+        });
+        const reshuffled = shuffleArray(unflippedCodes);
+        unflippedIndices.forEach((deckIdx, i) => {
+          combined[deckIdx] = reshuffled[i];
+        });
+        drawStudioState.deckOrder = combined;
+      } else {
+        drawStudioState.deckOrder = shuffleArray(targetCodes);
+      }
+    }
 
     let publicPublishedState = null;
     let drawStudioUnsubscribe = null;
@@ -13580,9 +14218,10 @@
     let drawStudioForceOpen = false;
     let drawLastLocalPublishAtMs = 0;
 
-    function getDrawParticipants() {
+    function getDrawParticipants(sizeOverride = null) {
+      const total = getTournamentFormatMeta(sizeOverride).maxTeams;
       const list = [];
-      for (let i = 0; i < 24; i += 1) {
+      for (let i = 0; i < total; i += 1) {
         const slot = rclTeamSlots[i];
         const slotNumber = i + 1;
         if (slot && slot.status === "booked") {
@@ -13608,7 +14247,7 @@
 
     function getParticipantBySlot(slotNumber) {
       const idx = Number(slotNumber) - 1;
-      const participants = getDrawParticipants();
+      const participants = getDrawParticipants(Number(slotNumber) > 24 ? 27 : activeMaxTeams);
       if (idx >= 0 && idx < participants.length) {
         return participants[idx];
       }
@@ -13629,7 +14268,7 @@
     function getAssignedSlotNumbersSet(assignments) {
       const set = new Set();
       Object.values(assignments || {}).forEach((entry) => {
-        if (entry && Number(entry.slotNumber) >= 1 && Number(entry.slotNumber) <= 24) {
+        if (entry && Number(entry.slotNumber) >= 1 && Number(entry.slotNumber) <= MAX_SUPPORTED_TEAMS) {
           set.add(Number(entry.slotNumber));
         }
       });
@@ -13637,7 +14276,16 @@
     }
 
     function buildLeagueMatchesFromAssignments(assignments) {
-      // Interleaved 3-round round-robin across Groups A-H (24 total matches)
+      // Official RCL-2027 7-Day Match Calendar First League ordering (27 matches across Days 1-5):
+      // Day 1: Groups A-B (M01-M06), Day 2: Groups C-D (M07-M12), Day 3: Groups E-F (M13-M18),
+      // Day 4: Groups G-H (M19-M24), Day 5: Group I (M25-M27)
+      const dayBlocks = [
+        { day: 1, groups: ["A", "B"] },
+        { day: 2, groups: ["C", "D"] },
+        { day: 3, groups: ["E", "F"] },
+        { day: 4, groups: ["G", "H"] },
+        { day: 5, groups: ["I"] }
+      ];
       const roundPairs = [
         { round: 1, a: 1, b: 2 },
         { round: 2, a: 2, b: 3 },
@@ -13645,27 +14293,30 @@
       ];
       const matches = [];
       let matchNo = 1;
-      roundPairs.forEach(({ round, a, b }) => {
-        DRAW_GROUPS.forEach((group) => {
-          const codeA = `${group}${a}`;
-          const codeB = `${group}${b}`;
-          const infoA = resolveAssignmentDisplay(assignments[codeA]);
-          const infoB = resolveAssignmentDisplay(assignments[codeB]);
-          matches.push({
-            matchNo,
-            round,
-            group,
-            slotA: codeA,
-            slotB: codeB,
-            teamA: infoA ? infoA.teamName.slice(0, 60) : `TBD (${codeA})`,
-            teamB: infoB ? infoB.teamName.slice(0, 60) : `TBD (${codeB})`,
-            logoA: infoA ? infoA.logoUrl : "",
-            logoB: infoB ? infoB.logoUrl : "",
-            captainA: infoA ? infoA.captainName.slice(0, 80) : "",
-            captainB: infoB ? infoB.captainName.slice(0, 80) : "",
-            ready: Boolean(infoA && infoB)
+      dayBlocks.forEach(({ day, groups }) => {
+        roundPairs.forEach(({ round, a, b }) => {
+          groups.forEach((group) => {
+            const codeA = `${group}${a}`;
+            const codeB = `${group}${b}`;
+            const infoA = resolveAssignmentDisplay(assignments?.[codeA]);
+            const infoB = resolveAssignmentDisplay(assignments?.[codeB]);
+            matches.push({
+              matchNo,
+              day,
+              round,
+              group,
+              slotA: codeA,
+              slotB: codeB,
+              teamA: infoA ? infoA.teamName.slice(0, 60) : `TBD (${codeA})`,
+              teamB: infoB ? infoB.teamName.slice(0, 60) : `TBD (${codeB})`,
+              logoA: infoA ? infoA.logoUrl : "",
+              logoB: infoB ? infoB.logoUrl : "",
+              captainA: infoA ? infoA.captainName.slice(0, 80) : "",
+              captainB: infoB ? infoB.captainName.slice(0, 80) : "",
+              ready: Boolean(infoA && infoB)
+            });
+            matchNo += 1;
           });
-          matchNo += 1;
         });
       });
       return matches;
@@ -13705,9 +14356,10 @@
 
     function renderGroupCardsInto(containerEl, assignments, highlightCode = "", options = {}) {
       if (!containerEl) return 0;
-      const { onSelectGroup = null } = options || {};
+      const { sizeOverride = null } = options || {};
+      const groups = getActiveDrawGroups(sizeOverride || detectFormatSizeFromAssignments(assignments));
       let completeCount = 0;
-      const html = DRAW_GROUPS.map((group) => {
+      const html = groups.map((group) => {
         const codes = [`${group}1`, `${group}2`, `${group}3`];
         const filledInGroup = codes.filter((c) => Boolean(assignments[c])).length;
         if (filledInGroup === 3) completeCount += 1;
@@ -13768,14 +14420,19 @@
       return completeCount;
     }
 
-    function renderMatchFiltersInto(containerEl, activeFilter, onChange) {
+    function renderMatchFiltersInto(containerEl, activeFilter, onChange, sizeOverride = null) {
       if (!containerEl) return;
-      const options = ["ALL", ...DRAW_GROUPS];
+      const fmt = getTournamentFormatMeta(sizeOverride);
+      containerEl.classList.toggle("md:grid-cols-10", fmt.is27);
+      containerEl.classList.toggle("md:grid-cols-9", !fmt.is27);
+      const options = ["ALL", ...fmt.groups];
       containerEl.innerHTML = options.map((opt, idx) => {
         const active = opt === activeFilter;
-        const label = opt === "ALL" ? "All 24" : `Grp ${opt}`;
-        const spanClass = idx < 5 ? "col-span-4 md:col-span-1" : "col-span-5 md:col-span-1";
-        const groupStyle = opt !== "ALL" ? DRAW_GROUP_CARD_STYLES[opt] : null;
+        const label = opt === "ALL" ? `All ${fmt.leagueMatchCount}` : `Grp ${opt}`;
+        const spanClass = fmt.is27
+          ? "col-span-4 md:col-span-1"
+          : (idx < 5 ? "col-span-4 md:col-span-1" : "col-span-5 md:col-span-1");
+        const groupStyle = opt !== "ALL" ? (DRAW_GROUP_CARD_STYLES[opt] || DRAW_GROUP_CARD_STYLES.A) : null;
         const dotHtml = opt !== "ALL"
           ? `<span class="h-1.5 w-1.5 shrink-0 rounded-full ${active ? "bg-[#090d18]" : groupStyle.dot}" aria-hidden="true"></span>`
           : "";
@@ -13855,11 +14512,11 @@
       `;
     }
 
-    function buildMatchResultBottomBar(matchId) {
+    function buildMatchResultBottomBar(matchId, sizeOverride = null) {
       const rec = getMatchResultRecord(matchId);
       const winner = rec?.winner || "";
       const potm = rec?.playerOfMatch || "";
-      const isFinal = matchId === "M31";
+      const isFinal = matchId === getTournamentFormatMeta(sizeOverride).finalMatchId;
       const winnerValueClass = winner
         ? (isFinal ? "font-extrabold text-[#f6dc8d]" : "font-bold text-emerald-300")
         : "font-medium text-slate-400";
@@ -13919,8 +14576,9 @@
         const avatarB = !teamBPending
           ? `<img src="${escapeDrawHtml(m.logoB || "./images/RCL_Logo.jpeg")}" alt="${escapeDrawHtml(m.teamB)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./images/RCL_Logo.jpeg';" class="h-5 w-5 shrink-0 rounded border ${teamBWon ? "border-emerald-400/75" : borderAccent} bg-[#060913] object-contain shadow-sm sm:h-7 sm:w-7 sm:rounded-md" />`
           : `<span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-dashed border-[#d4af37]/25 bg-[#070b15] font-mono text-[7.5px] font-bold text-slate-500 sm:h-7 sm:w-7 sm:rounded-md sm:text-[8.5px]">${escapeDrawHtml(m.slotB)}</span>`;
+        const dayNum = Number(m.day) || 1;
         const centerCrestHtml = buildMatchCenterCrestHtml(matchLabel, {
-          stageMeta: `${matchLabel} · Group ${m.group} · Day ${m.round}`,
+          stageMeta: `${matchLabel} · Group ${m.group} · Day ${dayNum} · Dates TBA`,
           teamA: m.teamA,
           teamB: m.teamB,
           groupsHint: m.group
@@ -13936,7 +14594,7 @@
                   <span aria-hidden="true" class="text-[#d4af37]/40">·</span>
                   <span class="font-semibold ${cardStyle.groupLabel}">Group ${escapeDrawHtml(m.group)}</span>
                   <span aria-hidden="true" class="text-[#d4af37]/40">·</span>
-                  <span class="text-slate-400">Day ${m.round}</span>
+                  <span class="text-slate-400">Day ${dayNum} · Dates TBA</span>
                 </div>
                 <span class="shrink-0 font-mono text-[9px] font-semibold tracking-wider text-[#c8b482] tabular-nums sm:text-[10px]">10 OVERS</span>
               </div>
@@ -13964,42 +14622,167 @@
       }).join("");
     }
 
+    const SUPER_LEAGUE_GROUPS = [
+      {
+        key: "SL-A",
+        title: "Super League A",
+        members: ["Winner A", "Winner D", "Winner G"],
+        matchSummary: "M28 (Day 5) · M31 & M34 (Day 6)",
+        barClass: "bg-gradient-to-r from-emerald-600/80 via-emerald-300 to-[#8f6f24]",
+        borderClass: "border-emerald-400/35",
+        badgeClass: "border-emerald-400/45 bg-emerald-500/15 text-emerald-200",
+        titleClass: "text-emerald-200"
+      },
+      {
+        key: "SL-B",
+        title: "Super League B",
+        members: ["Winner B", "Winner E", "Winner H"],
+        matchSummary: "M29 (Day 5) · M32 & M35 (Day 6)",
+        barClass: "bg-gradient-to-r from-sky-600/80 via-sky-300 to-[#8f6f24]",
+        borderClass: "border-sky-400/35",
+        badgeClass: "border-sky-400/45 bg-sky-500/15 text-sky-200",
+        titleClass: "text-sky-200"
+      },
+      {
+        key: "SL-C",
+        title: "Super League C",
+        members: ["Winner C", "Winner F", "Winner I"],
+        matchSummary: "M30 (Day 5) · M33 & M36 (Day 6)",
+        barClass: "bg-gradient-to-r from-purple-600/80 via-purple-300 to-[#8f6f24]",
+        borderClass: "border-purple-400/35",
+        badgeClass: "border-purple-400/45 bg-purple-500/15 text-purple-200",
+        titleClass: "text-purple-200"
+      }
+    ];
+
+    const SUPER_LEAGUE_MATCHES = [
+      { matchNo: "M28", day: 5, groupKey: "SL-A", groupLabel: "Super League A", teamA: "Winner Group A", teamB: "Winner Group D", groupsHint: "A,D", accent: "text-emerald-200", bar: "bg-gradient-to-r from-emerald-600/80 via-emerald-300 to-[#8f6f24]" },
+      { matchNo: "M29", day: 5, groupKey: "SL-B", groupLabel: "Super League B", teamA: "Winner Group B", teamB: "Winner Group E", groupsHint: "B,E", accent: "text-sky-200", bar: "bg-gradient-to-r from-sky-600/80 via-sky-300 to-[#8f6f24]" },
+      { matchNo: "M30", day: 5, groupKey: "SL-C", groupLabel: "Super League C", teamA: "Winner Group C", teamB: "Winner Group F", groupsHint: "C,F", accent: "text-purple-200", bar: "bg-gradient-to-r from-purple-600/80 via-purple-300 to-[#8f6f24]" },
+      { matchNo: "M31", day: 6, groupKey: "SL-A", groupLabel: "Super League A", teamA: "Winner Group D", teamB: "Winner Group G", groupsHint: "D,G", accent: "text-emerald-200", bar: "bg-gradient-to-r from-emerald-600/80 via-emerald-300 to-[#8f6f24]" },
+      { matchNo: "M32", day: 6, groupKey: "SL-B", groupLabel: "Super League B", teamA: "Winner Group E", teamB: "Winner Group H", groupsHint: "E,H", accent: "text-sky-200", bar: "bg-gradient-to-r from-sky-600/80 via-sky-300 to-[#8f6f24]" },
+      { matchNo: "M33", day: 6, groupKey: "SL-C", groupLabel: "Super League C", teamA: "Winner Group F", teamB: "Winner Group I", groupsHint: "F,I", accent: "text-purple-200", bar: "bg-gradient-to-r from-purple-600/80 via-purple-300 to-[#8f6f24]" },
+      { matchNo: "M34", day: 6, groupKey: "SL-A", groupLabel: "Super League A", teamA: "Winner Group G", teamB: "Winner Group A", groupsHint: "G,A", accent: "text-emerald-200", bar: "bg-gradient-to-r from-emerald-600/80 via-emerald-300 to-[#8f6f24]" },
+      { matchNo: "M35", day: 6, groupKey: "SL-B", groupLabel: "Super League B", teamA: "Winner Group H", teamB: "Winner Group B", groupsHint: "H,B", accent: "text-sky-200", bar: "bg-gradient-to-r from-sky-600/80 via-sky-300 to-[#8f6f24]" },
+      { matchNo: "M36", day: 6, groupKey: "SL-C", groupLabel: "Super League C", teamA: "Winner Group I", teamB: "Winner Group C", groupsHint: "I,C", accent: "text-purple-200", bar: "bg-gradient-to-r from-purple-600/80 via-purple-300 to-[#8f6f24]" }
+    ];
+
+    function renderSuperLeagueStageInto(containerEl) {
+      if (!containerEl) return;
+
+      const superGroupsHtml = SUPER_LEAGUE_GROUPS.map((sg) => `
+        <div class="overflow-hidden rounded-xl border ${sg.borderClass} bg-[#0a1020]/95 shadow-md">
+          <div class="h-[2.5px] w-full ${sg.barClass}"></div>
+          <div class="p-3 sm:p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h5 class="font-royal text-xs font-bold tracking-[0.06em] ${sg.titleClass} sm:text-sm">${sg.title}</h5>
+              <span class="rounded-md border ${sg.badgeClass} px-2 py-0.5 font-mono text-[9.5px] font-bold">3 Matches</span>
+            </div>
+            <div class="mt-2.5 grid grid-cols-3 gap-1.5 text-center">
+              ${sg.members.map((m) => `
+                <div class="rounded-lg border border-white/10 bg-[#0d162a] px-1.5 py-2 text-[10px] font-bold text-[#f8f4e8] sm:text-[11px]">${escapeDrawHtml(m)}</div>
+              `).join("")}
+            </div>
+            <p class="mt-2 font-mono text-[9.5px] text-slate-400 sm:text-[10.5px]">${sg.matchSummary}</p>
+          </div>
+        </div>
+      `).join("");
+
+      const renderSuperMatchCards = (list) => list.map((m) => `
+        <div class="rcl-classic-match-card group overflow-hidden rounded-xl">
+          <div class="h-[2px] w-full ${m.bar}"></div>
+          <div class="flex flex-col p-2.5 sm:p-3">
+            <div class="flex items-center justify-between gap-2 border-b border-[#d4af37]/15 pb-1.5 text-[9.5px] sm:pb-2 sm:text-[11px]">
+              <div class="flex min-w-0 items-center gap-1.5 font-mono tabular-nums">
+                <span class="font-extrabold tracking-wide text-[#f6dc8d]">${m.matchNo}</span>
+                <span aria-hidden="true" class="text-[#d4af37]/40">·</span>
+                <span class="font-semibold ${m.accent}">${m.groupLabel}</span>
+                <span aria-hidden="true" class="text-[#d4af37]/40">·</span>
+                <span class="text-slate-400">Day ${m.day} · Dates TBA</span>
+              </div>
+              <span class="shrink-0 font-mono text-[9px] font-semibold tracking-wider text-[#c8b482] tabular-nums sm:text-[10px]">10 OVERS</span>
+            </div>
+            <div class="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-[10.5px] font-bold leading-tight sm:text-xs">
+              <span class="truncate text-[#f8f4e8]" title="${escapeDrawHtml(m.teamA)}">${escapeDrawHtml(m.teamA)}</span>
+              ${buildMatchCenterCrestHtml(m.matchNo, {
+                stageMeta: `${m.matchNo} · ${m.groupLabel} · Day ${m.day} · Dates TBA`,
+                teamA: m.teamA,
+                teamB: m.teamB,
+                groupsHint: m.groupsHint
+              })}
+              <span class="truncate text-right text-[#f8f4e8]" title="${escapeDrawHtml(m.teamB)}">${escapeDrawHtml(m.teamB)}</span>
+            </div>
+            ${buildMatchResultBottomBar(m.matchNo)}
+          </div>
+        </div>
+      `).join("");
+
+      const day5Matches = SUPER_LEAGUE_MATCHES.filter((m) => m.day === 5);
+      const day6Matches = SUPER_LEAGUE_MATCHES.filter((m) => m.day === 6);
+
+      containerEl.innerHTML = `
+        <div class="grid gap-3 md:grid-cols-3">
+          ${superGroupsHtml}
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/35 bg-amber-500/10 px-3.5 py-2.5 text-[11px] sm:text-xs">
+          <p class="font-semibold text-amber-100">
+            <span class="font-extrabold text-amber-300">Semi Final Qualification:</span>
+            Top 3 Super League Group Winners + Best Runner-up (<span class="font-extrabold text-white">4 Teams</span>) advance to Day 7 Semi Finals.
+          </p>
+          <span class="rounded-md border border-amber-300/40 bg-slate-950/70 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-200">Dates will be revealed soon</span>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <h5 class="font-royal text-[11px] font-bold tracking-[0.08em] text-cyan-200 sm:text-xs">DAY 5 · SUPER LEAGUE OPENING ROUND (M28 – M30 · 3 MATCHES)</h5>
+              <span class="font-mono text-[10px] text-slate-400">Follows Group I (M25–M27)</span>
+            </div>
+            <div class="grid gap-2.5 md:grid-cols-3">
+              ${renderSuperMatchCards(day5Matches)}
+            </div>
+          </div>
+          <div>
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <h5 class="font-royal text-[11px] font-bold tracking-[0.08em] text-emerald-200 sm:text-xs">DAY 6 · SUPER LEAGUE DECIDER DAY (M31 – M36 · 6 MATCHES)</h5>
+              <span class="font-mono text-[10px] text-slate-400">Dates will be revealed soon</span>
+            </div>
+            <div class="grid gap-2.5 md:grid-cols-2 lg:grid-cols-3">
+              ${renderSuperMatchCards(day6Matches)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderKnockoutBracketInto(containerEl) {
       if (!containerEl) return;
-      const qfMatches = [
-        { matchNo: "M25", code: "QF 01", left: "Group A Winner", right: "Group B Winner", leftAccent: "text-[#f3d58d]", rightAccent: "text-emerald-200", groupsHint: "A,B" },
-        { matchNo: "M26", code: "QF 02", left: "Group C Winner", right: "Group D Winner", leftAccent: "text-slate-200", rightAccent: "text-rose-200", groupsHint: "C,D" },
-        { matchNo: "M27", code: "QF 03", left: "Group E Winner", right: "Group F Winner", leftAccent: "text-sky-200", rightAccent: "text-orange-200", groupsHint: "E,F" },
-        { matchNo: "M28", code: "QF 04", left: "Group G Winner", right: "Group H Winner", leftAccent: "text-[#e6c97a]", rightAccent: "text-teal-200", groupsHint: "G,H" }
-      ];
-
-      const qf1Winner = getMatchResultRecord("M25")?.winner || "";
-      const qf2Winner = getMatchResultRecord("M26")?.winner || "";
-      const qf3Winner = getMatchResultRecord("M27")?.winner || "";
-      const qf4Winner = getMatchResultRecord("M28")?.winner || "";
+      const allGroupsHint = "A,B,C,D,E,F,G,H,I";
+      const sf1MatchNo = "M37";
+      const sf2MatchNo = "M38";
+      const finalMatchNo = "M39";
 
       const sfMatches = [
         {
-          matchNo: "M29",
-          code: "SF 01",
-          left: qf1Winner || "Winner QF 01",
-          right: qf2Winner || "Winner QF 02",
-          groupsHint: "A,B,C,D"
+          matchNo: sf1MatchNo,
+          code: "Semi Final 1",
+          left: "Top 1 (Super League)",
+          right: "Best Runner-up",
+          groupsHint: allGroupsHint
         },
         {
-          matchNo: "M30",
-          code: "SF 02",
-          left: qf3Winner || "Winner QF 03",
-          right: qf4Winner || "Winner QF 04",
-          groupsHint: "E,F,G,H"
+          matchNo: sf2MatchNo,
+          code: "Semi Final 2",
+          left: "Top 2 (Super League)",
+          right: "Top 3 (Super League)",
+          groupsHint: allGroupsHint
         }
       ];
 
-      const sf1Winner = getMatchResultRecord("M29")?.winner || "";
-      const sf2Winner = getMatchResultRecord("M30")?.winner || "";
-      const finalLeft = sf1Winner || "Winner SF 01";
-      const finalRight = sf2Winner || "Winner SF 02";
-      const finalResult = getMatchResultRecord("M31");
+      const sf1Winner = getMatchResultRecord(sf1MatchNo)?.winner || "";
+      const sf2Winner = getMatchResultRecord(sf2MatchNo)?.winner || "";
+      const finalLeft = sf1Winner || "Winner of SF 1";
+      const finalRight = sf2Winner || "Winner of SF 2";
+      const finalResult = getMatchResultRecord(finalMatchNo);
       const finalLeftWon = isWinningTeamMatch(finalLeft, finalResult?.winner);
       const finalRightWon = isWinningTeamMatch(finalRight, finalResult?.winner);
 
@@ -14017,48 +14800,16 @@
       `;
 
       containerEl.innerHTML = `
-        <!-- Stage 1: Quarter-Finals (Sterling Silver & Obsidian) -->
-        <div class="rcl-classic-bracket-silver flex flex-col overflow-hidden rounded-xl">
-          <div class="h-[2.5px] w-full bg-gradient-to-r from-slate-500/60 via-slate-200 to-slate-500/60"></div>
-          <div class="flex flex-1 flex-col p-3.5 sm:p-4">
-            <div class="flex items-baseline justify-between border-b border-slate-300/20 pb-2.5">
-              <div>
-                <p class="font-mono text-[9px] font-semibold tracking-[0.2em] text-slate-400">STAGE I · TOP 8</p>
-                <h5 class="font-royal mt-0.5 text-xs font-bold tracking-[0.06em] text-slate-100 sm:text-sm">Quarter-Finals · 4 Matches</h5>
-              </div>
-              <span class="font-mono text-[10px] font-medium text-slate-400 sm:text-[11px]">Tentative</span>
-            </div>
-            <div class="mt-3 flex flex-1 flex-col justify-between gap-2.5">
-              ${qfMatches.map((qf) => `
-                <div class="rounded-lg border border-slate-300/20 bg-[#0b1121]/90 px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-[#d4af37]/45">
-                  ${buildMatchHeaderLine(qf.matchNo, qf.code, "text-slate-200", "Knockout")}
-                  <div class="mt-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-[10px] min-[390px]:text-[11px] font-semibold leading-tight sm:text-xs">
-                    <span class="truncate ${qf.leftAccent}" title="${escapeDrawHtml(qf.left)}">${escapeDrawHtml(qf.left)}</span>
-                    ${buildMatchCenterCrestHtml(qf.matchNo, {
-                      stageMeta: `${qf.matchNo} · ${qf.code} · Knockout`,
-                      teamA: qf.left,
-                      teamB: qf.right,
-                      groupsHint: qf.groupsHint
-                    })}
-                    <span class="truncate text-right ${qf.rightAccent}" title="${escapeDrawHtml(qf.right)}">${escapeDrawHtml(qf.right)}</span>
-                  </div>
-                  ${buildMatchResultBottomBar(qf.matchNo)}
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        </div>
-
-        <!-- Stage 2: Semi-Finals (Champagne Gold & Obsidian) -->
+        <!-- Stage I: Day 7 Semi Finals (Champagne Gold & Obsidian) -->
         <div class="rcl-classic-bracket-champagne flex flex-col overflow-hidden rounded-xl">
           <div class="h-[2.5px] w-full bg-gradient-to-r from-[#8f6f24] via-[#f3d58d] to-[#8f6f24]"></div>
           <div class="flex flex-1 flex-col p-3.5 sm:p-4">
             <div class="flex items-baseline justify-between border-b border-[#d4af37]/25 pb-2.5">
               <div>
-                <p class="font-mono text-[9px] font-semibold tracking-[0.2em] text-[#c8b482]">STAGE II · FINAL 4</p>
-                <h5 class="font-royal mt-0.5 text-xs font-bold tracking-[0.06em] text-[#f8f4e8] sm:text-sm">Semi-Finals · 2 Matches</h5>
+                <p class="font-mono text-[9px] font-semibold tracking-[0.2em] text-[#c8b482]">STAGE I · DAY 7 · FINAL 4</p>
+                <h5 class="font-royal mt-0.5 text-xs font-bold tracking-[0.06em] text-[#f8f4e8] sm:text-sm">Semi Finals · 2 Matches (M37 &amp; M38)</h5>
               </div>
-              <span class="font-mono text-[10px] font-medium text-[#c8b482] sm:text-[11px]">Tentative</span>
+              <span class="font-mono text-[10px] font-medium text-[#c8b482] sm:text-[11px]">Dates TBA</span>
             </div>
             <div class="mt-3 flex flex-1 flex-col justify-center gap-3.5">
               ${sfMatches.map((sf) => {
@@ -14067,11 +14818,11 @@
                 const rightWon = isWinningTeamMatch(sf.right, sfRec?.winner);
                 return `
                   <div class="rounded-xl border border-[#d4af37]/30 bg-gradient-to-b from-[#171e34]/95 to-[#0a0f1c]/95 p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-[#f3d58d]/65">
-                    ${buildMatchHeaderLine(sf.matchNo, sf.code, "text-[#f3d58d]", "Knockout")}
+                    ${buildMatchHeaderLine(sf.matchNo, sf.code, "text-[#f3d58d]", "Day 7 · Dates TBA")}
                     <div class="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
                       <span class="truncate text-xs font-bold sm:text-[13px] ${leftWon ? "text-emerald-300" : "text-[#f8f4e8]"}" title="${escapeDrawHtml(sf.left)}">${escapeDrawHtml(sf.left)}</span>
                       ${buildMatchCenterCrestHtml(sf.matchNo, {
-                        stageMeta: `${sf.matchNo} · ${sf.code} · Knockout`,
+                        stageMeta: `${sf.matchNo} · ${sf.code} · Day 7 · Dates TBA`,
                         teamA: sf.left,
                         teamB: sf.right,
                         groupsHint: sf.groupsHint
@@ -14083,24 +14834,25 @@
                 `;
               }).join("")}
             </div>
+            <p class="mt-3 text-[10px] leading-relaxed text-slate-400 sm:text-[11px]">Top 3 Super League Group Winners + Best Runner-up (4 Teams) battle on Day 7 for the RCL-2027 Grand Final berths.</p>
           </div>
         </div>
 
-        <!-- Stage 3: Grand Finale (Sovereign 24K Gold Centerpiece) -->
+        <!-- Stage II: Day 7 RCL-2027 Grand Final (Sovereign 24K Gold Centerpiece) -->
         <div class="rcl-classic-bracket-finale rcl-finale-aura flex flex-col justify-between overflow-hidden rounded-xl">
           <div class="h-[3px] w-full bg-gradient-to-r from-[#8f6f24] via-[#fff2c6] to-[#8f6f24]"></div>
           <div class="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
             <div>
               <div class="flex items-baseline justify-between border-b border-[#d4af37]/35 pb-2.5">
                 <div>
-                  <p class="font-mono text-[9px] font-semibold tracking-[0.2em] text-[#f3d58d]">STAGE III · CHAMPIONSHIP</p>
-                  <h5 class="font-royal mt-0.5 text-xs font-bold tracking-[0.06em] text-[#f6dc8d] sm:text-sm">Grand Finale</h5>
+                  <p class="font-mono text-[9px] font-semibold tracking-[0.2em] text-[#f3d58d]">STAGE II · DAY 7 · CHAMPIONSHIP</p>
+                  <h5 class="font-royal mt-0.5 text-xs font-bold tracking-[0.06em] text-[#f6dc8d] sm:text-sm">RCL-2027 Grand Final (M39)</h5>
                 </div>
-                <span class="font-mono text-[10px] font-semibold text-[#f3d58d] sm:text-[11px]">Title Match</span>
+                <span class="font-mono text-[10px] font-semibold text-[#f3d58d] sm:text-[11px]">Title Match · 1 Match</span>
               </div>
 
               <div class="rcl-stage-active-sheen mt-3.5 rounded-xl border border-[#f3d58d]/50 bg-gradient-to-b from-[#d4af37]/15 via-[#141722]/95 to-[#080a12] p-3.5 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,242,198,0.28)] sm:p-4">
-                ${buildMatchHeaderLine("M31", "Final", "text-[#f6dc8d]", "Championship")}
+                ${buildMatchHeaderLine(finalMatchNo, "Grand Final", "text-[#f6dc8d]", "Day 7 · Dates TBA")}
                 <div class="pt-3.5 text-center">
                   <div class="mx-auto mb-2.5 flex h-12 w-12 items-center justify-center rounded-full border border-[#f6dc8d]/70 bg-gradient-to-b from-[#f6dc8d]/25 to-[#8f6f24]/20 text-[#f6dc8d] shadow-[0_0_26px_-4px_rgba(212,175,55,0.65)] rcl-trophy-float" aria-hidden="true">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -14112,14 +14864,14 @@
                       <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
                     </svg>
                   </div>
-                  <p class="font-mono text-[9.5px] font-bold tracking-[0.22em] text-[#e6c97a] sm:text-[10px]">RCL-2027 GRAND FINALE</p>
+                  <p class="font-mono text-[9.5px] font-bold tracking-[0.22em] text-[#e6c97a] sm:text-[10px]">RCL-2027 GRAND FINAL</p>
                   <div class="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
                     <span class="font-display truncate text-right text-[15px] tracking-wide sm:text-[18px] ${finalLeftWon ? "text-[#f6dc8d]" : "text-[#f8f4e8]"}" title="${escapeDrawHtml(finalLeft)}">${escapeDrawHtml(finalLeft)}</span>
-                    ${buildMatchCenterCrestHtml("M31", {
-                      stageMeta: "M31 · Final · Championship",
+                    ${buildMatchCenterCrestHtml(finalMatchNo, {
+                      stageMeta: `${finalMatchNo} · RCL-2027 Grand Final · Day 7 · Dates TBA`,
                       teamA: finalLeft,
                       teamB: finalRight,
-                      groupsHint: "ALL"
+                      groupsHint: allGroupsHint
                     })}
                     <span class="font-display truncate text-left text-[15px] tracking-wide sm:text-[18px] ${finalRightWon ? "text-[#f6dc8d]" : "text-[#f8f4e8]"}" title="${escapeDrawHtml(finalRight)}">${escapeDrawHtml(finalRight)}</span>
                   </div>
@@ -14131,10 +14883,10 @@
                     <p class="text-[8.5px] font-medium leading-snug text-[#c8b482] sm:text-[9.5px]">Best Bowler of the Tournament · ₹11,111/-</p>
                   </div>
                 </div>
-                ${buildMatchResultBottomBar("M31")}
+                ${buildMatchResultBottomBar(finalMatchNo)}
               </div>
             </div>
-            <p class="mt-3 text-[10px] leading-relaxed text-slate-400 sm:text-[11px]">Final knockout dates and ground timings will be confirmed by Reddy's Association after the 24 league matches conclude.</p>
+            <p class="mt-3 text-[10px] leading-relaxed text-slate-400 sm:text-[11px]">Official match dates &amp; ground timings for all 39 matches (7 Days) will be revealed soon by Reddy's Association.</p>
           </div>
         </div>
       `;
@@ -14193,22 +14945,23 @@
           deckInstruction.textContent = `${activeParticipant.teamName} (Capt. ${activeParticipant.captainName}) is on stage — tap any sealed RCL card below to reveal their group slot!`;
         }
       } else {
-        if (avatarEl) avatarEl.textContent = drawnCount === 24 ? "✓" : "?";
+        const fmt = getTournamentFormatMeta();
+        if (avatarEl) avatarEl.textContent = drawnCount === fmt.maxTeams ? "✓" : "?";
         if (kickerEl) {
-          kickerEl.textContent = drawnCount === 24 ? "All 24 Teams Drawn" : "Awaiting Next Captain";
+          kickerEl.textContent = drawnCount === fmt.maxTeams ? `All ${fmt.maxTeams} Teams Drawn` : "Awaiting Next Captain";
         }
         if (teamEl) {
-          teamEl.textContent = drawnCount === 24 ? "Draw Complete — Ready to Publish!" : 'Tap "Pick Random Captain"';
+          teamEl.textContent = drawnCount === fmt.maxTeams ? "Draw Complete — Ready to Publish!" : 'Tap "Pick Random Captain"';
         }
         if (subEl) {
-          subEl.textContent = drawnCount === 24
-            ? 'Review all 8 groups & 24 league matches below, then click "Publish Schedules".'
+          subEl.textContent = drawnCount === fmt.maxTeams
+            ? `Review all ${fmt.groupCount} groups & ${fmt.leagueMatchCount} league matches below, then click "Publish Schedules".`
             : "Or click any waiting team below to bring their captain to the draw podium.";
         }
         if (deckInstruction) {
-          deckInstruction.textContent = drawnCount === 24
-            ? "All 24 sealed RCL cards (A1–H3) have been drawn! Use Undo Last if a correction is needed, or click Publish Schedules."
-            : "All 24 cards (A1–H3) are sealed in shuffled order. Bring a captain to the podium above, then tap any sealed card to reveal their official group slot.";
+          deckInstruction.textContent = drawnCount === fmt.maxTeams
+            ? `All ${fmt.maxTeams} sealed RCL cards (${fmt.cardRangeDash}) have been drawn! Use Undo Last if a correction is needed, or click Publish Schedules.`
+            : `All ${fmt.maxTeams} cards (${fmt.cardRangeDash}) are sealed in shuffled order. Bring a captain to the podium above, then tap any sealed card to reveal their official group slot.`;
         }
       }
 
@@ -14231,20 +14984,21 @@
       const noteEl = document.getElementById("draw-waiting-count-note");
       if (!listEl) return;
 
+      const fmt = getTournamentFormatMeta();
       const assignedSlots = getAssignedSlotNumbersSet(drawStudioState.assignments);
-      const participants = getDrawParticipants();
+      const participants = getDrawParticipants(fmt.maxTeams);
       const waiting = participants.filter((p) => !assignedSlots.has(p.slotNumber));
       const bookedWaiting = waiting.filter((p) => p.booked).length;
 
       if (metaEl) metaEl.textContent = `${waiting.length} Waiting`;
       if (noteEl) {
-        noteEl.textContent = `${bookedWaiting} Registered Waiting · ${24 - waiting.length}/24 Drawn`;
+        noteEl.textContent = `${bookedWaiting} Registered Waiting · ${fmt.maxTeams - waiting.length}/${fmt.maxTeams} Drawn`;
       }
 
       if (!waiting.length) {
         listEl.innerHTML = `
           <div class="col-span-full rounded-lg border border-emerald-500/30 bg-emerald-950/20 px-4 py-3 text-center text-xs font-semibold text-emerald-300">
-            All 24 captains have drawn their RCL group cards!
+            All ${fmt.maxTeams} captains have drawn their RCL group cards!
           </div>
         `;
         return;
@@ -14352,6 +15106,12 @@
         text: "text-pink-200",
         label: "text-pink-200/75",
         divider: "bg-pink-300/35"
+      },
+      I: {
+        bgClass: "rcl-card-group-I",
+        text: "text-cyan-200",
+        label: "text-cyan-200/80",
+        divider: "bg-cyan-300/40"
       }
     };
 
@@ -14384,15 +15144,17 @@
       const metaEl = document.getElementById("draw-panel-2-meta");
       if (!gridEl) return;
 
+      syncDrawDeckToFormat(activeMaxTeams);
+      const totalCards = drawStudioState.deckOrder.length;
       const drawnCount = Object.keys(drawStudioState.assignments).length;
-      const sealedCount = 24 - drawnCount;
+      const sealedCount = Math.max(0, totalCards - drawnCount);
       if (metaEl) metaEl.textContent = `${sealedCount} Sealed · ${drawnCount} Drawn`;
 
       const hasActiveCaptain = Number(drawStudioState.selectedSlot) > 0 && !drawRouletteActive;
       const existingButtons = gridEl.querySelectorAll("button[data-deck-index]");
 
-      // Update in-place whenever 24 cards already exist so CSS 3D flip animates smoothly
-      if (existingButtons.length === 24) {
+      // Update in-place whenever card count matches so CSS 3D flip animates smoothly
+      if (existingButtons.length === totalCards) {
         drawStudioState.deckOrder.forEach((code, idx) => {
           const btn = existingButtons[idx];
           const assigned = resolveAssignmentDisplay(drawStudioState.assignments[code]);
@@ -14495,6 +15257,8 @@
 
     function renderDrawStudio(options = {}) {
       const { triggerShuffleAnimation = false } = options;
+      syncDrawDeckToFormat(activeMaxTeams);
+      const fmt = getTournamentFormatMeta();
       const drawnCount = Object.keys(drawStudioState.assignments).length;
 
       const progressMeta = document.getElementById("draw-studio-progress-meta");
@@ -14507,22 +15271,22 @@
       const publishBtnLabel = document.getElementById("draw-publish-btn-label");
       const studioCricBtn = document.getElementById("studio-cricheroes-link-btn");
 
-      if (progressMeta) progressMeta.textContent = `${drawnCount}/24 Drawn`;
+      if (progressMeta) progressMeta.textContent = `${drawnCount}/${fmt.maxTeams} Drawn`;
       if (publishMeta) {
         publishMeta.textContent = drawStudioState.published ? "Published Live ✓" : "Draft Mode";
         publishMeta.className = drawStudioState.published ? "font-semibold text-emerald-400" : "font-medium text-slate-400";
       }
 
-      const allGroupsFulfilled = areAllGroupsFulfilled(drawStudioState.assignments);
-      if (pickBtn) pickBtn.disabled = drawnCount >= 24 || drawRouletteActive;
-      if (shuffleBtn) shuffleBtn.disabled = drawnCount >= 24 || drawRouletteActive;
+      const allGroupsFulfilled = areAllGroupsFulfilled(drawStudioState.assignments, fmt.maxTeams);
+      if (pickBtn) pickBtn.disabled = drawnCount >= fmt.maxTeams || drawRouletteActive;
+      if (shuffleBtn) shuffleBtn.disabled = drawnCount >= fmt.maxTeams || drawRouletteActive;
       if (undoBtn) undoBtn.disabled = drawStudioState.history.length === 0 || drawRouletteActive;
       if (resetBtn) resetBtn.disabled = drawRouletteActive;
       if (publishBtn) {
         publishBtn.disabled = !allGroupsFulfilled || drawRouletteActive || drawSavingInProgress;
         publishBtn.title = allGroupsFulfilled
-          ? "Publish League Groups, 24 Matches, Knockouts & Live Link to everyone"
-          : `Complete all 8 groups (${drawnCount}/24 drawn) to enable Publish Schedules`;
+          ? "Publish League Groups (A–I), 27 First League Matches, 9 Super League Matches, Day 7 Knockouts & Live Link to everyone"
+          : `Complete all ${fmt.groupCount} groups (${drawnCount}/${fmt.maxTeams} drawn) to enable Publish Schedules`;
       }
       if (publishBtnLabel) {
         publishBtnLabel.textContent = drawStudioState.published ? "Update Published" : "Publish Schedules";
@@ -14538,17 +15302,12 @@
 
       const groupsGrid = document.getElementById("draw-league-groups-grid");
       const completeGroups = renderGroupCardsInto(groupsGrid, drawStudioState.assignments, drawLastRevealedCode, {
-        onSelectGroup: (group) => {
-          drawStudioMatchFilter = group;
-          setSubpanelExpanded("draw-panel-4-body", true);
-          renderDrawStudio();
-          document.getElementById("studio-matches-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        sizeOverride: fmt.maxTeams
       });
       const panel3Meta = document.getElementById("draw-panel-3-meta");
-      if (panel3Meta) panel3Meta.textContent = `${completeGroups} / 8 Complete`;
+      if (panel3Meta) panel3Meta.textContent = `${completeGroups} / ${fmt.groupCount} Complete`;
 
-      const showStudioExports = Boolean(drawStudioState.published && completeGroups === DRAW_GROUPS.length);
+      const showStudioExports = Boolean(drawStudioState.published && completeGroups === fmt.groupCount);
       const studioExportBar = document.getElementById("studio-schedule-export-bar");
       if (studioExportBar) {
         studioExportBar.classList.toggle("hidden", !showStudioExports);
@@ -14556,23 +15315,28 @@
       syncExportButtonVisibility(
         document.getElementById("export-studio-groups-pdf-btn"),
         showStudioExports,
-        "Export League Groups(A-H) as PDF to share on WhatsApp"
+        "Export League Groups (A-I) as PDF to share on WhatsApp"
       );
       syncExportButtonVisibility(
         document.getElementById("export-studio-leagues-pdf-btn"),
         showStudioExports,
-        "Export 24 League Matches Schedule as PDF to share on WhatsApp"
+        "Export 27 First League Matches Schedule (Days 1–5) as PDF to share on WhatsApp"
+      );
+      syncExportButtonVisibility(
+        document.getElementById("export-studio-superleague-pdf-btn"),
+        showStudioExports,
+        "Export Super League Stage (M28–M36) as PDF to share on WhatsApp"
       );
       syncExportButtonVisibility(
         document.getElementById("export-studio-knockouts-pdf-btn"),
         showStudioExports,
-        "Export Knockout Stage as PDF to share on WhatsApp"
+        "Export Day 7 Semi Finals & Grand Final (M37–M39) as PDF to share on WhatsApp"
       );
 
       const matches = buildLeagueMatchesFromAssignments(drawStudioState.assignments);
       const readyMatches = matches.filter((m) => m.ready).length;
       const panel4Meta = document.getElementById("draw-panel-4-meta");
-      if (panel4Meta) panel4Meta.textContent = `${readyMatches} / 24 Ready`;
+      if (panel4Meta) panel4Meta.textContent = `${readyMatches} / ${fmt.leagueMatchCount} Ready`;
 
       renderMatchFiltersInto(
         document.getElementById("studio-match-group-filters"),
@@ -14580,13 +15344,15 @@
         (nextGroup) => {
           drawStudioMatchFilter = nextGroup;
           renderDrawStudio();
-        }
+        },
+        fmt.maxTeams
       );
       renderMatchesInto(
         document.getElementById("draw-league-matches-grid"),
         matches,
         drawStudioMatchFilter
       );
+      renderSuperLeagueStageInto(document.getElementById("draw-super-league-grid"));
       renderKnockoutBracketInto(document.getElementById("draw-knockout-stage-grid"));
     }
 
@@ -14611,19 +15377,16 @@
       if (pubCricBtn) pubCricBtn.href = safeUrl;
 
       const assignments = publicPublishedState.assignments || {};
+      const fmt = getTournamentFormatMeta();
       const drawnCount = Object.keys(assignments).length;
       const metaEl = document.getElementById("public-schedule-meta");
-      if (metaEl) metaEl.textContent = `${drawnCount}/24 Teams Drawn · 8 Groups · 24 League Matches`;
+      if (metaEl) metaEl.textContent = `${drawnCount}/27 Teams Drawn · 9 Groups · 39 Matches (7 Days · Dates TBA)`;
 
       const publicCompleteGroups = renderGroupCardsInto(document.getElementById("public-groups-grid"), assignments, "", {
-        onSelectGroup: (group) => {
-          drawPublicMatchFilter = group;
-          renderPublicPublishedSchedule();
-          document.getElementById("public-matches-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        sizeOverride: fmt.maxTeams
       });
 
-      const showPublicExports = Boolean(isLive && publicCompleteGroups === DRAW_GROUPS.length);
+      const showPublicExports = Boolean(isLive && publicCompleteGroups === fmt.groupCount);
       const publicExportBar = document.getElementById("public-schedule-export-bar");
       if (publicExportBar) {
         publicExportBar.classList.toggle("hidden", !showPublicExports);
@@ -14631,17 +15394,22 @@
       syncExportButtonVisibility(
         document.getElementById("export-public-groups-pdf-btn"),
         showPublicExports,
-        "Export League Groups(A-H) as PDF to share on WhatsApp"
+        "Export League Groups (A-I) as PDF to share on WhatsApp"
       );
       syncExportButtonVisibility(
         document.getElementById("export-public-leagues-pdf-btn"),
         showPublicExports,
-        "Export 24 League Matches Schedule as PDF to share on WhatsApp"
+        "Export 27 First League Matches Schedule (Days 1–5) as PDF to share on WhatsApp"
+      );
+      syncExportButtonVisibility(
+        document.getElementById("export-public-superleague-pdf-btn"),
+        showPublicExports,
+        "Export Super League Stage (M28–M36) as PDF to share on WhatsApp"
       );
       syncExportButtonVisibility(
         document.getElementById("export-public-knockouts-pdf-btn"),
         showPublicExports,
-        "Export Knockout Stage as PDF to share on WhatsApp"
+        "Export Day 7 Semi Finals & Grand Final (M37–M39) as PDF to share on WhatsApp"
       );
 
       const matches = buildLeagueMatchesFromAssignments(assignments);
@@ -14651,22 +15419,25 @@
         (nextGroup) => {
           drawPublicMatchFilter = nextGroup;
           renderPublicPublishedSchedule();
-        }
+        },
+        fmt.maxTeams
       );
       renderMatchesInto(
         document.getElementById("public-matches-grid"),
         matches,
         drawPublicMatchFilter
       );
+      renderSuperLeagueStageInto(document.getElementById("public-super-league-grid"));
       renderKnockoutBracketInto(document.getElementById("public-knockout-grid"));
       updateCaptainsDrawStudioDisplay();
     }
 
-    function buildCleanAssignmentsPayload(assignments) {
+    function buildCleanAssignmentsPayload(assignments, sizeOverride = null) {
+      const fmt = getTournamentFormatMeta(sizeOverride);
       const clean = {};
-      DRAW_ALL_CODES.forEach((code) => {
+      fmt.allCodes.forEach((code) => {
         const entry = assignments[code];
-        if (entry && Number(entry.slotNumber) >= 1 && Number(entry.slotNumber) <= 24) {
+        if (entry && Number(entry.slotNumber) >= 1 && Number(entry.slotNumber) <= fmt.maxTeams) {
           clean[code] = {
             slotNumber: Number(entry.slotNumber),
             teamName: String(entry.teamName || `Team #${entry.slotNumber}`).slice(0, 60),
@@ -14677,10 +15448,11 @@
       return clean;
     }
 
-    function buildCleanHistoryPayload(history) {
+    function buildCleanHistoryPayload(history, sizeOverride = null) {
+      const fmt = getTournamentFormatMeta(sizeOverride);
       return (Array.isArray(history) ? history : [])
-        .filter((h) => h && DRAW_ALL_CODES.includes(h.cardCode))
-        .slice(0, 24)
+        .filter((h) => h && fmt.allCodes.includes(h.cardCode))
+        .slice(0, fmt.maxTeams)
         .map((h) => ({
           cardCode: String(h.cardCode),
           slotNumber: Number(h.slotNumber) || 1,
@@ -14692,13 +15464,15 @@
     async function persistDrawStudioState() {
       if (!firebaseDb || !isOrganiserAdmin || !verifiedAdminEmail) return;
       try {
+        syncDrawDeckToFormat(activeMaxTeams);
+        const fmt = getTournamentFormatMeta();
         const payload = {
-          deckOrder: isValidDeckOrder(drawStudioState.deckOrder)
+          deckOrder: isValidDeckOrder(drawStudioState.deckOrder, fmt.maxTeams)
             ? drawStudioState.deckOrder
-            : shuffleArray(DRAW_ALL_CODES),
-          assignments: buildCleanAssignmentsPayload(drawStudioState.assignments),
-          history: buildCleanHistoryPayload(drawStudioState.history),
-          selectedSlot: Math.max(0, Math.min(24, Number(drawStudioState.selectedSlot) || 0)),
+            : shuffleArray(fmt.allCodes),
+          assignments: buildCleanAssignmentsPayload(drawStudioState.assignments, fmt.maxTeams),
+          history: buildCleanHistoryPayload(drawStudioState.history, fmt.maxTeams),
+          selectedSlot: Math.max(0, Math.min(fmt.maxTeams, Number(drawStudioState.selectedSlot) || 0)),
           cricHeroesUrl: sanitizeCricHeroesUrl(drawStudioState.cricHeroesUrl),
           published: Boolean(drawStudioState.published),
           updatedBy: verifiedAdminEmail,
@@ -14717,9 +15491,10 @@
 
     async function handlePublishSchedules() {
       if (!firebaseDb || !isOrganiserAdmin || !verifiedAdminEmail || drawSavingInProgress) return;
+      const fmt = getTournamentFormatMeta();
       const drawnCount = Object.keys(drawStudioState.assignments).length;
-      if (!areAllGroupsFulfilled(drawStudioState.assignments)) {
-        setDrawStudioStatus(`Complete all 8 League Groups (${drawnCount}/24 teams drawn) before publishing schedules.`, true);
+      if (!areAllGroupsFulfilled(drawStudioState.assignments, fmt.maxTeams)) {
+        setDrawStudioStatus(`Complete all ${fmt.groupCount} League Groups (${drawnCount}/${fmt.maxTeams} teams drawn) before publishing schedules.`, true);
         return;
       }
 
@@ -14730,8 +15505,8 @@
       if (publishBtnLabel) publishBtnLabel.textContent = "Publishing…";
 
       try {
-        const cleanAssignments = buildCleanAssignmentsPayload(drawStudioState.assignments);
-        const matches = buildLeagueMatchesFromAssignments(cleanAssignments).map((m) => ({
+        const cleanAssignments = buildCleanAssignmentsPayload(drawStudioState.assignments, fmt.maxTeams);
+        const matches = buildLeagueMatchesFromAssignments(cleanAssignments, fmt.maxTeams).map((m) => ({
           matchNo: m.matchNo,
           round: m.round,
           group: m.group,
@@ -14771,7 +15546,7 @@
         };
         await persistDrawStudioState();
         playDrawSound("publish");
-        setDrawStudioStatus(`Published live! ${drawnCount}/24 teams, 8 groups & 24 league matches are now visible to everyone. Edit Draw remains available to admins for 10 minutes.`, false);
+        setDrawStudioStatus(`Published live! ${drawnCount}/27 teams, 9 groups & full 39-match 7-day schedule (Leagues, Super League & Day 7 Knockouts) are now visible to everyone.`, false);
         renderPublicPublishedSchedule();
         updateCaptainsDrawStudioDisplay();
         setTimeout(() => {
@@ -14793,10 +15568,11 @@
 
     function handlePickRandomCaptain() {
       if (drawRouletteActive) return;
+      const fmt = getTournamentFormatMeta();
       const assignedSlots = getAssignedSlotNumbersSet(drawStudioState.assignments);
-      const allWaiting = getDrawParticipants().filter((p) => !assignedSlots.has(p.slotNumber));
+      const allWaiting = getDrawParticipants(fmt.maxTeams).filter((p) => !assignedSlots.has(p.slotNumber));
       if (!allWaiting.length) {
-        setDrawStudioStatus("All 24 teams have already drawn their cards!", false);
+        setDrawStudioStatus(`All ${fmt.maxTeams} teams have already drawn their cards!`, false);
         return;
       }
 
@@ -14970,7 +15746,8 @@
       const confirmYesBtn = document.getElementById("draw-reset-confirm-yes");
       if (confirmYesBtn) confirmYesBtn.disabled = true;
 
-      drawStudioState.deckOrder = shuffleArray(DRAW_ALL_CODES);
+      const fmt = getTournamentFormatMeta();
+      drawStudioState.deckOrder = shuffleArray(fmt.allCodes);
       drawStudioState.assignments = {};
       drawStudioState.history = [];
       drawStudioState.selectedSlot = 0;
@@ -14992,7 +15769,7 @@
         if (firebaseDb && isOrganiserAdmin && verifiedAdminEmail) {
           await deleteDoc(doc(firebaseDb, "drawState", "published"));
         }
-        setDrawStudioStatus('Draw reset complete! All drawn details and published schedules were cleared from the database with a freshly shuffled 24-card deck.', false);
+        setDrawStudioStatus(`Draw reset complete! All drawn details and published schedules were cleared from the database with a freshly shuffled ${fmt.maxTeams}-card deck.`, false);
       } catch (error) {
         setDrawStudioStatus(`Draw Studio reset, but could not clear published schedule in database: ${error?.message || String(error)}`, true);
         try {
@@ -15079,7 +15856,15 @@
       const choices = [];
       const addUnique = (name) => {
         const clean = String(name || "").trim();
-        if (!clean || clean.startsWith("TBD") || clean.startsWith("Group ") || clean.startsWith("Winner ")) return;
+        if (
+          !clean ||
+          clean.startsWith("TBD") ||
+          clean.startsWith("Group ") ||
+          clean.startsWith("Winner ") ||
+          clean.startsWith("Top ") ||
+          clean.startsWith("Best ") ||
+          clean.startsWith("Super League ")
+        ) return;
         if (!choices.some((item) => item.toLowerCase() === clean.toLowerCase())) {
           choices.push(clean);
         }
@@ -15334,14 +16119,16 @@
       drawStudioUnsubscribe = onSnapshot(doc(firebaseDb, "drawState", "studio"), (snap) => {
         if (snap.exists()) {
           const data = snap.data();
+          const targetCodes = getActiveDrawAllCodes();
           drawStudioState = {
-            deckOrder: isValidDeckOrder(data.deckOrder) ? data.deckOrder : shuffleArray(DRAW_ALL_CODES),
+            deckOrder: isValidDeckOrder(data.deckOrder) ? data.deckOrder : shuffleArray(targetCodes),
             assignments: data.assignments && typeof data.assignments === "object" ? { ...data.assignments } : {},
             history: Array.isArray(data.history) ? [...data.history] : [],
             selectedSlot: Number(data.selectedSlot) || 0,
             cricHeroesUrl: sanitizeCricHeroesUrl(data.cricHeroesUrl),
             published: Boolean(data.published)
           };
+          syncDrawDeckToFormat(activeMaxTeams);
         }
         renderDrawStudio();
         updateCaptainsDrawStudioDisplay();
@@ -17331,6 +18118,7 @@
       renderTeamSquadsSection();
     });
 
+    syncTournamentFormatUI();
     renderTeamSquadsSection();
   </script>
 </body>

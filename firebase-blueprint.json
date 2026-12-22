@@ -2,12 +2,12 @@
   "entities": {
     "TeamSlot": {
       "title": "TeamSlot",
-      "description": "Publicly visible registered team entry for one of the 24 RCL 2027 tournament slots.",
+      "description": "Publicly visible registered team entry for one of the 27 RCL 2027 tournament slots.",
       "type": "object",
       "properties": {
         "slot": {
           "type": "integer",
-          "description": "Sequential slot number from 1 to 24."
+          "description": "Sequential slot number from 1 to 27."
         },
         "teamName": {
           "type": "string",
@@ -96,8 +96,8 @@
           "type": "string",
           "minLength": 6,
           "maxLength": 7,
-          "pattern": "^slot-([1-9]|1[0-9]|2[0-4])$",
-          "description": "Slot document ID (slot-1 through slot-24)."
+          "pattern": "^slot-([1-9]|1[0-9]|2[0-7])$",
+          "description": "Slot document ID (slot-1 through slot-27)."
         }
       },
       "required": ["teamId"]
@@ -111,8 +111,8 @@
           "type": "string",
           "minLength": 6,
           "maxLength": 7,
-          "pattern": "^slot-([1-9]|1[0-9]|2[0-4])$",
-          "description": "Slot document ID (slot-1 through slot-24)."
+          "pattern": "^slot-([1-9]|1[0-9]|2[0-7])$",
+          "description": "Slot document ID (slot-1 through slot-27)."
         },
         "captainName": {
           "type": "string",
@@ -138,12 +138,12 @@
     },
     "RegistrationSequence": {
       "title": "RegistrationSequence",
-      "description": "Sequential slot counter ensuring slots 1..24 are assigned strictly in order.",
+      "description": "Sequential slot counter ensuring slots 1..27 are assigned strictly in order.",
       "type": "object",
       "properties": {
         "nextSlot": {
           "type": "integer",
-          "description": "Next available slot number (2..25 after registration)."
+          "description": "Next available slot number (2..28 for the committed 27-team tournament)."
         }
       },
       "required": ["nextSlot"]
@@ -198,24 +198,24 @@
     },
     "DrawStudioState": {
       "title": "DrawStudioState",
-      "description": "Admin-only live state for the RCL 2027 Captains Draw Studio, storing the shuffled 24-card deck (A1-H3), drawn assignments, undo history, and CricHeroes tournament link.",
+      "description": "Admin-only live state for the RCL 2027 Captains Draw Studio, storing the shuffled 27-card (A1-I3) deck, drawn assignments, undo history, and CricHeroes tournament link.",
       "type": "object",
       "properties": {
         "deckOrder": {
           "type": "array",
-          "description": "Shuffled list of exactly 24 card codes from A1 through H3."
+          "description": "Shuffled list of 27 card codes (A1-I3)."
         },
         "assignments": {
           "type": "object",
-          "description": "Map of revealed card code (A1-H3) to drawn team assignment details (slotNumber, teamName, captainName)."
+          "description": "Map of revealed card code (A1-I3) to drawn team assignment details (slotNumber, teamName, captainName)."
         },
         "history": {
           "type": "array",
-          "description": "Ordered draw history entries (up to 24) supporting Undo Last."
+          "description": "Ordered draw history entries (up to 27) supporting Undo Last."
         },
         "selectedSlot": {
           "type": "integer",
-          "description": "Currently selected captain slot number (0 if none selected, 1-24 if stepping to draw)."
+          "description": "Currently selected captain slot number (0 if none selected, 1-27 if stepping to draw)."
         },
         "cricHeroesUrl": {
           "type": "string",
@@ -244,7 +244,7 @@
     },
     "PublishedDrawSchedule": {
       "title": "PublishedDrawSchedule",
-      "description": "Publicly readable published RCL 2027 League Groups (A-H), 24 League Matches schedule, and CricHeroes live tracking link.",
+      "description": "Publicly readable published RCL 2027 League Groups (A-I), 27 First League Matches schedule, and CricHeroes live tracking link.",
       "type": "object",
       "properties": {
         "published": {
@@ -253,15 +253,15 @@
         },
         "totalDrawn": {
           "type": "integer",
-          "description": "Count of teams drawn into groups (0 to 24)."
+          "description": "Count of teams drawn into groups (0 to 27)."
         },
         "assignments": {
           "type": "object",
-          "description": "Map of revealed card codes (A1-H3) to public team assignment details (slotNumber, teamName, captainName)."
+          "description": "Map of revealed card codes (A1-I3) to public team assignment details (slotNumber, teamName, captainName)."
         },
         "matches": {
           "type": "array",
-          "description": "Ordered list of the 24 league stage matches across Groups A through H."
+          "description": "Ordered list of the 27 First League stage matches across Groups A through I."
         },
         "cricHeroesUrl": {
           "type": "string",
@@ -497,13 +497,13 @@
     },
     "MatchResult": {
       "title": "MatchResult",
-      "description": "Publicly readable match outcome record tracking the Match Winner and Player of the Match (POTM) for each RCL 2027 match (M01-M31), containing zero PII and writable only by verified admins.",
+      "description": "Publicly readable match outcome record tracking the Match Winner and Player of the Match (POTM) for each RCL 2027 match (M01-M39), containing zero PII and writable only by verified admins.",
       "type": "object",
       "properties": {
         "matchId": {
           "type": "string",
-          "pattern": "^M(0[1-9]|[12][0-9]|3[01])$",
-          "description": "Canonical match code from M01 to M31 (M01-M24 League, M25-M28 Quarter-Finals, M29-M30 Semi-Finals, M31 Grand Finale)."
+          "pattern": "^M(0[1-9]|[12][0-9]|3[0-9])$",
+          "description": "Canonical match code from M01 to M39 (M01-M27 First League, M28-M36 Super League, M37-M38 Semi Finals, M39 Grand Final)."
         },
         "winner": {
           "type": "string",
@@ -534,7 +534,7 @@
   "firestore": {
     "/teams/{teamId}": {
       "schema": { "$ref": "#/entities/TeamSlot" },
-      "description": "Publicly readable list of registered RCL 2027 teams (slot-1 through slot-24) without private phone numbers."
+      "description": "Publicly readable list of registered RCL 2027 teams (slot-1 through slot-27) without private phone numbers."
     },
     "/teamNames/{nameKey}": {
       "schema": { "$ref": "#/entities/UniqueKeyReservation" },
@@ -562,11 +562,11 @@
     },
     "/drawState/studio": {
       "schema": { "$ref": "#/entities/DrawStudioState" },
-      "description": "Admin-only Captains Draw Studio live draft state including secret shuffled card deck order."
+      "description": "Admin-only Captains Draw Studio live draft state including secret shuffled 27-card deck order."
     },
     "/drawState/published": {
       "schema": { "$ref": "#/entities/PublishedDrawSchedule" },
-      "description": "Publicly readable published RCL 2027 League Groups (A-H), 24 League Matches, and CricHeroes tournament link."
+      "description": "Publicly readable published RCL 2027 League Groups (A-I), 27 First League Matches, and CricHeroes tournament link."
     },
     "/organisers/{organiserId}": {
       "schema": { "$ref": "#/entities/Organiser" },
@@ -598,7 +598,7 @@
     },
     "/matchResults/{matchId}": {
       "schema": { "$ref": "#/entities/MatchResult" },
-      "description": "Publicly readable match winner and Player of the Match tracker records for M01 through M31, writable only by verified admins."
+      "description": "Publicly readable match winner and Player of the Match tracker records for M01 through M39, writable only by verified admins."
     }
   }
 }
