@@ -3560,12 +3560,14 @@
         </div>
       </div>
 
-      <div id="default-fixtures-cards" class="space-y-4">
-        <div class="rcl-schedule-card-3d rounded-2xl p-4 sm:p-5">
-          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]"></div>
-          <div class="relative flex items-center gap-3.5 sm:gap-4">
+      <div id="default-fixtures-cards" class="w-full space-y-4">
+        <div class="relative w-full overflow-hidden rounded-2xl border border-amber-400/35 bg-gradient-to-br from-[#0e162b]/95 via-[#090e1d]/98 to-[#050812]">
+          <div class="rcl-menu-3d-beam pointer-events-none absolute inset-x-0 top-0 h-[2px]" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true"></div>
+
+          <div class="relative flex items-start gap-3.5 px-4 py-4 sm:items-center sm:gap-5 sm:px-6 sm:py-5">
             <!-- Realistic 27 Dec 2026 Calendar Icon Card (matched to Captains' Meet) -->
-            <div class="relative w-[50px] shrink-0 select-none animate-[rclBadgeLevitate3d_3.8s_ease-in-out_infinite] sm:w-[60px]" aria-hidden="true">
+            <div class="relative mt-0.5 w-[50px] shrink-0 select-none animate-[rclBadgeLevitate3d_3.8s_ease-in-out_infinite] sm:mt-0 sm:w-[62px]" aria-hidden="true">
               <!-- Twin Metallic Calendar Binder Rings -->
               <div class="pointer-events-none absolute -top-[3px] inset-x-0 z-20 flex justify-around px-2 sm:px-3">
                 <span class="h-2 w-[3px] rounded-full border border-slate-400/70 bg-gradient-to-b from-slate-100 via-slate-300 to-slate-500 shadow-[0_1px_2px_rgba(0,0,0,0.65)]"></span>
@@ -3589,10 +3591,37 @@
                 </div>
               </div>
             </div>
-            <div class="min-w-0">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Match Schedule · Not Yet Scheduled</span>
-              <h4 class="mt-0.5 text-sm font-bold text-white sm:text-base">Official Match Schedule Releasing Soon</h4>
-              <p class="mt-1 text-[11px] text-slate-300 sm:text-xs">Match schedules and fixtures are not yet scheduled and will be officially released on Captains' Meet Day (27th Dec, 2026).</p>
+
+            <div class="min-w-0 flex-1 text-left">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[8.5px] font-bold uppercase tracking-wide text-amber-300 min-[390px]:text-[9.5px] sm:text-[11px] sm:tracking-wider">Official Match Schedule</span>
+                <span class="inline-flex shrink-0 items-center gap-1 rounded-md border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-[7.5px] font-extrabold uppercase tracking-wider text-amber-300 sm:px-2 sm:text-[9.5px]">
+                  <span class="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  Releasing Soon
+                </span>
+              </div>
+              <h4 class="font-display mt-1 text-[16px] leading-tight tracking-wide text-white min-[390px]:text-[18px] sm:text-[23px] sm:tracking-wider">
+                RCL-2027 OFFICIAL FIXTURES &amp; <span class="gold-text">GROUP DRAW</span>
+              </h4>
+              <p class="mt-1.5 max-w-2xl text-[11.5px] leading-relaxed text-slate-300 sm:text-xs">
+                All <span class="font-semibold text-white">27 teams</span> are confirmed. Official group allocations, league fixtures, and match timings will be drawn live and unveiled on
+                <span class="font-semibold text-amber-200">Captains' Meet Day — 27th Dec, 2026</span>.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative grid grid-cols-3 divide-x divide-amber-500/15 border-t border-amber-500/20 bg-slate-950/55 px-2 py-2.5 sm:px-6 sm:py-3">
+            <div class="px-2 sm:px-3 first:pl-1 sm:first:pl-0">
+              <span class="block text-[8px] font-bold uppercase tracking-[0.14em] text-slate-400 sm:text-[9.5px]">Unveiling Date</span>
+              <span class="mt-0.5 block text-[11px] font-bold text-amber-200 sm:text-xs">27 Dec, 2026</span>
+            </div>
+            <div class="px-2 sm:px-3">
+              <span class="block text-[8px] font-bold uppercase tracking-[0.14em] text-slate-400 sm:text-[9.5px]">Official Event</span>
+              <span class="mt-0.5 block text-[11px] font-bold text-white sm:text-xs">Captains' Meet</span>
+            </div>
+            <div class="px-2 sm:px-3">
+              <span class="block text-[8px] font-bold uppercase tracking-[0.14em] text-slate-400 sm:text-[9.5px]">Schedule Status</span>
+              <span class="mt-0.5 block text-[11px] font-bold text-emerald-300 sm:text-xs">Live Draw Awaited</span>
             </div>
           </div>
         </div>
