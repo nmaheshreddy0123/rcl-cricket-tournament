@@ -48,7 +48,7 @@
         ]
       },
       {
-        "source": "/rcl-styles.*.css",
+        "source": "/rcl-@(tailwind|styles|app).*.@(css|js)",
         "headers": [
           {
             "key": "Cache-Control",

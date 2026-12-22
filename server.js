@@ -10,6 +10,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 const CANONICAL_ORIGIN = 'https://rcl-cricket-hub.com';
 const INDEX_HTML_PATH = path.join(__dirname, 'index.html');
+const TAILWIND_CSS_PATH = path.join(__dirname, 'rcl-tailwind.css');
 
 app.disable('x-powered-by');
 
@@ -220,23 +221,128 @@ app.use(
   })
 );
 
+// Content-hashed virtual assets extracted from index.html + rcl-tailwind.css for zero-latency repeat visits
 const htmlResponseCache = new Map();
+const virtualAssetCache = new Map();
 let cachedHtmlMtimeMs = 0;
-let cachedRawHtmlText = '';
+let cachedTailwindMtimeMs = 0;
+let cachedPreparedHtml = '';
+let cachedTailwindFilename = '';
+let cachedTailwindEntry = null;
+let cachedAppJsFilename = '';
+
+function ensurePreparedAssets() {
+  const htmlStat = fs.statSync(INDEX_HTML_PATH);
+  const tailwindExists = fs.existsSync(TAILWIND_CSS_PATH);
+  const tailwindMtime = tailwindExists ? fs.statSync(TAILWIND_CSS_PATH).mtimeMs : 0;
+
+  if (
+    htmlStat.mtimeMs === cachedHtmlMtimeMs &&
+    tailwindMtime === cachedTailwindMtimeMs &&
+    cachedPreparedHtml
+  ) {
+    return;
+  }
+
+  let html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+  htmlResponseCache.clear();
+  virtualAssetCache.clear();
+  cachedTailwindFilename = '';
+  cachedTailwindEntry = null;
+  cachedAppJsFilename = '';
+
+  if (tailwindExists) {
+    const twBuffer = fs.readFileSync(TAILWIND_CSS_PATH);
+    const twHash = crypto.createHash('sha256').update(twBuffer).digest('hex').slice(0, 10);
+    cachedTailwindFilename = `rcl-tailwind.${twHash}.css`;
+    cachedTailwindEntry = createCompressedEntry(twBuffer);
+    virtualAssetCache.set(`/${cachedTailwindFilename}`, {
+      entry: cachedTailwindEntry,
+      contentType: 'text/css; charset=utf-8',
+    });
+    html = html.replace(/href=["']\.\/rcl-tailwind\.css["']/, `href="./${cachedTailwindFilename}"`);
+  }
+
+  const headClose = html.indexOf('</head>');
+  if (headClose !== -1) {
+    const headHtml = html.slice(0, headClose);
+    const styleMatch = headHtml.match(/<style>([\s\S]*?)<\/style>/);
+    if (styleMatch) {
+      const cssBuffer = Buffer.from(styleMatch[1], 'utf8');
+      const cssHash = crypto.createHash('sha256').update(cssBuffer).digest('hex').slice(0, 10);
+      const cssFilename = `rcl-styles.${cssHash}.css`;
+      virtualAssetCache.set(`/${cssFilename}`, {
+        entry: createCompressedEntry(cssBuffer),
+        contentType: 'text/css; charset=utf-8',
+      });
+      html = headHtml.replace(
+        styleMatch[0],
+        `<link rel="stylesheet" href="./${cssFilename}" />`
+      ) + html.slice(headClose);
+    }
+  }
+
+  const moduleScriptMatch = html.match(/<script\s+type=["']module["']>([\s\S]*?)<\/script>/);
+  if (moduleScriptMatch && moduleScriptMatch[1].length > 8192) {
+    const jsBuffer = Buffer.from(moduleScriptMatch[1], 'utf8');
+    const jsHash = crypto.createHash('sha256').update(jsBuffer).digest('hex').slice(0, 10);
+    cachedAppJsFilename = `rcl-app.${jsHash}.js`;
+    virtualAssetCache.set(`/${cachedAppJsFilename}`, {
+      entry: createCompressedEntry(jsBuffer),
+      contentType: 'application/javascript; charset=utf-8',
+    });
+    html = html.replace(
+      moduleScriptMatch[0],
+      `<script type="module" src="./${cachedAppJsFilename}"></script>`
+    );
+  }
+
+  cachedPreparedHtml = html;
+  cachedHtmlMtimeMs = htmlStat.mtimeMs;
+  cachedTailwindMtimeMs = tailwindMtime;
+}
+
+app.get('/rcl-tailwind.css', (req, res, next) => {
+  try {
+    ensurePreparedAssets();
+    if (!cachedTailwindEntry) return next();
+    return sendCompressedPayload(
+      req,
+      res,
+      cachedTailwindEntry,
+      'text/css; charset=utf-8',
+      'public, max-age=300, must-revalidate'
+    );
+  } catch (error) {
+    return next(error);
+  }
+});
+
+app.get(/^\/rcl-(tailwind|styles|app)\.[a-f0-9]{10}\.(css|js)$/, (req, res, next) => {
+  try {
+    ensurePreparedAssets();
+    const asset = virtualAssetCache.get(req.path);
+    if (!asset) return next();
+    return sendCompressedPayload(
+      req,
+      res,
+      asset.entry,
+      asset.contentType,
+      'public, max-age=31536000, immutable'
+    );
+  } catch (error) {
+    return next(error);
+  }
+});
 
 function getHtmlEntryForOrigin(resolvedOrigin) {
-  const stat = fs.statSync(INDEX_HTML_PATH);
-  if (stat.mtimeMs !== cachedHtmlMtimeMs || !cachedRawHtmlText) {
-    cachedRawHtmlText = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-    cachedHtmlMtimeMs = stat.mtimeMs;
-    htmlResponseCache.clear();
-  }
+  ensurePreparedAssets();
 
   const cacheKey = resolvedOrigin || CANONICAL_ORIGIN;
   const cached = htmlResponseCache.get(cacheKey);
   if (cached) return cached;
 
-  let html = cachedRawHtmlText;
+  let html = cachedPreparedHtml;
   const headEnd = html.indexOf('</head>');
   if (headEnd !== -1) {
     let headChunk = html.slice(0, headEnd);
@@ -250,7 +356,10 @@ function getHtmlEntryForOrigin(resolvedOrigin) {
     } catch {
       // Fallback to runtime /firebase-config.json fetch if config is unavailable
     }
-    html = headChunk + inlineConfigTag + html.slice(headEnd);
+    const preloadAppTag = cachedAppJsFilename
+      ? `<link rel="modulepreload" href="./${cachedAppJsFilename}" />`
+      : '';
+    html = headChunk + preloadAppTag + inlineConfigTag + html.slice(headEnd);
   }
 
   const entry = createCompressedEntry(Buffer.from(html, 'utf8'));

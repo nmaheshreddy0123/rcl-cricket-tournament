@@ -1,19 +1,36 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { execFileSync } = require('node:child_process');
 const { loadFirebaseConfig } = require('./firebase-config-loader');
 
 const root = __dirname;
 const dist = path.join(root, 'dist');
 const sourceImages = path.join(root, 'images');
 const distImages = path.join(dist, 'images');
-const imageExtensions = new Set(['.avif', '.bmp', '.gif', '.jpeg', '.jpg', '.png', '.svg', '.webp']);
+const tailwindInputPath = path.join(root, 'src', 'tailwind.input.css');
+const tailwindOutputPath = path.join(root, 'rcl-tailwind.css');
 
 if (!fs.existsSync(path.join(root, 'index.html'))) {
   throw new Error('Cannot build: index.html was not found.');
 }
 if (!fs.existsSync(sourceImages)) {
   throw new Error('Cannot build: images/ was not found.');
+}
+
+// Recompile pre-built static Tailwind CSS whenever the input file exists
+if (fs.existsSync(tailwindInputPath)) {
+  const tailwindBin = path.join(root, 'node_modules', '.bin', 'tailwindcss');
+  if (fs.existsSync(tailwindBin)) {
+    execFileSync(tailwindBin, ['-i', tailwindInputPath, '-o', tailwindOutputPath, '--minify'], {
+      cwd: root,
+      stdio: 'pipe',
+    });
+  }
+}
+
+if (!fs.existsSync(tailwindOutputPath)) {
+  throw new Error('Cannot build: rcl-tailwind.css was not found.');
 }
 
 fs.rmSync(dist, { recursive: true, force: true });
@@ -40,6 +57,13 @@ for (const staticFile of ['favicon.ico', 'robots.txt', 'sitemap.xml']) {
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
   .replace(/(["'])\/images\//g, '$1./images/');
 
+// Emit content-hashed static Tailwind CSS for immutable browser caching
+const tailwindCss = fs.readFileSync(tailwindOutputPath, 'utf8');
+const tailwindHash = crypto.createHash('sha256').update(tailwindCss).digest('hex').slice(0, 10);
+const tailwindFilename = `rcl-tailwind.${tailwindHash}.css`;
+fs.writeFileSync(path.join(dist, tailwindFilename), tailwindCss);
+html = html.replace(/href=["']\.\/rcl-tailwind\.css["']/, `href="./${tailwindFilename}"`);
+
 // Extract large inline <style> inside <head> into an external hashed CSS file
 // so </head> closes within ~4 KB and WhatsApp / social link scrapers always parse og:image cleanly.
 const initialHeadClose = html.indexOf('</head>');
@@ -59,6 +83,21 @@ if (initialHeadClose !== -1) {
   }
 }
 
+// Extract large inline <script type="module"> into an external hashed JS file for long-term browser caching
+let extractedAppJs = '';
+let appJsFilename = '';
+const moduleScriptMatch = html.match(/<script\s+type=["']module["']>([\s\S]*?)<\/script>/);
+if (moduleScriptMatch && moduleScriptMatch[1].length > 8192) {
+  extractedAppJs = moduleScriptMatch[1];
+  const jsHash = crypto.createHash('sha256').update(extractedAppJs).digest('hex').slice(0, 10);
+  appJsFilename = `rcl-app.${jsHash}.js`;
+  fs.writeFileSync(path.join(dist, appJsFilename), extractedAppJs);
+  html = html.replace(
+    moduleScriptMatch[0],
+    `<script type="module" src="./${appJsFilename}"></script>`
+  );
+}
+
 const serializedFirebaseConfig = JSON.stringify(firebaseConfig)
   .replace(/</g, '\\u003c')
   .replace(/>/g, '\\u003e')
@@ -67,12 +106,18 @@ const serializedFirebaseConfig = JSON.stringify(firebaseConfig)
   .replace(/\u2029/g, '\\u2029');
 const headCloseIndex = html.indexOf('</head>');
 if (headCloseIndex !== -1) {
-  html = `${html.slice(0, headCloseIndex)}<script>window.__RCL_FIREBASE_CONFIG__=${serializedFirebaseConfig};</script>${html.slice(headCloseIndex)}`;
+  const preloadAppTag = appJsFilename
+    ? `<link rel="modulepreload" href="./${appJsFilename}" />`
+    : '';
+  html = `${html.slice(0, headCloseIndex)}${preloadAppTag}<script>window.__RCL_FIREBASE_CONFIG__=${serializedFirebaseConfig};</script>${html.slice(headCloseIndex)}`;
 }
 fs.writeFileSync(path.join(dist, 'index.html'), html);
 
-// Catch missing or mis-cased assets during the build rather than after deploy.
-const assetReferences = [...html.matchAll(/["'](\.\/images\/[^"']+)["']/g)];
+// Catch missing or mis-cased assets during the build rather than after deploy (check HTML + extracted JS).
+const assetReferences = [
+  ...html.matchAll(/["'](\.\/images\/[^"']+)["']/g),
+  ...extractedAppJs.matchAll(/["'](\.\/images\/[^"']+)["']/g),
+];
 for (const [, url] of assetReferences) {
   let relativePath;
   try {
