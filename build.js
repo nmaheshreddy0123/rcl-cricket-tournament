@@ -121,7 +121,7 @@ const assetReferences = [
 for (const [, url] of assetReferences) {
   let relativePath;
   try {
-    relativePath = decodeURIComponent(url.slice('./'.length));
+    relativePath = decodeURIComponent(url.split(/[?#]/)[0].slice('./'.length));
   } catch {
     throw new Error(`Cannot build: invalid URL encoding in asset path ${url}`);
   }
