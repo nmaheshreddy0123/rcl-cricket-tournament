@@ -2943,8 +2943,7 @@
            class="crimson-gradient flex flex-1 items-center justify-center gap-2 rounded-xl border border-amber-400/40 px-6 py-4 text-sm font-extrabold text-white shadow-xl shadow-red-600/20 transition hover:scale-[1.01] sm:text-base">
           Register your team, hurry up!!
         </a>
-        <!-- REPLACE href WITH YOUR RCL CRICHEROES TOURNAMENT SHARE LINK -->
-        <a href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
+        <a href="https://tinyurl.com/ssld46a" target="_blank" rel="noopener noreferrer"
            class="flex flex-1 items-center justify-center gap-2.5 rounded-xl border border-emerald-300/50 bg-[#009270] px-6 py-4 text-sm font-extrabold text-white shadow-xl shadow-emerald-600/35 transition hover:scale-[1.01] hover:bg-[#00a884] sm:text-base">
           <span class="h-2.5 w-2.5 shrink-0 animate-ping rounded-full bg-red-500"></span>
           <span>🏏 Track Live on CricHeroes App ↗</span>
@@ -3644,67 +3643,20 @@
           </div>
 
           <div class="p-3 sm:p-5 space-y-4">
-            <!-- PUBLISHED SCHEDULE PDF EXPORT BUTTONS (shown once schedule is published) -->
-            <div id="public-schedule-export-bar" class="hidden">
-              <div class="flex flex-col gap-1.5 rounded-xl border border-[#d4af37]/25 bg-[#080d1b]/90 p-2 sm:flex-row sm:items-center sm:justify-end sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0">
-                <div class="flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f3d58d] sm:hidden">
-                  <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span>Export PDF</span>
-                </div>
-                <div class="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end sm:gap-2">
-                  <button type="button" id="export-public-groups-pdf-btn" disabled
-                          title="Export League Groups (A-I) PDF"
-                          class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
-                    <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    <span id="export-public-groups-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Groups</span>
-                  </button>
-                  <button type="button" id="export-public-leagues-pdf-btn" disabled
-                          title="Export 27 First League Matches PDF"
-                          class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
-                    <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    <span id="export-public-leagues-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Leagues</span>
-                  </button>
-                  <button type="button" id="export-public-superleague-pdf-btn" disabled
-                          title="Export Super League Stage (M28-M36) PDF"
-                          class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
-                    <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    <span id="export-public-superleague-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Super League</span>
-                  </button>
-                  <button type="button" id="export-public-knockouts-pdf-btn" disabled
-                          title="Export Semi Finals & Grand Final PDF"
-                          class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
-                    <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    <span id="export-public-knockouts-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Knockouts</span>
-                  </button>
-                </div>
+            <!-- PUBLISHED SCHEDULE PDF EXPORT BAR (hidden; Export League Groups moved into League Groups panel) -->
+            <div id="public-schedule-export-bar" hidden class="hidden">
+              <div class="hidden">
+                <button type="button" id="export-public-leagues-pdf-btn" disabled class="hidden"><span id="export-public-leagues-pdf-label">Export Leagues</span></button>
+                <button type="button" id="export-public-superleague-pdf-btn" disabled class="hidden"><span id="export-public-superleague-pdf-label">Export Super League</span></button>
+                <button type="button" id="export-public-knockouts-pdf-btn" disabled class="hidden"><span id="export-public-knockouts-pdf-label">Export Knockouts</span></button>
               </div>
             </div>
 
             <!-- PUBLIC PANEL 1 (from Studio #3): LEAGUE GROUPS (A-I) -->
             <div class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
               <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" aria-hidden="true"></div>
-              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="public-panel-1-body">
-                <div class="flex min-w-0 items-center gap-3">
+              <div data-toggle-panel="public-panel-1-body" class="rcl-step-header flex w-full cursor-pointer select-none flex-wrap items-center justify-between gap-x-2.5 gap-y-2.5 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:flex-nowrap sm:gap-3 sm:px-5">
+                <div class="order-1 flex min-w-0 flex-1 items-center gap-3">
                   <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#d4af37]/50 bg-gradient-to-br from-[#2a2210] via-[#121828] to-[#080c16] text-[#f3d58d] shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
                     <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M12 2 4 5v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V5l-8-3Z" />
@@ -3718,19 +3670,31 @@
                     <p class="hidden text-[11px] font-medium text-slate-400 sm:block">27 Teams · <span class="rcl-group-count-text">9</span> Groups × 3 Teams · Group Winners advance to Super League</p>
                   </div>
                 </div>
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
+                <div class="order-3 flex w-full items-center justify-end gap-2 sm:order-2 sm:w-auto sm:shrink-0">
+                  <button type="button" id="export-public-groups-pdf-btn" disabled
+                          title="Export League Groups (A-I) as PDF to share on WhatsApp"
+                          class="rcl-control-3d gold-gradient inline-flex min-h-[34px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-3 py-1.5 text-[11px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:px-3.5 sm:text-xs cursor-pointer">
+                    <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span id="export-public-groups-pdf-label" class="truncate">Export League Groups</span>
+                  </button>
+                </div>
+                <button type="button" class="public-subpanel-toggle order-2 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white sm:order-3" aria-expanded="true" aria-controls="public-panel-1-body" aria-label="Toggle First League Groups panel">
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </span>
-              </button>
+                </button>
+              </div>
               <div id="public-panel-1-body" class="border-t border-[#d4af37]/15 p-2 sm:p-4 lg:p-5">
                 <div id="public-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3.5 lg:grid-cols-3"></div>
               </div>
             </div>
 
-            <!-- PUBLIC PANEL 2 (from Studio #4): FIRST LEAGUE MATCHES SCHEDULE (M01-M27) -->
-            <div id="public-matches-panel" class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
+            <!-- PUBLIC PANEL 2 (from Studio #4): FIRST LEAGUE MATCHES SCHEDULE (M01-M27) - hidden in favor of graphical RCL Tournament Format panel -->
+            <div id="public-matches-panel" hidden class="hidden public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
               <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#cbd5e1]/80 to-transparent" aria-hidden="true"></div>
-              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="public-panel-2-body">
+              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="false" aria-controls="public-panel-2-body">
                 <div class="flex min-w-0 items-center gap-3">
                   <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-300/35 bg-gradient-to-br from-slate-800/80 via-[#11182b] to-[#080c16] text-[#f3d58d] shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
                     <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -3750,7 +3714,7 @@
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
               </button>
-              <div id="public-panel-2-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
+              <div id="public-panel-2-body" class="hidden border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
                 <div class="border-b border-slate-800/80 pb-2.5">
                   <div id="public-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-10"></div>
                 </div>
@@ -3758,10 +3722,10 @@
               </div>
             </div>
 
-            <!-- PUBLIC PANEL 2B: SUPER LEAGUE STAGE (9 GROUP WINNERS · M28-M36 · DAYS 5-6) -->
-            <div id="public-super-league-panel" class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
+            <!-- PUBLIC PANEL 2B: SUPER LEAGUE STAGE (9 GROUP WINNERS · M28-M36 · DAYS 5-6) - hidden in favor of graphical RCL Tournament Format panel -->
+            <div id="public-super-league-panel" hidden class="hidden public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
               <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-emerald-400/85 via-cyan-300/85 to-transparent" aria-hidden="true"></div>
-              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="public-panel-super-body">
+              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="false" aria-controls="public-panel-super-body">
                 <div class="flex min-w-0 items-center gap-3">
                   <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/50 bg-gradient-to-br from-[#0c2d2a] via-[#101c31] to-[#080c16] text-emerald-300 shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
                     <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -3779,15 +3743,15 @@
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
               </button>
-              <div id="public-panel-super-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
+              <div id="public-panel-super-body" class="hidden border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
                 <div id="public-super-league-grid" class="space-y-4"></div>
               </div>
             </div>
 
-            <!-- PUBLIC PANEL 3 (from Studio #5): KNOCKOUT STAGE · DAY 7 (3 MATCHES · M37-M39) -->
-            <div class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
+            <!-- PUBLIC PANEL 3 (from Studio #5): KNOCKOUT STAGE · DAY 7 (3 MATCHES · M37-M39) - hidden in favor of graphical RCL Tournament Format panel -->
+            <div id="public-knockout-panel" hidden class="hidden public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
               <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#f3d58d] to-transparent" aria-hidden="true"></div>
-              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="public-panel-3-body">
+              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="false" aria-controls="public-panel-3-body">
                 <div class="flex min-w-0 items-center gap-3">
                   <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#f3d58d]/55 bg-gradient-to-br from-[#35260c] via-[#171209] to-[#090807] text-[#f6dc8d] shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
                     <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -3810,9 +3774,55 @@
                   <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
               </button>
-              <div id="public-panel-3-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
+              <div id="public-panel-3-body" class="hidden border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
                 <p id="public-knockout-summary-text" class="text-[11px] leading-relaxed text-slate-300/90 sm:text-xs">Top 3 Super League Group Winners + Best Runner-up (4 Teams) qualify for Day 7 Semi Finals (M37 &amp; M38) and the RCL-2027 Grand Final (M39). Official match dates &amp; timings will be revealed soon by Reddy's Association.</p>
                 <div id="public-knockout-grid" class="grid grid-cols-1 gap-3.5 sm:gap-4 lg:grid-cols-2 lg:items-stretch"></div>
+              </div>
+            </div>
+
+            <!-- PUBLIC PANEL FORMAT: RCL TOURNAMENT FORMAT (GRAPHICAL REPRESENTATION · COLLAPSIBLE) -->
+            <div id="public-tournament-format-panel" class="public-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
+              <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-amber-400/90 via-emerald-400/80 to-transparent" aria-hidden="true"></div>
+              <button type="button" class="public-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="false" aria-controls="public-panel-format-body">
+                <div class="flex min-w-0 items-center gap-3">
+                  <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#f3d58d]/55 bg-gradient-to-br from-[#35260c] via-[#121c30] to-[#080c16] text-[#f6dc8d] shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
+                    <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="5" rx="1" />
+                      <rect x="14" y="3" width="7" height="5" rx="1" />
+                      <rect x="8.5" y="16" width="7" height="5" rx="1" />
+                      <path d="M6.5 8v3.5h11V8" />
+                      <path d="M12 11.5V16" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">RCL-2027 Tournament Format</h4>
+                    </div>
+                    <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Graphical Representation · First League (27) · Super League (9) · Knockouts (3) · 7-Day Calendar</p>
+                  </div>
+                </div>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
+                  <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div id="public-panel-format-body" class="hidden border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5">
+                <div role="button"
+                     tabindex="0"
+                     aria-label="Open RCL-2027 Tournament Format chart full screen"
+                     onclick="openCardLightbox(this, 'RCL-2027 Official Tournament Format — First League, Super League, Day 7 Knockouts &amp; 7-Day Match Calendar')"
+                     onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCardLightbox(this, 'RCL-2027 Official Tournament Format — First League, Super League, Day 7 Knockouts &amp; 7-Day Match Calendar'); }"
+                     class="group relative mx-auto w-full cursor-pointer overflow-hidden rounded-xl border border-amber-400/40 bg-slate-950 shadow-2xl transition hover:border-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+                  <img src="./assets/aistudio/WhatsApp_Image_2026-12-22_at_2.22.09_PM_385d3521.jpeg"
+                       alt="RCL-2027 Tournament Format — 1. First League Stage (27 Teams, 9 Groups x 3 Teams, 27 Matches), 2. Super League (9 Group Winners, 3 Super Groups, 9 Matches), 3. Day 7 Knockout Stage (2 Semi Finals + Grand Final), and 7-Day Match Calendar (39 Matches)"
+                       loading="lazy"
+                       decoding="async"
+                       onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/assets/aistudio/WhatsApp_Image_2026-12-22_at_2.22.09_PM_385d3521.jpeg';}"
+                       class="block h-auto w-full bg-slate-950 object-contain transition duration-300 group-hover:scale-[1.005]" />
+                  <div class="flex items-center justify-between border-t border-amber-400/25 bg-slate-950/95 px-3.5 py-2 text-[10.5px] font-bold text-amber-300 sm:text-xs">
+                    <span class="truncate">RCL-2027 Official Tournament Format (39 Matches · 7 Days)</span>
+                    <span class="shrink-0 text-slate-400 group-hover:text-amber-200">Tap to zoom ↗</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -3864,7 +3874,7 @@
                       </div>
                     </div>
                     <div class="shrink-0">
-                      <a id="public-cricheroes-link-btn" href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
+                      <a id="public-cricheroes-link-btn" href="https://tinyurl.com/ssld46a" target="_blank" rel="noopener noreferrer"
                          class="cricbuzz-live-btn inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-xl px-6 py-3 text-sm font-extrabold tracking-wide transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f3d58d]">
                         <span class="cricbuzz-live-dot inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-white ring-2 ring-emerald-300/70" aria-hidden="true"></span>
                         <span>Open Live Match Center</span>
@@ -4090,67 +4100,20 @@
             </div>
           </div>
 
-          <!-- STUDIO PUBLISHED SCHEDULE PDF EXPORT BUTTONS (shown once schedule is published) -->
-          <div id="studio-schedule-export-bar" class="hidden">
-            <div class="flex flex-col gap-1.5 rounded-xl border border-[#d4af37]/25 bg-[#080d1b]/90 p-2 sm:flex-row sm:items-center sm:justify-end sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0">
-              <div class="flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f3d58d] sm:hidden">
-                <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>Export PDF</span>
-              </div>
-              <div class="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end sm:gap-2">
-                <button type="button" id="export-studio-groups-pdf-btn" disabled
-                        title="Available once schedule is published"
-                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
-                  <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span id="export-studio-groups-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Groups</span>
-                </button>
-                <button type="button" id="export-studio-leagues-pdf-btn" disabled
-                        title="Available once schedule is published"
-                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
-                  <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span id="export-studio-leagues-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Leagues</span>
-                </button>
-                <button type="button" id="export-studio-superleague-pdf-btn" disabled
-                        title="Available once schedule is published"
-                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
-                  <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span id="export-studio-superleague-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Super League</span>
-                </button>
-                <button type="button" id="export-studio-knockouts-pdf-btn" disabled
-                        title="Available once schedule is published"
-                        class="hidden rcl-control-3d gold-gradient min-h-[34px] w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-amber-300/80 px-2 py-1.5 text-[11px] min-[390px]:text-xs font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3 sm:text-xs">
-                  <svg viewBox="0 0 24 24" class="hidden h-3.5 w-3.5 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span id="export-studio-knockouts-pdf-label" class="truncate"><span class="hidden sm:inline">Export </span>Knockouts</span>
-                </button>
-              </div>
+          <!-- STUDIO PUBLISHED SCHEDULE PDF EXPORT BAR (hidden; Export League Groups moved into League Groups panel) -->
+          <div id="studio-schedule-export-bar" hidden class="hidden">
+            <div class="hidden">
+              <button type="button" id="export-studio-leagues-pdf-btn" disabled class="hidden"><span id="export-studio-leagues-pdf-label">Export Leagues</span></button>
+              <button type="button" id="export-studio-superleague-pdf-btn" disabled class="hidden"><span id="export-studio-superleague-pdf-label">Export Super League</span></button>
+              <button type="button" id="export-studio-knockouts-pdf-btn" disabled class="hidden"><span id="export-studio-knockouts-pdf-label">Export Knockouts</span></button>
             </div>
           </div>
 
           <!-- ==================== SUB-PANEL 3: LEAGUE GROUPS (A-I) ==================== -->
           <div class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" aria-hidden="true"></div>
-            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="draw-panel-3-body">
-              <div class="flex min-w-0 items-center gap-3">
+            <div data-toggle-panel="draw-panel-3-body" class="rcl-step-header flex w-full cursor-pointer select-none flex-wrap items-center justify-between gap-x-2.5 gap-y-2.5 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:flex-nowrap sm:gap-3 sm:px-5">
+              <div class="order-1 flex min-w-0 flex-1 items-center gap-3">
                 <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#d4af37]/50 bg-gradient-to-br from-[#2a2210] via-[#121828] to-[#080c16] text-[#f3d58d] shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
                   <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2 4 5v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V5l-8-3Z" />
@@ -4162,23 +4125,33 @@
                   <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Live group standings matrix · <span class="rcl-group-count-text">9</span> Groups × 3 Teams</p>
                 </div>
               </div>
-              <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
-                <span id="draw-panel-3-meta" class="hidden font-mono text-xs font-semibold tabular-nums text-[#e6c97a] sm:inline">0 / 9 Complete</span>
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
-                  <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </span>
+              <div class="order-3 flex w-full items-center justify-between gap-2.5 sm:order-2 sm:w-auto sm:shrink-0 sm:justify-end sm:gap-3">
+                <span id="draw-panel-3-meta" class="font-mono text-[11px] font-semibold tabular-nums text-[#e6c97a] sm:text-xs">0 / 9 Complete</span>
+                <button type="button" id="export-studio-groups-pdf-btn" disabled
+                        title="Draw at least 1 team to export League Groups PDF"
+                        class="rcl-control-3d gold-gradient inline-flex min-h-[34px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/80 px-3 py-1.5 text-[11px] font-extrabold leading-tight tracking-wide text-slate-950 shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[36px] sm:px-3.5 sm:text-xs cursor-pointer">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="export-studio-groups-pdf-label" class="truncate">Export League Groups</span>
+                </button>
               </div>
-            </button>
+              <button type="button" class="draw-subpanel-toggle order-2 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white sm:order-3" aria-expanded="true" aria-controls="draw-panel-3-body" aria-label="Toggle First League Groups panel">
+                <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
 
             <div id="draw-panel-3-body" class="border-t border-[#d4af37]/15 p-2 sm:p-4 lg:p-5">
               <div id="draw-league-groups-grid" class="grid grid-cols-2 gap-1.5 sm:gap-3.5 lg:grid-cols-3"></div>
             </div>
           </div>
 
-          <!-- ==================== SUB-PANEL 4: FIRST LEAGUE MATCHES SCHEDULE (M01-M27) ==================== -->
-          <div id="studio-matches-panel" class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
+          <!-- ==================== SUB-PANEL 4: FIRST LEAGUE MATCHES SCHEDULE (M01-M27) - hidden in favor of graphical RCL Tournament Format panel ==================== -->
+          <div id="studio-matches-panel" hidden class="hidden draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#cbd5e1]/80 to-transparent" aria-hidden="true"></div>
-            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="draw-panel-4-body">
+            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="false" aria-controls="draw-panel-4-body">
               <div class="flex min-w-0 items-center gap-3">
                 <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-300/35 bg-gradient-to-br from-slate-800/80 via-[#11182b] to-[#080c16] text-[#f3d58d] shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
                   <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -4200,7 +4173,7 @@
               </div>
             </button>
 
-            <div id="draw-panel-4-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
+            <div id="draw-panel-4-body" class="hidden border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
               <div class="border-b border-slate-800/80 pb-2.5">
                 <div id="studio-match-group-filters" role="toolbar" aria-label="Filter league matches by group" class="grid w-full grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5 md:grid-cols-10"></div>
               </div>
@@ -4208,10 +4181,10 @@
             </div>
           </div>
 
-          <!-- ==================== SUB-PANEL 4B: SUPER LEAGUE STAGE (M28-M36 · DAYS 5-6) ==================== -->
-          <div class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
+          <!-- ==================== SUB-PANEL 4B: SUPER LEAGUE STAGE (M28-M36 · DAYS 5-6) - hidden in favor of graphical RCL Tournament Format panel ==================== -->
+          <div id="studio-super-league-panel" hidden class="hidden draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-emerald-400/85 via-cyan-300/85 to-transparent" aria-hidden="true"></div>
-            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="draw-panel-super-body">
+            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="false" aria-controls="draw-panel-super-body">
               <div class="flex min-w-0 items-center gap-3">
                 <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/50 bg-gradient-to-br from-[#0c2d2a] via-[#101c31] to-[#080c16] text-emerald-300 shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
                   <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -4231,15 +4204,15 @@
               </div>
             </button>
 
-            <div id="draw-panel-super-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
+            <div id="draw-panel-super-body" class="hidden border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
               <div id="draw-super-league-grid" class="space-y-4"></div>
             </div>
           </div>
 
-          <!-- ==================== SUB-PANEL 5: KNOCKOUT STAGE · DAY 7 (M37-M39) ==================== -->
-          <div class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
+          <!-- ==================== SUB-PANEL 5: KNOCKOUT STAGE · DAY 7 (M37-M39) - hidden in favor of graphical RCL Tournament Format panel ==================== -->
+          <div id="studio-knockout-panel" hidden class="hidden draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
             <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-[#f3d58d] to-transparent" aria-hidden="true"></div>
-            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="true" aria-controls="draw-panel-5-body">
+            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="false" aria-controls="draw-panel-5-body">
               <div class="flex min-w-0 items-center gap-3">
                 <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#f3d58d]/55 bg-gradient-to-br from-[#35260c] via-[#171209] to-[#090807] text-[#f6dc8d] shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
                   <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -4263,9 +4236,57 @@
               </div>
             </button>
 
-            <div id="draw-panel-5-body" class="border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
+            <div id="draw-panel-5-body" class="hidden border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5 space-y-3.5">
               <p id="studio-knockout-summary-text" class="text-[11px] leading-relaxed text-slate-300/90 sm:text-xs">Top 3 Super League Group Winners + Best Runner-up (4 Teams) qualify for Day 7 Semi Finals (M37 &amp; M38) and the RCL-2027 Grand Final (M39). Official match dates &amp; timings will be revealed soon by Reddy's Association.</p>
               <div id="draw-knockout-stage-grid" class="grid grid-cols-1 gap-3.5 sm:gap-4 lg:grid-cols-2 lg:items-stretch"></div>
+            </div>
+          </div>
+
+          <!-- ==================== SUB-PANEL FORMAT: RCL TOURNAMENT FORMAT (GRAPHICAL REPRESENTATION · COLLAPSIBLE) ==================== -->
+          <div id="studio-tournament-format-panel" class="draw-subpanel rcl-step-panel overflow-hidden rounded-2xl border shadow-lg">
+            <div class="rcl-step-accent-line bg-gradient-to-r from-transparent via-amber-400/90 via-emerald-400/80 to-transparent" aria-hidden="true"></div>
+            <button type="button" class="draw-subpanel-toggle rcl-step-header flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3.5 text-left transition hover:bg-white/[0.02] sm:px-5" aria-expanded="false" aria-controls="draw-panel-format-body">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="rcl-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#f3d58d]/55 bg-gradient-to-br from-[#35260c] via-[#121c30] to-[#080c16] text-[#f6dc8d] shadow-inner sm:h-10 sm:w-10" aria-hidden="true">
+                  <svg class="h-4 w-4 sm:h-[19px] sm:w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="5" rx="1" />
+                    <rect x="14" y="3" width="7" height="5" rx="1" />
+                    <rect x="8.5" y="16" width="7" height="5" rx="1" />
+                    <path d="M6.5 8v3.5h11V8" />
+                    <path d="M12 11.5V16" />
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <h4 class="font-royal truncate text-xs font-extrabold tracking-wider text-[#f8f4e8] sm:text-base">RCL-2027 Tournament Format</h4>
+                  <p class="hidden text-[11px] font-medium text-slate-400 sm:block">Graphical Representation · First League (27) · Super League (9) · Knockouts (3) · 7-Day Calendar</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0 sm:gap-3">
+                <span class="hidden font-mono text-xs font-semibold tabular-nums text-amber-300 sm:inline">39 Matches · 7 Days</span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#d4af37]/30 bg-slate-950/80 text-[#e6c97a] transition hover:border-[#f3d58d] hover:text-white">
+                  <svg class="draw-panel-chevron h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <div id="draw-panel-format-body" class="hidden border-t border-[#d4af37]/15 p-2.5 sm:p-4 lg:p-5">
+              <div role="button"
+                   tabindex="0"
+                   aria-label="Open RCL-2027 Tournament Format chart full screen"
+                   onclick="openCardLightbox(this, 'RCL-2027 Official Tournament Format — First League, Super League, Day 7 Knockouts &amp; 7-Day Match Calendar')"
+                   onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCardLightbox(this, 'RCL-2027 Official Tournament Format — First League, Super League, Day 7 Knockouts &amp; 7-Day Match Calendar'); }"
+                   class="group relative mx-auto w-full cursor-pointer overflow-hidden rounded-xl border border-amber-400/40 bg-slate-950 shadow-2xl transition hover:border-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+                <img src="./assets/aistudio/WhatsApp_Image_2026-12-22_at_2.22.09_PM_385d3521.jpeg"
+                     alt="RCL-2027 Tournament Format — 1. First League Stage (27 Teams, 9 Groups x 3 Teams, 27 Matches), 2. Super League (9 Group Winners, 3 Super Groups, 9 Matches), 3. Day 7 Knockout Stage (2 Semi Finals + Grand Final), and 7-Day Match Calendar (39 Matches)"
+                     loading="lazy"
+                     decoding="async"
+                     onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/assets/aistudio/WhatsApp_Image_2026-12-22_at_2.22.09_PM_385d3521.jpeg';}"
+                     class="block h-auto w-full bg-slate-950 object-contain transition duration-300 group-hover:scale-[1.005]" />
+                <div class="flex items-center justify-between border-t border-amber-400/25 bg-slate-950/95 px-3.5 py-2 text-[10.5px] font-bold text-amber-300 sm:text-xs">
+                  <span class="truncate">RCL-2027 Official Tournament Format (39 Matches · 7 Days)</span>
+                  <span class="shrink-0 text-slate-400 group-hover:text-amber-200">Tap to zoom ↗</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -4318,7 +4339,7 @@
                     </div>
                   </div>
                   <div class="shrink-0">
-                    <a id="studio-cricheroes-link-btn" href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
+                    <a id="studio-cricheroes-link-btn" href="https://tinyurl.com/ssld46a" target="_blank" rel="noopener noreferrer"
                        class="cricbuzz-live-btn inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-xl px-6 py-3 text-sm font-extrabold tracking-wide transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f3d58d]">
                       <span class="cricbuzz-live-dot inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-white ring-2 ring-emerald-300/70" aria-hidden="true"></span>
                       <span>Open Live Match Center</span>
@@ -13818,6 +13839,7 @@
       labelEl,
       notifyStudio,
       requirePublished,
+      allowPartial = false,
       assignments,
       renderCanvas,
       pdfFilename,
@@ -13825,12 +13847,20 @@
       successLabel
     }) {
       if (schedulePdfExportInProgress) return;
-      const isPublishedReady = requirePublished
-        ? Boolean(drawStudioState.published && areAllGroupsFulfilled(assignments))
-        : Boolean(publicPublishedState && publicPublishedState.published && areAllGroupsFulfilled(assignments));
+      const hasAnyAssignment = Boolean(assignments && Object.keys(assignments).length > 0);
+      const isPublishedReady = allowPartial
+        ? hasAnyAssignment
+        : (requirePublished
+            ? Boolean(drawStudioState.published && areAllGroupsFulfilled(assignments))
+            : Boolean(publicPublishedState && publicPublishedState.published && areAllGroupsFulfilled(assignments)));
       if (!isPublishedReady) {
         if (notifyStudio) {
-          setDrawStudioStatus("Publish the completed schedule first to enable PDF export.", true);
+          setDrawStudioStatus(
+            allowPartial
+              ? "Draw at least 1 team first to export League Groups PDF."
+              : "Publish the completed schedule first to enable PDF export.",
+            true
+          );
         }
         return;
       }
@@ -13878,7 +13908,8 @@
         btnEl: document.getElementById("export-studio-groups-pdf-btn"),
         labelEl: document.getElementById("export-studio-groups-pdf-label"),
         notifyStudio: true,
-        requirePublished: true,
+        requirePublished: false,
+        allowPartial: true,
         assignments,
         renderCanvas: () => renderLeagueGroupsPdfCanvas(assignments),
         pdfFilename: "RCL-2027-League-Groups-A-I.pdf",
@@ -13939,6 +13970,7 @@
         labelEl: document.getElementById("export-public-groups-pdf-label"),
         notifyStudio: false,
         requirePublished: false,
+        allowPartial: true,
         assignments,
         renderCanvas: () => renderLeagueGroupsPdfCanvas(assignments),
         pdfFilename: "RCL-2027-League-Groups-A-I.pdf",
@@ -14073,7 +14105,7 @@
       return 27;
     }
 
-    const DEFAULT_CRICHEROES_URL = "https://cricheroes.com/";
+    const DEFAULT_CRICHEROES_URL = "https://tinyurl.com/ssld46a";
     const DRAW_GROUP_ACCENTS = {
       A: "text-[#f3d58d] border-[#d4af37]/65",
       B: "text-emerald-200 border-emerald-400/50",
@@ -14189,7 +14221,9 @@
 
     function sanitizeCricHeroesUrl(rawUrl) {
       const trimmed = String(rawUrl || "").trim().slice(0, 300);
-      if (!trimmed) return DEFAULT_CRICHEROES_URL;
+      if (!trimmed || /^https:\/\/(www\.)?cricheroes\.com\/?$/i.test(trimmed)) {
+        return DEFAULT_CRICHEROES_URL;
+      }
       if (/^https:\/\/[^\s]+$/i.test(trimmed)) return trimmed;
       return DEFAULT_CRICHEROES_URL;
     }
@@ -15455,31 +15489,22 @@
       const panel3Meta = document.getElementById("draw-panel-3-meta");
       if (panel3Meta) panel3Meta.textContent = `${completeGroups} / ${fmt.groupCount} Complete`;
 
-      const showStudioExports = Boolean(drawStudioState.published && completeGroups === fmt.groupCount);
       const studioExportBar = document.getElementById("studio-schedule-export-bar");
       if (studioExportBar) {
-        studioExportBar.classList.toggle("hidden", !showStudioExports);
+        studioExportBar.classList.add("hidden");
       }
-      syncExportButtonVisibility(
-        document.getElementById("export-studio-groups-pdf-btn"),
-        showStudioExports,
-        "Export League Groups (A-I) as PDF to share on WhatsApp"
-      );
-      syncExportButtonVisibility(
-        document.getElementById("export-studio-leagues-pdf-btn"),
-        showStudioExports,
-        "Export 27 First League Matches Schedule (Days 1–5) as PDF to share on WhatsApp"
-      );
-      syncExportButtonVisibility(
-        document.getElementById("export-studio-superleague-pdf-btn"),
-        showStudioExports,
-        "Export Super League Stage (M28–M36) as PDF to share on WhatsApp"
-      );
-      syncExportButtonVisibility(
-        document.getElementById("export-studio-knockouts-pdf-btn"),
-        showStudioExports,
-        "Export Day 7 Semi Finals & Grand Final (M37–M39) as PDF to share on WhatsApp"
-      );
+      const studioGroupsBtn = document.getElementById("export-studio-groups-pdf-btn");
+      if (studioGroupsBtn) {
+        const canExportStudioGroups = drawnCount > 0;
+        studioGroupsBtn.classList.remove("hidden");
+        studioGroupsBtn.classList.add("inline-flex");
+        if (!schedulePdfExportInProgress) {
+          studioGroupsBtn.disabled = !canExportStudioGroups;
+        }
+        studioGroupsBtn.title = canExportStudioGroups
+          ? "Export League Groups (A-I) as PDF to share on WhatsApp"
+          : "Draw at least 1 team to export League Groups PDF";
+      }
 
       const matches = buildLeagueMatchesFromAssignments(drawStudioState.assignments);
       const readyMatches = matches.filter((m) => m.ready).length;
@@ -15530,35 +15555,26 @@
       const metaEl = document.getElementById("public-schedule-meta");
       if (metaEl) metaEl.textContent = `${drawnCount}/27 Teams Drawn · 9 Groups · 39 Matches (7 Days · Dates TBA)`;
 
-      const publicCompleteGroups = renderGroupCardsInto(document.getElementById("public-groups-grid"), assignments, "", {
+      renderGroupCardsInto(document.getElementById("public-groups-grid"), assignments, "", {
         sizeOverride: fmt.maxTeams
       });
 
-      const showPublicExports = Boolean(isLive && publicCompleteGroups === fmt.groupCount);
       const publicExportBar = document.getElementById("public-schedule-export-bar");
       if (publicExportBar) {
-        publicExportBar.classList.toggle("hidden", !showPublicExports);
+        publicExportBar.classList.add("hidden");
       }
-      syncExportButtonVisibility(
-        document.getElementById("export-public-groups-pdf-btn"),
-        showPublicExports,
-        "Export League Groups (A-I) as PDF to share on WhatsApp"
-      );
-      syncExportButtonVisibility(
-        document.getElementById("export-public-leagues-pdf-btn"),
-        showPublicExports,
-        "Export 27 First League Matches Schedule (Days 1–5) as PDF to share on WhatsApp"
-      );
-      syncExportButtonVisibility(
-        document.getElementById("export-public-superleague-pdf-btn"),
-        showPublicExports,
-        "Export Super League Stage (M28–M36) as PDF to share on WhatsApp"
-      );
-      syncExportButtonVisibility(
-        document.getElementById("export-public-knockouts-pdf-btn"),
-        showPublicExports,
-        "Export Day 7 Semi Finals & Grand Final (M37–M39) as PDF to share on WhatsApp"
-      );
+      const publicGroupsBtn = document.getElementById("export-public-groups-pdf-btn");
+      if (publicGroupsBtn) {
+        const canExportPublicGroups = Boolean(isLive && drawnCount > 0);
+        publicGroupsBtn.classList.remove("hidden");
+        publicGroupsBtn.classList.add("inline-flex");
+        if (!schedulePdfExportInProgress) {
+          publicGroupsBtn.disabled = !canExportPublicGroups;
+        }
+        publicGroupsBtn.title = canExportPublicGroups
+          ? "Export League Groups (A-I) as PDF to share on WhatsApp"
+          : "League Groups PDF export will be available once groups are drawn";
+      }
 
       const matches = buildLeagueMatchesFromAssignments(assignments);
       renderMatchFiltersInto(
@@ -16435,19 +16451,26 @@
       syncDrawToggleAllBtn();
     }
 
+    function getVisibleDrawSubpanelToggles() {
+      return Array.from(document.querySelectorAll(".draw-subpanel-toggle")).filter((t) => {
+        const panel = t.closest(".draw-subpanel");
+        return !panel || (!panel.hasAttribute("hidden") && !panel.classList.contains("hidden"));
+      });
+    }
+
     function syncDrawToggleAllBtn() {
       const btn = document.getElementById("draw-toggle-all-btn");
       const label = document.getElementById("draw-toggle-all-label");
       const icon = document.getElementById("draw-toggle-all-icon");
       if (!btn || !label) return;
-      const toggles = Array.from(document.querySelectorAll(".draw-subpanel-toggle"));
+      const toggles = getVisibleDrawSubpanelToggles();
       const allOpen = toggles.length > 0 && toggles.every((t) => t.getAttribute("aria-expanded") === "true");
       btn.setAttribute("aria-expanded", allOpen ? "true" : "false");
       label.textContent = allOpen ? "Collapse All" : "Expand All";
       if (icon) icon.classList.toggle("rotate-180", allOpen);
     }
 
-    // Wire collapsible studio master toggle & 6 sub-panel toggles
+    // Wire collapsible studio master toggle & visible sub-panel toggles
     document.getElementById("toggle-draw-studio-btn")?.addEventListener("click", () => {
       const btn = document.getElementById("toggle-draw-studio-btn");
       const body = document.getElementById("captains-draw-studio-body");
@@ -16470,7 +16493,7 @@
     });
 
     document.getElementById("draw-toggle-all-btn")?.addEventListener("click", () => {
-      const toggles = Array.from(document.querySelectorAll(".draw-subpanel-toggle"));
+      const toggles = getVisibleDrawSubpanelToggles();
       const allOpen = toggles.length > 0 && toggles.every((t) => t.getAttribute("aria-expanded") === "true");
       const nextExpanded = !allOpen;
       if (nextExpanded) {
@@ -16492,12 +16515,19 @@
 
     syncDrawToggleAllBtn();
 
+    function getVisiblePublicSubpanelToggles() {
+      return Array.from(document.querySelectorAll(".public-subpanel-toggle")).filter((t) => {
+        const panel = t.closest(".public-subpanel");
+        return !panel || (!panel.hasAttribute("hidden") && !panel.classList.contains("hidden"));
+      });
+    }
+
     function syncPublicToggleAllBtn() {
       const btn = document.getElementById("public-toggle-all-btn");
       const label = document.getElementById("public-toggle-all-label");
       const icon = document.getElementById("public-toggle-all-icon");
       if (!btn || !label) return;
-      const toggles = Array.from(document.querySelectorAll(".public-subpanel-toggle"));
+      const toggles = getVisiblePublicSubpanelToggles();
       const allOpen = toggles.length > 0 && toggles.every((t) => t.getAttribute("aria-expanded") === "true");
       btn.setAttribute("aria-expanded", allOpen ? "true" : "false");
       label.textContent = allOpen ? "Collapse All" : "Expand All";
@@ -16551,7 +16581,7 @@
     });
 
     document.getElementById("public-toggle-all-btn")?.addEventListener("click", () => {
-      const toggles = Array.from(document.querySelectorAll(".public-subpanel-toggle"));
+      const toggles = getVisiblePublicSubpanelToggles();
       const allOpen = toggles.length > 0 && toggles.every((t) => t.getAttribute("aria-expanded") === "true");
       const nextExpanded = !allOpen;
       toggles.forEach((toggle) => {
