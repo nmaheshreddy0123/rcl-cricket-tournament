@@ -126,7 +126,14 @@ for (const [, url] of assetReferences) {
     throw new Error(`Cannot build: invalid URL encoding in asset path ${url}`);
   }
   const assetPath = path.resolve(dist, relativePath);
-  if (!assetPath.startsWith(`${path.resolve(distImages)}${path.sep}`) || !fs.existsSync(assetPath)) {
+  if (!assetPath.startsWith(`${path.resolve(distImages)}${path.sep}`)) {
+    throw new Error(`Cannot build: invalid asset path outside images/: ${url}`);
+  }
+  if (!fs.existsSync(assetPath)) {
+    if (/\.mp4$/i.test(relativePath)) {
+      console.warn(`Warning: referenced video asset is not bundled locally: ${url}`);
+      continue;
+    }
     throw new Error(`Cannot build: referenced asset is missing: ${url}`);
   }
 }
