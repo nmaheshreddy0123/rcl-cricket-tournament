@@ -542,12 +542,14 @@
     }
     .rcl-draw-card {
       perspective: 900px;
+      -webkit-perspective: 900px;
     }
     .rcl-draw-card-inner {
       position: relative;
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
     }
@@ -561,6 +563,9 @@
       height: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+    }
+    .rcl-draw-card-front {
+      transform: rotateY(0deg);
     }
     .rcl-draw-card-back {
       transform: rotateY(180deg);
@@ -4534,15 +4539,16 @@
             </div>
           </div>
 
-          <!-- RCL-2027 New Year, Battle Format, 27 Squads & Sankranthi Official Promo Video -->
+          <!-- RCL-2027 Official Promo Video -->
           <div class="media-card w-[calc((100%-0.75rem)/2)] shrink-0 snap-start overflow-hidden rounded-2xl border border-amber-500/55 bg-slate-900 shadow-xl shadow-amber-500/10 transition hover:border-amber-400 lg:w-[calc((100%-3rem)/4)]" data-type="video">
-            <video controls playsinline preload="metadata" poster="./images/RCL_2027_Promo_Poster.jpg?v=4" class="h-48 w-full bg-black object-contain sm:h-56 lg:h-60">
+            <video controls playsinline webkit-playsinline x5-playsinline preload="none" poster="./images/RCL_2027_Promo_Poster.jpg?v=5" class="h-48 w-full bg-black object-contain sm:h-56 lg:h-60">
+              <source src="./images/RCL_2027_Official_Promo.mp4" type="video/mp4" />
               <source src="./assets/aistudio/WhatsApp_Video_2026-12-27_at_2.40.26_PM_1f903443.mp4" type="video/mp4" />
               Your browser does not support HTML video.
             </video>
             <div class="flex items-center justify-between gap-1.5 border-t border-slate-800 bg-slate-950 px-2.5 py-2 sm:p-2.5">
               <span class="truncate text-[11px] font-bold text-amber-300 sm:text-xs" title="RCL-2027 Official Promo">🔥 RCL-2027 Official Promo</span>
-              <button type="button" onclick="event.stopPropagation(); downloadRclMedia('./assets/aistudio/WhatsApp_Video_2026-12-27_at_2.40.26_PM_1f903443.mp4', 'RCL-2027-Official-Promo', 'video/mp4')" aria-label="Download RCL-2027 Official Promo video" title="Download promo video"
+              <button type="button" onclick="event.stopPropagation(); downloadRclMedia('./images/RCL_2027_Official_Promo.mp4', 'RCL-2027-Official-Promo', 'video/mp4')" aria-label="Download RCL-2027 Official Promo video" title="Download promo video"
                       class="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-amber-400/45 bg-amber-500/15 px-2 text-[10px] font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
                 <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
                 <span class="hidden sm:inline">Download</span>
@@ -10425,9 +10431,11 @@
       let touchStartY = 0;
       let touchStartScrollLeft = 0;
       let touchMovedHorizontally = false;
+      let touchStartedOnVideo = false;
 
       track.addEventListener("touchstart", (event) => {
-        if (event.touches.length !== 1) return;
+        touchStartedOnVideo = Boolean(event.target && event.target.closest && event.target.closest("video"));
+        if (touchStartedOnVideo || event.touches.length !== 1) return;
         const touch = event.touches[0];
         touchStartX = touch.clientX;
         touchStartY = touch.clientY;
@@ -10436,7 +10444,7 @@
       }, { passive: true });
 
       track.addEventListener("touchmove", (event) => {
-        if (event.touches.length !== 1) return;
+        if (touchStartedOnVideo || event.touches.length !== 1) return;
         const touch = event.touches[0];
         const dx = touch.clientX - touchStartX;
         const dy = touch.clientY - touchStartY;
@@ -10447,6 +10455,10 @@
       }, { passive: true });
 
       track.addEventListener("touchend", (event) => {
+        if (touchStartedOnVideo) {
+          touchStartedOnVideo = false;
+          return;
+        }
         const touch = event.changedTouches && event.changedTouches[0];
         if (!touch) return;
         const dx = touch.clientX - touchStartX;
@@ -11940,6 +11952,7 @@
       return typeof url === "string" && (
         /^https:\/\/.+/i.test(url)
         || /^data:image\/(jpeg|png|webp);base64,/i.test(url)
+        || /^(\.?\/)?(images|assets)\/.+/i.test(url)
       );
     }
 
@@ -11976,7 +11989,7 @@
       document.body.append(anchor);
       anchor.click();
       anchor.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
     }
 
     function getExportDateStamp() {
@@ -11990,11 +12003,12 @@
     async function resolveInlineImageDataUrl(url) {
       if (!url) return "";
       if (/^data:image\/(jpeg|png|webp);base64,/i.test(url)) return url;
+      if (/^(\.?\/)?(images|assets)\/.+/i.test(url)) return url;
       if (!/^https:\/\/.+/i.test(url)) return "";
       if (inlineLogoCache.has(url)) return inlineLogoCache.get(url);
       try {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 800);
+        const timer = setTimeout(() => controller.abort(), 3500);
         const res = await fetch(url, { mode: "cors", signal: controller.signal });
         clearTimeout(timer);
         if (!res.ok) return url;
@@ -12035,11 +12049,17 @@
           }
           resolve(result);
         };
-        const timer = setTimeout(() => finish(null), 800);
+        const timer = setTimeout(() => finish(null), 3500);
         if (/^https:\/\//i.test(url)) {
           img.crossOrigin = "anonymous";
         }
-        img.onload = () => finish(img);
+        img.onload = () => {
+          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+            finish(img);
+          } else {
+            finish(null);
+          }
+        };
         img.onerror = () => finish(null);
         img.src = url;
       });
@@ -13913,8 +13933,18 @@
         if (notifyStudio) setDrawStudioStatus(`Could not export ${successLabel} PDF. Please try again.`, true);
       } finally {
         schedulePdfExportInProgress = false;
-        if (btnEl) btnEl.disabled = !isPublishedReady;
         if (labelEl) labelEl.innerHTML = originalLabelHtml;
+        if (btnEl) {
+          const latestAssignments = notifyStudio
+            ? (drawStudioState.assignments || {})
+            : ((publicPublishedState && publicPublishedState.assignments) || {});
+          const latestReady = allowPartial
+            ? Object.keys(latestAssignments).length > 0
+            : (requirePublished
+                ? Boolean(drawStudioState.published && areAllGroupsFulfilled(latestAssignments))
+                : Boolean(publicPublishedState && publicPublishedState.published && areAllGroupsFulfilled(latestAssignments)));
+          btnEl.disabled = !latestReady;
+        }
       }
     }
 
@@ -15215,9 +15245,10 @@
 
       listEl.querySelectorAll("button[data-select-captain-slot]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          if (drawRouletteActive) return;
+          if (drawRouletteActive || drawSavingInProgress) return;
           const slotNum = Number(btn.dataset.selectCaptainSlot);
-          if (!slotNum) return;
+          if (!slotNum || getAssignedSlotNumbersSet(drawStudioState.assignments).has(slotNum)) return;
+          document.getElementById("draw-reset-confirm-bar")?.classList.add("hidden");
           drawStudioState.selectedSlot = slotNum;
           playDrawSound("select");
           setDrawStudioStatus("");
@@ -15349,9 +15380,15 @@
           const assigned = resolveAssignmentDisplay(drawStudioState.assignments[code]);
           const isFlipped = Boolean(assigned);
           const suit = CASINO_CARD_SUITS[idx % CASINO_CARD_SUITS.length];
-          btn.dataset.cardCode = code;
+          if (isFlipped) {
+            btn.dataset.cardCode = code;
+          } else {
+            delete btn.dataset.cardCode;
+          }
           btn.dataset.flipped = isFlipped ? "true" : "false";
           btn.disabled = isFlipped;
+          btn.classList.toggle("cursor-default", isFlipped);
+          btn.classList.toggle("cursor-pointer", !isFlipped);
           btn.setAttribute(
             "aria-label",
             isFlipped
@@ -15364,9 +15401,11 @@
 
           if (frontEl) {
             frontEl.className = `rcl-draw-card-face rcl-draw-card-front rcl-sealed-pattern flex flex-col items-center justify-center overflow-hidden rounded-xl border-2 p-2 text-center transition duration-200 ${
-              hasActiveCaptain
-                ? "border-amber-300/90 shadow-[0_8px_20px_-6px_rgba(251,191,36,0.5)] group-hover:-translate-y-1.5 group-hover:border-yellow-200 group-hover:shadow-[0_14px_28px_-6px_rgba(251,191,36,0.72)]"
-                : "border-amber-500/45 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)] opacity-95 group-hover:-translate-y-0.5 group-hover:border-amber-400/75"
+              isFlipped
+                ? "border-amber-500/45 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)]"
+                : (hasActiveCaptain
+                    ? "border-amber-300/90 shadow-[0_8px_20px_-6px_rgba(251,191,36,0.5)] group-hover:-translate-y-1.5 group-hover:border-yellow-200 group-hover:shadow-[0_14px_28px_-6px_rgba(251,191,36,0.72)]"
+                    : "border-amber-500/45 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)] opacity-95 group-hover:-translate-y-0.5 group-hover:border-amber-400/75")
             }`;
           }
 
@@ -15397,14 +15436,14 @@
         return `
           <button type="button"
                   data-deck-index="${idx}"
-                  data-card-code="${code}"
+                  ${isFlipped ? `data-card-code="${code}"` : ""}
                   data-flipped="${isFlipped ? "true" : "false"}"
                   ${isFlipped ? "disabled" : ""}
                   aria-label="${isFlipped ? `Card #${cardNum} revealed as ${code} for ${escapeDrawHtml(assigned.teamName)}` : `Draw sealed casino RCL card #${cardNum}`}"
                   class="rcl-draw-card group block h-[132px] sm:h-[136px] w-full rounded-xl p-0 align-top focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${isFlipped ? "cursor-default" : "cursor-pointer"}">
             <div class="rcl-draw-card-inner">
               <!-- Sealed Sportive Casino Card Front -->
-              <div class="rcl-draw-card-face rcl-draw-card-front rcl-sealed-pattern flex flex-col items-center justify-center overflow-hidden rounded-xl border-2 ${hasActiveCaptain ? "border-amber-300/90 shadow-[0_8px_20px_-6px_rgba(251,191,36,0.5)] group-hover:-translate-y-1.5 group-hover:border-yellow-200 group-hover:shadow-[0_14px_28px_-6px_rgba(251,191,36,0.72)]" : "border-amber-500/45 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)] opacity-95 group-hover:-translate-y-0.5 group-hover:border-amber-400/75"} p-2 text-center transition duration-200">
+              <div class="rcl-draw-card-face rcl-draw-card-front rcl-sealed-pattern flex flex-col items-center justify-center overflow-hidden rounded-xl border-2 ${isFlipped ? "border-amber-500/45 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)]" : (hasActiveCaptain ? "border-amber-300/90 shadow-[0_8px_20px_-6px_rgba(251,191,36,0.5)] group-hover:-translate-y-1.5 group-hover:border-yellow-200 group-hover:shadow-[0_14px_28px_-6px_rgba(251,191,36,0.72)]" : "border-amber-500/45 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)] opacity-95 group-hover:-translate-y-0.5 group-hover:border-amber-400/75")} p-2 text-center transition duration-200">
                 <!-- Ornate Inner Casino Filigree Frame -->
                 <div class="pointer-events-none absolute inset-[4px] rounded-[8px] border border-amber-300/40"></div>
                 <div class="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent"></div>
@@ -15448,6 +15487,10 @@
       if (!isOrganiserAdmin) return;
       const { triggerShuffleAnimation = false } = options;
       syncDrawDeckToFormat(activeMaxTeams);
+      const assignedSlotsSet = getAssignedSlotNumbersSet(drawStudioState.assignments);
+      if (drawStudioState.selectedSlot && assignedSlotsSet.has(Number(drawStudioState.selectedSlot))) {
+        drawStudioState.selectedSlot = 0;
+      }
       const fmt = getTournamentFormatMeta();
       const drawnCount = Object.keys(drawStudioState.assignments).length;
 
@@ -15463,7 +15506,7 @@
 
       if (progressMeta) progressMeta.textContent = `${drawnCount}/${fmt.maxTeams} Drawn`;
       if (publishMeta) {
-        if (drawStudioState.published) {
+        if (isSchedulePublishedLive()) {
           const remainingMs = getPostPublishEditRemainingMs();
           publishMeta.textContent = remainingMs > 0
             ? `Published Live ✓ · Edit ${formatDrawEditCountdown(remainingMs)}`
@@ -15476,10 +15519,10 @@
       }
 
       const allGroupsFulfilled = areAllGroupsFulfilled(drawStudioState.assignments, fmt.maxTeams);
-      if (pickBtn) pickBtn.disabled = drawnCount >= fmt.maxTeams || drawRouletteActive;
-      if (shuffleBtn) shuffleBtn.disabled = drawnCount >= fmt.maxTeams || drawRouletteActive;
-      if (undoBtn) undoBtn.disabled = drawStudioState.history.length === 0 || drawRouletteActive;
-      if (resetBtn) resetBtn.disabled = drawRouletteActive;
+      if (pickBtn) pickBtn.disabled = drawnCount >= fmt.maxTeams || drawRouletteActive || drawSavingInProgress;
+      if (shuffleBtn) shuffleBtn.disabled = drawnCount >= fmt.maxTeams - 1 || drawRouletteActive || drawSavingInProgress;
+      if (undoBtn) undoBtn.disabled = drawStudioState.history.length === 0 || drawRouletteActive || drawSavingInProgress;
+      if (resetBtn) resetBtn.disabled = drawRouletteActive || drawSavingInProgress;
       if (publishBtn) {
         publishBtn.disabled = !allGroupsFulfilled || drawRouletteActive || drawSavingInProgress;
         publishBtn.title = allGroupsFulfilled
@@ -15641,24 +15684,35 @@
         }));
     }
 
+    let drawPersistInFlight = false;
+    let drawPersistQueued = false;
+
     async function persistDrawStudioState() {
       if (!firebaseDb || !isOrganiserAdmin || !verifiedAdminEmail) return;
+      if (drawPersistInFlight) {
+        drawPersistQueued = true;
+        return;
+      }
+      drawPersistInFlight = true;
       try {
-        syncDrawDeckToFormat(activeMaxTeams);
-        const fmt = getTournamentFormatMeta();
-        const payload = {
-          deckOrder: isValidDeckOrder(drawStudioState.deckOrder, fmt.maxTeams)
-            ? drawStudioState.deckOrder
-            : shuffleArray(fmt.allCodes),
-          assignments: buildCleanAssignmentsPayload(drawStudioState.assignments, fmt.maxTeams),
-          history: buildCleanHistoryPayload(drawStudioState.history, fmt.maxTeams),
-          selectedSlot: Math.max(0, Math.min(fmt.maxTeams, Number(drawStudioState.selectedSlot) || 0)),
-          cricHeroesUrl: sanitizeCricHeroesUrl(drawStudioState.cricHeroesUrl),
-          published: Boolean(drawStudioState.published),
-          updatedBy: verifiedAdminEmail,
-          updatedAt: serverTimestamp()
-        };
-        await setDoc(doc(firebaseDb, "drawState", "studio"), payload);
+        do {
+          drawPersistQueued = false;
+          syncDrawDeckToFormat(activeMaxTeams);
+          const fmt = getTournamentFormatMeta();
+          const payload = {
+            deckOrder: isValidDeckOrder(drawStudioState.deckOrder, fmt.maxTeams)
+              ? drawStudioState.deckOrder
+              : shuffleArray(fmt.allCodes),
+            assignments: buildCleanAssignmentsPayload(drawStudioState.assignments, fmt.maxTeams),
+            history: buildCleanHistoryPayload(drawStudioState.history, fmt.maxTeams),
+            selectedSlot: Math.max(0, Math.min(fmt.maxTeams, Math.trunc(Number(drawStudioState.selectedSlot) || 0))),
+            cricHeroesUrl: sanitizeCricHeroesUrl(drawStudioState.cricHeroesUrl),
+            published: Boolean(drawStudioState.published),
+            updatedBy: verifiedAdminEmail,
+            updatedAt: serverTimestamp()
+          };
+          await setDoc(doc(firebaseDb, "drawState", "studio"), payload);
+        } while (drawPersistQueued && firebaseDb && isOrganiserAdmin && verifiedAdminEmail);
       } catch (error) {
         setDrawStudioStatus(`Could not sync draw draft: ${error?.message || String(error)}`, true);
         try {
@@ -15666,11 +15720,14 @@
         } catch (_) {
           // Structured error already logged
         }
+      } finally {
+        drawPersistInFlight = false;
       }
     }
 
     async function handlePublishSchedules() {
-      if (!firebaseDb || !isOrganiserAdmin || !verifiedAdminEmail || drawSavingInProgress) return;
+      if (!firebaseDb || !isOrganiserAdmin || !verifiedAdminEmail || drawSavingInProgress || drawRouletteActive) return;
+      document.getElementById("draw-reset-confirm-bar")?.classList.add("hidden");
       const fmt = getTournamentFormatMeta();
       const drawnCount = Object.keys(drawStudioState.assignments).length;
       if (!areAllGroupsFulfilled(drawStudioState.assignments, fmt.maxTeams)) {
@@ -15747,7 +15804,8 @@
     }
 
     function handlePickRandomCaptain() {
-      if (drawRouletteActive) return;
+      if (drawRouletteActive || drawSavingInProgress) return;
+      document.getElementById("draw-reset-confirm-bar")?.classList.add("hidden");
       const fmt = getTournamentFormatMeta();
       const assignedSlots = getAssignedSlotNumbersSet(drawStudioState.assignments);
       const allWaiting = getDrawParticipants(fmt.maxTeams).filter((p) => !assignedSlots.has(p.slotNumber));
@@ -15831,7 +15889,8 @@
     }
 
     function handleSealedCardClick(deckIndex) {
-      if (drawRouletteActive) return;
+      if (drawRouletteActive || drawSavingInProgress) return;
+      document.getElementById("draw-reset-confirm-bar")?.classList.add("hidden");
       const code = drawStudioState.deckOrder[deckIndex];
       if (!code || drawStudioState.assignments[code]) return;
 
@@ -15847,6 +15906,14 @@
       if (!participant) {
         drawStudioState.selectedSlot = 0;
         renderDrawStudio();
+        return;
+      }
+
+      if (getAssignedSlotNumbersSet(drawStudioState.assignments).has(participant.slotNumber)) {
+        drawStudioState.selectedSlot = 0;
+        setDrawStudioStatus(`${participant.teamName} has already drawn a card! Please pick the next waiting captain.`, true);
+        renderDrawStudio();
+        persistDrawStudioState();
         return;
       }
 
@@ -15877,7 +15944,8 @@
     }
 
     function handleShuffleRemainingCards() {
-      if (drawRouletteActive) return;
+      if (drawRouletteActive || drawSavingInProgress) return;
+      document.getElementById("draw-reset-confirm-bar")?.classList.add("hidden");
       const unflippedIndices = [];
       const unflippedCodes = [];
       drawStudioState.deckOrder.forEach((code, idx) => {
@@ -15900,7 +15968,8 @@
     }
 
     function handleUndoLastDraw() {
-      if (drawRouletteActive || !drawStudioState.history.length) return;
+      if (drawRouletteActive || drawSavingInProgress || !drawStudioState.history.length) return;
+      document.getElementById("draw-reset-confirm-bar")?.classList.add("hidden");
       const last = drawStudioState.history.pop();
       if (last && last.cardCode) {
         delete drawStudioState.assignments[last.cardCode];
@@ -15933,6 +16002,7 @@
       drawStudioState.selectedSlot = 0;
       drawStudioState.published = false;
       publicPublishedState = null;
+      rclWriteLocalCache("publishedDraw", null);
       drawLastLocalPublishAtMs = 0;
       drawStudioForceOpen = false;
       drawStudioMatchFilter = "ALL";
@@ -16301,6 +16371,10 @@
       if (!enable || !firebaseDb || !isOrganiserAdmin) return;
 
       drawStudioUnsubscribe = onSnapshot(doc(firebaseDb, "drawState", "studio"), (snap) => {
+        // Avoid clobbering active local roulette animation or local pending write echo
+        if (drawRouletteActive || drawSavingInProgress || drawPersistInFlight || snap.metadata?.hasPendingWrites) {
+          return;
+        }
         if (snap.exists()) {
           const data = snap.data();
           const targetCodes = getActiveDrawAllCodes();
@@ -16377,7 +16451,7 @@
     }
 
     function isSchedulePublishedLive() {
-      return Boolean(drawStudioState.published || (publicPublishedState && publicPublishedState.published === true));
+      return Boolean(publicPublishedState && publicPublishedState.published === true);
     }
 
     function updateCaptainsDrawStudioDisplay() {
