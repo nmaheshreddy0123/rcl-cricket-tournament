@@ -2876,7 +2876,7 @@
               <polyline points="9 18 15 12 9 6" />
             </svg>
           </button>
-          <button type="button" id="organiser-auth-menu-btn" style="--menu-i: 10;"
+          <button type="button" id="organiser-auth-menu-btn" style="--menu-i: 9;"
                   class="rcl-menu-3d-item rcl-menu-3d-admin-gold flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold text-amber-200">
             <span id="organiser-auth-menu-label" class="rcl-menu-3d-label">🔐 Admin . Log In</span>
             <svg viewBox="0 0 24 24" class="rcl-menu-3d-arrow h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2897,7 +2897,7 @@
 
     <div class="relative mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 text-center sm:gap-7 sm:px-6 lg:px-8">
 
-      <!-- Featured RCL Poster (Flush TV Screen + Centered Fixed Stand) -->
+      <!-- Featured RCL Tournament Poster Hero Banner -->
       <div class="hero-3d-stage flex w-full flex-col items-center">
         <div class="hero-3d-banner relative z-10 w-full overflow-hidden rounded-2xl border-2 border-amber-500/60 bg-black p-0 leading-none">
           <div class="hero-3d-sheen pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-amber-200/25 to-transparent"></div>
@@ -5620,8 +5620,8 @@
   </dialog>
 
   <dialog id="match-result-dialog" aria-labelledby="match-result-dialog-title"
-          class="m-auto w-[min(100%-2rem,28rem)] max-h-[90dvh] overflow-hidden rounded-2xl border border-[#d4af37]/50 bg-[#080d1a] p-0 text-white shadow-[0_24px_60px_-14px_rgba(0,0,0,0.9)] backdrop:bg-black/80">
-    <div class="h-[2.5px] w-full bg-gradient-to-r from-[#8f6f24] via-[#f6dc8d] to-[#8f6f24]"></div>
+          class="m-auto w-[min(100%-1.5rem,30rem)] max-h-[90dvh] overflow-hidden rounded-2xl border border-[#d4af37]/50 bg-[#080d1a] p-0 text-white shadow-[0_24px_60px_-14px_rgba(0,0,0,0.9)] backdrop:bg-black/80">
+    <div class="h-[2.5px] w-full bg-gradient-to-r from-[#8f6f24] via-[#f6dc8d] to-emerald-400"></div>
     <div class="flex items-center justify-between gap-3 border-b border-[#d4af37]/20 bg-[#0d1426] px-4 py-3.5 sm:px-5">
       <div class="min-w-0 flex-1">
         <h2 id="match-result-dialog-title" class="font-royal text-sm font-bold tracking-[0.06em] text-[#f6dc8d] sm:text-base">Update Match Result</h2>
@@ -5640,7 +5640,7 @@
         <span class="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#f3d58d]">
           Select Match Winner
         </span>
-        <div id="match-result-quick-picks" class="grid grid-cols-2 gap-2.5"></div>
+        <div id="match-result-quick-picks" class="grid grid-cols-2 gap-2"></div>
       </div>
 
       <div class="space-y-1.5">
@@ -5652,24 +5652,23 @@
                maxlength="60"
                placeholder="e.g., Ravi Reddy (42* &amp; 2/14)"
                autocomplete="off"
-               class="w-full rounded-xl border border-[#d4af37]/30 bg-[#0c1324] px-3.5 py-2.5 text-sm font-semibold text-white placeholder-slate-500 transition focus:border-[#f6dc8d] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/30" />
-        <p class="text-[11px] text-slate-400">Optional brief stats fit nicely (up to 60 characters).</p>
+               class="w-full rounded-xl border border-[#d4af37]/30 bg-[#0c1324] px-3.5 py-2.5 text-xs font-semibold text-white placeholder-slate-500 transition focus:border-[#f6dc8d] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/30 sm:text-sm" />
       </div>
 
       <p id="match-result-status" class="hidden rounded-lg border px-3 py-2 text-xs font-semibold"></p>
 
       <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#d4af37]/15 pt-3.5">
         <button type="button" id="match-result-clear-btn"
-                class="hidden rounded-xl border border-rose-500/40 bg-rose-950/50 px-3 py-2 text-xs font-bold text-rose-200 transition hover:border-rose-400/70 hover:bg-rose-900/60">
+                class="hidden cursor-pointer rounded-xl border border-red-500/40 bg-red-950/40 px-3 py-2 text-xs font-bold text-red-300 transition hover:border-red-400/70 hover:bg-red-900/50">
           Clear Result
         </button>
         <div class="ml-auto flex items-center gap-2">
           <button type="button" id="match-result-cancel-btn"
-                  class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-800 hover:text-white">
+                  class="cursor-pointer rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-800 hover:text-white">
             Cancel
           </button>
           <button type="submit" id="match-result-save-btn"
-                  class="gold-gradient rounded-xl border border-amber-300/70 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-amber-500/20 transition hover:brightness-110">
+                  class="gold-gradient cursor-pointer rounded-xl border border-amber-300/70 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-amber-500/20 transition hover:brightness-110">
             Save Result
           </button>
         </div>
@@ -16754,11 +16753,7 @@
       if (!dialog || !idInput || !winnerInput || !potmInput) return;
 
       const existing = getMatchResultRecord(matchId);
-      const teamA = String(meta.teamA || "");
-      const teamB = String(meta.teamB || "");
       const stageMeta = String(meta.stageMeta || matchId);
-      const groupsHint = String(meta.groupsHint || "");
-
       idInput.value = matchId;
       if (metaEl) {
         metaEl.textContent = stageMeta;
@@ -16772,7 +16767,7 @@
         clearBtn.classList.toggle("hidden", !existing);
       }
 
-      const teamChoices = collectMatchWinnerChoices(teamA, teamB, groupsHint);
+      const teamChoices = collectMatchWinnerChoices(meta.teamA || "", meta.teamB || "", meta.groupsHint || "");
       if (quickPicksEl) {
         quickPicksEl.innerHTML = teamChoices.map((name) => `
           <button type="button" data-winner-pick="${escapeDrawHtml(name)}" aria-pressed="false">
@@ -16796,7 +16791,6 @@
       if (!dialog.open) {
         dialog.showModal();
       }
-      potmInput.focus();
     }
 
     async function saveMatchResultFromModal(event) {
@@ -16816,7 +16810,7 @@
         return;
       }
       if (!winner && !playerOfMatch) {
-        setMatchResultDialogStatus("Select a Match Winner, enter a Player of the Match, or click Clear Result to reset.", true);
+        setMatchResultDialogStatus("Please select a Match Winner or enter Player of the Match.", true);
         return;
       }
 
