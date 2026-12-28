@@ -545,6 +545,30 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidGroupWinnerValue(winnersMap, groupKey) {
+      return !(groupKey in winnersMap)
+        || (winnersMap[groupKey] is string && winnersMap[groupKey].size() <= 60);
+    }
+
+    function isValidSuperLeagueWinners(data) {
+      return data.keys().hasAll(['winners', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['winners', 'createdAt', 'updatedAt'])
+        && data.winners is map
+        && data.winners.size() <= 9
+        && data.winners.keys().hasOnly(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'])
+        && isValidGroupWinnerValue(data.winners, 'A')
+        && isValidGroupWinnerValue(data.winners, 'B')
+        && isValidGroupWinnerValue(data.winners, 'C')
+        && isValidGroupWinnerValue(data.winners, 'D')
+        && isValidGroupWinnerValue(data.winners, 'E')
+        && isValidGroupWinnerValue(data.winners, 'F')
+        && isValidGroupWinnerValue(data.winners, 'G')
+        && isValidGroupWinnerValue(data.winners, 'H')
+        && isValidGroupWinnerValue(data.winners, 'I')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     match /test/{docId} {
       allow get: if docId == 'connection';
     }
@@ -1029,6 +1053,30 @@ service cloud.firestore {
         && isAdmin();
       allow delete: if hasVerifiedEmail()
         && isValidMatchId(matchId)
+        && isAdmin();
+    }
+
+    match /superLeagueState/{docId} {
+      allow list: if false;
+      allow get: if docId == 'winners';
+      allow create: if hasVerifiedEmail()
+        && isValidId(docId)
+        && docId == 'winners'
+        && isValidSuperLeagueWinners(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if hasVerifiedEmail()
+        && isValidId(docId)
+        && docId == 'winners'
+        && isValidSuperLeagueWinners(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['winners', 'updatedAt'])
+        && isAdmin();
+      allow delete: if hasVerifiedEmail()
+        && isValidId(docId)
+        && docId == 'winners'
         && isAdmin();
     }
   }

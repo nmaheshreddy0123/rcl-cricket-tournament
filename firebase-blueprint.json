@@ -529,6 +529,28 @@
         }
       },
       "required": ["matchId", "winner", "playerOfMatch", "createdAt", "updatedAt"]
+    },
+    "SuperLeagueWinners": {
+      "title": "SuperLeagueWinners",
+      "description": "Publicly readable map of First League Group Winners (Groups A through I) selected by verified admins to populate the Super League groups and matches (M28-M36), containing zero PII.",
+      "type": "object",
+      "properties": {
+        "winners": {
+          "type": "object",
+          "description": "Map keyed by League Group letter (A through I) to the winning team name (string up to 60 characters; empty string if not yet decided)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the Super League winners record was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the Super League winners record was last updated."
+        }
+      },
+      "required": ["winners", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -599,6 +621,10 @@
     "/matchResults/{matchId}": {
       "schema": { "$ref": "#/entities/MatchResult" },
       "description": "Publicly readable match winner and Player of the Match tracker records for M01 through M39, writable only by verified admins."
+    },
+    "/superLeagueState/winners": {
+      "schema": { "$ref": "#/entities/SuperLeagueWinners" },
+      "description": "Publicly readable document storing admin-selected First League Group Winners (Groups A-I) advancing to the Super League stage, writable only by verified admins."
     }
   }
 }
